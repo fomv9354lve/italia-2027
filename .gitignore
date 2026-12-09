@@ -1,0 +1,26 @@
+# Repo público: solo código. Gobierno, relevos, diseño y datos se quedan locales.
+/*
+!/.gitignore
+!/web/
+!/supabase/
+!/scripts/
+!/README.md
+.env
+*.local
+.DS_Store
+# Nunca al repo público, aunque caigan dentro de web/, supabase/ o scripts/ (auditoría de Codex, 9-dic).
+.env*
+*.pem
+*.key
+*.p12
+*.pdf
+*.sqlite
+*.db
+__pycache__/
+supabase/.temp/
+supabase/.branches/
+**/datos/
+**/privado*
+**/*_privado*
+**/*.respaldo*
+**/backup*/

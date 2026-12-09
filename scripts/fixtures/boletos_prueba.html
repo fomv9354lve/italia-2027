@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>prueba boletos</title><div id="c"></div>
+<script type="module">
+import * as B from '/web/offline/boletos.js';
+import { boletosHTML, montarBoletos } from '/web/boletos_ui.js';
+window.B = B; window.UI = { boletosHTML, montarBoletos };
+window.bytesDe = async id => { const u = await B.abrirBoleto(id); if (!u) return null; const b = new Uint8Array(await (await fetch(u)).arrayBuffer()); let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s); };
+window.listo = true;
+</script>

@@ -1,0 +1,53 @@
+/* Recomendaciones «Para ti» (tira horizontal de tarjetas con foto tratada) */
+.recos{margin:26px -16px 8px;padding:0 16px}
+.recos h2{font-size:22px;margin:0 0 12px}
+.recos-tira{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.reco{scroll-snap-align:start;border:3px solid #111;background:#fff;box-shadow:5px 5px 0 #111;display:flex;flex-direction:column}
+.reco.mia{box-shadow:5px 5px 0 var(--rosa)}
+.reco-foto{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid #111;background:#111}
+.reco-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.reco-foto i{position:absolute;inset:0;pointer-events:none}
+.reco-foto figcaption{position:absolute;left:0;bottom:0;font-size:12px;background:rgba(0,0,0,.62);color:#fff;padding:2px 6px;max-width:100%}
+.reco-foto figcaption a{color:#fff;padding:6px 2px} /* P4: el enlace del crédito mide 24 px o más sin agrandar la franja */
+/* Para él: gráfico, contraste alto, saturado, con figuras Memphis encima */
+.reco-foto.osv img{filter:contrast(1.35) saturate(1.45) brightness(.95)}
+.reco-foto.osv i{background:radial-gradient(circle at 88% 14%,#f2c14e 0 22px,transparent 23px),linear-gradient(135deg,transparent 78%,rgba(214,40,40,.85) 78% 84%,transparent 84%),linear-gradient(180deg,rgba(11,61,145,.0) 55%,rgba(11,61,145,.45));mix-blend-mode:normal}
+/* Para ella: hora dorada, suave, cálida, un solo acento terracota */
+.reco-foto.lau img{filter:sepia(.28) saturate(1.1) contrast(1.05) brightness(1.04)}
+.reco-foto.lau i{background:radial-gradient(ellipse at 70% 20%,rgba(217,137,59,.35),transparent 60%),radial-gradient(circle at 12% 86%,#7a2e2a 0 9px,transparent 10px),linear-gradient(180deg,transparent 60%,rgba(43,42,51,.35))}
+.reco-txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.reco-para{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--tinta);border-left:4px solid var(--osv);padding-left:6px} /* contraste ≥4.5:1 en día y noche: el color de la persona va en el filete */
+.reco.mia .reco-para{color:var(--papel);background:var(--tinta);border-left:0;align-self:flex-start;padding:2px 8px}
+.reco h3{font-size:20px;line-height:1.1;margin:0}
+.reco p{font-size:15px;line-height:1.4;margin:0}
+.reco small{font-size:13px;color:#555}
+.reco-acc{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.reco-acc .prim,.reco-acc .boton{min-height:44px}
+body.noche .reco{background:#0d0d0f;border-color:#f2f2f2;box-shadow:5px 5px 0 #f2f2f2}
+body.noche .reco small{color:#bdbdbd}
+.reco .reco-nota{font-size:12px;color:#666;line-height:1.3}
+/* Cabecera visible de la ficha: chip de verificación y primera línea del por qué */
+.ficha-cab{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:2px}
+.ficha-cab .chip{align-self:flex-start}
+.ficha-cab .ficha-uno{font-size:14px;line-height:1.35;margin:0}
+/* Ficha técnica plegable: resumen de 48 px con chevron y el total, sin raya vacía */
+.ficha{margin-top:4px}
+.ficha summary{cursor:pointer;font-size:14px;min-height:48px;height:48px;box-sizing:border-box;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none;border-top:2px solid #111}
+.ficha summary::-webkit-details-marker{display:none}
+.ficha summary>span:first-child{flex:1}
+.ficha-chev{flex:none;transition:transform .15s}
+.ficha[open] .ficha-chev{transform:rotate(180deg)}
+.ficha p{font-size:14px;margin:6px 0}
+.ficha-barras{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.ficha-barras li{display:grid;grid-template-columns:104px 1fr 16px;gap:8px;align-items:center;font-size:13px}
+.ficha .barra{display:block;height:8px;background:#ddd;border:1px solid #111}
+.ficha .barra i{display:block;height:100%;background:var(--osv)}
+.ficha-total{font-size:13px;font-weight:700}
+.ficha-cerrado{font-weight:700;color:#a11}
+.ficha-compra{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ficha-compra .boton{min-height:44px}
+.ficha-aviso{flex-basis:100%}
+.ficha-ver a{color:inherit}
+body.noche .ficha summary{border-color:#f2f2f2}
+body.noche .ficha .barra{background:#333;border-color:#f2f2f2}
+body.noche .ficha-cerrado{color:#ff8a8a}

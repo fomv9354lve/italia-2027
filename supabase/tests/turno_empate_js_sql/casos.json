@@ -1,0 +1,35 @@
+[
+  {"caso": "sin historia", "espera": "lau", "slots": []},
+  {"caso": "slots sin decidir", "espera": "lau", "slots": [{"id": "s1", "d": 4, "momento": "cena", "decidido_por": null}]},
+  {"caso": "decidido_por vacío no cuenta", "espera": "lau", "slots": [{"id": "s1", "d": 4, "momento": "cena", "decidido_por": ""}]},
+  {"caso": "osv decidió el último", "espera": "lau", "slots": [{"id": "s1", "d": 4, "momento": "cena", "decidido_por": "osv", "decidido_en": "2029-09-04T20:00:00Z"}]},
+  {"caso": "lau decidió el último", "espera": "osv", "slots": [{"id": "s1", "d": 4, "momento": "cena", "decidido_por": "lau", "decidido_en": "2029-09-04T20:00:00Z"}]},
+  {"caso": "manda el tiempo, no el día del viaje", "espera": "osv", "slots": [
+    {"id": "s10", "d": 10, "momento": "cena", "decidido_por": "osv", "decidido_en": "2029-09-10T20:00:00Z"},
+    {"id": "s04", "d": 4, "momento": "comida", "decidido_por": "lau", "decidido_en": "2029-09-11T09:00:00Z"}]},
+  {"caso": "con fecha gana a sin fecha aunque sea antes en el viaje", "espera": "osv", "slots": [
+    {"id": "s15", "d": 15, "momento": "cena", "decidido_por": "osv"},
+    {"id": "s03", "d": 3, "momento": "desayuno", "decidido_por": "lau", "decidido_en": "2026-12-01T10:00:00Z"}]},
+  {"caso": "sin fecha: por día", "espera": "lau", "slots": [
+    {"id": "s07", "d": 7, "momento": "comida", "decidido_por": "osv"},
+    {"id": "s05", "d": 5, "momento": "cena", "decidido_por": "lau"}]},
+  {"caso": "sin fecha, mismo día: por momento", "espera": "osv", "slots": [
+    {"id": "x1", "d": 6, "momento": "cena", "decidido_por": "lau"},
+    {"id": "x2", "d": 6, "momento": "comida", "decidido_por": "osv"}]},
+  {"caso": "sin fecha, mismo día y momento: por id", "espera": "osv", "slots": [
+    {"id": "a", "d": 6, "momento": "cena", "decidido_por": "osv"},
+    {"id": "b", "d": 6, "momento": "cena", "decidido_por": "lau"}]},
+  {"caso": "id por unidad de código (mayúscula antes que minúscula)", "espera": "osv", "slots": [
+    {"id": "B", "d": 6, "momento": "cena", "decidido_por": "osv"},
+    {"id": "a", "d": 6, "momento": "cena", "decidido_por": "lau"}]},
+  {"caso": "misma fecha exacta: desempata el día", "espera": "lau", "slots": [
+    {"id": "s08", "d": 8, "momento": "cena", "decidido_por": "osv", "decidido_en": "2029-09-08T20:00:00Z"},
+    {"id": "s06", "d": 6, "momento": "cena", "decidido_por": "lau", "decidido_en": "2029-09-08T20:00:00Z"}]},
+  {"caso": "diferencia menor a un milisegundo cuenta como empate de tiempo", "espera": "osv", "slots": [
+    {"id": "s02", "d": 2, "momento": "cena", "decidido_por": "osv", "decidido_en": "2029-09-10T20:00:00.000900Z"},
+    {"id": "s09", "d": 9, "momento": "cena", "decidido_por": "lau", "decidido_en": "2029-09-10T20:00:00.000100Z"}]},
+  {"caso": "tres decisiones mezcladas", "espera": "lau", "slots": [
+    {"id": "s01", "d": 1, "momento": "cena", "decidido_por": "lau", "decidido_en": "2029-09-01T21:00:00Z"},
+    {"id": "s12", "d": 12, "momento": "cena", "decidido_por": "lau"},
+    {"id": "s02", "d": 2, "momento": "comida", "decidido_por": "osv", "decidido_en": "2029-09-02T14:00:00+02:00"}]}
+]

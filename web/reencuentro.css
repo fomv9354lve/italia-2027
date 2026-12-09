@@ -1,0 +1,18 @@
+/* Bloque «Reencuentro». Base Olivetti (variables de estilo.css), Arial, objetivos táctiles de 44 px. */
+.reencuentro{background:var(--papel);color:var(--tinta);border:1px solid var(--linea);border-top:6px solid var(--acento);padding:18px 18px 12px;margin:12px 0;font-family:Arial,Helvetica,sans-serif}
+.reencuentro h2{margin:0 0 8px;font-size:18px;color:var(--tinta)}
+.reencuentro .re-hora b{font-size:40px;line-height:1.1;display:block}
+.reencuentro .re-hora span,.reencuentro .re-nota,.reencuentro .re-estado{display:block;color:var(--suave);font-size:14px;margin-top:2px}
+.reencuentro .re-estado{color:var(--tinta);border-left:4px solid var(--acento);padding-left:8px;margin:10px 0}
+.reencuentro .re-lugar{padding:10px 0;border-top:1px solid var(--linea)}
+.reencuentro .re-lugar small,.reencuentro .re-sd small{display:block;color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.reencuentro .re-botones{display:flex;gap:8px;margin:8px 0}
+.reencuentro button{flex:1;min-height:48px;min-width:44px;font:700 16px Arial,Helvetica,sans-serif;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:0;cursor:pointer}
+.reencuentro button:focus-visible{outline:3px solid var(--acento-txt);outline-offset:2px}
+.reencuentro button:active{background:var(--velo)}
+.reencuentro .re-sd{padding:10px 0;border-top:1px solid var(--linea)}
+.reencuentro .re-sd b{font-size:22px;display:block}
+.reencuentro .re-flecha{display:block;width:56px;height:56px;margin:6px 0;transition:transform .2s linear}
+.reencuentro .re-flecha svg{width:100%;height:100%;fill:var(--tinta)}
+.reencuentro a{color:var(--tinta);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.reencuentro .re-flecha{transition:none}}

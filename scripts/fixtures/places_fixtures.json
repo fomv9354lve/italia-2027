@@ -1,0 +1,53 @@
+{
+  "autocomplete": {
+    "suggestions": [
+      { "placePrediction": { "place": "places/ChIJaaa", "placeId": "ChIJaaa",
+        "text": { "text": "Da Enzo al 29, Via dei Vascellari, Roma, Italia" },
+        "structuredFormat": { "mainText": { "text": "Da Enzo al 29" }, "secondaryText": { "text": "Via dei Vascellari, Roma, Italia" } },
+        "types": ["restaurant"] } },
+      { "queryPrediction": { "text": { "text": "da enzo" } } }
+    ]
+  },
+  "restaurante_cierra_lunes": {
+    "id": "ChIJaaa", "name": "places/ChIJaaa",
+    "displayName": { "text": "Da Enzo al 29", "languageCode": "it" },
+    "formattedAddress": "Via dei Vascellari, 29, 00153 Roma RM, Italia",
+    "location": { "latitude": 41.8886, "longitude": 12.4770 },
+    "rating": 4.5, "userRatingCount": 9120, "priceLevel": "PRICE_LEVEL_MODERATE",
+    "websiteUri": "https://www.daenzoal29.com/", "nationalPhoneNumber": "06 581 2260",
+    "googleMapsUri": "https://maps.google.com/?cid=111",
+    "reservable": true, "servesVegetarianFood": true,
+    "editorialSummary": { "text": "Trattoria romana clásica.", "languageCode": "es" },
+    "photos": [ { "name": "places/ChIJaaa/photos/AUc7tX", "widthPx": 4000, "heightPx": 3000,
+      "authorAttributions": [ { "displayName": "Ana Pérez", "uri": "//maps.google.com/maps/contrib/123", "photoUri": "//lh3.googleusercontent.com/a" } ] },
+      { "name": "places/ChIJaaa/photos/SEGUNDA", "authorAttributions": [] } ],
+    "regularOpeningHours": { "openNow": true, "periods": [
+      { "open": { "day": 0, "hour": 12, "minute": 30 }, "close": { "day": 0, "hour": 15, "minute": 0 } },
+      { "open": { "day": 2, "hour": 12, "minute": 30 }, "close": { "day": 2, "hour": 15, "minute": 0 } },
+      { "open": { "day": 2, "hour": 19, "minute": 30 }, "close": { "day": 2, "hour": 23, "minute": 0 } },
+      { "open": { "day": 3, "hour": 12, "minute": 30 }, "close": { "day": 3, "hour": 15, "minute": 0 } },
+      { "open": { "day": 4, "hour": 12, "minute": 30 }, "close": { "day": 4, "hour": 15, "minute": 0 } },
+      { "open": { "day": 5, "hour": 12, "minute": 30 }, "close": { "day": 5, "hour": 15, "minute": 0 } },
+      { "open": { "day": 6, "hour": 12, "minute": 30 }, "close": { "day": 6, "hour": 15, "minute": 0 } } ],
+      "weekdayDescriptions": ["lunes: Cerrado"] }
+  },
+  "bar_cruza_medianoche": {
+    "id": "ChIJbbb", "displayName": { "text": "Bar del Fico" },
+    "formattedAddress": "Piazza del Fico, Roma", "location": { "latitude": 41.899, "longitude": 12.468 },
+    "googleMapsUri": "https://maps.google.com/?cid=222",
+    "regularOpeningHours": { "periods": [
+      { "open": { "day": 5, "hour": 20, "minute": 0 }, "close": { "day": 6, "hour": 2, "minute": 0 } },
+      { "open": { "day": 6, "hour": 20, "minute": 0 }, "close": { "day": 0, "hour": 2, "minute": 0 } } ] }
+  },
+  "sin_horario": {
+    "id": "ChIJccc", "displayName": { "text": "Fontana sin horario" },
+    "formattedAddress": "Roma", "location": { "latitude": 41.9, "longitude": 12.48 },
+    "googleMapsUri": "https://maps.google.com/?cid=333"
+  },
+  "abierto_24h": {
+    "id": "ChIJddd", "displayName": { "text": "Farmacia 24 h" },
+    "formattedAddress": "Via Cavour, Roma", "location": { "latitude": 41.895, "longitude": 12.5 },
+    "googleMapsUri": "https://maps.google.com/?cid=444",
+    "regularOpeningHours": { "openNow": true, "periods": [ { "open": { "day": 0, "hour": 0, "minute": 0 } } ] }
+  }
+}

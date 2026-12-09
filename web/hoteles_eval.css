@@ -1,0 +1,31 @@
+/* Vista «Elegir hotel». Base Olivetti (variables de estilo.css), Arial, objetivos táctiles de 44 px, contraste AA (tinta/suave sobre papel). */
+.he{font-family:Arial,Helvetica,sans-serif;color:var(--tinta);margin:12px 0}
+.he h2{margin:0 0 8px;font-size:20px}
+.he-nota{color:var(--suave);font-size:14px;margin:6px 0 12px}
+.he-filtro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.he-filtro label{font-size:14px;color:var(--tinta)}
+.he-filtro input[type=number]{min-height:44px;width:120px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--tinta);border-radius:0;background:var(--papel);color:var(--tinta)}
+.he-check{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.he-check input{width:24px;height:24px;margin:0}
+.he-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.he a.he-liga{color:var(--tinta);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.he a.he-btn{min-height:44px;padding:0 14px;border:1px solid var(--tinta);text-decoration:none;font-weight:bold;background:var(--papel)}
+.he-nivel{margin:14px 0 6px;font-size:16px;border-bottom:2px solid var(--acento)}
+.he-carril{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
+.he-carril>[role=listitem]{flex:0 0 min(86vw,340px);scroll-snap-align:start}
+.he-card{background:var(--papel);border:1px solid var(--linea);border-top:6px solid var(--acento);padding:14px 14px 8px;height:100%;box-sizing:border-box}
+.he-card header{display:flex;gap:10px;align-items:flex-start}
+.he-card h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.he-pos{flex:none;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:var(--tinta);color:var(--papel);font-weight:bold}
+.he-meta{color:var(--suave);font-size:13px}
+.he-punt{margin-left:auto;font-weight:bold;font-size:20px;text-align:right}
+.he-punt small{display:block;font-size:11px;color:var(--suave);font-weight:normal}
+.he-empate{margin:8px 0 0;font-size:13px;color:var(--tinta);border-left:3px solid var(--ambar);padding-left:8px}
+.he-fila{padding:8px 0;border-top:1px solid var(--linea);overflow-wrap:anywhere}
+.he-fila small{display:block;color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.he-fila span{color:var(--suave);font-size:14px}
+.he-card ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.he-card li{padding:3px 0;overflow-wrap:anywhere}
+.he-favor li{color:var(--acento-4)}
+.he-contra li{color:var(--rojo)}
+.he-vacio{color:var(--suave);padding:12px 0}

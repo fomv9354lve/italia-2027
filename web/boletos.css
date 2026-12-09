@@ -1,0 +1,20 @@
+/* Boletos sin señal. Usa las variables de estilo.css; Arial; objetivos de 44 px o más. */
+.bol{font-family:Arial,Helvetica,sans-serif;color:var(--tinta);margin:16px 0}
+.bol h3{font-size:16px;margin:0 0 8px}
+.bol-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bol-item{border:2px solid var(--linea);background:var(--velo);padding:12px;display:grid;gap:8px}
+.bol-tit{font-weight:700;font-size:15px}
+.bol-ok{color:var(--acento-4);font-weight:700;font-size:14px}
+.bol-no{color:var(--piedra);font-size:14px}
+.bol-aviso{border-left:4px solid var(--ambar);padding:8px 12px;font-size:14px;background:var(--velo)}
+.bol-error{border-left:4px solid var(--rojo);padding:8px 12px;font-size:14px;color:var(--rojo)}
+.bol-vacio{color:var(--piedra);font-size:14px}
+.bol-abrir{min-height:56px;font-size:18px;font-weight:700;width:100%}
+.bol-borrar{min-height:44px}
+.bol-guardar{display:flex;align-items:center;min-height:44px;padding:9px 16px;border:2px solid #111;background:var(--papel);font-size:15px;font-weight:700;cursor:pointer;position:relative}
+.bol-guardar input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.bol-guardar:focus-within{outline:2px solid var(--duo);outline-offset:2px}
+.bol-visor{position:fixed;inset:0;z-index:9999;background:#fff;color:#000;display:flex;flex-direction:column;filter:brightness(1.05) contrast(1.05)}
+.bol-visor .bol-cerrar{min-height:52px;width:100%;font-size:17px;flex:none}
+.bol-cuerpo{flex:1;width:100%;min-height:0;border:0;background:#fff;object-fit:contain}
+body.bol-abierto{overflow:hidden}
