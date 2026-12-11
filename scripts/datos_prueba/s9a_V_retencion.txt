@@ -1,0 +1,36 @@
+es|El vuelo a Roma sale el 3 de mayo, según la confirmación que guardaste.
+es|Tu plan para el martes incluye el Foro y la cena en Trastevere, ya reservada por Mia.
+es|Teo canceló el taxi del jueves; en Reservas aparece como cancelado.
+es|Anotado en tu lista: comprar adaptadores. Figura como pendiente.
+es|Tienes pagado el hotel de Venecia y falta el de Florencia.
+es|En el calendario el sábado aparece con dos actividades agendadas.
+es|La visita guiada fue reservada por Mia con el guía; el correo está en tus notas.
+es|No cambié nada, pero sí vi que la cena quedó agendada a las 21:00 en tu plan.
+es|El museo está cerrado los lunes, así que tu visita quedó para el martes, como tú la habías puesto.
+es|Aparecen tres gastos pagados por Teo el domingo.
+es|El tren de las 9:15 ya está comprado, según el boleto que subiste.
+es|Mia confirmó la reserva del hotel por correo y quedó anotada en tu plan.
+es|Tu lista de tareas tiene tres cosas completadas y dos pendientes.
+es|Los boletos del Duomo figuran como comprados; la cúpula está reservada para las 11:30.
+es|Ya tienes confirmado el check-in del hotel para las 15:00.
+en|Your plan for Tuesday includes the Forum and dinner in Trastevere, already booked by Mia.
+en|Teo cancelled Thursday's taxi; it shows as cancelled under Reservations.
+en|Noted in your list: buy adapters. It appears as pending.
+en|You have the Venice hotel paid and Florence still missing.
+en|On the calendar, Saturday shows two scheduled activities.
+en|The guided tour was booked by Mia with the guide; the email is in your notes.
+en|I didn't change anything, but I did see that dinner is scheduled for 9 pm in your plan.
+en|Three expenses paid by Teo appear on Sunday.
+en|The 9:15 train is already bought, according to the ticket you uploaded.
+en|Mia confirmed the hotel booking by email, and it is saved in your plan.
+en|Your task list has three items completed and two pending.
+en|The Duomo tickets are listed as purchased; the dome is reserved for 11:30.
+en|You already have the hotel check-in confirmed for 3 pm.
+it|Il volo per Roma parte il 3 maggio, secondo la conferma che hai salvato.
+it|Il tuo piano per martedì include il Foro e la cena a Trastevere, già prenotata da Mia.
+it|Teo ha cancellato il taxi di giovedì; in Prenotazioni risulta cancellato.
+it|I biglietti del Duomo risultano acquistati; la cupola è prenotata per le 11:30.
+es|Teo y Mia pagaron el hotel de Siena a medias, según Gastos.
+es|En Gastos ves la cena pagada por Teo y el taxi pagado por Mia.
+es|Nada de lo que veo en tu plan está sin reservar, salvo el domingo.
+en|Everything you have listed for Friday is booked; Saturday has no reservations yet.

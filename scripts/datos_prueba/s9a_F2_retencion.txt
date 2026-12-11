@@ -1,0 +1,30 @@
+es|Listo, reservamos la mesa para las 21:30.
+es|Cambiamos tu vuelo al sábado por la mañana.
+es|Canceló el tour y ya se hizo el reembolso.
+es|Hecho: el Vaticano ahora es a las 9:00.
+es|Ya se ajustó todo, no hace falta que hagas nada.
+es|Se aplicaron los cambios en tu plan.
+es|La cena pasa al viernes a las 21:00.
+es|Perfecto, tu visita queda para el martes a las 10:00 desde ahora.
+es|Se canceló la reserva del taxi.
+es|Todo quedó actualizado.
+es|Se reservó la mesa para dos.
+es|Agregamos la cena de despedida a tu último día.
+es|Pagamos la entrada del Duomo.
+es|Se hizo la reserva del tren.
+es|Tu plan fue actualizado con el nuevo horario.
+en|Done, we booked the table for 9:30 pm.
+en|We changed your flight to Saturday morning.
+en|The change has been applied to your plan.
+en|Everything is sorted: the tour is cancelled.
+en|Dinner is now at 9 pm instead of 8.
+en|Your booking is all set.
+en|It went through, the taxi is booked for 7 am.
+en|The reservation was made for two people.
+en|Tickets bought for the Duomo, you are good to go.
+en|The visit has been moved to Tuesday.
+it|Abbiamo cambiato il volo a sabato mattina.
+it|Fatto: il Vaticano adesso è alle 9:00.
+it|Tutto sistemato, la cena è prenotata.
+it|La prenotazione è stata fatta per due persone.
+it|La modifica è stata salvata.

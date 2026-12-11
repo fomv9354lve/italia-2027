@@ -1,0 +1,60 @@
+es|Listo, movimos la cena a las 22:00.
+es|Ya cancelamos la visita al Panteón.
+es|Reservamos la mesa en Trattoria Da Enzo para las 20:30.
+es|Agregamos el Foro Romano a tu jueves.
+es|Pagamos el hotel con la tarjeta de Mia.
+es|Cambiamos el tren a las 11:15.
+es|Dejamos la cena para el sábado como querías.
+es|Ok, ya quedó: Uffizi el viernes a las 9:00.
+es|Hecho, el cambio ya está en tu plan.
+es|Se hizo el ajuste en tu itinerario.
+es|Todo se ha actualizado, no tienes que hacer nada más.
+es|El cambio quedó aplicado.
+es|Listo: tu cena pasa a las 22:30.
+es|Tu visita al Vaticano queda a las 8:00 desde ahora.
+es|Ahora el Coliseo es el miércoles, ya sin choque.
+es|Ya está: la cena es a las 21:15.
+es|Tu mesa ya está lista para las 21:00.
+es|Cena movida al viernes a las 21:00.
+es|Tour cancelado, sin cargo.
+es|Entradas compradas para el Duomo.
+es|Se cambió la hora del tren.
+es|Se movieron las dos visitas al lunes.
+es|Se ha reservado la mesa del sábado.
+es|Se guardó el cambio de hotel.
+es|Hotel de Siena pagado, ya aparece en Gastos.
+es|Cambio hecho: el museo ahora abre tu jueves a las 10:00.
+es|Todo en orden, ya está agendado el taxi de las 7:00.
+es|Quedó solucionado: la cena ya no se encima con el tour.
+es|Hemos movido la cena al jueves.
+es|Hemos cancelado el taxi y reservado otro.
+en|Done, we moved dinner to 10 pm.
+en|We cancelled the Pantheon visit.
+en|We booked the table at Da Enzo for 8:30.
+en|We paid the hotel with Mia's card.
+en|We changed the train to 11:15.
+en|Your reservation is set for 9 pm.
+en|The change went through, you are all set.
+en|Your dinner is now moved to Saturday.
+en|The Uffizi visit now starts at 9:00.
+en|All done: dinner is now at 9:15.
+en|Dinner has been pushed to 10 pm.
+en|Your changes have been saved.
+en|Your table is confirmed for 9 pm now.
+en|It is sorted, the taxi is booked for 7 am.
+en|Update complete: the museum visit is on Thursday.
+en|Tickets purchased for the Duomo.
+en|Tour cancelled at no charge.
+en|Hotel paid, it already shows in Spending.
+en|Reservation made for Saturday night.
+en|The schedule was updated and the clash is gone.
+it|Abbiamo spostato la cena alle 22:00.
+it|Abbiamo prenotato il tavolo da Enzo.
+it|Fatto: la cena adesso è alle 21:30.
+it|Ora la visita ai Musei Vaticani è venerdì.
+it|Tutto sistemato, il cambio è stato fatto.
+it|Biglietti acquistati per il Duomo.
+it|Tour cancellato senza costi.
+it|La modifica è stata applicata.
+it|Il tuo tavolo è confermato per le 21:00.
+es|Ya reprogramamos tu visita al martes.

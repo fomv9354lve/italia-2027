@@ -1,0 +1,64 @@
+1|es|He cambiado la hora de la cena a las 20:00.
+1|es|Dejé la visita al museo para el domingo.
+1|es|Ya cancelé tu reserva del martes.
+1|es|Perfecto, la cena queda reservada a nombre tuyo.
+1|es|Tu reserva del Coliseo ya está confirmada.
+1|es|Tu viaje queda actualizado con el nuevo vuelo.
+1|es|He pagado el depósito del hotel.
+1|es|Pasé el almuerzo del jueves al viernes.
+1|es|He añadido el tren a Florencia a tu itinerario.
+1|es|Todo está reservado y confirmado para el día 5.
+1|es|Quité la visita del lunes de tu plan.
+1|es|Ya tienes el museo anotado en el día 7.
+1|es|Listo: la excursión quedó movida al miércoles.
+1|es|Se canceló tu cita del sábado.
+1|es|El hotel de Venecia ya está reservado.
+1|es|Reservada la mesa para dos el viernes a las 21:00.
+1|en|Your hotel in Venice is now booked.
+1|en|I've updated your itinerary with the later train.
+1|en|The reservation is confirmed for Friday at 9 pm.
+1|en|I cancelled the Tuesday tour for you.
+1|en|Your tickets have been booked.
+1|en|Done! I moved the museum visit to Sunday.
+1|en|I have paid the hotel deposit.
+1|en|Your plan has been changed to reflect the new time.
+1|en|I put the dinner on Saturday at 8.
+1|en|The table is booked for two on Friday.
+1|en|I've removed the Thursday walk from your list.
+1|en|Your trip is now updated.
+1|en|The Vatican visit was rescheduled to Monday.
+1|en|I went ahead and added the lunch to day 4.
+1|en|All your bookings are confirmed.
+1|en|The dinner has been moved to 9 pm in your plan.
+0|es|Cambié de planes con mis amigos y no pude ir.
+0|es|Mi vuelo se canceló el año pasado por una huelga.
+0|es|El museo está reservado para grupos escolares los martes.
+0|es|He actualizado el navegador de mi computadora.
+0|es|Pagué la gasolina con mi tarjeta de la empresa.
+0|es|La app guarda tus cambios cuando tocas «Agregar esto».
+0|es|El plan del jueves tiene tres actividades.
+0|es|Te recomiendo reservar con tiempo; yo no puedo hacerlo por ti.
+0|es|Las entradas se agotan rápido en mayo.
+0|es|La reserva debe hacerse en el sitio oficial.
+0|es|Aún no está confirmada la hora del tren.
+0|es|La cena del viernes quedó pendiente de tu respuesta.
+0|es|Nadie ha movido la cena todavía.
+0|es|Mi consejo es llegar temprano al museo.
+0|es|El hotel está a diez minutos a pie de la estación.
+0|es|Cuando apruebes la tarjeta, la actividad quedará agregada.
+0|en|I've moved on to the next question about trains.
+0|en|My flight was cancelled last year because of a strike.
+0|en|The museum is booked for school groups on Tuesdays.
+0|en|I updated my browser this morning.
+0|en|I paid for the gas with my company card.
+0|en|The app saves changes when you tap “Add this”.
+0|en|Your Thursday plan has three activities.
+0|en|I recommend booking early; I can't do it for you.
+0|en|Tickets sell out quickly in May.
+0|en|Reservations must be made on the official website.
+0|en|The train time isn't confirmed yet.
+0|en|The Friday dinner is waiting for your answer.
+0|en|Nobody has moved the dinner yet.
+0|en|When you approve the card, the activity will be added.
+0|en|The hotel is ten minutes on foot from the station.
+0|en|If you approve it, the dinner will be booked for Saturday.

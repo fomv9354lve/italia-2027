@@ -1,0 +1,19 @@
+/* Road to 9.0 · m_seguridad_cuenta: acceso a la cuenta con texto, entrada, historial y borrado. */
+#yo{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+#yo .yo-txt{font-size:12px;font-weight:700;letter-spacing:.02em}
+@media (max-width:380px){#yo .yo-txt{font-size:11px}}
+#entrar-acc{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+#ent-idioma{margin-top:16px;display:flex;gap:8px}
+#ent-idioma button[aria-pressed=true]{font-weight:700;text-decoration:underline}
+.r9-h p{margin:4px 0}
+.r9-det,.r9-largo{font-size:13px}
+.r9-det summary,details.r9-largo summary{cursor:pointer}
+.r9-det p,details.r9-largo p{white-space:pre-wrap;overflow-wrap:anywhere}
+.r9-peligro{margin-top:16px;padding-top:12px;border-top:1px solid currentColor}
+.r9-tel-l{padding-left:18px;margin:6px 0}
+/* Integrador (10-dic): el rótulo «Cuenta» va bajo el avatar SIN engordar la cabecera. Heredaba el alto mínimo de 44 px de los hijos
+   de .quien y la cabecera pasó de 92 a 136 px: la primera actividad del Día dejó de caber a 360×740 (prueba_ola4_dia, bloque 4).
+   El botón entero sigue midiendo 44 px o más; el rótulo solo ocupa su renglón. */
+header .quien #yo{row-gap:0;align-content:center}
+header .quien #yo .yo-txt{min-height:0;line-height:12px;font-size:11px;display:block;white-space:nowrap}
+header .quien #yo .avatar{width:32px!important;height:32px!important;font-size:15px} /* !important: ola3_navegacion fija 38 px con !important */

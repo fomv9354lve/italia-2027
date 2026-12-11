@@ -41,7 +41,7 @@ for (let n = 1; n <= 4; n++) {
     if (turno === 'osv') cuenta[`${n}:${r.tipo}`] = (cuenta[`${n}:${r.tipo}`] || 0) + 1;
 
     // P1 forma: tipos conocidos; nunca gana una vetada; un empate tiene 2 o más opciones y lo decide quien tiene el turno
-    if (!['ninguna', 'elegida', 'empate', 'esperando', 'sin_votos'].includes(r.tipo)) falla('P1 tipo desconocido', pinta(m, n));
+    if (!['ninguna', 'elegida', 'empate', 'sin_decision', 'esperando', 'sin_votos'].includes(r.tipo)) falla('P1 tipo desconocido', pinta(m, n));
     for (const g of ganadoras(r)) if (!vivas.includes(g)) falla('P1 gana una vetada', pinta(m, n));
     if (r.tipo === 'empate' && (r.opciones.length < 2 || r.decide !== turno)) falla('P1 empate mal formado', pinta(m, n));
     if (r.tipo === 'elegida' && !(m[L.indexOf(r.lugar_id)] === 'si' && m[n + L.indexOf(r.lugar_id)] === 'si')) falla('P1 elegida sin ♥ de los dos', pinta(m, n));

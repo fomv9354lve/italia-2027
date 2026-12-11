@@ -1,0 +1,8 @@
+/* Ola 4 · Rutas: nota de atribución de los tiempos de ruta (una por pantalla, junto al mapa). */
+.rutas-atrib { margin: 6px 12px 12px; font-size: 11px; line-height: 1.3; color: var(--tenue, #6b6b6b); }
+.rutas-atrib[hidden] { display: none; }
+/* El texto del tramo cambia de «~N min a pie» a «unos N min a pie» cuando llega la ruta: la fila no se parte en dos líneas por eso (sin salto de diseño);
+   si el texto no cabe, es el texto el que baja de renglón dentro de la altura del botón «Cómo llegar». */
+.paso .tramo { flex-wrap: nowrap; }
+.paso .tramo > span { min-width: 0; flex: 1 1 auto; }
+.paso .tramo .liga { flex: none; }

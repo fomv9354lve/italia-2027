@@ -1,0 +1,30 @@
+1|Entrada al Museo Vaticano con audioguía
+1|Galería de los Oficios (Uffizi) 14:00
+1|Visita a la Capilla Sansevero y centro de Nápoles
+1|Cattedrale di Siena, pavimento y cripta
+1|Scavi archeologici di Pompei
+1|Guggenheim Venecia, colección permanente
+1|Palazzo Ducale Venezia: Ponte dei Sospiri y prigioni
+1|Museo dell'Accademia, el David de Miguel Ángel
+1|Cupola del Brunelleschi 10:15
+1|Pantheon Roma 9:30
+1|Foro y Colosseo, entrada combinada
+1|Giardini di Boboli por la tarde
+1|Castel Sant'Angelo, terraza
+1|Basilica di San Marco 15:00
+1|Galleria Borghese 11:00 turno
+1|Biennale Arsenale, jornada completa
+0|Hotel Colosseo, check-in 15:00
+0|Taxi desde el Vaticano al hotel
+0|Almuerzo con vista al Panteón
+0|Boletos Vaticano reservados
+0|Tickets Colosseo already bought
+0|Comprar biglietti per gli Uffizi
+0|Autobús a Pompeya desde Nápoles 8:15
+0|Foto de grupo frente al Duomo de Florencia
+0|Museo Arqueológico Nacional de Madrid
+0|Duomo di Milano, subida a la terraza
+0|Fuera de la Accademia: foto de la cola
+0|Apartamento cerca de Punta della Dogana
+0|Cena en Campo San Marco
+0|Recoger a los amigos en el Pantheon

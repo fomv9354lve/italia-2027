@@ -1,0 +1,9 @@
+/* Ola 4 (10-dic) · «encimes»: separación, ajuste de línea y desbordes. Nada de diseño nuevo: mismos tamaños, colores y componentes. */
+
+/* Los grupos de Pendientes (<details class="hall grupo-det">) heredan de .hall «display:flex» en fila: abiertos, ponían el título a la izquierda
+   y la lista de filas en una columna angosta a la derecha, y el botón «Agregar traslado» se salía de la pantalla (360 px) y pisaba el texto.
+   Como ya hacía .hotel-grupo, el grupo es un bloque: título arriba, filas debajo, a todo el ancho. */
+details.grupo-det{display:block}
+
+/* Barras de compatibilidad de la ficha de una recomendación: el botón de enlace oficial quedaba a 6 px de la última barra. */
+.ficha-barras{margin-bottom:12px}

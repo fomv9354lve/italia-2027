@@ -1,0 +1,112 @@
+1|R|Tour por el Coliseo con acceso a la arena
+1|R|Boletos Museos Vaticanos 9:00
+1|R|Capilla Sixtina, entrada reservada
+1|R|Galleria Borghese turno de las 11
+1|F|Uffizi Gallery visit
+1|F|Visita a la Galería de la Academia (David)
+1|N|Pompei: scavi con guía
+1|F|Ingresso agli Uffizi
+1|R|Biglietti Pantheon
+1|R|Museos Vaticanos, entrada a las 8:30
+1|R|Vatican Museums and Sistine Chapel
+1|R|Basílica de San Pedro, subir a la cúpula
+1|F|Cúpula de Brunelleschi en el Duomo de Florencia
+1|F|Duomo di Firenze: salita al campanile
+1|V|Palazzo Ducale a Venezia, visita
+1|V|Palacio Ducal de Venecia
+1|V|Doge's Palace tour, Venice
+1|V|Basilica di San Marco, ingresso
+1|N|Museo Archeologico Nazionale di Napoli
+1|N|MANN Nápoles, mañana
+1|N|Naples National Archaeological Museum
+1|N|Scavi di Ercolano
+1|N|Herculaneum ruins at 10
+1|N|Pompeya con audioguía
+1|R|Castel Sant'Angelo, visita al interior
+1|R|Castel Sant'Angelo tickets
+1|R|Foro Romano y Monte Palatino
+1|R|Roman Forum and Palatine Hill
+1|R|Colosseum underground tour
+1|R|Colosseo, ingresso ore 9
+1|R|Visita ai Musei Vaticani
+1|F|Galleria degli Uffizi 14:00
+1|F|Accademia Florence, David
+1|F|Cena y luego Uffizi a las 16:00
+1|R|Mañana: Vaticano (museos) y San Pedro
+1|R|Coloseum visit
+1|F|Ufizi visita
+1|R|Borghese Gallery, timed entry
+1|R|Museo Borghese
+1|R|Vatican, Sistine, 9:00 sharp
+1|R|Visita a la Capilla Sixtina
+1|R|Pantheon visit with ticket
+1|R|Panteón de Agripa, entrada
+1|R|Pantheon Rome 11:15
+1|R|Ingresso al Colosseo con Foro
+1|R|Subida a la cúpula de San Pedro
+1|R|Saint Peter's dome climb
+1|F|Duomo di Siena con Libreria Piccolomini
+1|N|Visit Pompeii in the morning
+1|N|Tour guiado por Pompeya
+1|F|Uffizi, Florence, 10:30 slot
+1|V|Doge Palace con Puente de los Suspiros
+1|R|Flavian Amphitheatre visit
+1|R|Anfiteatro Flavio
+1|R|Stanze di Raffaello
+1|R|Musei Vaticani
+1|F|Gallerie degli Uffizi
+1|F|Duomo, subida a la cúpula
+1|V|Palazzo Ducale
+1|N|Museo Archeologico Nazionale
+1|F|Galleria dell'Accademia
+1|R|Pantheon
+1|V|Basilica di San Marco
+0|R|Comprar boletos para el Vaticano
+0|R|Hotel cerca del Coliseo, check-in
+0|R|Cena en Trastevere
+0|R|Tren Roma-Florencia 8:10
+0|R|Aeropuerto Fiumicino, llegada
+0|F|Foto frente al Duomo
+0|R|Caminata junto al Foro Romano sin entrar
+0|R|Mirar la cúpula de San Pedro desde el Gianicolo
+0|R|Café con vista al Pantheon
+0|F|Aperitivo frente a los Uffizi
+0|V|Café en Piazza San Marco
+0|R|Paseo por Villa Borghese
+0|R|Picnic en Villa Borghese
+0|R|Palazzo Ducale di Urbino
+0|R|Museo Archeologico Nazionale di Reggio Calabria
+0|R|Compras en via del Corso
+0|F|Pasear por el Ponte Vecchio
+0|R|Vuelo a Venecia 7:00
+0|R|Helado cerca del Panteón
+0|R|Llamar a mamá por su cumpleaños
+0|R|Lavandería
+0|R|Descanso en el hotel
+0|F|Reunión con Marco en la Piazza del Duomo
+0|R|Salida a pie desde el Coliseo hacia Monti
+0|R|Pasar frente al Castel Sant'Angelo camino a la cena
+0|R|Walk by the Colosseum at night
+0|R|Ver el Coliseo desde afuera
+0|R|Looking at the Colosseum from outside
+0|R|Foto del Panteón por fuera
+0|F|View of the Duomo from the rooftop bar
+0|R|Dinner near the Vatican
+0|R|Airport transfer to Naples
+0|F|Buy tickets for the Uffizi
+0|R|Compra de entradas al Vaticano en línea
+0|V|Revisar horarios del Palazzo Ducale
+0|R|Duomo
+0|R|Palazzo Ducale
+0|R|Museo Archeologico Nazionale
+0|R|Galleria Nazionale
+0|V|Basilica
+0|R|Duomo di Milano
+0|R|Palazzo Ducale di Mantova
+0|F|Museo del Novecento Milano
+0|R|Cattedrale
+0|R|Museo Nazionale
+0|R|Reservar mesa para la cena
+0|R|Pagar el hotel
+0|R|Pasear por la Piazza Navona sin planes
+0|R|Gimnasio

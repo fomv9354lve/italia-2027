@@ -5,12 +5,13 @@
 // Secretos: LITEAPI_KEY (llave de sandbox; `supabase secrets set LITEAPI_KEY=...`), SUPABASE_SERVICE_ROLE_KEY. Sin llave (modo sin llaves, 9-dic), /buscar responde 200 {disponible:false, motivo:'sin_llave'}, nunca 503: la app usa los candidatos ya
 // investigados y /enlaces (Booking y web oficial), que no necesitan llave.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
-import { LITEAPI, validarBusqueda, paramsHoteles, hotelesDeLista, cuerpoTarifas, combinar, enlaces, veredictoProveedor } from './logica.js';
+import { LITEAPI, validarBusqueda, paramsHoteles, hotelesDeLista, cuerpoTarifas, combinar, enlaces, veredictoProveedor, entornoDeLlave } from './logica.js';
 import { cuota, respuestaCuota, jsonAcotado, rolDeSesion } from '../_shared/cuota.js';
 import { cabecerasCors, origenesDeEntorno } from '../_shared/cors.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const LLAVE = Deno.env.get('LITEAPI_KEY') || '';
+const ENTORNO = entornoDeLlave(LLAVE, Deno.env.get('LITEAPI_ENTORNO') || '');
 const ORIGENES = origenesDeEntorno(Deno.env.get('ORIGENES_PERMITIDOS'));
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json' } });
 
@@ -41,9 +42,9 @@ async function manejar(req: Request): Promise<Response> {
       if (!LLAVE) return json({ disponible: false, motivo: 'sin_llave' });
       const r = validarBusqueda(b); if (!r.ok) return json({ error: r.motivo }, 422);
       const hoteles = hotelesDeLista(await lite(LITEAPI.hoteles + '?' + paramsHoteles(r.v)));
-      if (!hoteles.length) return json({ hoteles: [], pago: 'en el sitio del proveedor' });
+      if (!hoteles.length) return json({ hoteles: [], sandbox: ENTORNO.sandbox, entorno: ENTORNO.entorno, pago: 'en el sitio del proveedor' });
       const tarifas = await lite(LITEAPI.tarifas, { method: 'POST', body: JSON.stringify(cuerpoTarifas(r.v, hoteles.map(h => h.id))) });
-      return json({ hoteles: combinar(hoteles, tarifas, r.v), noches: r.v.noches, sandbox: true, pago: 'en el sitio del proveedor; el asistente no paga' });
+      return json({ hoteles: combinar(hoteles, tarifas, r.v), noches: r.v.noches, sandbox: ENTORNO.sandbox, entorno: ENTORNO.entorno, pago: 'en el sitio del proveedor; el asistente no paga' });
     }
     return json({ error: 'route' }, 404);
   } catch (e) { return json({ error: String((e as Error).message || e) }, 502); }

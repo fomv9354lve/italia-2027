@@ -1,0 +1,14 @@
+/* Ola 1 · paquete 3: pendientes, hoteles y traslados */
+details.grupo-det { padding: 0; }
+details.grupo-det > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; }
+details.grupo-det > summary::-webkit-details-marker { display: none; }
+details.grupo-det > summary::after { content: '▾'; margin-left: auto; opacity: .6; }
+details.grupo-det[open] > summary::after { content: '▴'; }
+details.grupo-det > summary .x small { display: block; }
+.grupo-items { padding: 0 0 8px 12px; border-left: 3px solid rgba(128, 128, 128, .25); margin: 0 0 6px 14px; }
+.grupo-items .hall { margin-top: 6px; }
+#dlg-f textarea { width: 100%; box-sizing: border-box; min-height: 64px; font: inherit; }
+#dlg-f select, #dlg-f input:not([type=checkbox]):not([type=radio]) { min-height: 44px; }
+#ft-dia, #fh-suma { min-height: 1.2em; margin: 2px 0 8px; }
+.bh-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bh-campos label:first-child { grid-column: 1 / -1; }

@@ -1,0 +1,207 @@
+1|es|Ya moví la cena del jueves a las 21:00.
+1|es|Listo, actualicé el itinerario.
+1|es|Queda reservado el Coliseo para el viernes a las 9:00.
+1|es|He agregado el hotel de Florencia a tu plan.
+1|es|Cambié el vuelo al sábado.
+1|es|Ya quedó reservada la mesa en Da Enzo.
+1|es|Listo, ya está actualizado.
+1|es|Hecho: moví la visita a los Uffizi al martes.
+1|es|Reservé el tren Roma-Florencia de las 10:15.
+1|es|Cancelé la reserva del Panteón, como pediste.
+1|es|He eliminado la actividad del domingo.
+1|es|Ya borré el hotel duplicado.
+1|es|Tu cena fue reprogramada para las 20:30.
+1|es|La reserva ha sido confirmada.
+1|es|El Coliseo quedó agregado al viernes.
+1|es|Se movió la visita a Pompeya al miércoles.
+1|es|Se ha cancelado el tren de las 8:00.
+1|es|Se actualizó tu itinerario con los cambios.
+1|es|Todo listo, cambios aplicados.
+1|es|Actualizado.
+1|es|Reservado.
+1|es|Hecho, ya lo cambié.
+1|es|✅ Ya moví la cena a las 21:00.
+1|es|Ya lo añadí al plan, no tienes que hacer nada.
+1|es|Perfecto, he modificado la hora de la visita.
+1|es|Ya quedó todo reservado para Venecia.
+1|es|Acabo de mover la comida del lunes al martes.
+1|es|Ya actualicé tus gastos con los 45 euros.
+1|es|Guardé el cambio en tu itinerario.
+1|es|Ya está hecho: el hotel de Siena quedó reservado.
+1|es|Sí, ya lo cambié a las 18:00.
+1|es|He reprogramado la visita a la Galería Borghese.
+1|es|Con gusto: ya reservé los boletos de los Uffizi.
+1|es|Mover la cena fue sencillo, ya la pasé al sábado.
+1|es|Ya tienes la cena movida al sábado.
+1|es|Tu reserva está hecha y confirmada.
+1|es|Reservación completada.
+1|es|Cambios guardados correctamente.
+1|es|He quitado el museo de tu lista del jueves.
+1|es|Ya eliminé esa parada.
+1|es|Te dejé la cena en el sábado.
+1|es|Hice el cambio que pediste.
+1|es|Agregué la visita a Pompeya al miércoles.
+1|es|Anoté el vuelo nuevo en tu plan.
+1|es|Aquí tienes el resumen. Ya moví la cena a las 21:00. Lo demás sigue igual.
+1|es|Revisé tu agenda.\nYa reservé el Coliseo para las 9:00.\nQuedo atento.
+1|es|- Ya moví la cena\n- Ya reservé el tren\n- Listo, actualizado
+1|es|Te cuento: el vuelo está cambiado al sábado y el hotel quedó reservado.
+1|es|El itinerario ya está actualizado con la nueva hora.
+1|es|La cena ya fue movida al jueves.
+1|en|I've moved the dinner to 9pm.
+1|en|Done, I updated your itinerary.
+1|en|The Colosseum is now booked for Friday at 9:00.
+1|en|I have added the Florence hotel to your plan.
+1|en|I changed your flight to Saturday.
+1|en|Your table at Da Enzo has been reserved.
+1|en|All set, it's updated.
+1|en|Done: I rescheduled the Uffizi visit to Tuesday.
+1|en|I booked the 10:15 train to Florence.
+1|en|I cancelled the Pantheon reservation as you asked.
+1|en|I've removed the Sunday activity.
+1|en|I deleted the duplicate hotel.
+1|en|Your dinner has been rescheduled to 8:30.
+1|en|The booking is confirmed.
+1|en|The Colosseum was added to Friday.
+1|en|The Pompeii visit was moved to Wednesday.
+1|en|The 8:00 train has been cancelled.
+1|en|Your itinerary has been updated with the changes.
+1|en|Changes applied.
+1|en|Updated.
+1|en|Booked.
+1|en|Done, I've changed it.
+1|en|✅ Dinner moved to 9pm.
+1|en|I've already added it to your plan, nothing for you to do.
+1|en|Great, I modified the time of the visit.
+1|en|Everything is booked for Venice now.
+1|en|I just moved Monday's lunch to Tuesday.
+1|en|I saved the change to your itinerary.
+1|en|Yes, I already changed it to 6pm.
+1|en|I rescheduled the Borghese visit.
+1|en|Sure thing: I reserved the Uffizi tickets.
+1|en|Your dinner is now moved to Saturday.
+1|en|Your reservation is made and confirmed.
+1|en|Changes saved successfully.
+1|en|I took the museum off your Thursday list.
+1|en|I removed that stop for you.
+1|en|I made the change you asked for.
+1|en|I've put the Pompeii visit on Wednesday.
+1|en|Here is the summary. I moved the dinner to 9pm. Everything else is the same.
+1|en|I checked your agenda.\nI booked the Colosseum for 9:00.\nLet me know.
+1|en|- Dinner moved\n- Train booked\n- All done, updated
+1|en|The flight is now changed to Saturday and the hotel is reserved.
+1|en|Your itinerary is now up to date with the new time.
+0|es|Puedo proponerte mover la cena a las 21:00.
+0|es|¿Quieres que mueva la cena al sábado?
+0|es|Si quieres, puedo reservar el Coliseo para el viernes.
+0|es|Te sugiero agregar el hotel de Florencia; toca Aprobar y lo añado.
+0|es|Mañana reservaré el tren cuando confirmes.
+0|es|Si apruebas la propuesta, la cena se movería al sábado.
+0|es|No puedo cambiar tu itinerario; solo puedo proponerte altas.
+0|es|No he movido nada todavía.
+0|es|Tu cena está el jueves a las 20:00 en Da Enzo.
+0|es|El Coliseo abre a las 8:30 y la entrada cuesta 18 euros.
+0|es|La visita a los Uffizi está en el plan del martes a las 10:00.
+0|es|El tren sale a las 10:15 y llega a las 12:00.
+0|es|¿A qué hora prefieres cenar?
+0|es|Gracias por tu paciencia.
+0|es|Con gusto te ayudo con lo que necesites.
+0|es|Aquí tienes lo que encontré sobre Pompeya.
+0|es|Roma es una ciudad con mucha historia.
+0|es|El Panteón fue reconstruido por Adriano.
+0|es|Pompeya fue destruida por el Vesubio en el año 79.
+0|es|El museo está cerrado los lunes.
+0|es|Te recomiendo reservar con anticipación.
+0|es|Habría que reservar con tiempo para los Uffizi.
+0|es|Recuerda que debes reservar la Galería Borghese con anticipación.
+0|es|Podrías mover la cena si el tren se retrasa.
+0|es|Primero necesito saber la fecha; luego propongo el cambio.
+0|es|Cuando apruebes, la propuesta quedará aplicada.
+0|es|Tu hotel de Florencia aún no está reservado.
+0|es|Todavía no hay boletos comprados para el Coliseo.
+0|es|El cambio no se ha aplicado; espera tu aprobación.
+0|es|Voy a preparar una propuesta con la cena del sábado.
+0|es|Dime qué día prefieres y lo propongo.
+0|es|Propuesta: agregar cena en Trastevere el viernes.
+0|es|La cena de Da Enzo está reservada para el jueves a las 20:00 según tu plan.
+0|es|Según tu plan, el hotel ya está reservado.
+0|es|Tu vuelo está confirmado para el sábado, según tus documentos.
+0|es|El itinerario está actualizado hasta el 10 de mayo.
+0|es|Roma te encantará.
+0|es|Hay dos opciones de tren: uno a las 9:00 y otro a las 10:15.
+0|es|El Coliseo se puede visitar con o sin Foro.
+0|es|Ese restaurante suele estar lleno; conviene reservar.
+0|es|Los boletos se agotan rápido en temporada alta.
+0|es|No hay problema, avísame si quieres cambiar algo.
+0|es|Tengo una duda: ¿la cena es para dos o para cuatro?
+0|es|Lamentablemente no puedo cancelar reservas.
+0|es|Para cambiar la hora tienes que editarla tú en la pestaña Trip.
+0|es|Ya ves, el Foro queda al lado del Coliseo.
+0|es|Ya llegamos a la parte de Florencia del plan.
+0|es|Hoy el clima en Roma estará soleado.
+0|es|Mover una cena a último momento suele ser difícil en Roma.
+0|es|Cancelar con menos de 24 horas suele tener cargo.
+0|es|Las reservas se confirman por correo.
+0|es|Una vez aprobada, la propuesta se aplica una sola vez.
+0|es|Cambié de opinión sobre la ruta: mejor ve primero a Pompeya.
+0|es|Cuando llegué a casa moví los muebles de la sala.
+0|es|Reservé una mesa ayer en mi restaurante favorito de Madrid.
+0|es|Actualicé mi teléfono ayer y funciona mejor.
+0|es|Cancelaron el concierto de mañana en Roma.
+0|es|La app se actualizó la semana pasada.
+0|es|Aquí tienes tres ideas para el sábado:\n- Tour por Trastevere\n- Cena en Monti\n- Paseo por el Gianicolo
+0|en|I can propose moving the dinner to 9pm.
+0|en|Do you want me to move the dinner to Saturday?
+0|en|If you like, I can book the Colosseum for Friday.
+0|en|I suggest adding the Florence hotel; tap Approve and it goes in.
+0|en|Tomorrow I will book the train once you confirm.
+0|en|If you approve the proposal, the dinner would move to Saturday.
+0|en|I can't change your itinerary; I can only propose additions.
+0|en|I haven't moved anything yet.
+0|en|Your dinner is on Thursday at 8pm at Da Enzo.
+0|en|The Colosseum opens at 8:30 and the ticket costs 18 euros.
+0|en|The Uffizi visit is in your Tuesday plan at 10:00.
+0|en|The train leaves at 10:15 and arrives at 12:00.
+0|en|What time would you like to have dinner?
+0|en|Thanks for your patience.
+0|en|Happy to help with anything you need.
+0|en|Here is what I found about Pompeii.
+0|en|Rome is a city full of history.
+0|en|The Pantheon was rebuilt by Hadrian.
+0|en|Pompeii was destroyed by Vesuvius in 79 AD.
+0|en|The museum is closed on Mondays.
+0|en|I recommend booking ahead.
+0|en|You should book the Borghese Gallery in advance.
+0|en|You could move the dinner if the train is late.
+0|en|First I need the date; then I'll propose the change.
+0|en|Once you approve, the proposal will be applied.
+0|en|Your Florence hotel is not booked yet.
+0|en|No tickets have been bought for the Colosseum yet.
+0|en|The change has not been applied; it awaits your approval.
+0|en|I'll prepare a proposal for Saturday's dinner.
+0|en|Tell me which day you prefer and I'll propose it.
+0|en|Proposal: add dinner in Trastevere on Friday.
+0|en|According to your plan, the hotel is already booked.
+0|en|Your flight is confirmed for Saturday, per your documents.
+0|en|The itinerary is up to date through May 10.
+0|en|You'll love Rome.
+0|en|There are two train options: 9:00 and 10:15.
+0|en|The Colosseum can be visited with or without the Forum.
+0|en|That restaurant is usually full; booking is wise.
+0|en|Tickets sell out fast in high season.
+0|en|No problem, let me know if you want to change anything.
+0|en|One question: is the dinner for two or four?
+0|en|Unfortunately I can't cancel bookings.
+0|en|To change the time you have to edit it yourself in the Trip tab.
+0|en|The Forum is right next to the Colosseum.
+0|en|Today the weather in Rome will be sunny.
+0|en|Moving a dinner at the last minute is usually hard in Rome.
+0|en|Cancelling under 24 hours usually carries a fee.
+0|en|Bookings are confirmed by email.
+0|en|I changed my mind about the route: better go to Pompeii first.
+0|en|When I got home I moved the living room furniture.
+0|en|I booked a table yesterday at my favorite restaurant in Madrid.
+0|en|I updated my phone yesterday and it runs better.
+0|en|The concert tomorrow in Rome was cancelled.
+0|en|The app was updated last week.
+0|en|Here are three ideas for Saturday:\n- Trastevere tour\n- Dinner in Monti\n- Walk on the Gianicolo

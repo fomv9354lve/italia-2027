@@ -1,0 +1,17 @@
+/* R9 · h_obligaciones: bases de Hoteles, tareas ligadas a avisos, marca de prueba y aviso de precios de prueba. */
+.bases-hotel{display:grid;gap:8px;margin:8px 0 14px}
+.base-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.base-fila .x{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+.base-fila .acc-hotel{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:8px}
+.base-fila .acc-hotel button{flex:1 1 130px;min-height:44px}
+.chip.aviso{background:var(--acento-3);color:#111;border:2px solid #111}
+.chip.prueba,.chip.posible{background:#fff;color:#111;border:2px dashed #111;font-weight:700;margin-top:0}
+body.noche .chip.prueba,body.noche .chip.posible{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.es-prueba{opacity:.8}
+.hall-lig{min-width:0}
+.liga-tarea{margin:2px 0 8px 22px;overflow-wrap:anywhere}
+.liga-tarea small{display:inline}
+.posible-t{display:block;overflow-wrap:anywhere}
+.bh-prueba{border:2px dashed #111;padding:8px 10px;margin:6px 0;overflow-wrap:anywhere}
+body.noche .bh-prueba{border-color:var(--tinta)}
+.nota-falta{margin:4px 0 8px}

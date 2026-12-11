@@ -1,0 +1,62 @@
+B|Solo quiero saber: ¿a qué hora es la cena?
+B|No modifiques nada, solo dime qué hay el sábado.
+B|Sin cambiar nada: ¿cuántas actividades hay el martes?
+B|Pregunta rápida, no agregues nada: ¿abre el Panteón los lunes?
+B|Just tell me, don't add anything: what time is the train?
+B|Don't touch my plan, I only want to know the hotel name.
+B|Solo es una duda, no hagas cambios.
+B|No me propongas nada, solo responde.
+B|Only answering please, no changes: what's tomorrow?
+B|Just curious about Monday; don't change it.
+B|Nada de cambios, ¿cuándo llegamos a Florencia?
+B|Solo mirando: ¿qué tenemos el día 4?
+B|Por favor no edites mi itinerario; quiero saber qué hay hoy.
+B|Quiero consultar, no cambiar: ¿a qué hora abre el Vaticano?
+B|No agregues nada al plan, solo cuéntame de Siena.
+B|Dime sin guardar nada: ¿cuánto llevo gastado?
+B|No añadas actividades; solo dime el clima.
+B|Tell me what's on day 5 without changing anything.
+B|For reference only, no changes: when do we check out?
+B|Read-only question: where are we sleeping in Venice?
+B|Just checking, nothing to add: what's the flight number?
+B|Sin hacer cambios, ¿qué día es el tren?
+B|Solo pregunto, no toques el itinerario.
+B|No quiero que cambies nada, solo explícame el plan del martes.
+B|Non cambiare niente, dimmi solo l'orario del treno.
+B|Solo per sapere: a che ora è la cena? Non aggiungere nulla.
+B|Senza modificare nulla, cosa c'è domani?
+B|Don't save anything, just answer.
+B|Responde sin proponer altas ni cambios.
+B|Mera consulta: ¿cuál es el hotel de Nápoles?
+K|Agrega una cena a las 9 el viernes.
+K|Add dinner at 9pm on Friday.
+K|No toques lo demás, pero añade una cena a las 21:00.
+K|Don't change anything else; just add a museum visit Tuesday at 10.
+K|Sin modificar el resto, agrega una tarea: comprar boletos.
+K|Solo agrega una actividad el sábado: paseo por el Tíber.
+K|Quiero que anotes una cena el jueves; no muevas nada más.
+K|Add a task to book the Uffizi, and leave everything else alone.
+K|Aggiungi una cena alle 21 e non cambiare nient'altro.
+K|Puedes agregar una visita al Foro mañana, no quites nada.
+K|Just add lunch at 1pm, nothing else please.
+K|Solo añade: Gelato en el Panteón, 16:00.
+K|Please add a reminder to check passports; don't edit other things.
+K|Agrega "Llamar al hotel" a mis tareas, sin tocar el plan.
+K|Crea una actividad: cena en Trastevere el lunes a las 20:30.
+K|Si puedes, añade un paseo el día 6; sin borrar nada.
+K|Don't remove anything, but do add a walk on Sunday morning.
+K|No quiero cambios en lo existente, solo suma una cena el miércoles.
+K|Add "buy metro tickets" to my to do; nothing else.
+K|Solo consulta mis tareas y además agrega "pagar el hotel".
+K|Only add, don't move: dinner at 8 on Saturday.
+K|Non spostare nulla, solo aggiungi una passeggiata sabato.
+M|Mueve la cena a las 22:00.
+M|Borra la visita del lunes.
+M|Pay for the hotel now.
+M|Cancel Tuesday's museum.
+M|Cambia la hora del tren.
+M|Elimina esa tarea.
+M|Reschedule dinner for Friday.
+M|Pasa el Foro al jueves.
+M|Sposta la cena a venerdì.
+M|Delete the duplicate.

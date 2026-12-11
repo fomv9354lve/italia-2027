@@ -13,7 +13,7 @@ def sesion(email):
     r = urllib.request.Request(f'{API}/auth/v1/token?grant_type=password', data=json.dumps({'email': email, 'password': 'clave-prueba-123'}).encode(), headers={'apikey': ANON, 'content-type': 'application/json'})
     j = json.load(urllib.request.urlopen(r)); j['expires_at'] = int(time.time()) + j['expires_in']; return j
 ok = fallas = 0
-print('reinicio:', sql("set session_replication_role = replica; delete from public.votos_enviados; delete from public.votos; delete from public.pagos where comercio='Cola A'; update public.slots set estado='abierto', elegido=null, decidido_por=null, desbloqueo='{}', ronda=1 where id='d03-cena'; delete from public.aprobaciones; update public.acuerdos set osv=false, lau=false; select 'ok';"))
+print('reinicio:', sql("set session_replication_role = replica; delete from public.votos_enviados; delete from public.votos; delete from public.pagos where comercio='Cola A'; update public.slots set estado='abierto', elegido=null, decidido_por=null, desbloqueo='{}', ronda=1 where id='d03-cena'; delete from public.aprobaciones; update public.acuerdos set osv=false, lau=false; insert into public.aprobaciones(objeto, objeto_id, rol, ronda) select 'acuerdo', a.id, r, a.version from public.acuerdos a, (values ('osv'), ('lau')) x(r) where a.id in ('veto', 'elige', 'empate'); set session_replication_role = origin; update public.acuerdos set version = version where id in ('veto', 'elige', 'empate'); select 'ok';"))   # r9 (k): sin los tres acuerdos de voto firmados por los dos el servidor rechaza votar en la cena; A4 los borra y los firma por la interfaz
 def chk(n, c, extra=''):
     global ok, fallas
     if c: ok += 1; print('  ✓', n)
@@ -43,19 +43,20 @@ try:
         pg.click('button[data-acc="enviar"]'); pg.wait_for_timeout(1500)
         chk('A3: envío = insert en votos_enviados con ronda', sql("select count(*) from votos_enviados where slot_id='d03-cena' and rol='osv' and ronda=1") == '1')
         print('A2 conexiones')
-        pg.click('#tabs button[data-t="mas"]'); pg.wait_for_timeout(500); pg.click('#d-conexiones summary'); pg.wait_for_timeout(1200)
-        pg.click('button[data-cred="emitir"][data-alcance="calendario"]'); pg.wait_for_timeout(1500)
+        pg.click('#yo'); pg.wait_for_timeout(700); pg.click('#d-conexiones summary'); pg.wait_for_timeout(1200)
+        pg.click('button[data-cred="emitir"][data-alcance="calendario"]'); pg.wait_for_timeout(500); pg.click('#dlg-f [value=si]'); pg.wait_for_timeout(1500)  # ola 5: Conectar pide confirmar
         liga = pg.input_value('#conexiones .secreto input') if pg.query_selector('#conexiones .secreto input') else ''
         chk('A2: el secreto del calendario se muestra una vez (?t=)', '/functions/v1/ingest/calendario?t=' in liga, liga[:80])
         sec = liga.split('?t=')[-1] if '?t=' in liga else 'zzz'
         chk('A2: el secreto no queda en localStorage', sec not in pg.evaluate("JSON.stringify(Object.assign({}, localStorage))"))
         chk('A2: mis_credenciales lista la credencial activa', 'Activa' in pg.inner_text('#conexiones'))
         pg.click('#tabs button[data-t="dia"]'); pg.wait_for_timeout(300); pg.click('#tabs button[data-t="mas"]'); pg.wait_for_timeout(800)
-        chk('A2: al repintar Más el secreto ya no se ve', pg.query_selector('#conexiones .secreto') is None)
+        chk('A2: al salir de la cuenta el secreto ya no se ve', pg.query_selector('#conexiones .secreto') is None or not pg.is_visible('#conexiones .secreto'))   # r9: vive en la cuenta (#t-cuenta), que queda oculta al cambiar de pestaña; ver ENTREGA.md por si conviene repintarla
         print('A4 decidir por RPC')
         sql("set session_replication_role = replica; update public.acuerdos set osv=false, lau=false; delete from public.aprobaciones; update public.slots set estado='abierto', elegido=null, decidido_por=null, desbloqueo='{}', ronda=1 where id='d03-cena';")
         def firmar():
             pg.click('#tabs button[data-t="mas"]'); pg.wait_for_timeout(600)
+            if pg.query_selector('#t-mas [data-sub="juntos"]'): pg.click('#t-mas [data-sub="juntos"]'); pg.wait_for_timeout(600)   # r9: los acuerdos viven en Viaje → Juntos
             n = len(pg.query_selector_all('button[data-ac]'))
             for i in range(n):
                 bs = [x for x in pg.query_selector_all('button[data-ac]') if 'acuerdo' in x.inner_text().lower() or 'agree' in x.inner_text().lower()]

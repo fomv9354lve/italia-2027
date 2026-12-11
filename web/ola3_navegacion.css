@@ -1,0 +1,94 @@
+/* Ola 3 · navegación (v47): pestaña Viaje, cuenta desde el avatar y primera pantalla de Día más baja.
+   Solo diseño de estas piezas; el lenguaje visual (colores, tipografía, bordes) sale de marca.css. */
+
+/* ---------- Cabecera: avatar con la inicial (abre la cuenta) ---------- */
+header .quien #yo{border:0;padding:0;min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:50%;cursor:pointer}
+header .quien #yo:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.avatar{width:38px!important;height:38px!important;min-height:0!important;min-width:0!important;padding:0!important;flex:none;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:17px;line-height:1;border:2px solid var(--tinta);box-sizing:border-box}
+body.noche .avatar{color:#161410}
+header .quien #yo.cta-on .avatar{box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--tinta)}
+.avatar.grande{width:56px!important;height:56px!important;font-size:26px;flex:none}
+/* Cabecera más baja: el logotipo y la línea del viaje ocupan menos alto */
+body header{padding-bottom:6px}
+header .fila{row-gap:2px}
+header .marca>.app img{height:28px;width:auto}
+body .dias{margin-top:-6px;padding-top:6px}
+/* Leyenda de las marcas del calendario, en la línea del viaje (solo donde se ve la tira de días) */
+body:not([data-tab=dia]):not([data-tab=comer]) .dias-ley{display:none}
+.dias-ley{display:inline-flex;align-items:center;gap:2px 4px;font-size:11px;line-height:1.2;color:var(--suave);letter-spacing:.04em;margin-left:auto;white-space:nowrap}
+.dias-ley i{display:inline-block;position:static!important;margin:0 0 0 4px}
+.dias-ley i.rojo{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--rojo,#c0392b);background:none!important;border-radius:0}
+@media (min-width:900px){header .dias-ley{margin-left:16px}}
+.dias-ley i.ambar{width:8px;height:8px;border-radius:50%;border:2px solid var(--ambar,#b7791f);background:none}
+
+/* ---------- Día: portada 50 % más baja (misma gráfica a escala) y con la fecha dentro ---------- */
+#portada{zoom:.5}
+#portada .pt-clima{zoom:1.7}
+#portada .pt-fecha{position:absolute;zoom:2;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:8px;max-width:calc(100% - 150px);padding:2px 9px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);white-space:nowrap;overflow:hidden}
+#portada .pt-fecha b{font-size:16px;font-weight:700;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis}
+#portada .pt-fecha span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;flex:none}
+body.olivetti #portada .pt-fecha{border:0;border-bottom:2px solid var(--o-rojo,var(--tinta));background:var(--portada,var(--papel))}
+body.olivetti #portada .ol-mes{display:none}
+#portada.en-viaje{zoom:.5}
+#cab-dia .titulo-dia.sr{margin:0}
+#cab-dia .linea-dia{margin:6px 0 6px}
+/* Hotel pendiente: una línea que se abre */
+#cab-dia .antes-hotel{margin:6px 0 8px;border:1.5px solid var(--tinta);background:var(--papel)}
+#cab-dia .antes-hotel>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;cursor:pointer;list-style:none;font-size:15px}
+#cab-dia .antes-hotel>summary::-webkit-details-marker{display:none}
+#cab-dia .antes-hotel>summary .x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cab-dia .antes-hotel[open]>summary .x{white-space:normal}
+#cab-dia .antes-hotel>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px;flex:none}
+#cab-dia .antes-hotel[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+#cab-dia .antes-hotel .s{width:10px;height:10px;border-radius:50%;background:var(--rojo,#c0392b);flex:none}
+#cab-dia .antes-hotel .acc-hotel{display:flex;flex-wrap:wrap;gap:8px;padding:0 10px 10px}
+/* Aviso del día: una fila compacta */
+#cab-dia .avisos{margin:4px 0 6px}
+#cab-dia .avisos .aviso{padding-top:8px;padding-bottom:8px;min-height:44px}
+#cab-dia .avisos>.liga{min-height:44px;margin:0}
+
+/* ---------- Viaje: tarjetas con su avance y filas ---------- */
+#t-mas .vj-tarjetas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+#t-mas .vj-tarjeta{display:grid;align-content:start;gap:2px;text-align:left;min-height:112px;padding:12px;border:1.5px solid var(--tinta);background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer;border-radius:0}
+#t-mas .vj-t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#t-mas .vj-v{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.15;overflow-wrap:anywhere}
+#t-mas .vj-tarjeta small{font-size:13px;color:var(--suave)}
+#t-mas .vj-barra{display:block;height:6px;margin-top:8px;background:var(--velo,rgba(0,0,0,.08));border:1px solid var(--tinta)}
+#t-mas .vj-barra i{display:block;height:100%;background:var(--tinta)}
+#t-mas .vj-tarjeta.completo .vj-barra i{background:var(--ok,var(--verde,#2e7d32))}
+#t-mas .vj-filas{display:grid;border-top:1.5px solid var(--tinta)}
+#t-mas .vj-fila{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 2px;text-align:left;background:none;border:0;border-bottom:1.5px solid var(--tinta);color:var(--tinta);font:inherit;cursor:pointer;border-radius:0}
+#t-mas .vj-fila .x{flex:1;display:grid;gap:2px;min-width:0}
+#t-mas .vj-fila b{font-size:16px}
+#t-mas .vj-fila small{font-size:13px;color:var(--suave)}
+#t-mas .vj-fila i,#t-mas .vj-volver .liga::before{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex:none;margin-right:6px}
+#t-mas .vj-volver{margin:4px 0 0}
+#t-mas .vj-volver .liga{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+#t-mas .vj-volver .liga::before{content:"";transform:rotate(135deg);margin:0 2px 0 4px}
+#t-mas .vj-tareas{margin:14px 0}
+#t-mas .vj-tareas .liga{min-height:44px}
+#t-mas .vj-avance{font-weight:700;margin:8px 0}
+#t-mas #d-hist,#t-mas #d-quitados{margin:8px 0 18px}
+@media (min-width:900px){#t-mas .vj-tarjetas{grid-template-columns:repeat(4,minmax(0,1fr))}#t-mas>*{max-width:960px}}
+
+/* ---------- Cuenta ---------- */
+#t-cuenta .cta-cab{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+#t-cuenta .cta-cab h2{margin:0}
+#t-cuenta .cta-cab p{margin:2px 0 0}
+#t-cuenta .cta-cab .liga{min-height:44px}
+#t-cuenta .cta-bloque{margin:0 0 8px;padding:10px 0 6px;border-top:1.5px solid var(--tinta);background:none}
+#t-cuenta .cta-bloque>.tenue{margin:0 0 6px}
+#t-cuenta .cta-salir{margin-top:24px}
+#t-cuenta .cta-bloque:has(>details:first-child){border-top:0;padding-top:0}
+@media (min-width:900px){#t-cuenta>*{max-width:760px}}
+
+/* vuelta10a (D-N8): zoom al 200 % (180 a 195 px). La placa de la fecha de la portada reservaba 150 px a los lados y quedaba en 1 px (vacía): a este ancho va a ancho completo.
+   El texto ya se abrevia solo si no cabe (app.js, ajustarFecha). El clima puede partirse en dos renglones en vez de cortarse. */
+@media (max-width:259px){
+  html body #portada .pt-fecha,
+  html body:not(.olivetti) #portada.corta.corta:not(.en-viaje) .pt-fecha,
+  html body:not(.olivetti) #portada.v1.corta.corta:not(.en-viaje) .pt-fecha{zoom:2;max-width:calc(100% - 8px)}
+  html body #portada .pt-clima .pt-l1{white-space:normal;overflow-wrap:anywhere}
+  /* «Editar» pasa a su propio renglón bajo el título (el margen negativo de arriba lo encimaba con la última línea) */
+  html body .paso-cab button.editar{margin:0 0 0 auto}
+}

@@ -1,11 +1,11 @@
 -- pgTAP 11 · public.viaje (2026-12-09_viaje.sql), turno de empate por decidido_en (2026-12-09_codex_sql.sql) y vencimiento del vigía
 -- por el mes de public.viaje (2026-12-09_vigia_sin_fecha.sql).
 -- viaje: llega vacía, una sola fila, la leen solo los miembros vinculados y nadie la escribe desde el cliente.
--- turno_empate: sin historia decide lau; con historia, quien NO decidió el último por decidido_en (los sin fecha, más viejos).
+-- turno_empate: sin historia decide el primer turno que los dos acordaron (r9: sin acuerdo no hay turno; antes decidía lau por omisión); con historia, quien NO decidió el último por decidido_en (los sin fecha, más viejos).
 -- La comparación con turnoEmpate() de web/reglas.js sobre los mismos casos vive en supabase/tests/turno_empate_js_sql/.
 -- Fechas ficticias (2032) y dominio .invalid: sin datos reales.
 begin;
-select plan(28);
+select plan(29);
 
 create schema tprv;
 create function tprv.denegado(p_sql text, p_desc text) returns text language plpgsql as $f$
@@ -63,7 +63,11 @@ select is((select fin from public.viaje), '2032-05-19'::date, 'el cambio del ser
 -- ===== turno de empate (9) =====
 update miembros set user_id = 'aaaaaaaa-0000-0000-0000-000000000002' where rol = 'lau';
 delete from public.slots;
-select is(private.turno_empate(), 'lau', 'sin historia decide lau');
+-- r9 (k): CAMBIO DE ESPERADO. Antes, sin historia, decidía lau por omisión; ahora el código no decide el primer turno: sin acuerdo de los dos es null
+-- (y elegir_slot rechaza decidir un empate). Se agrega el caso con acuerdo: cuando los dos firman que lau elige primero, sin historia decide lau.
+select is(private.turno_empate(), null::text, 'sin historia y sin primer turno acordado no hay turno de empate (null)');
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'primer_turno', 'lau', r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id = 'empate';
+select is(private.turno_empate(), 'lau', 'sin historia, con el primer turno acordado (lau), decide lau');
 insert into lugares(id, nombre) values ('l1', 'Lugar uno');
 insert into slots(id, d, momento, ancla, estado) values ('n1', 6, 'comida', false, 'abierto');
 insert into candidatas(slot_id, lugar_id) values ('n1', 'l1');

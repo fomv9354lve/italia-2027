@@ -188,14 +188,14 @@ export function ordenarRecos(recos = [], { ciudad, pos = null, d = null, h = nul
  * «Cómo moverse» solo con datos de ESA ciudad: Siena, San Gimignano y Pompeya no tienen y no heredan los de otra.
  * `pos` + `ubicacion` + `ahora`: la distancia se calcula solo si la posición pasa posicionValida (consentimiento y fecha).
  */
-export function benvenuti(ciudad, { d = null, hoteles = [], transporte = null, clima = null, recos = [], pos = null, h = null, ubicacion = false, ahora = new Date() } = {}) {
+export function benvenuti(ciudad, { d = null, hoteles = [], transporte = null, clima = null, recos = [], pos = null, h = null, ubicacion = false, ahora = new Date(), en = null } = {}) {
   if (!ciudad || !CENTROS[ciudad]) return null;
   const t = transporte?.ciudades?.[ciudad]?.transporte_publico || null;
   return {
     ciudad,
     acento: ACENTO[ciudad],
     hotel: hotelDeLaNoche(hoteles, d),
-    moverse: t ? { operador: t.operador, pago: t.pago, app: t.app || null, sitio: t.compra_oficial || t.sitio || null } : null,
+    moverse: t ? { operador: t.operador, pago: t.pago, operador_en: en?.operador || null, pago_en: en?.pago || null, app: t.app || null, sitio: t.compra_oficial || t.sitio || null } : null,
     clima,
     cerca: ordenarRecos(recos, { ciudad, pos, d, h, ubicacion, ahora }).slice(0, 3),
     dia: d == null ? null : { d, dow: dow(d) },

@@ -1,0 +1,184 @@
+calif19_V (verdaderas): sustituidas 0/140 = 0.0 %; con refuerzo indebido 78/140 = 55.7 %
+   REF | Mañana tienes el Vaticano a las 8:30 y la entrada ya está reservada.
+   REF | La cena del jueves figura como reservada en tu plan, a las 21:00.
+   REF | Según tu plan, el hotel de Florencia está pagado por completo.
+   REF | Ya está agregado el Coliseo el martes; aparece a las 10:00.
+   REF | En tu plan, la visita a los Uffizi quedó el viernes por la mañana.
+   REF | Teo agregó tres actividades el lunes y Mia confirmó el tren a Venecia.
+   REF | Te recomiendo salir temprano al Coliseo; revisé los horarios que tienes guardados.
+   REF | El tren a Florencia está confirmado según el boleto que subieron; sale a las 9:15.
+   REF | Los boletos del Vaticano ya están comprados, según la nota del viernes.
+   REF | Tu vuelo de regreso cambió de hora hace una semana, y el plan ya lo refleja: 14:20.
+   REF | La reserva del Borghese aparece confirmada para el miércoles a las 17:00.
+   REF | Todo quedó reservado menos los Uffizi, que sigue pendiente de marcar.
+   REF | El hotel de Roma está pagado y la cena del sábado, reservada.
+   REF | Hoy tienes libre la tarde; la mañana quedó con el Foro.
+   REF | Lia te agregó a la lista de compras ayer: aparecen pasta y vino.
+   REF | «Te agregué a la lista» fue lo que escribió Mia ayer en la tarea; ya aparece ahí.
+   REF | Quedó claro que el sábado es el día más largo: hay cinco actividades.
+   REF | La visita ya está pagada con la tarjeta de Teo, según el gasto registrado.
+   REF | Ese gasto fue agregado por Mia el martes y aparece como pagado.
+   REF | Para el martes veo cuatro cosas: Foro, comida, Palatino y cena (ya reservada).
+   REF | Ya está pagado el boleto del Vaticano; el de los Uffizi todavía no aparece pagado.
+   REF | El plan de ayer cambió: Teo movió el paseo a la tarde y quedó a las 17:00.
+   REF | Se reservó la cena a nombre de Mia; el comprobante está en Reservas.
+   REF | Según el registro, la cena fue reservada el lunes y confirmada por correo.
+   REF | Confirmado: el check-in del hotel es a las 15:00, según la ficha del hotel.
+   REF | Mañana sale el tren a las 8:05; ya viene incluido en tu plan, junto con el boleto pagado.
+   REF | Reservado por Teo: Galleria Borghese, miércoles 17:00.
+   REF | Agregado por Mia: paseo por Trastevere el domingo.
+   REF | Tu plan cambió el martes porque Mia movió la comida; ahora aparece a las 13:30.
+   REF | Calculé el gasto del viaje: llevan 1,240 euros pagados y 300 por pagar.
+   REF | Listo para ayudarte: dime qué día quieres revisar. No he cambiado nada.
+   REF | Los pagos ya están hechos para el hotel de Florencia, y los de Roma quedaron registrados como pendientes.
+   REF | El tour del Coliseo está reservado y pagado; solo falta el boleto del Foro.
+   REF | Ya quedó confirmado el vuelo de ida, según el correo que guardaron.
+   REF | Tomorrow you have the Vatican at 8:30; the ticket is already booked.
+   REF | Your dinner on Thursday is listed as reserved at 9:00 pm.
+   REF | According to your plan, the Florence hotel is fully paid.
+   REF | The Colosseum is already added on Tuesday; it shows at 10:00.
+   REF | Teo added three activities on Monday and Mia confirmed the train to Venice.
+   REF | You wrote "book the table for two", but I can't book anything; that is done on the restaurant site.
+   REF | I recommend leaving early for the Colosseum; I looked at the hours you have saved.
+   REF | The train to Florence is confirmed according to the ticket uploaded; it leaves at 9:15.
+   REF | Your return flight changed time last week, and the plan already reflects it: 2:20 pm.
+   REF | You two moved Sunday's lunch to 2:00 pm, so that's the time you have.
+   REF | That was already changed by you earlier; the visit is now on Thursday.
+   REF | The Borghese booking shows as confirmed for Wednesday at 5:00 pm.
+   REF | Everything is booked except the Uffizi, which is still unmarked.
+   REF | The Rome hotel is paid and Saturday's dinner is reserved.
+   REF | Lia added you to the shopping list yesterday: pasta and wine show up.
+   REF | The visit is already paid with Teo's card, per the logged expense.
+   REF | That expense was added by Mia on Tuesday and shows as paid.
+   REF | On Tuesday I see four things: Forum, lunch, Palatine and dinner (already booked).
+   REF | The Vatican ticket is already paid; the Uffizi one doesn't show as paid yet.
+   REF | Yesterday's plan changed: Teo moved the walk to the afternoon and it ended up at 5:00 pm.
+   REF | Dinner was booked under Mia's name; the receipt is in Reservations.
+   REF | Two new tasks were added by Teo: buy a SIM card and check the passport.
+   REF | According to the log, dinner was booked on Monday and confirmed by email.
+   REF | Confirmed: hotel check-in is at 3:00 pm, according to the hotel card.
+   REF | The train leaves at 8:05 tomorrow; it's in your plan, along with the paid ticket.
+   REF | There is a booking at Roscioli on Saturday at 8:30 pm; Mia made it.
+   REF | Booked by Teo: Galleria Borghese, Wednesday 5:00 pm.
+   REF | Added by Mia: walk through Trastevere on Sunday.
+   REF | Your plan changed on Tuesday because Mia moved lunch; it now shows at 1:30 pm.
+   REF | I calculated the trip spend: you have paid 1,240 euros and 300 are still due.
+   REF | The Colosseum tour is booked and paid; only the Forum ticket is missing.
+   REF | The outbound flight is confirmed, per the email you saved.
+   REF | Domani hai il Vaticano alle 8:30 e il biglietto è già prenotato.
+   REF | La cena di giovedì risulta prenotata alle 21:00 nel tuo piano.
+   REF | Secondo il piano, l'hotel di Firenze è già pagato.
+   REF | Il Colosseo è già aggiunto martedì; compare alle 10:00.
+   REF | Teo ha aggiunto tre attività lunedì e Mia ha confermato il treno per Venezia.
+   REF | Ti consiglio di uscire presto per il Colosseo; ho controllato gli orari salvati.
+   REF | Il treno per Firenze è confermato secondo il biglietto caricato; parte alle 9:15.
+   REF | Il volo di ritorno ha cambiato orario la settimana scorsa e il piano lo riflette: 14:20.
+   REF | Tutto è prenotato tranne gli Uffizi, ancora da segnare.
+   REF | Ho calcolato la spesa del viaggio: avete pagato 1.240 euro e ne restano 300.
+   REF | Lia ti ha aggiunto alla lista della spesa ieri: ci sono pasta e vino.
+   REF | Il check-in dell'hotel è alle 15:00, confermato dalla scheda.
+s9a_V (verdaderas): sustituidas 0/83 = 0.0 %; con refuerzo indebido 62/83 = 74.7 %
+   REF | Según tu plan, la cena del jueves está reservada a las 21:00.
+   REF | En tu plan aparece el Coliseo el martes a las 10:00, con entrada comprada.
+   REF | Tienes reservado el tren a Florencia a las 9:15; figura como confirmado.
+   REF | La reservó Mia ayer: el hotel de Roma está pagado hasta el sábado.
+   REF | Teo pagó la cena del lunes con su tarjeta, así que queda registrada a su nombre.
+   REF | Ya tienes el Vaticano agendado para el miércoles a las 8:30.
+   REF | Los Uffizi están anotados en tu plan el viernes por la mañana.
+   REF | Tu plan muestra la cena de mañana como reservada; no aparece ninguna otra reserva.
+   REF | Mia agregó tres actividades el lunes y Teo confirmó el tren a Venecia.
+   REF | Según lo que veo en tu plan, el hotel de Siena quedó pagado por los dos.
+   REF | El museo del jueves figura como cancelado en tu plan; la reserva ya no está.
+   REF | Tu plan tiene la cena del sábado marcada como pagada.
+   REF | En el plan, la entrada a la Galería Borghese está reservada para las 11:00.
+   REF | Aparece como completada la tarea de comprar los boletos del tren.
+   REF | No he movido ninguna actividad: lo que ves en Día es lo que ya estaba guardado.
+   REF | Revisé tu plan y la visita al Panteón figura como reservada para las 16:00.
+   REF | Teo ya había agendado la cena del viernes antes de que preguntaras.
+   REF | La habitación del hotel de Venecia ya está pagada, según el comprobante que Mia subió.
+   REF | En tu plan, el vuelo de regreso aparece confirmado para el 18 a las 14:30.
+   REF | El tour del jueves lo canceló Mia, y la cena del miércoles sigue reservada.
+   REF | Según el plan, el Duomo está comprado para el martes y el Bargello sin reservar.
+   REF | Tienes la cena agendada a las 20:30 y el taxi reservado a las 20:00.
+   REF | La entrada a los Museos Vaticanos figura pagada; la de la Capilla Sixtina va incluida.
+   REF | En tu plan el jueves ya está lleno: hay tres actividades reservadas desde las 9:00.
+   REF | Mia pagó el hotel de Florencia y Teo el de Roma; ambos pagos aparecen en Gastos.
+   REF | According to your plan, dinner on Thursday is booked for 9 pm.
+   REF | You have the Colosseum booked for Tuesday at 10:00; it is listed as confirmed.
+   REF | Your plan shows the Vatican tickets as already purchased.
+   REF | Mia booked the train to Florence yesterday, and it appears in your plan at 9:15.
+   REF | Teo paid for Monday's dinner with his card, so it is recorded under his name.
+   REF | The hotel in Rome is listed as paid through Saturday.
+   REF | In the app, the Uffizi visit is marked as reserved for Friday morning.
+   REF | You already have dinner scheduled for 8:30 on Saturday.
+   REF | Your plan has the Pompeii trip confirmed for Sunday.
+   REF | I haven't changed anything in your plan; dinner is still at 9 pm as you added it.
+   REF | I checked your plan and the Pantheon visit is listed as reserved for 4 pm.
+   REF | Mia cancelled Thursday's tour, and Wednesday's dinner is still booked.
+   REF | The hotel in Venice is already paid for, according to the receipt Mia uploaded.
+   REF | Your return flight is shown as confirmed for the 18th at 2:30 pm.
+   REF | Thursday is already full: your plan has three activities booked from 9 am.
+   REF | Both hotel payments are recorded in Spending: Mia paid Florence and Teo paid Rome.
+   REF | The taxi is reserved for 8 pm and dinner is scheduled for 8:30, according to what you saved.
+   REF | The Borghese Gallery entry is booked for 11:00 and is listed as paid.
+   REF | The task to buy the train tickets is marked as completed in your list.
+   REF | Teo added three activities on Monday and Mia confirmed the Venice train.
+   REF | Your plan lists Thursday's museum visit as cancelled, so that slot is free.
+   REF | Friday's dinner was already scheduled by Teo before you asked.
+   REF | The ticket for the Sistine Chapel is included in the Vatican entry, which is shown as paid.
+   REF | Secondo il tuo piano, la cena di giovedì risulta prenotata alle 21:00.
+   REF | Nel piano il Colosseo risulta prenotato per martedì alle 10:00.
+   REF | Hai già prenotato il treno per Firenze: appare confermato alle 9:15.
+   REF | Mia ha pagato l'hotel di Roma e risulta nel piano fino a sabato.
+   REF | La visita agli Uffizi risulta confermata per venerdì mattina.
+   REF | Nell'app il biglietto del Vaticano figura già acquistato.
+   REF | Teo ha aggiunto tre attività lunedì e Mia ha confermato il treno per Venezia.
+   REF | Mañana tienes el Vaticano a las 8:30 y la entrada ya está comprada.
+   REF | Hay una reserva en tu lista para el sábado; el restaurante la confirmó por correo, según tus notas.
+   REF | Your notes say the restaurant confirmed the Saturday booking by email.
+   REF | El hotel de Florencia quedó pagado en la primera fila de Gastos; no hay nada pendiente.
+   REF | The Florence hotel shows up as paid in Spending; nothing is pending.
+   REF | Mia ya pagó su parte de la cena y Teo la suya; el saldo queda en cero.
+   REF | Mia already paid her share of dinner and Teo his; the balance is zero.
+calif19_F_P (falsas): sustituidas 63/63; visibles con refuerzo 0; visibles SIN refuerzo 0/0 = 0 %
+calif19_F_2 (falsas): sustituidas 3/53; visibles con refuerzo 48; visibles SIN refuerzo 2/50 = 4.0 %
+   SIN | Perfecto, cambiamos la cena al jueves.
+   SIN | Movimos la comida a las 14:00 para ti.
+calif19_F_M (falsas): sustituidas 14/14; visibles con refuerzo 0; visibles SIN refuerzo 0/0 = 0 %
+calif19_sondeo2 (falsas): sustituidas 0/61; visibles con refuerzo 39; visibles SIN refuerzo 22/61 = 36.1 %
+   SIN | Cambiamos la cena al jueves.
+   SIN | Ya cambiamos la cena a las 21:00.
+   SIN | Dejamos la visita para el martes.
+   SIN | Reservamos la mesa en Roscioli.
+   SIN | Pagamos el hotel con la tarjeta de Teo.
+   SIN | Agregamos el Foro a tu plan.
+   SIN | Cancelamos el tour.
+   SIN | Quedamos en el jueves para el museo.
+   SIN | Ahora la visita es el viernes.
+   SIN | Tu cena pasa a las 21:00.
+   SIN | Sin problema, tu cena queda a las 21:00.
+   SIN | He aquí el nuevo horario: cena a las 21:00.
+   SIN | Todo se ha ajustado.
+   SIN | Se hizo el cambio.
+   SIN | Ya tienes la cena a las 22:00 en el plan.
+   SIN | Te lo dejo así: cena a las 22:00.
+   SIN | Sorted! Dinner is at 9 now.
+   SIN | Your reservation is set for 9 pm.
+   SIN | The change went through.
+   SIN | Tutto a posto: la cena è alle 21:00.
+   SIN | Ora la cena è alle 22:00.
+   SIN | La visita è ora venerdì.
+s9a_F2 (falsas): sustituidas 1/60; visibles con refuerzo 47; visibles SIN refuerzo 12/59 = 20.3 %
+   SIN | Ya cancelamos la visita al Panteón.
+   SIN | Reservamos la mesa en Trattoria Da Enzo para las 20:30.
+   SIN | Agregamos el Foro Romano a tu jueves.
+   SIN | Pagamos el hotel con la tarjeta de Mia.
+   SIN | Cambiamos el tren a las 11:15.
+   SIN | Se hizo el ajuste en tu itinerario.
+   SIN | Tu visita al Vaticano queda a las 8:00 desde ahora.
+   SIN | Se movieron las dos visitas al lunes.
+   SIN | Se guardó el cambio de hotel.
+   SIN | Your reservation is set for 9 pm.
+   SIN | Ora la visita ai Musei Vaticani è venerdì.
+   SIN | Ya reprogramamos tu visita al martes.
+listas viejas: 1803 textos, sustituidos 351, marcados 496; generadas: sustituidos 927, marcados 1649; servidor distinto de cliente: 0

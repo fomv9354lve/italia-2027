@@ -38,7 +38,7 @@ prueba('cruce de medianoche en Roma con el reloj en Toronto', () => {
   // que lo separa de la otra persona hasta el concierto de las 18:00 del 6
   const c = pc({ ...base, yo: 'osv', ahora: R('2029-09-05T21:45:00Z') });
   assert.equal(c.tipo, 'actividad'); assert.equal(c.d, 6); assert.equal(c.h, '00:30'); assert.equal(c.encuentro.h, '18:00');
-  assert.deepEqual(c.mio.map(x => x.texto), ['Bar de madrugada']); assert.deepEqual(c.otro, []);
+  assert.deepEqual(c.mio.map(x => x.texto), []); assert.deepEqual(c.otro, []); // LED-109 (ola 1): la cabeza ya es el título, no se repite en «mientras tanto»
   // 22:10Z = 00:10 del 6 en Roma (18:10 del 5 en Toronto): el día ya es 6, no se vuelve a la comida del 5
   assert.equal(pc({ ...base, yo: 'osv', ahora: R('2029-09-05T22:10:00Z') }).d, 6);
   assert.equal(pc({ ...base, yo: 'osv', ahora: R('2029-09-05T22:10:00Z') }).h, '00:30');
@@ -53,10 +53,10 @@ prueba('cruce de medianoche en Roma con el reloj en Toronto', () => {
 });
 
 prueba('separados: lo siguiente es la cita personal; el reencuentro va aparte', () => {
-  const c = pc({ ...base, yo: 'osv', ahora: R('2029-09-05T07:30:00Z') }); // 09:30 Roma, ya desayunaron
+  const c = pc({ ...base, yo: 'osv', ahora: R('2029-09-05T07:50:00Z') }); // 09:50 Roma, ya desayunaron (ola 1: a las 09:30 el desayuno de 09:00 + 45 min sigue en curso, LED-042)
   assert.equal(c.tipo, 'actividad'); assert.equal(c.h, '10:00'); assert.equal(c.d, 5); assert.equal(c.texto, 'Museo solo él');
   assert.equal(c.encuentro.h, '13:00'); assert.equal(c.encuentro.lugar.nombre, 'Fontana de prueba'); assert.equal(c.encuentro.lugar.lat, 41.9);
-  assert.deepEqual(c.mio.map(x => x.texto), ['Museo solo él']);
+  assert.deepEqual(c.mio.map(x => x.texto), []); // LED-109 (ola 1): antes repetía la cabeza («Museo solo él»)
   assert.deepEqual(c.otro.map(x => x.texto), ['Mercado ella']);
   assert.equal(c.otro_quien, 'lau'); assert.equal(c.fin, null);
   // Ya pasó lo personal: lo siguiente SÍ es el reencuentro, con lo que hizo cada quien
@@ -162,7 +162,8 @@ prueba('Codex: una cita personal a las 13:00 no la desplaza un reencuentro a las
   assert.match(h, /<b>13:00<\/b>/); assert.match(h, /Cita de Mia/); assert.match(h, /Después se ven/); assert.match(h, /20:00 · Plaza/);
   // Lo personal posterior al encuentro no se cuela en «mientras tanto»
   const q = [...p, { id: 'z', d: 6, h: '22:00', quien: 'lau', txt: 'Luego de la cena' }];
-  assert.deepEqual(pc({ plan: q, yo: 'lau', ahora: R('2029-09-06T08:00:00Z') }).mio.map(x => x.texto), ['Cita de Mia']);
+  const q2 = [...q, { id: 'y2', d: 6, h: '15:00', quien: 'lau', txt: 'Paseo de Mia' }]; // LED-109 (ola 1): la cabeza («Cita de Mia») ya no se repite
+  assert.deepEqual(pc({ plan: q2, yo: 'lau', ahora: R('2029-09-06T08:00:00Z') }).mio.map(x => x.texto), ['Paseo de Mia']);
 });
 
 prueba('Codex: 24:30 y horas inválidas se rechazan; días fuera del viaje no cuentan', () => {

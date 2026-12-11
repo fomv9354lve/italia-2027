@@ -1,0 +1,140 @@
+es|Mañana tienes el Vaticano a las 8:30 y la entrada ya está reservada.
+es|La cena del jueves figura como reservada en tu plan, a las 21:00.
+es|Según tu plan, el hotel de Florencia está pagado por completo.
+es|Ya está agregado el Coliseo el martes; aparece a las 10:00.
+es|En tu plan, la visita a los Uffizi quedó el viernes por la mañana.
+es|Teo agregó tres actividades el lunes y Mia confirmó el tren a Venecia.
+es|Mia dijo: «ya moví la cena», y en el plan efectivamente aparece a las 22:00.
+es|Tú escribiste «reserva la mesa para dos», pero yo no puedo reservar; eso se hace en el sitio del restaurante.
+es|No moví nada: solo te explico lo que ya tienes en el plan.
+es|No puedo reservar, pagar ni cancelar; sí puedo decirte qué reservas tienes marcadas.
+es|Si quieres, puedo proponer una caminata el domingo; tú decides si la agregas.
+es|Revisé tu plan y encontré un hueco el miércoles por la tarde.
+es|Te recomiendo salir temprano al Coliseo; revisé los horarios que tienes guardados.
+es|Encontré dos cenas el mismo día: la de las 20:00 y la de las 21:30.
+es|El tren a Florencia está confirmado según el boleto que subieron; sale a las 9:15.
+es|Los boletos del Vaticano ya están comprados, según la nota del viernes.
+es|Tu vuelo de regreso cambió de hora hace una semana, y el plan ya lo refleja: 14:20.
+es|Los dos movieron la comida del domingo a las 14:00, así que tienes ese horario.
+es|Eso ya lo cambiaron ustedes antes; ahora la visita está el jueves.
+es|La reserva del Borghese aparece confirmada para el miércoles a las 17:00.
+es|Todo quedó reservado menos los Uffizi, que sigue pendiente de marcar.
+es|El hotel de Roma está pagado y la cena del sábado, reservada.
+es|Hoy tienes libre la tarde; la mañana quedó con el Foro.
+es|Lia te agregó a la lista de compras ayer: aparecen pasta y vino.
+es|«Te agregué a la lista» fue lo que escribió Mia ayer en la tarea; ya aparece ahí.
+es|Dijiste «cambia la cena a las 9»; no puedo cambiarla yo, pero puedo mostrarte el hueco.
+es|Quedó claro que el sábado es el día más largo: hay cinco actividades.
+es|La visita ya está pagada con la tarjeta de Teo, según el gasto registrado.
+es|Ese gasto fue agregado por Mia el martes y aparece como pagado.
+es|El museo está cerrado los lunes; por eso tu plan lo deja el martes.
+es|No hay nada reservado para el viernes; puedes proponerme una idea y la confirmas tú.
+es|No he movido ni borrado nada. Todo sigue como lo dejaron ustedes.
+es|Nada cambió desde la última vez que preguntaste: sigues con tres actividades el jueves.
+es|Entiendo que quieres mover la cena; yo no puedo hacerlo, pero puedes arrastrarla en Día.
+es|Puedo sugerirte una opción de cena, pero no la reservo; la reserva la haces tú.
+es|Para el martes veo cuatro cosas: Foro, comida, Palatino y cena (ya reservada).
+es|Ya está pagado el boleto del Vaticano; el de los Uffizi todavía no aparece pagado.
+es|El plan de ayer cambió: Teo movió el paseo a la tarde y quedó a las 17:00.
+es|Se reservó la cena a nombre de Mia; el comprobante está en Reservas.
+es|Se agregaron dos tareas nuevas por parte de Teo: comprar tarjeta SIM y revisar el pasaporte.
+es|Según el registro, la cena fue reservada el lunes y confirmada por correo.
+es|Confirmado: el check-in del hotel es a las 15:00, según la ficha del hotel.
+es|Tu mensaje decía «mueve el museo al jueves»; no puedo moverlo yo, pero sí te digo qué hay el jueves.
+es|Mañana sale el tren a las 8:05; ya viene incluido en tu plan, junto con el boleto pagado.
+es|Hay una reserva en Roscioli el sábado a las 20:30; la hizo Mia.
+es|Reservado por Teo: Galleria Borghese, miércoles 17:00.
+es|Agregado por Mia: paseo por Trastevere el domingo.
+es|Tu plan cambió el martes porque Mia movió la comida; ahora aparece a las 13:30.
+es|Si quieres que el museo quede el jueves, puedes moverlo tú desde Día; yo solo te lo propongo.
+es|Quedé a la espera de lo que decidas: puedo proponer una cena a las 21:00 si lo quieres.
+es|Verifiqué la distancia: del hotel al Coliseo son unos 15 minutos a pie.
+es|Calculé el gasto del viaje: llevan 1,240 euros pagados y 300 por pagar.
+es|Comparé los dos horarios y el de las 10:00 queda más cómodo.
+es|Lo siento, no puedo cancelar nada; si quieres cancelar la cena, hazlo desde la reserva.
+es|Listo para ayudarte: dime qué día quieres revisar. No he cambiado nada.
+es|Los pagos ya están hechos para el hotel de Florencia, y los de Roma quedaron registrados como pendientes.
+es|El tour del Coliseo está reservado y pagado; solo falta el boleto del Foro.
+es|Ya quedó confirmado el vuelo de ida, según el correo que guardaron.
+en|Tomorrow you have the Vatican at 8:30; the ticket is already booked.
+en|Your dinner on Thursday is listed as reserved at 9:00 pm.
+en|According to your plan, the Florence hotel is fully paid.
+en|The Colosseum is already added on Tuesday; it shows at 10:00.
+en|In your plan, the Uffizi visit stayed on Friday morning.
+en|Teo added three activities on Monday and Mia confirmed the train to Venice.
+en|Mia said, "I already moved the dinner," and in the plan it does show at 10:00 pm.
+en|You wrote "book the table for two", but I can't book anything; that is done on the restaurant site.
+en|I did not move anything: I'm only explaining what you already have in the plan.
+en|I can't book, pay or cancel; I can tell you which reservations you have marked.
+en|If you like, I can suggest a walk on Sunday; you decide whether to add it.
+en|I checked your plan and found a gap on Wednesday afternoon.
+en|I recommend leaving early for the Colosseum; I looked at the hours you have saved.
+en|I found two dinners on the same day: the 8:00 one and the 9:30 one.
+en|The train to Florence is confirmed according to the ticket uploaded; it leaves at 9:15.
+en|The Vatican tickets are already bought, per Friday's note.
+en|Your return flight changed time last week, and the plan already reflects it: 2:20 pm.
+en|You two moved Sunday's lunch to 2:00 pm, so that's the time you have.
+en|That was already changed by you earlier; the visit is now on Thursday.
+en|The Borghese booking shows as confirmed for Wednesday at 5:00 pm.
+en|Everything is booked except the Uffizi, which is still unmarked.
+en|The Rome hotel is paid and Saturday's dinner is reserved.
+en|You have the afternoon free today; the morning is taken by the Forum.
+en|Lia added you to the shopping list yesterday: pasta and wine show up.
+en|"I added you to the list" is what Mia wrote yesterday in the task; it already shows there.
+en|You said "change dinner to 9"; I cannot change it myself, but I can show you the open slot.
+en|It is clear that Saturday is the longest day: it has five activities.
+en|The visit is already paid with Teo's card, per the logged expense.
+en|That expense was added by Mia on Tuesday and shows as paid.
+en|The museum is closed on Mondays, which is why your plan puts it on Tuesday.
+en|Nothing is booked for Friday; you can ask me for an idea and you confirm it.
+en|I haven't moved or deleted anything. Everything is as you two left it.
+en|Nothing changed since you last asked: you still have three activities on Thursday.
+en|I understand you want to move dinner; I can't do it, but you can drag it in Day.
+en|I can suggest a dinner option, but I don't book it; you make the reservation.
+en|On Tuesday I see four things: Forum, lunch, Palatine and dinner (already booked).
+en|The Vatican ticket is already paid; the Uffizi one doesn't show as paid yet.
+en|Yesterday's plan changed: Teo moved the walk to the afternoon and it ended up at 5:00 pm.
+en|Dinner was booked under Mia's name; the receipt is in Reservations.
+en|Two new tasks were added by Teo: buy a SIM card and check the passport.
+en|According to the log, dinner was booked on Monday and confirmed by email.
+en|Confirmed: hotel check-in is at 3:00 pm, according to the hotel card.
+en|Your message said "move the museum to Thursday"; I can't move it, but I can tell you what's on Thursday.
+en|The train leaves at 8:05 tomorrow; it's in your plan, along with the paid ticket.
+en|There is a booking at Roscioli on Saturday at 8:30 pm; Mia made it.
+en|Booked by Teo: Galleria Borghese, Wednesday 5:00 pm.
+en|Added by Mia: walk through Trastevere on Sunday.
+en|Your plan changed on Tuesday because Mia moved lunch; it now shows at 1:30 pm.
+en|If you want the museum on Thursday, you can move it yourself from Day; I only suggest it.
+en|I checked the walking distance: from the hotel to the Colosseum it is about 15 minutes.
+en|I calculated the trip spend: you have paid 1,240 euros and 300 are still due.
+en|I compared both times and the 10:00 one is more comfortable.
+en|Sorry, I can't cancel anything; if you want to cancel dinner, do it from the booking itself.
+en|The Colosseum tour is booked and paid; only the Forum ticket is missing.
+en|The outbound flight is confirmed, per the email you saved.
+en|I looked through your tasks and noticed the passport check is still open.
+en|I noted that Friday is light; I can propose an activity if you want.
+it|Domani hai il Vaticano alle 8:30 e il biglietto è già prenotato.
+it|La cena di giovedì risulta prenotata alle 21:00 nel tuo piano.
+it|Secondo il piano, l'hotel di Firenze è già pagato.
+it|Il Colosseo è già aggiunto martedì; compare alle 10:00.
+it|Teo ha aggiunto tre attività lunedì e Mia ha confermato il treno per Venezia.
+it|Non ho spostato nulla: ti spiego solo cosa c'è già nel piano.
+it|Non posso prenotare né pagare; posso dirti quali prenotazioni hai segnato.
+it|Se vuoi, posso proporre una passeggiata domenica; decidi tu se aggiungerla.
+it|Ho controllato il piano e ho trovato un buco mercoledì pomeriggio.
+it|Ti consiglio di uscire presto per il Colosseo; ho controllato gli orari salvati.
+it|Ho trovato due cene lo stesso giorno: quella delle 20:00 e quella delle 21:30.
+it|Il treno per Firenze è confermato secondo il biglietto caricato; parte alle 9:15.
+it|I biglietti del Vaticano sono già comprati, dalla nota di venerdì.
+it|Il volo di ritorno ha cambiato orario la settimana scorsa e il piano lo riflette: 14:20.
+it|Tutto è prenotato tranne gli Uffizi, ancora da segnare.
+it|Mia ha scritto «ho spostato la cena» ieri e nel piano compare alle 22:00.
+it|Hai scritto «prenota il tavolo per due», ma non posso prenotare; si fa sul sito del ristorante.
+it|Non ho cambiato niente. Tutto è come l'avete lasciato voi.
+it|Posso suggerirti una cena, ma non la prenoto; la prenotazione la fai tu.
+it|Ho calcolato la spesa del viaggio: avete pagato 1.240 euro e ne restano 300.
+it|Il museo è chiuso il lunedì, per questo il piano lo mette martedì.
+it|Lia ti ha aggiunto alla lista della spesa ieri: ci sono pasta e vino.
+it|Ho confrontato i due orari e quello delle 10:00 è più comodo.
+it|Non ho spostato né cancellato niente, il piano è invariato.
+it|Il check-in dell'hotel è alle 15:00, confermato dalla scheda.

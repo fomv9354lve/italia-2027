@@ -61,7 +61,7 @@ f = P.ordenarNash([A, B], lau, P.crearPerfil({ gustos: ['carne'] }), { osv: -5, 
 eq(P.costoCeder([10, 5, 0], 0), 0); eq(P.costoCeder([10, 5, 0], 1), 0.5); eq(P.costoCeder([10, 5, 0], 2), 1);
 eq(P.costoCeder([5, 5], 1), 0); eq(P.costoCeder([10, -Infinity, 0], 2), 1);
 const sl = (d, q, t) => ({ id: d + q, decidido_por: q, editado: '2027-01-0' + d, ...(t != null ? { costo_cesion: t } : {}) });
-eq(P.proximoDecide([]), turnoEmpate([])); eq(P.proximoDecide([]), 'lau');
+eq(P.proximoDecide([]), turnoEmpate([])); eq(P.proximoDecide([]), null); eq(P.proximoDecide([], { primero: 'lau' }), turnoEmpate([], 'lau')); eq(P.proximoDecide([], { primero: 'lau' }), 'lau');
 // equivalencia con el caso simple: costos iguales y alternancia
 for (const sec of [['osv'], ['lau'], ['osv', 'lau'], ['lau', 'osv'], ['osv', 'lau', 'osv'], ['lau', 'osv', 'lau', 'osv']]) {
   const s = sec.map((q, i) => sl(i + 1, q)); eq(P.proximoDecide(s), turnoEmpate(s), sec.join());

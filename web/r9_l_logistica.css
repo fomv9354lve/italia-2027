@@ -1,0 +1,14 @@
+/* R9 · l_logistica: día de cambio de ciudad, casillas del traslado. */
+.cadena-cambio{border:2px solid #111;padding:10px 12px;margin:0 0 12px;overflow-wrap:anywhere;min-width:0}
+body.noche .cadena-cambio{border-color:var(--tinta)}
+.cadena-cambio h3{margin:0 0 6px;font-size:1rem}
+.cadena-cambio ol{margin:0;padding-left:22px}
+.cadena-cambio li{margin:2px 0}
+.cadena-cambio .nc{font-size:.85em;font-style:italic;opacity:.85}
+.cadena-cambio .cc-mal{margin:6px 0 0;font-weight:700}
+.cadena-cambio .cc-libre,.cadena-cambio .cc-nc{margin:6px 0 0}
+label.casilla{display:flex;align-items:center;gap:8px;min-height:44px}
+label.casilla input{width:auto;min-width:20px;min-height:20px;flex:none}
+#t-mas .hall{flex-wrap:wrap;min-width:0}
+#t-mas .hall .x{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+#t-mas .hall button{max-width:100%}

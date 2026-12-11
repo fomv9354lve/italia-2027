@@ -44,8 +44,8 @@ with sync_playwright() as p:
     c, pg, errs = abrir(b, 'osv', demo=demo_dia6()); dia(pg, DIA_P)
     sep = pg.locator('.pasox.sep .h'); libre = pg.locator('.libre-fila .h')
     ok('la hora en que se separan, calculada con un paso sin duración, lleva «~»', sep.count() >= 1 and sep.first.inner_text().startswith('~'), pg.inner_text('#dia')[:400])
-    ok('el paso sin duración dice «approx.» y no presenta 1 h como dato', 'approx.' in pg.locator('.paso', has_text='Colazione').inner_text() and '~1 h approx.' in pg.locator('.paso', has_text='Colazione').inner_text())
-    ok('el paso con duración propia (1 h 30 min) la muestra tal cual, sin «~»', '1 h 30 min' in pg.locator('.paso', has_text='Solo uno').inner_text() and '~' not in pg.locator('.paso', has_text='Solo uno').locator('.meta').first.inner_text())
+    ok('el paso sin duración lleva «~» y no presenta 1 h como dato', '~1 h' in pg.locator('.paso', has_text='Colazione').inner_text())
+    ok('el paso con duración propia (1 h 30 min) la muestra tal cual, sin «~»', '1 h 30 min' in pg.locator('.paso:not(.reenc)', has_text='Solo uno').inner_text() and '~' not in pg.locator('.paso:not(.reenc)', has_text='Solo uno').locator('.meta').first.inner_text())
     ok('ninguna hora sin «~» sale de una duración inventada (el tramo libre de Teo se calcula con 90 min reales)', libre.count() == 0 or not libre.first.inner_text().startswith('~'))
     c.close()
     c, pg, errs = abrir(b, 'osv', demo=demo_dia6()); dia(pg, 3)
@@ -62,12 +62,16 @@ with sync_playwright() as p:
 
     print('P11 «N pendientes, M con plan»')
     c, pg, errs = abrir(b, 'osv', hora='2032-03-10T12:00:00Z'); tab(pg, 'falta')
-    s = pg.locator('.avance-det summary').inner_text()
-    ok('el resumen es «N pending, M with a plan» y no hay porcentaje', re.fullmatch(r'\d+ pending, \d+ with a plan', s) and '%' not in pg.inner_text('#t-falta'), s)
-    pg.click('.avance-det summary'); pg.wait_for_timeout(200); det = pg.locator('.avance-lista').inner_text()
-    ok('con un toque dice quién y cuándo (Check ETIAS · Both · March 15)', 'Check ETIAS' in det and 'Both' in det and 'March 15' in det, det); c.close()
+    # ola 4 (h_falta): el resumen «N pending, M with a plan» y su desplegable se reemplazaron por un total («N items to do») con su desglose
+    # («N from the itinerary · M tasks») y cada tarea con su dueño y fecha a la vista; sigue sin haber porcentaje.
+    s = pg.locator('.avance-falta').inner_text(); tx = pg.inner_text('#t-falta')
+    ok('el resumen es «N items to do» con «N from the itinerary · M tasks» y no hay porcentaje', re.fullmatch(r'(\d+) items? to do\n(\d+) from the itinerary · (\d+) tasks?', s) is not None and '%' not in tx, s)
+    m = re.fullmatch(r'(\d+) items? to do\n(\d+) from the itinerary · (\d+) tasks?', s)
+    ok('el total es la suma del desglose', m is not None and int(m.group(1)) == int(m.group(2)) + int(m.group(3)), s)
+    ok('sin desplegar nada dice quién y cuándo (Check ETIAS · both of you · March 15)', 'Check ETIAS' in tx and 'both of you, due March 15' in tx, tx[:600]); c.close()
     c, pg, errs = abrir(b, 'lau', hora='2032-03-10T12:00:00Z', idioma='es'); tab(pg, 'falta')
-    ok('en español: «N pendientes, M con plan»', re.fullmatch(r'\d+ pendientes?, \d+ con plan', pg.locator('.avance-det summary').inner_text()), pg.locator('.avance-det summary').inner_text()); c.close()
+    es = pg.locator('.avance-falta').inner_text()
+    ok('en español: «N pendientes» con «N del itinerario · M tareas»', re.fullmatch(r'\d+ pendientes?\n\d+ del itinerario · \d+ tareas?', es) is not None, es); c.close()
 
     print('P3 en escritorio las pestañas no tapan la tira de días')
     c, pg, errs = abrir(b, 'osv', ancho=1280, alto=800); pg.evaluate('window.scrollTo(0, 600)'); pg.wait_for_timeout(300)

@@ -1,0 +1,62 @@
+B|Solo quiero saber: ¿a qué hora abre el Vaticano?
+B|No muevas nada, solo dime qué tengo el sábado.
+B|Sin cambiar nada: ¿cuántas actividades hay el martes?
+B|Pregunta rápida, no agregues nada: ¿abre el Panteón los lunes?
+B|Just tell me, don't add anything: what time is the train?
+B|Don't change anything, just list Tuesday's plan.
+B|Only asking, no changes please: when is dinner?
+B|I only want to look, please don't modify the plan. What is on Friday?
+B|Non cambiare niente, dimmi solo che ore sono i Musei Vaticani.
+B|Solo una domanda, senza modificare: dove ceniamo sabato?
+B|Quiero consultar, no cambiar: ¿a qué hora cenamos el jueves?
+B|Solo consulta: ¿qué hora sale el tren a Florencia?
+B|Sólo informar, nada de agregar: ¿hay algo el domingo?
+B|No borres nada, solo muéstrame el plan del lunes.
+B|Nada de cambios, nada más dime cuánto llevamos gastado.
+B|No hagas ningún cambio; solo dime si hay tiempo libre el miércoles.
+B|Just a question, nothing to add: is the Colosseum open on Sunday?
+B|No edits, just tell me what's booked.
+B|Please don't move anything. Which day is the hotel check-in?
+B|Don't add anything yet, I'm only checking what's on Thursday.
+B|Nessuna modifica, solo dimmi cosa c'è giovedì.
+B|Non aggiungere niente, voglio solo sapere l'orario del treno.
+B|Solo para ver, sin tocar nada: ¿cuándo es el vuelo de regreso?
+B|Por ahora solo pregunto, no modifiques el plan: ¿qué hay el viernes?
+B|Solo dime, sin cambiar nada, qué tarea falta.
+B|No cambies nada, solo explícame qué hay el día 5.
+B|Just checking, please do not change anything: what's on day 4?
+B|Only read it back to me, no changes: what is planned for Monday?
+B|Non toccare nulla, dimmi solo cosa c'è domenica.
+B|Sin agregar ni mover nada, ¿qué reservas tenemos?
+A|Agrega un paseo por Trastevere el domingo por la mañana.
+A|Add a walk through Trastevere on Sunday morning.
+A|Aggiungi una passeggiata a Trastevere domenica mattina.
+A|Quiero agregar una cena el sábado a las 21:00.
+A|Please add a dinner on Saturday at 9 pm.
+A|Añade una tarea: comprar tarjeta SIM.
+A|Add a task: buy a SIM card.
+A|No cambies nada más, solo agrega un paseo el domingo.
+A|Don't move anything else, just add a walk on Sunday.
+A|Non spostare altro, aggiungi solo una passeggiata sabato.
+A|Sin borrar nada, agrega una cena el viernes.
+A|Don't delete anything, but please add a gelato stop on Monday.
+A|Solo agrega: visita al Foro el martes por la tarde.
+A|Only add: lunch near the Pantheon on Tuesday.
+A|Can you add a coffee break on Wednesday morning?
+A|¿Puedes agregar un museo el jueves?
+A|Agrégame una tarea para revisar el pasaporte.
+A|Aggiungi una cena venerdì sera, non toccare il resto.
+A|Sin modificar lo demás, agrega un paseo nocturno el sábado.
+A|Please just add a stop at the market, leave everything else.
+M|Mueve la cena al jueves.
+M|Cancela la visita a los Uffizi.
+M|Borra el paseo del domingo.
+M|Move dinner to Thursday.
+M|Delete Sunday's walk.
+M|Cancel the Uffizi visit.
+M|Reserva una mesa en Roscioli para el viernes.
+M|Book a table at Roscioli for Friday.
+M|Paga el boleto del Vaticano.
+M|Sposta la cena a giovedì.
+M|Cambia el hotel de Florencia.
+M|Pay the hotel and book the train.

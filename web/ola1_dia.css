@@ -1,0 +1,50 @@
+/* Ola 1 · paquete Día (9-dic-2026). Solo reglas nuevas; no cambia estilo.css ni marca.css. */
+
+/* Formulario del plan: estado del punto en el mapa bajo «Dónde» (LED-141, LED-144, LED-188) */
+#dlg-f .f-mapa{margin:-2px 0 10px;font-size:13px;line-height:1.35;color:var(--gris,#555)}
+#dlg-f .f-mapa.no{border-left:3px solid var(--amarillo,#f2c230);padding-left:8px}
+#dlg-f .f-mapa.si{border-left:3px solid var(--carril-lau,#0f8b8d);padding-left:8px}
+#dlg-f textarea{min-height:64px;resize:vertical}
+
+/* Fila del plan: sin punto en el mapa, sin traslado estimado, llegada avisada, cambio del otro (LED-145, LED-188, LED-034, LED-044) */
+.paso .sin-mapa,.paso .tramo.sin{font-size:13px;color:var(--gris,#555);margin-top:6px}
+.paso .tramo.sin{display:block;border-left:2px dashed currentColor;padding-left:8px}
+.paso .llega{margin-top:6px;font-size:14px;font-weight:700;padding:4px 8px;border-left:3px solid var(--rojo,#c0392b);background:var(--velo,#f4f1ea)}
+.paso .recien{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border:1.5px dashed var(--tinta,#111);border-radius:99px}
+
+/* Boletos: para qué es el plegable (LED-146) */
+#d-boletos summary .boletos-para{display:block;font-weight:400;font-size:13px;color:var(--gris,#555);margin-top:2px}
+
+/* Reencuentro: confirmación previa y llegada estimada (LED-034) */
+.re-confirma{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.re-confirma p{grid-column:1/-1;margin:0;font-size:14px}
+.re-confirma button{min-height:48px;width:100%}
+
+/* Número de pin en la fila: botón que lleva al pin; área de toque de 44 px sin agrandar la línea (LED-095) */
+.paso button.pin-n{min-height:0;min-width:0;width:24px;height:24px;padding:0;position:relative;cursor:pointer;box-shadow:none}
+.paso button.pin-n::after{content:'';position:absolute;inset:-10px}
+.paso.sel>.cuerpo{outline:3px solid var(--amarillo,#f2c230);outline-offset:4px}
+.pin.sel{outline:3px solid var(--tinta,#111);outline-offset:2px;z-index:2}
+.pin:focus-visible{outline:3px solid var(--duo,#1a5fb4);outline-offset:2px}
+.pin-pop{display:grid;gap:4px;font-size:14px}
+.pin-pop button.liga{min-height:44px;text-align:left}
+/* Acercar y alejar sin gestos: botones de 44 px (LED-095) */
+.maplibregl-ctrl-group button{width:44px;height:44px;min-height:44px}
+
+/* D04 / LED-115: durante el viaje la respuesta «¿qué toca ahora?» va primero. La portada es la misma gráfica a escala (no se quita),
+   y la tarjeta se compacta; avisos, bienvenida de la ciudad y buscador pasan detrás del plan (app.js, pDia). */
+#portada.en-viaje{zoom:.5}
+#cab-dia.en-viaje .compromiso{padding:10px 14px 4px;margin:8px 0}
+#cab-dia.en-viaje .compromiso h2{font-size:16px;margin:0 0 4px;padding-bottom:4px}
+#cab-dia.en-viaje .compromiso .pc-hora b{font-size:26px}
+#cab-dia.en-viaje .compromiso .pc-hora span{font-size:13px}
+#cab-dia.en-viaje .compromiso .pc-fila{padding:4px 0}
+#cab-dia.en-viaje .compromiso .pc-fila small{margin-bottom:0}
+#cab-dia.en-viaje .titulo-dia{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:6px 0 2px}
+#cab-dia.en-viaje .titulo-dia b{font-size:24px}
+#cab-dia.en-viaje .siguiente{margin:6px 0 10px;padding:6px 10px}
+#cab-dia.en-viaje .siguiente :is(.boton,button){min-height:44px}
+.tras-hilo{margin-top:14px}
+#portada.en-viaje .pt-clima{zoom:1.7}
+/* El globo del pin queda por encima de los botones del mapa (antes los botones lo tapaban) (LED-095) */
+#mapa .maplibregl-popup{z-index:3}

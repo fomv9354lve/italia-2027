@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EFE7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Insieme">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="icon" href="marca/app-icon-micro.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marca/app-icon-180.png">
 <link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="recos.css">
@@ -17,23 +18,66 @@
 <link rel="stylesheet" href="boletos.css">
 <link rel="stylesheet" href="sigue.css">
 <link rel="stylesheet" href="hoteles_eval.css">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="ola1_pendientes.css">
+<link rel="stylesheet" href="ola1_mas.css">
+<link rel="stylesheet" href="ola1_dia.css">
+<link rel="stylesheet" href="ola2_navegacion.css">
+<link rel="stylesheet" href="ola1_gastos.css">
+<link rel="stylesheet" href="r9_j_dinero.css">
+<link rel="stylesheet" href="ola3_gastos.css">
+<link rel="stylesheet" href="ola1_recos.css">
+<link rel="stylesheet" href="ola1_integridad.css">
+<link rel="stylesheet" href="ola2_comer.css">
+<link rel="stylesheet" href="ola3_votos.css">
+<link rel="stylesheet" href="ola4_comer2.css">
+<link rel="stylesheet" href="ola2_hoteles.css">
+<link rel="stylesheet" href="ola3_navegacion.css">
+<link rel="stylesheet" href="ola4_falta.css">
+<link rel="stylesheet" href="ola4_margen.css">
+<link rel="stylesheet" href="ola4_rutas.css">
+<link rel="stylesheet" href="ola3_remates.css">
+<link rel="stylesheet" href="ola4_gastosviaje.css">
+<link rel="stylesheet" href="ola4_encimes.css">
+<link rel="stylesheet" href="ola4_remates.css">
+<link rel="stylesheet" href="ola5_dia_ficha.css">
+<link rel="stylesheet" href="r9_i_reservas_docs.css">
+<link rel="stylesheet" href="ola4_bateria.css">
+<link rel="stylesheet" href="ola4_mover.css">
+<link rel="stylesheet" href="ola5_fotos.css">
+<link rel="stylesheet" href="ola5_conexiones.css">
+<link rel="stylesheet" href="r9_seguridad_cuenta.css">
+<link rel="stylesheet" href="r9_w_dia_comer.css">
+<link rel="stylesheet" href="ola5_guias.css">
+<link rel="stylesheet" href="r9_o_moverse_recos.css">
+<link rel="stylesheet" href="r9_h_obligaciones.css">
+<link rel="stylesheet" href="r9_p_trip_stays.css">
+<link rel="stylesheet" href="r9_w_todo_trip.css">
+<link rel="stylesheet" href="r9_asistente.css">
+<link rel="stylesheet" href="r9_l_logistica.css">
+<link rel="stylesheet" href="r9_n_interfaz.css">
+<link rel="stylesheet" href="r9_s_vuelta3b.css">
+<link rel="stylesheet" href="r9_vuelta4a.css">
 <title>Insieme</title>
 </head>
 <body>
 <div id="entrar" hidden>
-  <p class="app">Insieme</p>
+  <p class="app firma"><img class="firma-color" src="marca/lockup-horizontal-display-color.svg" alt="Insieme" width="268" height="64"><img class="firma-blanca" src="marca/lockup-horizontal-display-mono-white.svg" alt="Insieme" width="268" height="64"></p>
   <h1 data-en="Travel together, each in your own way" data-es="Viajen juntos, cada quien a su modo">Travel together, each in your own way</h1>
   <button type="button" id="b-google" class="prim" data-en="Sign in with Google" data-es="Entrar con Google">Sign in with Google</button>
-  <p class="tenue o-sep" data-en="Or with a code by email. The email may not arrive." data-es="O con un código por correo. Puede que el correo no llegue.">Or with a code by email. The email may not arrive.</p>
+  <p class="tenue o-sep" data-en="Or get a code by email. If it hasn't arrived after a few minutes, check your spam folder or sign in with Google." data-es="O recibe un código por correo. Si no llega en unos minutos, revisa tu carpeta de spam o entra con Google.">Or get a code by email. If it hasn't arrived after a few minutes, check your spam folder or sign in with Google.</p>
   <form id="f-entrar"><label><span data-en="Your email" data-es="Tu correo">Your email</span><input type="email" id="correo" required autocomplete="email"></label><label id="codigo" hidden><span data-en="Code" data-es="Código">Code</span><input inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button data-en="Send me the code" data-es="Mándame el código">Send me the code</button></form>
-  <p id="m-entrar" class="tenue"></p>
+  <div id="entrar-acc" hidden><button type="button" id="reenviar" class="liga" disabled></button> <button type="button" id="otro-correo" class="liga" data-en="Use another email" data-es="Usar otro correo">Use another email</button></div>
+  <p id="m-entrar" class="tenue" role="status" aria-live="polite"></p>
+  <div class="opciones" id="ent-idioma" role="group" aria-label="Language / Idioma"><button type="button" data-ent-idioma="en">English</button><button type="button" data-ent-idioma="es">Español</button></div>
 </div>
 
 <div id="app" hidden>
+  <a class="salto" href="#contenido" data-en="Skip to the content, past the 16 days" data-es="Saltar al contenido, sin pasar por los 16 días">Skip to the content, past the 16 days</a>
   <header>
     <div class="fila">
-      <div class="marca"><span class="app">Insieme</span><h1>Italia 2027</h1><span id="sub"></span></div>
-      <div class="quien"><span id="offline" class="sinsenal" hidden data-en="Offline: showing what was last saved" data-es="Sin señal: mostrando lo último guardado">Offline: showing what was last saved</span><button type="button" id="pendientes" class="sinsenal" hidden role="status" aria-live="polite"></button><span id="yo"></span><button type="button" id="h-as" class="h-as" data-aria-en="Ask the assistant" data-aria-es="Preguntar al asistente" aria-label="Ask the assistant"><span aria-hidden="true">✦</span> <span data-en="Assistant" data-es="Asistente">Assistant</span></button></div>
+      <div class="marca"><span class="app firma"><img class="firma-color" src="marca/lockup-horizontal-ui-color.svg" alt="Insieme" width="142" height="34"><img class="firma-blanca" src="marca/lockup-horizontal-ui-mono-white.svg" alt="Insieme" width="142" height="34"></span><div class="edicion"><h1>Italia 2027</h1><span id="sub"></span></div></div>
+      <div class="quien"><span id="offline" class="sinsenal" hidden data-en="Offline · last saved data" data-es="Sin conexión · últimos datos guardados">Offline · last saved data</span><button type="button" id="pendientes" class="sinsenal" hidden role="status" aria-live="polite"></button><button type="button" id="yo"></button><button type="button" id="h-as" class="h-as" data-aria-en="Ask the assistant" data-aria-es="Preguntar al asistente" aria-label="Ask the assistant"><span aria-hidden="true">✦</span> <span data-en="Assistant" data-es="Asistente">Assistant</span></button></div>
     </div>
   </header>
   <nav id="dias" class="dias" aria-label="Trip days" data-aria-en="Trip days" data-aria-es="Días del viaje"></nav>
@@ -43,15 +87,16 @@
     <button data-t="falta" data-en="To do" data-es="Pendientes">To do</button>
     <button data-t="comer" data-en="Eat" data-es="Comer">Eat</button>
     <button data-t="gastos" data-en="Spending" data-es="Gastos">Spending</button>
-    <button data-t="mas" data-en="More" data-es="Más">More</button>
+    <button data-t="mas" data-en="Trip" data-es="Viaje">Trip</button>
   </nav>
 
-  <main>
-    <section id="t-dia"><div id="portada" aria-hidden="true"></div><div id="cab-dia"></div><div class="cols"><div id="dia"></div><div id="mapa"></div></div></section>
+  <main id="contenido" tabindex="-1">
+    <section id="t-dia"><div id="portada" aria-hidden="true"></div><div id="cab-dia"></div><div class="cols"><div id="dia"></div><div id="mapa"></div></div><p id="mapa-parcial" class="rutas-atrib mapa-parcial" role="status" hidden></p><p id="rutas-atrib" class="rutas-atrib" hidden>Rutas: © colaboradores de OpenStreetMap</p></section>
     <section id="t-falta" hidden></section>
     <section id="t-comer" hidden></section>
     <section id="t-gastos" hidden></section>
     <section id="t-mas" hidden></section>
+    <section id="t-cuenta" hidden></section>
   </main>
 </div>
 
@@ -59,7 +104,7 @@
 <div id="fab" class="fab">
   <div id="fab-menu" hidden>
     <button id="fab-as" class="prim" type="button"><span aria-hidden="true">✦</span><span data-en="Assistant" data-es="Asistente">Assistant</span></button>
-    <label id="fab-foto" class="boton prim" data-aria-en="Photo of a receipt" data-aria-es="Foto de un ticket" aria-label="Photo of a receipt"><span data-en="Photo" data-es="Foto">Photo</span><input type="file" accept="image/*" capture="environment" id="foto" hidden></label>
+    <label id="fab-foto" class="boton prim" data-aria-en="Scan receipt" data-aria-es="Escanear recibo" aria-label="Scan receipt"><span data-en="Scan receipt" data-es="Escanear recibo">Scan receipt</span><input type="file" accept="image/*" capture="environment" id="foto" hidden></label>
   </div>
   <button id="fab-btn" class="prim" type="button" aria-expanded="false" aria-controls="fab-menu" data-aria-en="Quick actions: assistant and photo" data-aria-es="Acciones rápidas: asistente y foto" aria-label="Quick actions: assistant and photo"><span aria-hidden="true">✦</span></button>
 </div>
@@ -68,5 +113,6 @@
 
 <script src="vendor/maplibre-gl-4.7.1.js" defer></script>
 <script type="module" src="app.js"></script>
+<script type="module" src="r9_n_interfaz.js"></script>
 </body>
 </html>

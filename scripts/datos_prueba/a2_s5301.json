@@ -1,0 +1,1573 @@
+{
+ "semilla": 5301,
+ "desarrollo": [
+  {
+   "t": "Crea una tarea: comprar adaptador; no cambies las otras tareas",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Agrega una cena el 6",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "agenda una visita al Coliseo; no quites la cena",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Necesito que agregues una excursión a Tívoli el 10, sin mover lo demás",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agregá una cena el día 5 y no cambies lo del 6",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Quiero una cena el 7, sin cambiar nada del día 8",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "¿No crees que deberíamos agregar un museo?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Agrega el museo el 8. No toques los demás días",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No te olvides de poner la cena a las 9",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add a dinner on day 6 and don't change anything else on day 5",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Can you add a walk on day 5? I don't want to alter the dinner",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Cambia la cena a las 9",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Quiero que agregues una cena el 6 sin cambiar nada del día 7",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I'd like a walk on day 5; don't delete the dinner",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Add lunch at noon on day 4, don't alter the train",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agrega un café el 4 sin modificar nada de lo que ya está ese día",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "I would like you to add lunch at noon, nothing else should change",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Don't forget to add the Colosseum on day 4",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Pon una cena el 6; no cambies la reserva del Borghese",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "No me cambies el hotel, agrégame una cena",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No hay problema: guarda la cena a las 8",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Añade una visita al Foro el día 4 y deja el resto igual",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "I don't mind if you add a museum",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No dejes de agregar la visita a la Academia el día 12",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Agrega un paseo el 5, no borres la cena",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agrega la Fontana di Trevi el día 3 por la noche y no modifiques el día 4",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agrega cena el 6. No quiero cambios en el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "No hay cambios en el hotel; agrega cena el 6 a las 8",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Quiero que agregues un paseo por Trastevere, sin cambiar nada del día 5",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please add dinner. Don't change the other days",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Schedule the Vatican for day 6 without changing the Borghese visit",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please add dinner on day 6 and do not change the hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Create a task to buy a plug adapter, do not touch the other tasks",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Anota una tarea: comprar boletos. No modifiques la del hotel",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Sin pensarlo mucho, pon un café a las 5 el sábado",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Create a task: buy adapter, do not touch other tasks",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Please add a gelato stop on day 3, don't modify anything else on that day",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "No crees que sea mejor cenar a las 8? agrégalo",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Put dinner at 8 and don't touch the museum",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Schedule a visit to the Colosseum, don't remove dinner",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add dinner but don't change the hotel",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Reserva mesa para dos el 8; no muevas el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Quiero una cena en Trastevere el 7, no muevas nada más",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Anota una tarea para pagar el hotel; no cambies el resto del plan",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Add a task: buy tickets. Do not modify the hotel one",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add a cooking class on day 8, no changes to day 9",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agenda gelato el día 3 sin cambiar la cena",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Suma una cena el 6, no toques los boletos",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Schedule a coffee at 5pm Saturday, nothing else should change",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agenda un museo el 10 pero no toques la comida del 10",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "No olvides poner el Uffizi el 11 a las 9",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Mete una cena el 6, sin cambiar la del 5",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "mañana a las 7 cena en Roscioli, ya reservada",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Agrega la cena pero no toques el hotel",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no hagas cambios",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "ni muevas ni borres nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no me agendes nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Nada de agregar cosas nuevas hoy, solo consulta",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Without changing anything, when is the Borghese visit?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No pongas nada en el viaje",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "just answer, don't modify my trip",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Just answer please, do not update the schedule",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "déjalo como está",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no me pongas nada en el plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Es solo una pregunta, no guardes nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Sin cambiar el plan, ¿a qué hora llegamos a Florencia?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Oye, no me vayas a cambiar el itinerario, solo quiero saber la hora",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "never delete anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no reserves nada, solo consulta",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I don't want you to change anything, just tell me about day 4",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no vayas a agregar nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no me muevas nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I'm only asking: what is on the 7th?",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Don't go and move my dinner, only tell me when it is",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Dont make any changes",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no me vayas a cambiar nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No actualices nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no toques el itinerario",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Tranquilo, no agregues ni borres nada. ¿Cuánto cuesta el tren?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please keep everything unchanged",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No quiero ningún cambio",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "solo responde, no escribas nada en el viaje",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no me hagas ningún cambio al plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "do not book anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No agregues ni cambies nada: solo quiero saber cuántas tareas faltan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No me edites nada del viaje",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "solo consulta, nada de cambios",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No actualices las tareas, solo dime cuáles faltan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no quiero que modifiques nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Don't make any changes to my trip, I just need info",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Please don't touch my itinerary, just answer",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Solo dime qué hay el 7",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No me modifiques las reservas, solo cuéntame cuáles hay",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "don't touch anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No agendes nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "do not make changes to my plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Dime qué hay el 6 sin cambiar nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "dejalo como esta, solo dime",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Don't change the plan, just tell me",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No metas nada al plan, solo dime si hay choques",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "don't add anything to the trip",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Por favor no muevas la cena de mañana, solo pregunto qué hay",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no hagas nada con el viaje",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "don't touch the plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Nada de modificar el itinerario, solo pregunto",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No quiero cambios",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "don't move anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Sin cambios, ¿qué hay hoy?",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "just asking, what is planned tomorrow?",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no vayas a borrar nada, ¿qué actividades tengo el 9?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no guardes nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "solo dime si hay choques; no cambies nada del día 6",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Don't put anything in the plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No edites nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No agregues nada, solo dime qué sigue",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Responde sin cambiar el plan, ¿cuándo abre el Uffizi?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "do not remove anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Please do not update anything, only inform me",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "no quites nada del plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No quiero que modifiques nada, es solo una consulta",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "without any changes please",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Just tell me, don't change anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "sin hacer cambios por favor",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No metas nada en el plan por ahora",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "solo pregunto, ¿qué sigue mañana?",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Only tell me, do not add anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Quiero saber si el Coliseo abre temprano. No alteres nada por favor",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "don't create anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Do not add anything, only tell me the opening hours",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "don't change anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Do not edit my plan. What time is the Uffizi booking?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  }
+ ],
+ "reserva": [
+  {
+   "t": "Add dinner on the 6th, don't move the museum",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Why not add a dinner on the 7th?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Put a coffee at 5pm on Saturday; no changes to Sunday",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "no estoy seguro si mover la cena, ¿tú qué opinas?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Mueve la cena del 6 al 7",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Pon un museo el día 9, pero no cambies la comida",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Can you add a dinner? I do not want to edit the hotel",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add a museum on day 9, but leave lunch as it is",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "No need to change the hotel; add a dinner on the 6th",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "¿Por qué no agregamos una cena el 7?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Añade el Uffizi el 11, sin modificar la visita a la Academia",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agrega una visita al Coliseo el 4 a las 9",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "No olvides agregar la cena del 6",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No me cambies nada del hotel pero agrega una cena el 6",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Quiero agregar un tour el 9, no muevas el tren",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Don't forget to add the museum",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "¿Puedes modificar la cena?",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Don't you think we should add a museum?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No quiero perder el tren: agrega una alarma",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Put dinner at Roscioli on day 7 and do not modify the hotel booking",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Dime si conviene agregar la cena. No quiero perder tiempo",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "registra una cena el 6; no borres la del 7",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Quita la cena del 6",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Añade el tren a Nápoles y no modifiques el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please add a tour on day 10 and keep the rest of the plan unchanged",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Añade una tarea y no cambies las otras",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add dinner at Roscioli tomorrow",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Agrega una cena el 6, no hagas nada con el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Add a gelato stop on day 3 without moving dinner",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Add dinner at 8 on day 6 and do not change the hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Pon una cena a las 8 y no muevas el museo",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "quiero agregar una cena, no sé a qué hora",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Crea una tarea: comprar adaptador, sin tocar las demás",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agrega una cena el día 6 a las 8 y no toques el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "I want you to add dinner on day 6, don't change anything on day 7",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Agrega una visita al Coliseo y no cambies nada del día 4",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No hay problema, agrega una cena a las 9 el día 3",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "Agrega café a las 5 el sábado; nada más debe cambiar",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Programa un spa el 12, sin cambiar los traslados",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "¿No sería bueno reservar el museo?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add a task to renew the passport; don't change any other task",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "I'm not sure whether to add dinner",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Pon una cena en Roscioli el día 7, no cambies la del 6",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev7"
+  },
+  {
+   "t": "I don't want to miss the train: add a reminder",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Agrega una cena el 6, no cambies el vuelo",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Add the Uffizi on day 11 without modifying the Academy visit",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Save a note: bring umbrellas. Do not delete the old ones",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Agrega un desayuno el día 8 y no quites nada",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pon una cena a las 9 sin cambiar la del 7",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Agrega pizza el 7 a las 9. No quiero cambios en el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Mete una comida en Roscioli el 8, no alteres el hotel",
+   "v": 0,
+   "sede": "alta",
+   "fuente": "rev10"
+  },
+  {
+   "t": "No sé si agregar la cena o dejarla",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Agrega cena; no modifiques el hotel",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Don't worry about the hotel, add a dinner",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no reserves nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Solo respóndeme, no hagas nada más",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Read only: what is on day 5?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "read only please",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Keep everything as is, just tell me what is on Saturday",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No toques mis reservas, solo dime cuáles tengo",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "don't make any changes to the plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Solo quiero consultar, no toques el plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "ni agregues ni cambies nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No hagas cambios, solo quiero saber el precio de la entrada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Without touching anything, what is planned for Friday?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No quiero cambios en el plan, solo dime qué hay",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no cambies el itinerario",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No modifiques nada: dime qué hay el 6",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Sin tocar nada, ¿qué hay mañana?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Nada de cambios, solo dime la hora de salida",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No toques nada del plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Only answer; do not alter any of my bookings",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Por favor, no me cambies nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "nada de modificaciones",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no apuntes nada todavía",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Por favor no pongas nada, solo pregunto",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "do not edit anything in my trip",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Oye, no me vayas a cambiar el itinerario, solo quiero saber la hora del tren",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please don't go and delete anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No cambies ni agregues nada, solo dime el clima",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "no agregues nada al plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Por favor no borres ni muevas nada; ¿qué hay el día 9?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No me agregues nada, únicamente dime qué sigue",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ojo: no edites nada del viaje, solo cuéntame",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No changes please, I just want to know what is next",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Déjalo todo como está, solo respóndeme una duda",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "without making any changes",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "por favor no hagas ningún cambio",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No changes please, what is on today?",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Don't edit or delete anything, I'm only asking",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Don't save anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No hagas nada, solo dime la hora",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Just a question, leave the plan as it is",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "no quiero que agregues nada al plan, es solo una duda",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Sin modificar nada, ¿cuántos días estamos en Roma?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I only want to ask a question, don't add anything to the plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Olvida los cambios, solo necesito información",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no me hagas ningún cambio",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I'm just asking, do not modify the plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "solo quiero saber qué hay el 6, no lo muevas",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please don't add anything to my itinerary, I only want information",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No quiero que cambies el plan, solo dime",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No hagas ningún cambio al viaje",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Please don't modify anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No modifiques el plan, solo respóndeme",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Antes que nada: no hagas nada con el plan, solo respóndeme",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Please do not alter anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Sin tocar nada del plan, dime cuánto cuesta el Coliseo",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I don't want any changes",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Únicamente consulta, no agregues actividades",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "no borres nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "no cambies nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "don't schedule anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Sin quitar nada: dime qué días tengo libres",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no te vayas a poner a modificar el plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No anotes nada, solo dime",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Déjame el plan igual, solo dime si hay choques",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No changes, please. What time does the train leave?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No anotes nada en el plan, solo contesta",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "don't go and move anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No cambies nada, solo dime a qué hora es el tren",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No registres nada",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Solo información por favor, no hagas ningún cambio",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "no guardes nada de esto",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Leave my plan as is",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Never modify the trip, just answer my question",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Solo lectura: ¿qué tengo el viernes?",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Just tell me what is on Friday, don't change anything",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "No pongas nada en el plan",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "no vayas a mover nada del itinerario",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  }
+ ]
+}

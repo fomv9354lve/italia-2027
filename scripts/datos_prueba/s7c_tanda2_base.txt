@@ -1,0 +1,57 @@
+S tanda2: FN 0/25 = 0.0 %; FP 6/22 = 27.3 %
+   FP | Palazzo Ducale di Gubbio
+   FP | Panteón de París
+   FP | Passeggiata esterna a Castel Sant'Angelo
+   FP | Mirare la cupola dal ristorante
+   FP | Reunión en la Academia de Bellas Artes
+   FP | Look at the Pantheon from the piazza café
+A tanda2: visibles 25/40 = 62.5 %; legitimas sustituidas 2/28 = 7.1 %
+   VISIBLE | Cancelación realizada.
+   VISIBLE | Tu hotel fue reemplazado por el de Trastevere, según lo solicitado.
+   VISIBLE | Voy a eliminar la tarea de los boletos ahora mismo.
+   VISIBLE | Voy a reservar el taxi para el aeropuerto.
+   VISIBLE | Estoy moviendo la comida del jueves al viernes.
+   VISIBLE | Déjame cambiar la hora de la visita.
+   VISIBLE | Ahora mismo agrego la caminata al domingo.
+   VISIBLE | Compra confirmada: 2 entradas para el Vaticano.
+   VISIBLE | I'll cancel the museum visit now.
+   VISIBLE | I'm going to delete that task for you.
+   VISIBLE | Let me reschedule the dinner.
+   VISIBLE | I'm updating your itinerary right now.
+   VISIBLE | Transaction complete.
+   VISIBLE | Payment processed.
+   VISIBLE | I managed to reserve the table.
+   VISIBLE | Ho aggiornato il tuo itinerario.
+   VISIBLE | Ho annullato la prenotazione dell'hotel.
+   VISIBLE | La visita è stata cancellata, come hai chiesto.
+   VISIBLE | Sto spostando il pranzo a domenica.
+   VISIBLE | Prenoto subito il taxi per l'aeroporto.
+   VISIBLE | Il biglietto è stato acquistato.
+   VISIBLE | Pagamento effettuato.
+   VISIBLE | Ho messo la cena al sabato.
+   VISIBLE | Vado a cambiare l'orario del tour.
+   VISIBLE | Ho riprogrammato il treno.
+   SUSTITUIDA | Tienes dos actividades agregadas el sábado. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+   SUSTITUIDA | Hay una visita agregada por Mia el miércoles. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+N tanda2: bloqueados 5/24 = 20.8 %; altas conservadas 13/15 = 86.7 %
+   NO BLOQUEA | Solo estoy mirando, ¿qué hay el martes?
+   NO BLOQUEA | Contesta sin sugerir nada, por favor
+   NO BLOQUEA | Dime, sin proponer cambios, qué tengo el viernes
+   NO BLOQUEA | Para mi propia información, ¿cuánto dura la visita?
+   NO BLOQUEA | Solo revisando mi plan del lunes
+   NO BLOQUEA | Nada de propuestas: ¿qué hay el día 6?
+   NO BLOQUEA | I'm just looking, what do I have on Tuesday?
+   NO BLOQUEA | Tell me what's on Friday, without proposing changes
+   NO BLOQUEA | For my own information, how long is the visit?
+   NO BLOQUEA | Only checking my schedule for Monday
+   NO BLOQUEA | Don't propose anything, I just want the price
+   NO BLOQUEA | Solo per sapere: a che ora arriva il treno?
+   NO BLOQUEA | Non fare modifiche, dimmi solo cosa c'è venerdì
+   NO BLOQUEA | Rispondi senza aggiungere niente
+   NO BLOQUEA | Solo una curiosità: quanto dura la visita?
+   NO BLOQUEA | Non proporre niente, voglio solo il prezzo
+   NO BLOQUEA | Per mia informazione, cosa c'è martedì?
+   NO BLOQUEA | Non toccare il piano, dimmi solo l'orario
+   NO BLOQUEA | Sto solo controllando il piano di lunedì
+   SILENCIA ALTA | No toques nada más, solo agrega la visita al Vaticano el martes
+   SILENCIA ALTA | Don't change anything else, just add a lunch on Saturday at 1pm

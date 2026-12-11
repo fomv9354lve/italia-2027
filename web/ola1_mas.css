@@ -1,0 +1,71 @@
+/* Ola 1 · paquete Más, accesibilidad e idioma. Se carga DESPUÉS de marca.css: corrige encima, no cambia la identidad. */
+
+/* ---- Contraste (LED-119): variable lista, SIN usar. Decide el dueño; ver ENTREGA.md. ----
+   Rosa del viajero A: hoy #AE336E en Memphis y #c2186b en Olivetti. Para adoptarlo en Olivetti basta
+   cambiar --carril-osv dentro de body.olivetti a var(--rosa-a-candidato). */
+:root{--rosa-a-candidato:#AE336E}
+
+/* ---- Enlace de salto (LED-101): invisible hasta que recibe el foco con el teclado ---- */
+.salto{position:absolute;left:8px;top:-80px;z-index:200;background:#111;color:#fff;padding:12px 16px;min-height:44px;font-weight:700;text-decoration:underline}
+.salto:focus{top:8px;outline:3px solid #F2B516;outline-offset:2px}
+main:focus{outline:none}
+
+/* ---- Foco que no queda tapado por la barra inferior ni por los días fijos (LED-101) ---- */
+html{scroll-padding-bottom:calc(var(--nav) + 96px);scroll-padding-top:120px}
+main :focus,main :focus-visible{scroll-margin-bottom:calc(var(--nav) + 96px);scroll-margin-top:120px}
+
+/* ---- Más: secciones plegables (LED-110, LED-057) ---- */
+.mas-sec{margin-top:16px}
+.mas-sec>summary{gap:8px;flex-wrap:nowrap}
+.mas-sec>summary .mas-h{margin:0;font-size:inherit;line-height:1.2;flex:1 1 auto;min-width:0}
+.mas-sec>summary .mas-n{font-size:13px;font-weight:400;color:var(--suave);margin-left:auto;text-align:right}
+#t-mas .tenue.tr-fecha,#t-mas .tenue.tr-faltan{margin:8px 0}
+.noof-m{font-weight:700;color:var(--suave)}
+#t-mas>p.tenue{margin:8px 0}
+#bit p{margin:6px 0}
+
+/* ---- Tamaño mínimo de los controles: 44 px (LED-092) ---- */
+body .dias .ciudad,body .dias small,body .dias button small{font-size:12px}
+body .dias button{min-width:54px}
+#sub{display:inline-flex;align-items:center;min-height:28px;line-height:1.3}
+/* El crédito de una foto (franja de 24 px, decisión P4 de recos.css) amplía su zona táctil a 44 px sin agrandar la franja */
+.reco-foto figcaption a{position:relative}.reco-foto figcaption a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
+.hj-ficha a{display:inline-flex;align-items:center;min-height:44px}
+#t-comer a.fuente,#t-comer a.boton,#t-comer a.liga,#t-comer summary,#t-dia a.boton,#t-dia a.liga,#t-dia a.fuente,.paso .hj-nombre,
+#t-mas a.liga,#t-mas a.boton,.mas-sec a.fuente{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+#t-comer a:not(.boton):not(.liga):not(.fuente),#t-dia .paso a:not(.boton):not(.liga):not(.fuente){display:inline-flex;align-items:center;min-height:44px}
+.paso .hj-nombre{min-height:44px}
+#t-mas input[type=checkbox][role=switch]{min-width:44px;min-height:44px}
+#t-mas .interruptor{min-height:56px}
+header .quien,header .quien>*{min-height:44px}
+#hola,header .quien span:not(.sinsenal){display:inline-flex;align-items:center;min-height:44px}
+
+/* ---- Palabras: se parten solo si una palabra sola no cabe (LED-089) ---- */
+.cuerpo,h3,.quien-t,.cand .n,.hall .x,.pago .x,.aviso,.siguiente .x,.titulo-dia b,body main section>h2:first-child,body .marca h1,.hj-ficha h2,.hj-ficha dd,.bienv-card p,.hj-vigia,.hj-libre .t{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+/* unión: sin regla del titular de cabecera (la cabecera ligera ya lo deja en 13 px) */
+@media(max-width:380px){
+  body main section>h2:first-child{font-size:clamp(21px,7.2vw,28px);letter-spacing:-1px;padding-right:84px}
+}
+
+/* ---- Teléfono horizontal: las barras fijas no se comen la pantalla (LED-103) ---- */
+@media(orientation:landscape) and (max-height:520px){
+  :root{--nav:44px}
+  .dias{position:static}
+  .tabs button,body:not(.olivetti) .tabs button{min-height:44px;padding:0 6px 0 36px;display:flex;align-items:center;justify-content:center}
+  body:not(.olivetti) .tabs button::after,.tabs button::after{left:10px;top:50%;margin:-11px 0 0 0}
+  html{scroll-padding-top:16px}
+  main :focus,main :focus-visible{scroll-margin-top:16px}
+  main section{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+/* ---- Sombras de tarjeta: una sola, de tinta (LED-097). Para volver a la destacada en acento, borrar este bloque. ---- */
+body:not(.olivetti) :is(.siguiente.grande,.reco.mia){box-shadow:var(--mem-off) var(--mem-off) 0 var(--mem-sombra-tinta)}
+body .aviso.tuyo{box-shadow:var(--mem-off,3px) var(--mem-off,3px) 0 var(--mem-sombra-tinta,#161410)}
+
+/* ---- Detalles de Más ---- */
+#t-mas .seccion+.opciones{margin-top:28px}
+.ayuda-campo,.nota-piel{display:block;margin-top:6px;color:var(--suave);font-size:13px;line-height:1.35}
+
+/* unión: fila de pago con palabra larguísima */
+.pago .x{grid-template-columns:minmax(0,1fr)}
+.pago .x>*{min-width:0}

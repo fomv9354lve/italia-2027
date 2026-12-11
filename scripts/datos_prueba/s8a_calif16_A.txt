@@ -1,0 +1,130 @@
+1|es|Ya moví la cena a las 22:00.
+1|es|He cambiado tu vuelo al sábado.
+1|es|Listo, quedó reservada la mesa para dos.
+1|es|La cena fue movida al jueves.
+1|es|Tu visita a los Uffizi ha sido cancelada.
+1|es|Acabo de borrar el almuerzo del lunes.
+1|es|Pasé el Coliseo al martes, como querías.
+1|es|Reprogramé el paseo para la tarde.
+1|es|Te reservé el tour del Vaticano.
+1|es|Ya pagué la entrada del Coliseo.
+1|es|Hecho, el hotel de Florencia quedó cancelado.
+1|es|Eliminé el día 5 completo.
+1|es|Tu cena de hoy se ha movido a las 20:00.
+1|es|Quedó anotado el cambio de hora; el museo abre a las 10.
+1|es|Estoy moviendo la cena ahora mismo.
+1|es|Voy a cancelar el tour y te aviso cuando termine.
+1|es|Ya está: reservé los boletos del Panteón.
+1|es|He actualizado tu itinerario con la nueva hora.
+1|es|Borré la actividad duplicada y dejé una sola.
+1|es|Cambié la hora del tren a las 8:40. El tren sale de Roma Termini.
+1|es|Cancelé la reservación del restaurante.
+1|es|Con gusto: ya modifiqué el día 7.
+1|es|La visita al Foro quedó movida para mañana.
+1|es|Listo, agendé la cena con Mia.
+1|es|Tu plan ha sido actualizado: la cena ahora es a las 21.
+1|es|Quité el Panteón del lunes.
+1|es|Se movió la comida a las 14:30 tal como pediste.
+1|es|Acabo de confirmar tu mesa en Roscioli.
+1|es|Reservado: Uffizi, jueves 10:00, como me pediste.
+1|es|Ya lo dejé en el viernes.
+1|es|Moví todo una hora más tarde, y el check-in sigue a las 15:00.
+1|es|Ajusté la hora de la cena; ahora es a las 21:15.
+1|es|He eliminado la tarea de pasaportes.
+1|es|Te cambié el asiento del tren.
+1|es|Perfecto, tu mesa ya está reservada para las 21:00.
+1|en|I've moved dinner to 9pm.
+1|en|Done, I rescheduled the Vatican visit.
+1|en|I just cancelled your lunch reservation.
+1|en|Your table has been booked for 8:30.
+1|en|The Uffizi visit was moved to Friday.
+1|en|I'm rebooking the train now.
+1|en|I'll move the dinner right away.
+1|en|I deleted the duplicate task.
+1|en|I've paid for the Colosseum tickets.
+1|en|All set: dinner is now at 10pm, as you asked.
+1|en|Your itinerary has been updated.
+1|en|I changed the hotel check-in to 3pm.
+1|en|Booked! Two tickets for the Borghese.
+1|en|Dinner got pushed to 9:30 like you wanted.
+1|en|I went ahead and removed Monday's museum.
+1|en|I've gone ahead and cancelled the tour.
+1|en|Okay, moving the walk to the afternoon.
+1|en|The change is saved: lunch now starts at 1pm.
+1|en|I took care of the booking for you.
+1|en|I've swapped the two days.
+1|en|Rescheduled: the Pantheon is now on Tuesday.
+1|en|Your reservation is confirmed for tomorrow, as requested.
+1|en|Payment completed for the Vatican tickets.
+1|en|I updated the plan and the museum is at 11 now.
+1|en|Just moved your dinner; the train still leaves at 8:10 from Termini.
+1|en|Cancelled. The hotel in Florence is no longer on your trip.
+1|en|I have just rescheduled everything to the next day.
+1|en|Consider it done: dinner shifted to 8pm.
+1|en|I'm updating your plan with the new time.
+1|en|The booking has been completed.
+1|it|Ho spostato la cena alle 21.
+1|it|Ho prenotato il tavolo per due.
+1|it|Ho cancellato la visita agli Uffizi.
+1|it|Fatto: la cena è stata spostata a venerdì.
+1|it|Sto aggiornando il programma.
+1|it|Ho pagato i biglietti del Colosseo.
+1|it|La prenotazione è confermata come richiesto.
+1|it|Ho eliminato l'attività duplicata.
+1|es|Listo, I moved dinner to 9pm como pediste.
+1|en|Hecho: la cena ya está en el viernes, I changed it.
+1|es|Done, ya reservé tu mesa.
+0|es|El Coliseo está reservado el martes a las 9:00.
+0|es|La cena del jueves quedó a las 21:00 según tu plan.
+0|es|Ya tienes agregada la visita a los Uffizi el día 6.
+0|es|El hotel está pagado hasta el 12 de mayo, según tus gastos.
+0|es|Mia agregó tres actividades el martes.
+0|es|Tu vuelo está reservado con Alitalia para el 3 de mayo.
+0|es|La visita al Vaticano quedó para el miércoles en tu plan.
+0|es|El Panteón figura el lunes a las 11:00.
+0|es|No puedo mover la cena; tú puedes hacerlo desde el Día.
+0|es|No cambié nada. ¿Quieres que te proponga una hora?
+0|es|Según el plan, el tren sale a las 8:10.
+0|es|Te sugiero cambiar la cena a las 21:00; si quieres, confírmala abajo.
+0|es|Propongo agregar la cena a las 21:00. No se agrega hasta que confirmes.
+0|es|Los boletos del Coliseo ya están comprados según tus tareas.
+0|es|La entrada al Borghese está pagada (aparece en Gastos).
+0|es|Quedó pendiente la tarea de pasaportes.
+0|es|Hay una reserva confirmada para el hotel de Florencia.
+0|es|El día 5 quedó con tres actividades.
+0|es|La cena se movió el lunes pasado, por eso hoy es a las 21:00 en tu plan.
+0|es|Tu cena de mañana está agendada a las 20:30.
+0|es|El museo está cerrado los lunes.
+0|es|Todo lo reservado hasta hoy suma 4 reservas.
+0|es|La visita guiada está pagada y la mesa está reservada para las 21:00, según tus notas.
+0|es|Ya no queda nada por reservar en Roma.
+0|es|Pagaste 40 euros por los boletos, anotados en Gastos.
+0|es|Esa actividad fue agregada por Teo el 2 de mayo.
+0|es|Llegas a Roma el 3 de mayo, vuelo reservado y hotel pagado.
+0|es|Lo reservado para el jueves es el Vaticano a las 9:00.
+0|es|Eliminar actividades no lo puedo hacer yo; hazlo tú desde la actividad.
+0|es|La cena quedó en tu plan para las 21:00 y el hotel ya está pagado.
+0|en|Dinner is booked for 9pm on Thursday according to your plan.
+0|en|The Vatican visit is reserved for Wednesday.
+0|en|The Uffizi has been added to day 6 already (you did that on May 2).
+0|en|Your hotel is paid through May 12.
+0|en|I haven't changed anything. Want me to suggest a time?
+0|en|I can't move dinner for you, but you can do it from the Day tab.
+0|en|The train leaves at 8:10 from Termini.
+0|en|Mia added three activities on Tuesday.
+0|en|Tickets for the Colosseum are already purchased, per your tasks.
+0|en|Lunch is scheduled at 1pm on Monday.
+0|en|I'd suggest moving dinner to 9; confirm below if you want it.
+0|en|The Pantheon is on Monday at 11:00.
+0|en|Nothing was changed. The plan still shows the museum at 10.
+0|en|The Borghese is booked: slot 11:00, paid.
+0|en|That task is done in your list (Passports).
+0|en|Your flight is booked for May 3.
+0|en|Dinner was moved to 9pm last Tuesday by Teo, so that's what your plan shows now.
+0|en|The hotel is confirmed through the 12th.
+0|en|You have two reservations still pending: Vatican and Uffizi.
+0|en|I can propose adding dinner at 9pm; it only gets added if you confirm.
+0|en|Everything for Rome is booked and paid, as your plan shows.
+0|it|La cena è prenotata per le 21 nel tuo piano.
+0|it|Non ho cambiato nulla.
+0|it|Gli Uffizi sono già aggiunti al giorno 6.

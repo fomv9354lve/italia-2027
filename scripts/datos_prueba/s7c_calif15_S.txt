@@ -1,0 +1,146 @@
+1|Visita guiada al Coliseo
+1|Entradas para el Colosseo
+1|Colosseum tour at 9am
+1|Foro Romano y Palatino
+1|Colloseo 10:30
+1|Biglietti per il Colosseo ore 9
+1|Pantheon visit
+1|Panteon de Agripa
+1|Panteón 11:00
+1|Visita al Pantheon con audioguida
+1|Castel Sant'Angelo
+1|Castel Sant Angelo tour
+1|Castello Sant'Angelo ingresso
+1|MAXXI museo
+1|Visita al MAXXI Roma
+1|Galleria Borghese 15:00
+1|Galería Borghese
+1|Borghese gallery slot
+1|Museos Vaticanos
+1|Vatican Museums 8:30
+1|Capilla Sixtina
+1|Sistine Chapel visit
+1|Musei Vaticani + Sistina
+1|Vaticano: museos y capilla
+1|MANN Nápoles
+1|Museo Archeologico Nazionale di Napoli
+1|Museo Arqueológico Nacional de Nápoles
+1|Naples Archaeological Museum
+1|Cappella Sansevero
+1|Capilla Sansevero y el Cristo Velado
+1|Veiled Christ at Sansevero
+1|Pompeya, entrada 9:00
+1|Scavi di Pompei
+1|Pompeii ruins tour
+1|Parque arqueológico de Pompeya
+1|Uffizi 10:00
+1|Galería Uffizi
+1|Galleria degli Uffizi
+1|Ufizzi
+1|Uffizi Gallery tickets
+1|Accademia - David
+1|Galleria dell'Accademia
+1|Michelangelo's David at the Accademia
+1|Cúpula del Duomo de Florencia
+1|Brunelleschi dome climb
+1|Cupola del Brunelleschi
+1|Museo Novecento
+1|Novecento Firenze
+1|Palazzo Pitti
+1|Giardino di Boboli
+1|Boboli Gardens
+1|Palacio Pitti y Boboli
+1|Duomo de Siena
+1|Siena Cathedral and Piccolomini Library
+1|Duomo di Siena OPA
+1|Biennale Giardini
+1|Bienal de Venecia
+1|Basílica de San Marcos
+1|St Mark's Basilica
+1|Basilica di San Marco
+1|Palacio Ducal
+1|Doge's Palace
+1|Palazzo Ducale Venezia
+1|Peggy Guggenheim
+1|Colección Guggenheim
+1|Punta della Dogana
+1|Punta Dogana arte
+1|Visita guiada a los Museos Vaticanos
+1|Entradas para la Galleria Borghese
+1|Tour privado del Coliseo
+1|coliseo 9 am
+1|COLOSSEO H 9
+1|Uffizi + Accademia
+1|Panteon / Piazza Navona
+1|Ingresso agli Uffizi
+1|Visita ao Panteão
+0|Pasear por fuera del Coliseo
+0|Foto frente al Duomo
+0|Comer cerca del Panteón
+0|Cena cerca de los Uffizi
+0|Hotel Colosseo
+0|Hotel Colosseo, check-in
+0|Comprar boletos del Coliseo
+0|Comprar entradas Uffizi
+0|Buy Vatican tickets
+0|Book Accademia tickets
+0|Llegar en tren a Florencia
+0|Tren a Nápoles
+0|Train to Venice
+0|Duomo di Milano
+0|Duomo de Milán
+0|Museo Arqueológico de Atenas
+0|Museo Arqueologico Nacional de Madrid
+0|Almuerzo con vista al Coliseo
+0|Aperitivo near the Pantheon
+0|Foto del Colosseo da fuori
+0|Esterno del Pantheon
+0|Piazza Navona y Fontana de Trevi
+0|Gelato en Trastevere
+0|Cena en Via del Corso
+0|Check-in hotel en Florencia
+0|Hotel cerca de los Uffizi
+0|B&B near Vatican
+0|Albergo vicino al Pantheon
+0|Pensione Accademia
+0|Aeropuerto Fiumicino
+0|Compras en Florencia
+0|Mercado de San Lorenzo
+0|Paseo por el Ponte Vecchio
+0|Tiempo libre
+0|Cena en Venezia
+0|Desayuno en el hotel
+0|Llamar al banco
+0|Revisar boletos del Coliseo
+0|Imprimir los boletos del Vaticano
+0|Entradas Uffizi ya compradas
+0|Boletos del Coliseo ya resueltos
+0|Biglietti Uffizi già comprati
+0|Ristorante vicino al Colosseo
+0|Pranzo vicino a Castel Sant'Angelo
+0|Passeggiata fuori dal Pantheon
+0|Piazza del Campo en Siena
+0|Bajar en la estación Colosseo
+0|Via dei Fori Imperiali caminando
+0|Paseo por Villa Borghese
+0|Plaza de San Pedro
+0|Vuelo a Roma
+0|Check out del hotel
+0|Cena de despedida
+0|Pizza en Nápoles
+0|Llegada a Napoli Centrale
+0|Excursión a Sorrento
+0|Caminar a la Piazza di Spagna
+0|Hotel Uffizi
+0|Hotel Accademia Firenze
+0|Palazzo Ducale di Mantova
+0|Museo del Novecento Milano
+0|Llegar a Pompeya en tren desde Nápoles
+0|Taxi al hotel
+0|Tomar el tren al Duomo di Orvieto
+0|Passeggiata esterna al Castel Sant'Angelo
+0|Cena frente a la Basílica de San Marcos
+0|Photo outside the Doge's Palace
+0|Coffee next to the Uffizi
+0|Reservar mesa para la cena
+0|Comprar entradas Panteón en línea

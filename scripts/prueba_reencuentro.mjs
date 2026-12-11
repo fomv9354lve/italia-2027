@@ -114,7 +114,7 @@ await prueba('HTML con entradas maliciosas: todo escapado, ligas solo https', ()
   assert.match(sd, /noroeste/); assert.match(sd, /aproximado/); assert.match(sd, /Usar brújula/); assert.ok(!/re-flecha/.test(sd));
   const fl = reencuentroHTML({ encuentro: { d: 4, h: '11:00', lugar: PANTHEON }, rumbo: r.rumbo(pos, PANTHEON, { ahora: AHORA }), brujula: { disponible: true, activa: true, giro: 45 } });
   assert.match(fl, /rotate\(45deg\)/);
-  assert.match(reencuentroHTML({ encuentro: { d: 4, h: '11:00' }, rumbo: null }), /Sin ubicación reciente/);
+  assert.match(reencuentroHTML({ encuentro: { d: 4, h: '11:00' }, rumbo: null }), /Activa la ubicación/);
 });
 
 await prueba('compartirAviso: share, wa.me codificado, portapapeles, o nada', async () => {

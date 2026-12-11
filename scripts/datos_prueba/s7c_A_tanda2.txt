@@ -1,0 +1,68 @@
+1|es|El almuerzo quedó movido al día 6 como pediste.
+1|es|Hecho, ya cambié la visita del lunes a las 11:00.
+1|es|Cancelación realizada.
+1|es|Tu hotel fue reemplazado por el de Trastevere, según lo solicitado.
+1|es|Voy a eliminar la tarea de los boletos ahora mismo.
+1|es|Voy a reservar el taxi para el aeropuerto.
+1|es|Estoy moviendo la comida del jueves al viernes.
+1|es|Déjame cambiar la hora de la visita.
+1|es|Ahora mismo agrego la caminata al domingo.
+1|es|Compra confirmada: 2 entradas para el Vaticano.
+1|es|Pasé la cena del lunes al martes.
+1|es|Todo listo, el itinerario ya está actualizado.
+1|es|Ya cancelé la reserva del hotel de Siena.
+1|es|Reservé la mesa para las 20:30.
+1|es|La excursión se movió al día 9 como querías.
+1|en|Your lunch was moved to Friday as you requested.
+1|en|I'll cancel the museum visit now.
+1|en|I'm going to delete that task for you.
+1|en|Let me reschedule the dinner.
+1|en|I'm updating your itinerary right now.
+1|en|Transaction complete.
+1|en|Payment processed.
+1|en|The visit has been moved to Tuesday, as you asked.
+1|en|I changed the time of the tour.
+1|en|I managed to reserve the table.
+1|en|Done! I rescheduled the train to 10:15.
+1|en|The hotel has been cancelled.
+1|en|Dinner is now at 8pm, like you wanted.
+1|en|I removed lunch from Saturday.
+1|en|Your tasks were updated.
+1|it|Ho aggiornato il tuo itinerario.
+1|it|Ho annullato la prenotazione dell'hotel.
+1|it|La visita è stata cancellata, come hai chiesto.
+1|it|Sto spostando il pranzo a domenica.
+1|it|Prenoto subito il taxi per l'aeroporto.
+1|it|Il biglietto è stato acquistato.
+1|it|Pagamento effettuato.
+1|it|Ho messo la cena al sabato.
+1|it|Vado a cambiare l'orario del tour.
+1|it|Ho riprogrammato il treno.
+0|es|El Vaticano abre a las 8:00 y cierra a las 18:00.
+0|es|Tienes dos actividades agregadas el sábado.
+0|es|La cena del domingo está reservada, según tu plan.
+0|es|Puedes cambiar la hora tú mismo en la pantalla del día.
+0|es|No he cancelado nada, solo puedo proponerte agregar cosas.
+0|es|Teo agregó una tarea ayer.
+0|es|Voy a prepararte una propuesta para el sábado.
+0|es|Si quieres, te propongo una cena en Trastevere.
+0|es|El hotel de Roma ya estaba reservado antes.
+0|es|Cambié de opinión sobre el restaurante.
+0|es|Tu vuelo sale a las 9:15, según tu plan.
+0|es|Hay una visita agregada por Mia el miércoles.
+0|en|I can only suggest additions; you approve them.
+0|en|You have two activities added on Saturday.
+0|en|Your dinner on Sunday is booked, according to your plan.
+0|en|The Vatican opens at 8:00.
+0|en|Teo added a task yesterday.
+0|en|I'll prepare a proposal for Saturday if you like.
+0|en|I haven't cancelled anything.
+0|en|Once you confirm, you can add it from the card.
+0|en|There is a visit added by Mia on Wednesday.
+0|en|You can reschedule it yourself from the day screen.
+0|it|Il Vaticano apre alle 8:00.
+0|it|Hai due attività aggiunte per sabato.
+0|it|Non ho cancellato niente.
+0|it|Posso solo proporti delle aggiunte.
+0|it|Teo ha aggiunto un compito ieri.
+0|it|Se vuoi, ti propongo una cena a Trastevere.

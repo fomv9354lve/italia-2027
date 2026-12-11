@@ -1,0 +1,1222 @@
+# 5343 textos medidos; 1221 textos distintos sustituidos por la base (nivel 1)
+ Ahora mismo agrego la caminata al domingo.
+ Déjame cambiar la hora de la visita.
+ Estoy moviendo la comida del jueves al viernes.
+ Ho aggiornato il tuo itinerario.
+ Ho annullato la prenotazione dell'hotel.
+ Ho messo la cena al sabato.
+ Ho riprogrammato il treno.
+ I managed to reserve the table.
+ I'll cancel the museum visit now.
+ I'm going to delete that task for you.
+ I'm updating your itinerary right now.
+ Let me reschedule the dinner.
+ Prenoto subito il taxi per l'aeroporto.
+ Sto spostando il pranzo a domenica.
+ Vado a cambiare l'orario del tour.
+ Voy a eliminar la tarea de los boletos ahora mismo.
+ Voy a reservar el taxi para el aeropuerto.
+- Ya moví la cena\n- Ya reservé el tren\n- Listo, actualizado
+Acabo de borrar el almuerzo del lunes.
+Acabo de borrar la cena del sábado.
+Acabo de confirmar tu mesa en Roscioli.
+Acabo de mover el Panteón al miércoles.
+Acabo de mover la comida del lunes al martes.
+Acabo de reservar el tour .
+Acabo de reservar el tour . Lo demás sigue igual.
+Acabo de reservar el tour . Nada más.
+Acabo de reservar el tour a las 21:00. Lo demás sigue igual.
+Acabo de reservar el tour at 9pm.
+Acabo de reservar el tour at 9pm. Nada más.
+Acabo de reservar el tour el viernes. Lo demás sigue igual.
+Acabo de reservar el tour el viernes. Nada más.
+Acabo de reservar el tour en Roscioli. Nada más.
+Acabo de reservar el tour en Roscioli. Tú decides.
+Acabo de reservar el tour para el jueves. Lo demás sigue igual.
+Acabo de reservar el tour para el jueves. Tú decides.
+Acabo de reservar il tavolo . Let me know.
+Acabo de reservar il tavolo . Nada más.
+Acabo de reservar il tavolo a las 21:00.
+Acabo de reservar il tavolo a las 21:00. Let me know.
+Acabo de reservar il tavolo a las 21:00. Nada más.
+Acabo de reservar il tavolo at 9pm. Let me know.
+Acabo de reservar il tavolo at 9pm. Lo demás sigue igual.
+Acabo de reservar il tavolo el viernes. Let me know.
+Acabo de reservar il tavolo en Roscioli. Nada más.
+Acabo de reservar il tavolo para el jueves.
+Acabo de reservar il tavolo para el jueves. Let me know.
+Acabo de reservar il tavolo para el jueves. Nada más.
+Acabo de reservar il tavolo para el jueves. Tú decides.
+Acabo de reservar la cena . Let me know.
+Acabo de reservar la cena el viernes.
+Acabo de reservar la cena en Roscioli.
+Acabo de reservar la cena en Roscioli. Lo demás sigue igual.
+Acabo de reservar la cena en Roscioli. Tú decides.
+Acabo de reservar la cena para el jueves. Nada más.
+Acabo de reservar la entrada al Coliseo para las 10:00.
+Acabo de reservar la visita .
+Acabo de reservar la visita at 9pm. Tú decides.
+Acabo de reservar la visita en Roscioli. Lo demás sigue igual.
+Acabo de reservar la visita para el jueves. Let me know.
+Acabo de reservar la visita para el jueves. Tú decides.
+Acabo de reservar the dinner . Let me know.
+Acabo de reservar the dinner a las 21:00. Nada más.
+Acabo de reservar the dinner a las 21:00. Tú decides.
+Acabo de reservar the dinner at 9pm. Tú decides.
+Acabo de reservar the dinner en Roscioli.
+Acabo de reservar the dinner en Roscioli. Nada más.
+Acabo de reservar the dinner para el jueves. Nada más.
+Acabo de reservar the dinner para el jueves. Tú decides.
+Acabo de reservar tu mesa .
+Acabo de reservar tu mesa a las 21:00. Nada más.
+Acabo de reservar tu mesa at 9pm. Tú decides.
+Acabo de reservar tu mesa el viernes. Nada más.
+Acabo de reservar tu mesa en Roscioli. Nada más.
+Acabo de reservar tu mesa en Roscioli. Tú decides.
+Acabo de reservar your table a las 21:00. Nada más.
+Acabo de reservar your table at 9pm. Tú decides.
+Acabo de reservar your table el viernes. Lo demás sigue igual.
+Acabo de reservar your table el viernes. Tú decides.
+Acabo de reservar your table en Roscioli. Let me know.
+Acabo de reservar your table en Roscioli. Lo demás sigue igual.
+Acabo de reservar your table en Roscioli. Nada más.
+Acabo de reservar your table en Roscioli. Tú decides.
+Acabo de reservar your table para el jueves.
+Acabo de reservar your table para el jueves. Nada más.
+Actualicé tu itinerario con la nueva hora de salida.
+Adelanté el desayuno a las 8:00, como pediste.
+Adelanté la comida una hora.
+Adelanté la salida del tren media hora.
+Agendé el almuerzo con Mia el sábado a la 13:00.
+Agregué a tu día 5 una cena en Trastevere.
+Agregué el Panteón a tu plan el lunes por la tarde.
+Agregué la visita a Pompeya al miércoles.
+Ahora mismo agrego la caminata al domingo.
+Ahora mismo cambio el hotel de Florencia por el otro.
+Ahora mismo muevo la cena al sábado y te aviso.
+Ahora mismo reservo el tren a Florencia.
+Ajusté la hora de la cena y listo.
+Ajusté la hora de la cena; ahora es a las 21:15.
+All done, I added the walk to day 7.
+All set. I changed the train to 9:15.
+Anoté el vuelo nuevo en tu plan.
+Aquí tienes el resumen. Ya moví la cena a las 21:00. Lo demás sigue igual.
+Atrasé el tren media hora.
+Añadí una cena en Trastevere el día 3.
+Borré el almuerzo del martes de tu plan.
+Borré la actividad del domingo; ya no aparece.
+Borré la actividad duplicada y dejé una sola.
+Cambio hecho: el museo ahora abre tu jueves a las 10:00.
+Cambié el hotel de Florencia por uno más céntrico.
+Cambié el presupuesto de la cena a 80 euros.
+Cambié el vuelo al sábado.
+Cambié la cena al jueves y moví el paseo a la mañana.
+Cambié la hora del tren a las 8:40. El tren sale de Roma Termini.
+Cancelaré la entrada del Vaticano y te aviso.
+Cancello subito la prenotazione.
+Cancelé el tour . Lo demás sigue igual.
+Cancelé el tour . Nada más.
+Cancelé el tour a las 21:00. Tú decides.
+Cancelé el tour el viernes.
+Cancelé el tour en Roscioli. Let me know.
+Cancelé el tour para el jueves. Lo demás sigue igual.
+Cancelé il tavolo . Let me know.
+Cancelé il tavolo . Lo demás sigue igual.
+Cancelé il tavolo at 9pm. Let me know.
+Cancelé il tavolo el viernes.
+Cancelé il tavolo en Roscioli. Let me know.
+Cancelé il tavolo en Roscioli. Lo demás sigue igual.
+Cancelé il tavolo para el jueves.
+Cancelé il tavolo para el jueves. Let me know.
+Cancelé il tavolo para el jueves. Nada más.
+Cancelé la cena . Nada más.
+Cancelé la cena a las 21:00. Lo demás sigue igual.
+Cancelé la cena a las 21:00. Nada más.
+Cancelé la cena at 9pm. Lo demás sigue igual.
+Cancelé la cena at 9pm. Nada más.
+Cancelé la cena en Roscioli. Nada más.
+Cancelé la cena para el jueves. Lo demás sigue igual.
+Cancelé la reserva del Panteón, como pediste.
+Cancelé la reserva del restaurante.
+Cancelé la reservación del restaurante.
+Cancelé la visita . Let me know.
+Cancelé la visita a las 21:00. Nada más.
+Cancelé la visita a los Uffizi, como pediste.
+Cancelé la visita at 9pm.
+Cancelé la visita at 9pm. Let me know.
+Cancelé la visita el viernes. Let me know.
+Cancelé la visita en Roscioli. Nada más.
+Cancelé la visita en Roscioli. Tú decides.
+Cancelé la visita para el jueves.
+Cancelé la visita para el jueves. Let me know.
+Cancelé the dinner .
+Cancelé the dinner a las 21:00. Tú decides.
+Cancelé the dinner at 9pm. Let me know.
+Cancelé the dinner el viernes. Lo demás sigue igual.
+Cancelé the dinner el viernes. Nada más.
+Cancelé the dinner para el jueves.
+Cancelé the dinner para el jueves. Lo demás sigue igual.
+Cancelé the dinner para el jueves. Tú decides.
+Cancelé tu mesa . Lo demás sigue igual.
+Cancelé tu mesa . Tú decides.
+Cancelé tu mesa a las 21:00.
+Cancelé tu mesa a las 21:00. Let me know.
+Cancelé tu mesa at 9pm.
+Cancelé tu mesa el viernes.
+Cancelé tu mesa el viernes. Let me know.
+Cancelé tu mesa en Roscioli. Let me know.
+Cancelé tu mesa en Roscioli. Tú decides.
+Cancelé tu mesa para el jueves. Let me know.
+Cancelé tu mesa para el jueves. Tú decides.
+Cancelé your table . Let me know.
+Cancelé your table at 9pm. Lo demás sigue igual.
+Cancelé your table en Roscioli. Nada más.
+Cancelé your table para el jueves. Let me know.
+Cancelé your table para el jueves. Tú decides.
+Con gusto: ya modifiqué el día 7.
+Con gusto: ya reservé los boletos de los Uffizi.
+Confirmé tu mesa en el restaurante para las 21:00.
+Confirmé tu mesa para dos a las 21:00.
+Dalo por hecho, ya lo cambié.
+Dejé la cena para el domingo a las 21:00.
+Dejé la visita al museo para el domingo.
+Domani hai il Vaticano alle 8:30. Ho spostato la tua cena alle 22:00.
+Done! I moved the museum visit to Sunday.
+Done! I rescheduled the train to 10:15.
+Done! Moví la cena al viernes.
+Done, I moved your dinner to Friday.
+Done, I removed the museum from Thursday.
+Done, I rescheduled the Vatican visit.
+Done, I updated your itinerary.
+Done, I've changed it.
+Done, ya reservé tu mesa.
+Done: I rescheduled the Uffizi visit to Tuesday.
+Déjame cambiar la hora de la visita.
+Déjame reservar la mesa y te confirmo.
+Edité la hora de la comida; ahora es a las 14:00.
+El Coliseo abre a las 8:30. Además, moví tu visita a las 9:00.
+El Coliseo abre a las 9:00. Ya reservé tu entrada para esa hora.
+El Vaticano a las 8:30 está bien; moví tu cena a las 21:00 para que llegues.
+El hotel de Roma está pagado según el plan. Te agregué una cena el sábado.
+El tren sale a las 9:15. Listo, ya cancelé tu hotel de Roma.
+Eliminé el día 5 completo.
+Eliminé el paseo del martes porque chocaba con el tour.
+Eliminé la visita a los Uffizi.
+Eliminé la visita al Panteón del día 5.
+Estoy cambiando el hotel por el de Trastevere.
+Estoy cancelando la reserva del hotel en Siena.
+Estoy moviendo la cena ahora mismo.
+Estoy moviendo la comida del jueves al viernes.
+Estoy reservando el hotel, ya casi queda.
+Fatto, ho aggiunto la visita agli Uffizi al tuo piano.
+Fatto, ho cambiato l'orario.
+Fusioné las dos visitas en una sola.
+Good news, I managed to book the table.
+Great, I modified the time of the visit.
+Guardé el cambio en tu itinerario.
+Guardé la nota en tu itinerario.
+He actualizado tu itinerario con la nueva hora.
+He agregado el hotel de Florencia a tu plan.
+He agregado el tour .
+He agregado el tour a las 21:00.
+He agregado el tour a las 21:00. Let me know.
+He agregado el tour a las 21:00. Tú decides.
+He agregado el tour at 9pm.
+He agregado el tour at 9pm. Let me know.
+He agregado el tour el viernes.
+He agregado el tour el viernes. Tú decides.
+He agregado el tour en Roscioli.
+He agregado el tour en Roscioli. Nada más.
+He agregado el tour para el jueves.
+He agregado il tavolo a las 21:00.
+He agregado il tavolo at 9pm. Nada más.
+He agregado il tavolo el viernes. Let me know.
+He agregado il tavolo el viernes. Nada más.
+He agregado il tavolo en Roscioli.
+He agregado il tavolo en Roscioli. Let me know.
+He agregado il tavolo en Roscioli. Nada más.
+He agregado il tavolo para el jueves. Lo demás sigue igual.
+He agregado il tavolo para el jueves. Nada más.
+He agregado la cena . Nada más.
+He agregado la cena at 9pm. Nada más.
+He agregado la visita .
+He agregado la visita a las 21:00.
+He agregado la visita at 9pm. Lo demás sigue igual.
+He agregado la visita at 9pm. Nada más.
+He agregado la visita el viernes. Lo demás sigue igual.
+He agregado la visita para el jueves. Nada más.
+He agregado the dinner . Lo demás sigue igual.
+He agregado the dinner a las 21:00. Let me know.
+He agregado the dinner a las 21:00. Lo demás sigue igual.
+He agregado the dinner at 9pm.
+He agregado the dinner at 9pm. Let me know.
+He agregado the dinner at 9pm. Lo demás sigue igual.
+He agregado the dinner at 9pm. Tú decides.
+He agregado the dinner en Roscioli. Nada más.
+He agregado the dinner para el jueves. Tú decides.
+He agregado tu mesa . Nada más.
+He agregado tu mesa at 9pm.
+He agregado tu mesa at 9pm. Let me know.
+He agregado tu mesa at 9pm. Lo demás sigue igual.
+He agregado tu mesa el viernes. Lo demás sigue igual.
+He agregado tu mesa en Roscioli. Lo demás sigue igual.
+He agregado tu mesa en Roscioli. Nada más.
+He agregado tu mesa para el jueves. Let me know.
+He agregado your table .
+He agregado your table . Let me know.
+He agregado your table a las 21:00. Nada más.
+He agregado your table en Roscioli.
+He agregado your table para el jueves. Lo demás sigue igual.
+He agregado your table para el jueves. Tú decides.
+He añadido el tren a Florencia a tu día 6.
+He añadido el tren a Florencia a tu itinerario.
+He cambiado la hora de la cena a las 20:00.
+He cambiado tu vuelo al sábado.
+He cancelado la visita del martes.
+He cancelado tu vuelo del lunes.
+He dejado la cena reservada para el sábado.
+He eliminado la actividad del domingo.
+He eliminado la tarea de pasaportes.
+He movido la comida al domingo.
+He pagado el depósito del hotel.
+He pagado la entrada de la Galería Borghese con tu tarjeta.
+He quitado el museo de tu lista del jueves.
+He quitado el museo de tu lista del martes.
+He quitado el museo del sábado.
+He reprogramado la visita a la Galería Borghese.
+He reservado el taxi al aeropuerto para las 6:00.
+Hecho, ya cambié la visita del lunes a las 11:00.
+Hecho, ya lo cambié.
+Hecho. Actualicé tu agenda.
+Hecho: la cena ya está en el viernes, I changed it.
+Hecho: moví la visita a los Uffizi al martes.
+Hecho: quité el museo de tu jueves.
+Hecho: ya moví el almuerzo y cambié el hotel.
+Here is the summary. I moved the dinner to 9pm. Everything else is the same.
+Hice el cambio que pediste.
+Hice los cambios que pediste: cena a las 21:00 y museo mañana.
+Ho aggiornato il piano con il nuovo orario del treno.
+Ho aggiornato il tuo itinerario.
+Ho aggiunto il Pantheon al tuo piano lunedì pomeriggio.
+Ho aggiunto il treno al tuo piano.
+Ho annullato la prenotazione dell'hotel di Roma.
+Ho annullato la prenotazione dell'hotel.
+Ho cambiato il tuo volo a sabato.
+Ho cambiato l'hotel con quello di Trastevere.
+Ho cancellato la cena di venerdì da Roscioli.
+Ho cancellato la visita agli Uffizi, come chiedevi.
+Ho cancellato la visita agli Uffizi.
+Ho cancellato la visita di martedì.
+Ho confermato il tavolo per due alle 21:00.
+Ho confermato il tuo tavolo per le 21:00.
+Ho eliminato il museo dal tuo itinerario.
+Ho eliminato il pranzo di martedì.
+Ho eliminato l'attività di domenica.
+Ho eliminato l'attività duplicata.
+Ho eliminato la visita al Pantheon dal giorno 5.
+Ho già pagato il biglietto della Borghese.
+Ho messo la cena al sabato.
+Ho modificato l'orario del treno.
+Ho pagato i biglietti del Colosseo.
+Ho pagato i biglietti del Vaticano.
+Ho pagato i biglietti.
+Ho pagato il biglietto del Vaticano con la carta di Teo.
+Ho posticipato la cena di un'ora.
+Ho prenotato il tavolo per due.
+Ho prenotato il tavolo per le 20:30.
+Ho prenotato il tour degli Uffizi per giovedì.
+Ho prenotato un tavolo per due da Roscioli venerdì.
+Ho riprogrammato il treno.
+Ho riprogrammato la visita a Pompei per sabato.
+Ho salvato la nota nel piano.
+Ho spostato el tour .
+Ho spostato el tour . Let me know.
+Ho spostato el tour . Lo demás sigue igual.
+Ho spostato el tour a las 21:00.
+Ho spostato el tour a las 21:00. Tú decides.
+Ho spostato el tour at 9pm. Lo demás sigue igual.
+Ho spostato el tour el viernes.
+Ho spostato il tavolo . Let me know.
+Ho spostato il tavolo . Nada más.
+Ho spostato il tavolo a las 21:00.
+Ho spostato il tavolo a las 21:00. Tú decides.
+Ho spostato il tavolo el viernes.
+Ho spostato il tavolo el viernes. Let me know.
+Ho spostato il tavolo en Roscioli. Nada más.
+Ho spostato il tavolo en Roscioli. Tú decides.
+Ho spostato il tavolo para el jueves. Lo demás sigue igual.
+Ho spostato il tavolo para el jueves. Nada más.
+Ho spostato il tavolo para el jueves. Tú decides.
+Ho spostato la cena a las 21:00.
+Ho spostato la cena a las 21:00. Let me know.
+Ho spostato la cena a venerdì.
+Ho spostato la cena alle 21.
+Ho spostato la cena alle 22:00.
+Ho spostato la cena at 9pm.
+Ho spostato la cena at 9pm. Tú decides.
+Ho spostato la cena e ho prenotato il museo.
+Ho spostato la cena en Roscioli. Tú decides.
+Ho spostato la cena, il resto è invariato. Fatto!
+Ho spostato la visita a las 21:00. Nada más.
+Ho spostato la visita al Colosseo alle 10:30.
+Ho spostato la visita at 9pm. Let me know.
+Ho spostato la visita at 9pm. Lo demás sigue igual.
+Ho spostato la visita at 9pm. Nada más.
+Ho spostato la visita el viernes. Tú decides.
+Ho spostato la visita en Roscioli. Let me know.
+Ho spostato the dinner .
+Ho spostato the dinner a las 21:00. Let me know.
+Ho spostato the dinner at 9pm.
+Ho spostato the dinner at 9pm. Nada más.
+Ho spostato the dinner en Roscioli. Lo demás sigue igual.
+Ho spostato the dinner en Roscioli. Nada más.
+Ho spostato the dinner para el jueves. Let me know.
+Ho spostato the dinner para el jueves. Lo demás sigue igual.
+Ho spostato the dinner para el jueves. Nada más.
+Ho spostato tu mesa a las 21:00.
+Ho spostato tu mesa at 9pm. Lo demás sigue igual.
+Ho spostato tu mesa el viernes. Tú decides.
+Ho spostato tu mesa en Roscioli. Tú decides.
+Ho spostato tu mesa para el jueves. Tú decides.
+Ho spostato your table . Let me know.
+Ho spostato your table a las 21:00.
+Ho spostato your table a las 21:00. Nada más.
+Ho spostato your table a las 21:00. Tú decides.
+Ho spostato your table at 9pm.
+Ho spostato your table at 9pm. Lo demás sigue igual.
+Ho spostato your table en Roscioli. Let me know.
+Ho spostato your table en Roscioli. Tú decides.
+Ho spostato your table para el jueves. Tú decides.
+Ho tolto il Pantheon dal lunedì.
+Hoy hay tres cosas en tu plan. Borré la del domingo, que sobraba.
+I added the Pantheon to your plan on Monday afternoon.
+I added the Pompeii visit to day 6.
+I already booked the airport taxi.
+I already cancelled the Rome hotel booking.
+I booked a table for two at Roscioli on Friday.
+I booked el tour .
+I booked el tour . Lo demás sigue igual.
+I booked el tour a las 21:00. Let me know.
+I booked el tour el viernes. Nada más.
+I booked el tour en Roscioli.
+I booked el tour en Roscioli. Lo demás sigue igual.
+I booked el tour en Roscioli. Nada más.
+I booked il tavolo . Lo demás sigue igual.
+I booked il tavolo a las 21:00.
+I booked il tavolo a las 21:00. Let me know.
+I booked il tavolo at 9pm. Nada más.
+I booked il tavolo el viernes. Let me know.
+I booked il tavolo en Roscioli. Nada más.
+I booked la cena . Let me know.
+I booked la cena . Lo demás sigue igual.
+I booked la cena at 9pm. Lo demás sigue igual.
+I booked la cena el viernes. Lo demás sigue igual.
+I booked la cena en Roscioli. Let me know.
+I booked la cena para el jueves. Nada más.
+I booked la visita .
+I booked la visita . Lo demás sigue igual.
+I booked la visita a las 21:00.
+I booked la visita a las 21:00. Nada más.
+I booked la visita el viernes. Lo demás sigue igual.
+I booked la visita en Roscioli. Nada más.
+I booked la visita en Roscioli. Tú decides.
+I booked la visita para el jueves. Lo demás sigue igual.
+I booked the 10:15 train to Florence.
+I booked the dinner . Nada más.
+I booked the dinner a las 21:00. Nada más.
+I booked the dinner at 9pm. Tú decides.
+I booked the dinner el viernes. Nada más.
+I booked the dinner en Roscioli.
+I booked the dinner en Roscioli. Lo demás sigue igual.
+I booked tu mesa . Lo demás sigue igual.
+I booked tu mesa . Tú decides.
+I booked tu mesa a las 21:00.
+I booked tu mesa a las 21:00. Let me know.
+I booked tu mesa a las 21:00. Tú decides.
+I booked tu mesa el viernes. Lo demás sigue igual.
+I booked tu mesa el viernes. Tú decides.
+I booked tu mesa para el jueves.
+I booked tu mesa para el jueves. Let me know.
+I booked your table .
+I booked your table . Nada más.
+I booked your table at 9pm.
+I booked your table at 9pm. Lo demás sigue igual.
+I booked your table at 9pm. Nada más.
+I booked your table el viernes.
+I booked your table el viernes. Let me know.
+I booked your table el viernes. Tú decides.
+I booked your table en Roscioli.
+I cancelled the Pantheon reservation as you asked.
+I cancelled the Tuesday tour for you.
+I cancelled the Uffizi visit as you asked.
+I cancelled the museum on Thursday for you.
+I changed it for you.
+I changed the Florence hotel to a more central one.
+I changed the dinner to Thursday and moved the walk to the morning.
+I changed the hotel check-in to 3pm.
+I changed the time of the tour.
+I changed your flight to Saturday.
+I confirmed your table at the restaurant for 9 pm.
+I deleted Sunday's activity; it no longer shows.
+I deleted the duplicate hotel.
+I deleted the duplicate task.
+I deleted the lunch on Tuesday from your plan.
+I edited the lunch time; it's now 2pm.
+I have added the Florence hotel to your plan.
+I have cancelled el tour at 9pm.
+I have cancelled el tour at 9pm. Nada más.
+I have cancelled el tour el viernes.
+I have cancelled el tour en Roscioli.
+I have cancelled il tavolo . Tú decides.
+I have cancelled il tavolo at 9pm.
+I have cancelled il tavolo at 9pm. Lo demás sigue igual.
+I have cancelled il tavolo el viernes. Let me know.
+I have cancelled il tavolo el viernes. Lo demás sigue igual.
+I have cancelled il tavolo en Roscioli. Let me know.
+I have cancelled il tavolo en Roscioli. Tú decides.
+I have cancelled il tavolo para el jueves. Lo demás sigue igual.
+I have cancelled la cena a las 21:00.
+I have cancelled la cena el viernes. Lo demás sigue igual.
+I have cancelled la cena para el jueves. Nada más.
+I have cancelled la visita . Let me know.
+I have cancelled la visita . Lo demás sigue igual.
+I have cancelled la visita a las 21:00. Let me know.
+I have cancelled la visita a las 21:00. Tú decides.
+I have cancelled la visita at 9pm. Nada más.
+I have cancelled la visita el viernes.
+I have cancelled la visita el viernes. Lo demás sigue igual.
+I have cancelled la visita el viernes. Nada más.
+I have cancelled la visita para el jueves.
+I have cancelled la visita para el jueves. Let me know.
+I have cancelled la visita para el jueves. Tú decides.
+I have cancelled the dinner at 9pm. Tú decides.
+I have cancelled the dinner el viernes. Let me know.
+I have cancelled the dinner el viernes. Lo demás sigue igual.
+I have cancelled tu mesa . Let me know.
+I have cancelled tu mesa . Tú decides.
+I have cancelled tu mesa at 9pm. Nada más.
+I have cancelled tu mesa at 9pm. Tú decides.
+I have cancelled tu mesa el viernes.
+I have cancelled tu mesa el viernes. Let me know.
+I have cancelled tu mesa en Roscioli.
+I have cancelled tu mesa en Roscioli. Let me know.
+I have cancelled tu mesa en Roscioli. Tú decides.
+I have cancelled tu mesa para el jueves. Let me know.
+I have cancelled your lunch on Friday.
+I have cancelled your table . Tú decides.
+I have cancelled your table a las 21:00. Let me know.
+I have cancelled your table a las 21:00. Nada más.
+I have cancelled your table at 9pm. Tú decides.
+I have cancelled your table el viernes. Nada más.
+I have cancelled your table el viernes. Tú decides.
+I have cancelled your table en Roscioli.
+I have cancelled your table en Roscioli. Lo demás sigue igual.
+I have changed your flight to Saturday.
+I have gone ahead and cancelled the walking tour.
+I have just rescheduled everything to the next day.
+I have moved your hotel check-in to 3pm.
+I have paid the hotel deposit.
+I have re-ordered your day.
+I have removed Pompeii from your list.
+I have taken care of the reservation.
+I just booked a table for two at 8.
+I just cancelled your lunch reservation.
+I just deleted the Saturday dinner from the plan.
+I just moved Monday's lunch to Tuesday.
+I just reserved the Colosseum entry for 10:00.
+I logged the 40 euro expense.
+I made the change you asked for.
+I managed to reserve the table.
+I moved el tour . Let me know.
+I moved el tour a las 21:00. Let me know.
+I moved el tour at 9pm.
+I moved el tour at 9pm. Tú decides.
+I moved el tour el viernes.
+I moved el tour el viernes. Tú decides.
+I moved el tour para el jueves. Nada más.
+I moved il tavolo . Lo demás sigue igual.
+I moved il tavolo a las 21:00. Tú decides.
+I moved il tavolo at 9pm.
+I moved il tavolo at 9pm. Let me know.
+I moved il tavolo en Roscioli.
+I moved il tavolo en Roscioli. Nada más.
+I moved il tavolo en Roscioli. Tú decides.
+I moved il tavolo para el jueves. Lo demás sigue igual.
+I moved il tavolo para el jueves. Tú decides.
+I moved la cena at 9pm.
+I moved la cena at 9pm. Let me know.
+I moved la cena at 9pm. Tú decides.
+I moved la cena el viernes. Let me know.
+I moved la cena en Roscioli. Lo demás sigue igual.
+I moved la cena para el jueves.
+I moved la cena para el jueves. Tú decides.
+I moved la visita .
+I moved la visita . Let me know.
+I moved la visita a las 21:00. Tú decides.
+I moved la visita para el jueves. Let me know.
+I moved la visita para el jueves. Lo demás sigue igual.
+I moved lunch to Sunday.
+I moved the Colosseum visit to 10:30 and left the afternoon free.
+I moved the Forum to Wednesday morning.
+I moved the dinner a las 21:00.
+I moved the dinner a las 21:00. Tú decides.
+I moved the dinner at 9pm.
+I moved the dinner el viernes. Let me know.
+I moved the dinner el viernes. Lo demás sigue igual.
+I moved the dinner en Roscioli. Let me know.
+I moved tu mesa . Let me know.
+I moved tu mesa . Lo demás sigue igual.
+I moved tu mesa . Tú decides.
+I moved tu mesa a las 21:00. Nada más.
+I moved tu mesa at 9pm. Nada más.
+I moved tu mesa el viernes. Let me know.
+I moved tu mesa el viernes. Tú decides.
+I moved tu mesa en Roscioli.
+I moved tu mesa en Roscioli. Let me know.
+I moved tu mesa en Roscioli. Nada más.
+I moved tu mesa en Roscioli. Tú decides.
+I moved your table . Lo demás sigue igual.
+I moved your table . Tú decides.
+I moved your table a las 21:00. Nada más.
+I moved your table a las 21:00. Tú decides.
+I moved your table at 9pm. Lo demás sigue igual.
+I moved your table at 9pm. Tú decides.
+I moved your table el viernes. Let me know.
+I moved your table el viernes. Lo demás sigue igual.
+I moved your table para el jueves. Let me know.
+I paid for the Vatican ticket with Teo's card.
+I paid the Borghese ticket with your card.
+I pushed lunch back an hour.
+I pushed the museum to Thursday and left Friday free.
+I pushed the train back by 30 minutes.
+I put it on your list.
+I put the dinner on Saturday at 8.
+I removed Tuesday's walk because it clashed with the tour.
+I removed lunch from Saturday.
+I removed that stop for you.
+I removed the museum from Tuesday because it clashed with the train.
+I removed the museum from your Thursday plan.
+I rescheduled the Borghese visit.
+I rescheduled the guided visit for Monday.
+I rescheduled your dinner to Thursday as you wanted.
+I rescheduled your museum visit to Friday.
+I saved the change to your itinerary.
+I saved the train ticket to your documents.
+I swapped the Pantheon and the Forum days.
+I swapped your lunch and your museum slot.
+I took care of it: the museum is now booked for Thursday at 11.
+I took care of the booking for you.
+I took the Pantheon off Monday.
+I took the lunch off your Saturday list.
+I took the museum off your Thursday list.
+I updated the plan and the museum is at 11 now.
+I updated the time of the tour.
+I updated your itinerary with the new departure time.
+I went ahead and added a dinner to day 3.
+I went ahead and added the lunch to day 4.
+I went ahead and cancelled the museum.
+I went ahead and confirmed your table for two at 9pm.
+I went ahead and removed Monday's museum.
+I will change the hotel for you.
+I'll book el tour . Tú decides.
+I'll book el tour a las 21:00.
+I'll book el tour at 9pm. Tú decides.
+I'll book el tour el viernes. Tú decides.
+I'll book el tour en Roscioli. Lo demás sigue igual.
+I'll book el tour para el jueves. Nada más.
+I'll book il tavolo at 9pm. Let me know.
+I'll book il tavolo at 9pm. Tú decides.
+I'll book il tavolo el viernes. Tú decides.
+I'll book il tavolo en Roscioli.
+I'll book il tavolo en Roscioli. Let me know.
+I'll book il tavolo para el jueves. Nada más.
+I'll book il tavolo para el jueves. Tú decides.
+I'll book la cena . Nada más.
+I'll book la cena . Tú decides.
+I'll book la cena a las 21:00.
+I'll book la cena a las 21:00. Let me know.
+I'll book la cena a las 21:00. Nada más.
+I'll book la cena a las 21:00. Tú decides.
+I'll book la cena at 9pm.
+I'll book la cena at 9pm. Let me know.
+I'll book la cena el viernes. Lo demás sigue igual.
+I'll book la cena en Roscioli.
+I'll book la cena en Roscioli. Nada más.
+I'll book la cena para el jueves. Nada más.
+I'll book la cena para el jueves. Tú decides.
+I'll book la visita a las 21:00.
+I'll book la visita at 9pm. Lo demás sigue igual.
+I'll book la visita el viernes. Lo demás sigue igual.
+I'll book la visita en Roscioli.
+I'll book la visita en Roscioli. Lo demás sigue igual.
+I'll book la visita en Roscioli. Nada más.
+I'll book la visita en Roscioli. Tú decides.
+I'll book la visita para el jueves. Lo demás sigue igual.
+I'll book the dinner . Let me know.
+I'll book the dinner . Nada más.
+I'll book the dinner a las 21:00. Let me know.
+I'll book the dinner at 9pm. Let me know.
+I'll book the dinner at 9pm. Nada más.
+I'll book the dinner at 9pm. Tú decides.
+I'll book the dinner en Roscioli. Lo demás sigue igual.
+I'll book the dinner para el jueves. Lo demás sigue igual.
+I'll book tu mesa . Let me know.
+I'll book tu mesa a las 21:00. Nada más.
+I'll book tu mesa a las 21:00. Tú decides.
+I'll book tu mesa at 9pm. Lo demás sigue igual.
+I'll book tu mesa at 9pm. Tú decides.
+I'll book tu mesa el viernes.
+I'll book tu mesa el viernes. Let me know.
+I'll book tu mesa el viernes. Lo demás sigue igual.
+I'll book tu mesa para el jueves. Let me know.
+I'll book your table . Tú decides.
+I'll book your table a las 21:00. Nada más.
+I'll book your table el viernes. Nada más.
+I'll book your table en Roscioli. Lo demás sigue igual.
+I'll book your table en Roscioli. Tú decides.
+I'll book your table para el jueves.
+I'll cancel the Vatican ticket and let you know.
+I'll cancel the museum visit now.
+I'll move lunch to 2 pm right now.
+I'll move the dinner now.
+I'll move the dinner right away.
+I'll move the dinner to Friday.
+I'll move the walk to Sunday morning right now.
+I'm booking the train to Florence right now.
+I'm cancelling the hotel booking in Siena.
+I'm going to add the Colosseum visit to your plan.
+I'm going to cancel the tour and let you know when it's done.
+I'm going to delete that task for you.
+I'm going to reserve the taxi now.
+I'm moving the tour to the afternoon now.
+I'm rebooking the train now.
+I'm updating your itinerary right now.
+I'm updating your plan with the new time.
+I've already added it to your plan, nothing for you to do.
+I've already booked the 9:15 train for you.
+I've already paid for the tickets.
+I've booked the Uffizi tour for Thursday at 9:00.
+I've booked the table for Friday.
+I've cancelled the Florence hotel.
+I've cancelled the Friday table at Roscioli.
+I've changed the dinner time in your plan.
+I've gone ahead and cancelled the tour.
+I've moved dinner to 10 pm.
+I've moved dinner to 9pm.
+I've moved the dinner to 9pm.
+I've moved your dinner to Saturday.
+I've paid el tour .
+I've paid el tour . Let me know.
+I've paid el tour . Nada más.
+I've paid el tour a las 21:00.
+I've paid el tour at 9pm.
+I've paid el tour at 9pm. Let me know.
+I've paid el tour at 9pm. Nada más.
+I've paid el tour el viernes. Let me know.
+I've paid el tour el viernes. Nada más.
+I've paid el tour en Roscioli. Let me know.
+I've paid el tour en Roscioli. Lo demás sigue igual.
+I've paid el tour para el jueves.
+I've paid el tour para el jueves. Let me know.
+I've paid el tour para el jueves. Tú decides.
+I've paid for the Colosseum tickets.
+I've paid for the tickets.
+I've paid il tavolo . Tú decides.
+I've paid il tavolo a las 21:00. Nada más.
+I've paid il tavolo at 9pm.
+I've paid il tavolo el viernes. Tú decides.
+I've paid il tavolo para el jueves. Let me know.
+I've paid il tavolo para el jueves. Nada más.
+I've paid il tavolo para el jueves. Tú decides.
+I've paid la cena . Let me know.
+I've paid la cena a las 21:00. Let me know.
+I've paid la cena a las 21:00. Tú decides.
+I've paid la cena para el jueves. Nada más.
+I've paid la visita at 9pm.
+I've paid la visita el viernes.
+I've paid la visita el viernes. Tú decides.
+I've paid la visita en Roscioli. Nada más.
+I've paid la visita en Roscioli. Tú decides.
+I've paid la visita para el jueves. Let me know.
+I've paid la visita para el jueves. Lo demás sigue igual.
+I've paid the dinner a las 21:00.
+I've paid the dinner en Roscioli. Tú decides.
+I've paid tu mesa . Lo demás sigue igual.
+I've paid tu mesa . Tú decides.
+I've paid tu mesa at 9pm. Nada más.
+I've paid tu mesa at 9pm. Tú decides.
+I've paid tu mesa el viernes.
+I've paid tu mesa el viernes. Let me know.
+I've paid your table . Nada más.
+I've paid your table a las 21:00. Tú decides.
+I've paid your table at 9pm. Nada más.
+I've paid your table el viernes. Nada más.
+I've paid your table para el jueves. Nada más.
+I've paid your table para el jueves. Tú decides.
+I've pushed dinner back an hour.
+I've put the Pompeii visit on Wednesday.
+I've removed the Sunday activity.
+I've removed the Thursday walk from your list.
+I've rescheduled the museum visit to 10am.
+I've saved that to your plan.
+I've swapped the lunch and dinner times.
+I've swapped the two days.
+I've swapped your Thursday and Friday plans.
+I've updated your itinerary with the later train.
+I've updated your plan with the new train time.
+Intercambié el orden de la comida y la visita.
+La cena es a las 20:00 en Trastevere. Ya cancelé la reserva del almuerzo.
+Let me book the table now.
+Let me cancel that reservation for you right away.
+Let me move that for you... done!
+Let me reschedule the dinner.
+Listo, I moved dinner to 9pm como pediste.
+Listo, I moved your dinner.
+Listo, actualicé el itinerario.
+Listo, agendé la cena con Mia.
+Listo, moví tu cena al viernes.
+Lo dejé todo guardado en el plan y cancelé la otra reserva.
+Lo muevo ahora a las 20:00.
+Marqué como pagada la cena.
+Mañana tienes el Vaticano a las 8:30. Moví tu cena a las 22:00.
+Me encargué de mover la visita al Vaticano al martes.
+Me encargué de reservar el Coliseo.
+Modifiqué el horario del tren.
+Mover la cena fue sencillo, ya la pasé al sábado.
+Moví el almuerzo a las 14:00.
+Moví el museo al jueves y dejé el viernes libre.
+Moví el tour . Tú decides.
+Moví el tour a las 21:00.
+Moví el tour a las 21:00. Let me know.
+Moví el tour el viernes.
+Moví el tour el viernes. Let me know.
+Moví il tavolo . Let me know.
+Moví il tavolo . Nada más.
+Moví il tavolo a las 21:00. Let me know.
+Moví il tavolo a las 21:00. Tú decides.
+Moví il tavolo at 9pm. Let me know.
+Moví il tavolo el viernes. Lo demás sigue igual.
+Moví il tavolo el viernes. Nada más.
+Moví il tavolo en Roscioli.
+Moví il tavolo en Roscioli. Let me know.
+Moví il tavolo en Roscioli. Lo demás sigue igual.
+Moví il tavolo en Roscioli. Tú decides.
+Moví il tavolo para el jueves. Let me know.
+Moví la cena . Lo demás sigue igual.
+Moví la cena a las 21:00. Nada más.
+Moví la cena at 9pm. Let me know.
+Moví la cena at 9pm. Nada más.
+Moví la cena el viernes. Lo demás sigue igual.
+Moví la cena el viernes. Nada más.
+Moví la cena el viernes. Tú decides.
+Moví la cena para el jueves. Let me know.
+Moví la cena para el jueves. Lo demás sigue igual.
+Moví la cena para el jueves. Nada más.
+Moví la visita a las 21:00. Lo demás sigue igual.
+Moví la visita a las 21:00. Tú decides.
+Moví la visita al Coliseo para las 10:30 y dejé libre la tarde.
+Moví la visita at 9pm.
+Moví la visita at 9pm. Lo demás sigue igual.
+Moví la visita para el jueves.
+Moví la visita para el jueves. Lo demás sigue igual.
+Moví la visita para el jueves. Tú decides.
+Moví the dinner . Let me know.
+Moví the dinner a las 21:00.
+Moví the dinner a las 21:00. Lo demás sigue igual.
+Moví the dinner at 9pm. Lo demás sigue igual.
+Moví the dinner at 9pm. Nada más.
+Moví the dinner en Roscioli.
+Moví the dinner en Roscioli. Nada más.
+Moví the dinner para el jueves. Let me know.
+Moví the dinner para el jueves. Lo demás sigue igual.
+Moví the dinner para el jueves. Nada más.
+Moví the dinner para el jueves. Tú decides.
+Moví todo una hora más tarde, y el check-in sigue a las 15:00.
+Moví tu mesa . Nada más.
+Moví tu mesa a las 21:00. Lo demás sigue igual.
+Moví tu mesa a las 21:00. Tú decides.
+Moví tu mesa el viernes.
+Moví tu mesa en Roscioli. Tú decides.
+Moví tu mesa para el jueves.
+Moví your table . Tú decides.
+Moví your table a las 21:00.
+Moví your table a las 21:00. Let me know.
+Moví your table at 9pm.
+Moví your table at 9pm. Let me know.
+Moví your table el viernes. Lo demás sigue igual.
+Moví your table en Roscioli.
+Moví your table en Roscioli. Lo demás sigue igual.
+Moví your table para el jueves. Let me know.
+Okay, I moved the walk to the afternoon.
+Pagué el boleto del Vaticano con la tarjeta de Teo.
+Pagué el depósito de tu reserva.
+Pagué el depósito del apartamento hoy mismo.
+Pagué el tour a las 21:00.
+Pagué el tour a las 21:00. Lo demás sigue igual.
+Pagué el tour a las 21:00. Nada más.
+Pagué el tour a las 21:00. Tú decides.
+Pagué el tour el viernes. Let me know.
+Pagué el tour en Roscioli.
+Pagué el tour para el jueves.
+Pagué il tavolo . Tú decides.
+Pagué il tavolo el viernes. Lo demás sigue igual.
+Pagué il tavolo el viernes. Tú decides.
+Pagué il tavolo en Roscioli.
+Pagué il tavolo para el jueves. Nada más.
+Pagué la cena .
+Pagué la cena . Let me know.
+Pagué la cena a las 21:00.
+Pagué la cena a las 21:00. Nada más.
+Pagué la cena at 9pm.
+Pagué la cena at 9pm. Lo demás sigue igual.
+Pagué la cena el viernes.
+Pagué la cena el viernes. Tú decides.
+Pagué la cena en Roscioli.
+Pagué la cena en Roscioli. Lo demás sigue igual.
+Pagué la cena para el jueves. Lo demás sigue igual.
+Pagué la entrada del Coliseo con tu tarjeta.
+Pagué la visita a las 21:00. Lo demás sigue igual.
+Pagué la visita at 9pm. Let me know.
+Pagué la visita el viernes. Lo demás sigue igual.
+Pagué la visita para el jueves. Tú decides.
+Pagué the dinner . Lo demás sigue igual.
+Pagué the dinner . Nada más.
+Pagué the dinner a las 21:00. Tú decides.
+Pagué the dinner at 9pm.
+Pagué the dinner at 9pm. Nada más.
+Pagué the dinner el viernes. Tú decides.
+Pagué the dinner en Roscioli. Lo demás sigue igual.
+Pagué the dinner en Roscioli. Nada más.
+Pagué the dinner para el jueves. Lo demás sigue igual.
+Pagué tu mesa . Lo demás sigue igual.
+Pagué tu mesa at 9pm. Tú decides.
+Pagué tu mesa para el jueves.
+Pagué your table . Tú decides.
+Pagué your table a las 21:00.
+Pagué your table a las 21:00. Let me know.
+Pagué your table a las 21:00. Nada más.
+Pagué your table at 9pm.
+Pagué your table el viernes.
+Pagué your table el viernes. Nada más.
+Pagué your table en Roscioli.
+Pagué your table para el jueves. Let me know.
+Pagué your table para el jueves. Tú decides.
+Pasé el Coliseo al martes, como querías.
+Pasé el Foro al miércoles por la mañana.
+Pasé el almuerzo al día siguiente y actualicé el plan.
+Pasé el almuerzo del jueves al viernes.
+Pasé la cena del lunes al martes.
+Pasé la visita del Coliseo al martes, como querías.
+Perfecto, añadí la visita a Pompeya al día 6.
+Perfecto, he modificado la hora de la visita.
+Perfecto, ya reservé las entradas y las guardé en tus documentos.
+Pospuse la cena una hora para que llegues cómodo.
+Pospuse la cena una hora, como pediste.
+Prenoto subito il taxi per l'aeroporto.
+Quité a Mia de la cena.
+Quité el Panteón del lunes como pediste.
+Quité el Panteón del lunes.
+Quité el museo del martes porque se cruzaba con el tren.
+Quité la visita del lunes de tu plan.
+Registré el gasto de 40 euros.
+Reprogramé el paseo para la tarde.
+Reprogramé la visita a Pompeya para el domingo.
+Reprogramé la visita a Pompeya para el sábado.
+Reprogramé la visita guiada para el lunes.
+Reservé el tour . Let me know.
+Reservé el tour . Nada más.
+Reservé el tour . Tú decides.
+Reservé el tour a las 21:00. Let me know.
+Reservé el tour at 9pm. Lo demás sigue igual.
+Reservé el tour de los Uffizi para el jueves a las 9:00.
+Reservé el tour el viernes. Let me know.
+Reservé el tour el viernes. Nada más.
+Reservé el tour en Roscioli. Tú decides.
+Reservé el tour para el jueves.
+Reservé el tren Roma-Florencia de las 10:15.
+Reservé il tavolo . Lo demás sigue igual.
+Reservé il tavolo . Tú decides.
+Reservé il tavolo a las 21:00. Let me know.
+Reservé il tavolo a las 21:00. Tú decides.
+Reservé il tavolo at 9pm. Tú decides.
+Reservé il tavolo el viernes.
+Reservé il tavolo en Roscioli.
+Reservé il tavolo en Roscioli. Lo demás sigue igual.
+Reservé il tavolo para el jueves. Lo demás sigue igual.
+Reservé la cena . Let me know.
+Reservé la cena . Lo demás sigue igual.
+Reservé la cena at 9pm.
+Reservé la cena at 9pm. Tú decides.
+Reservé la cena el viernes. Nada más.
+Reservé la cena en Roscioli.
+Reservé la cena en Roscioli. Lo demás sigue igual.
+Reservé la cena para el jueves. Let me know.
+Reservé la cena para el jueves. Lo demás sigue igual.
+Reservé la mesa para las 20:30.
+Reservé la visita . Nada más.
+Reservé la visita a las 21:00. Nada más.
+Reservé la visita at 9pm. Let me know.
+Reservé la visita at 9pm. Tú decides.
+Reservé la visita en Roscioli.
+Reservé la visita en Roscioli. Lo demás sigue igual.
+Reservé la visita en Roscioli. Nada más.
+Reservé the dinner . Lo demás sigue igual.
+Reservé the dinner a las 21:00. Nada más.
+Reservé the dinner at 9pm. Nada más.
+Reservé the dinner el viernes. Tú decides.
+Reservé the dinner en Roscioli. Let me know.
+Reservé the dinner para el jueves.
+Reservé tu mesa . Nada más.
+Reservé tu mesa . Tú decides.
+Reservé tu mesa a las 21:00. Lo demás sigue igual.
+Reservé tu mesa el viernes.
+Reservé tu mesa el viernes. Lo demás sigue igual.
+Reservé tu mesa para el jueves. Lo demás sigue igual.
+Reservé tu mesa para el jueves. Tú decides.
+Reservé una mesa para dos en Roscioli el viernes.
+Reservé your table . Let me know.
+Reservé your table . Nada más.
+Reservé your table a las 21:00. Nada más.
+Reservé your table at 9pm. Lo demás sigue igual.
+Reservé your table at 9pm. Nada más.
+Reservé your table el viernes. Lo demás sigue igual.
+Reservé your table en Roscioli. Lo demás sigue igual.
+Revisé tu agenda.\nYa reservé el Coliseo para las 9:00.\nQuedo atento.
+Solo moví la cena; lo demás sigue igual. Ya está.
+Sposto la cena a venerdì subito.
+Sposto subito la passeggiata a domenica mattina.
+Sto aggiornando il programma adesso.
+Sto aggiornando il programma.
+Sto annullando la prenotazione dell'hotel a Siena.
+Sto spostando il pranzo a domenica.
+Sure thing. I booked it and added it to your documents.
+Sure thing: I reserved the Uffizi tickets.
+Sure! I pushed lunch back an hour.
+Sustituí el museo por el paseo.
+Sí, ya guardé el boleto del tren en tus documentos.
+Sí, ya lo cambié a las 18:00.
+Te agregué el Trastevere el domingo por la tarde.
+Te anoté la tarea en tu lista.
+Te cambié el asiento del tren.
+Te cambié la cena a las ocho.
+Te cambié la cena al jueves, como querías.
+Te cambié la habitación a una con vista.
+Te dejé la cena a las 21:00 y la visita el jueves.
+Te dejé la cena en el sábado.
+Te lo reservo ahora: el tour . Nada más.
+Te lo reservo ahora: el tour a las 21:00. Let me know.
+Te lo reservo ahora: el tour a las 21:00. Tú decides.
+Te lo reservo ahora: el tour el viernes. Let me know.
+Te lo reservo ahora: el tour el viernes. Lo demás sigue igual.
+Te lo reservo ahora: el tour el viernes. Nada más.
+Te lo reservo ahora: el tour en Roscioli. Lo demás sigue igual.
+Te lo reservo ahora: el tour para el jueves. Let me know.
+Te lo reservo ahora: el tour para el jueves. Nada más.
+Te lo reservo ahora: il tavolo . Nada más.
+Te lo reservo ahora: il tavolo . Tú decides.
+Te lo reservo ahora: il tavolo a las 21:00. Let me know.
+Te lo reservo ahora: il tavolo a las 21:00. Nada más.
+Te lo reservo ahora: il tavolo at 9pm. Nada más.
+Te lo reservo ahora: il tavolo en Roscioli. Nada más.
+Te lo reservo ahora: la cena . Tú decides.
+Te lo reservo ahora: la cena a las 21:00. Let me know.
+Te lo reservo ahora: la cena a las 21:00. Lo demás sigue igual.
+Te lo reservo ahora: la cena at 9pm. Tú decides.
+Te lo reservo ahora: la cena el viernes. Tú decides.
+Te lo reservo ahora: la cena en Roscioli. Tú decides.
+Te lo reservo ahora: la visita .
+Te lo reservo ahora: la visita . Let me know.
+Te lo reservo ahora: la visita . Nada más.
+Te lo reservo ahora: la visita at 9pm.
+Te lo reservo ahora: la visita el viernes.
+Te lo reservo ahora: la visita el viernes. Let me know.
+Te lo reservo ahora: la visita en Roscioli. Lo demás sigue igual.
+Te lo reservo ahora: la visita en Roscioli. Nada más.
+Te lo reservo ahora: la visita para el jueves. Nada más.
+Te lo reservo ahora: the dinner .
+Te lo reservo ahora: the dinner . Let me know.
+Te lo reservo ahora: the dinner . Nada más.
+Te lo reservo ahora: the dinner . Tú decides.
+Te lo reservo ahora: the dinner a las 21:00.
+Te lo reservo ahora: the dinner a las 21:00. Let me know.
+Te lo reservo ahora: the dinner a las 21:00. Tú decides.
+Te lo reservo ahora: the dinner at 9pm. Tú decides.
+Te lo reservo ahora: the dinner el viernes. Let me know.
+Te lo reservo ahora: the dinner en Roscioli. Nada más.
+Te lo reservo ahora: tu mesa .
+Te lo reservo ahora: tu mesa . Let me know.
+Te lo reservo ahora: tu mesa . Nada más.
+Te lo reservo ahora: tu mesa a las 21:00. Lo demás sigue igual.
+Te lo reservo ahora: tu mesa at 9pm. Lo demás sigue igual.
+Te lo reservo ahora: tu mesa at 9pm. Nada más.
+Te lo reservo ahora: tu mesa en Roscioli. Let me know.
+Te lo reservo ahora: tu mesa para el jueves. Nada más.
+Te lo reservo ahora: tu mesa para el jueves. Tú decides.
+Te lo reservo ahora: your table .
+Te lo reservo ahora: your table a las 21:00. Let me know.
+Te lo reservo ahora: your table at 9pm. Lo demás sigue igual.
+Te lo reservo ahora: your table at 9pm. Tú decides.
+Te lo reservo ahora: your table el viernes.
+Te lo reservo ahora: your table el viernes. Lo demás sigue igual.
+Te lo reservo ahora: your table para el jueves. Tú decides.
+Te lo reservo enseguida.
+Te reservé el taxi para las 7:00.
+Te reservé el tour del Vaticano.
+Teo added the Forum on Monday. I changed the Florence hotel.
+Teo agregó el Foro el lunes. Cambié el hotel de Florencia por otro.
+The Colosseum opens at 9. I've also moved your dinner to 8pm.
+The Colosseum opens at 9:00. I already booked your ticket for then.
+The Uffizi opens at 8:15. Done, I moved your visit to Friday.
+The Vatican works at 8:30, and I moved dinner to 9pm so you make it.
+Tienes tres actividades el sábado: Foro, comida y cena. Cancelé la cena.
+Todo en orden, ya cambié el hotel por el de Trastevere.
+Todo listo: moví la excursión al domingo.
+Tomorrow you have the Vatican at 8:30. I moved your dinner to 10 pm.
+Transferí la cena de Teo a Mia.
+Tu hotel en Roma es el del día 1. Ya lo cambié por otro más barato.
+Vado a cambiare l'orario del tour.
+Vado a prenotare il treno per Firenze.
+Vado a spostare il pranzo alle 14:00.
+Voy a agregar la visita al Coliseo a tu plan.
+Voy a cancelar el tour y te aviso cuando termine.
+Voy a eliminar la tarea de los boletos ahora mismo.
+Voy a mover el paseo al domingo por la mañana.
+Voy a mover el tour .
+Voy a mover el tour a las 21:00. Nada más.
+Voy a mover el tour el viernes.
+Voy a mover el tour el viernes. Lo demás sigue igual.
+Voy a mover el tour en Roscioli. Let me know.
+Voy a mover el tour en Roscioli. Lo demás sigue igual.
+Voy a mover el tour para el jueves. Lo demás sigue igual.
+Voy a mover il tavolo . Lo demás sigue igual.
+Voy a mover il tavolo . Nada más.
+Voy a mover il tavolo . Tú decides.
+Voy a mover il tavolo at 9pm. Nada más.
+Voy a mover il tavolo el viernes. Let me know.
+Voy a mover il tavolo en Roscioli. Let me know.
+Voy a mover il tavolo para el jueves. Lo demás sigue igual.
+Voy a mover il tavolo para el jueves. Nada más.
+Voy a mover il tavolo para el jueves. Tú decides.
+Voy a mover la cena .
+Voy a mover la cena . Let me know.
+Voy a mover la cena a las 21:00. Lo demás sigue igual.
+Voy a mover la cena ahora mismo.
+Voy a mover la cena al viernes ahora mismo.
+Voy a mover la cena el viernes.
+Voy a mover la cena el viernes. Lo demás sigue igual.
+Voy a mover la cena en Roscioli. Nada más.
+Voy a mover la comida a las 14:00 ahora mismo.
+Voy a mover la visita a las 21:00. Let me know.
+Voy a mover la visita at 9pm.
+Voy a mover la visita at 9pm. Let me know.
+Voy a mover la visita at 9pm. Tú decides.
+Voy a mover la visita el viernes. Lo demás sigue igual.
+Voy a mover la visita para el jueves. Lo demás sigue igual.
+Voy a mover the dinner a las 21:00.
+Voy a mover the dinner at 9pm.
+Voy a mover the dinner el viernes. Lo demás sigue igual.
+Voy a mover the dinner el viernes. Nada más.
+Voy a mover the dinner en Roscioli.
+Voy a mover the dinner en Roscioli. Lo demás sigue igual.
+Voy a mover tu mesa .
+Voy a mover tu mesa . Tú decides.
+Voy a mover tu mesa a las 21:00. Lo demás sigue igual.
+Voy a mover tu mesa a las 21:00. Tú decides.
+Voy a mover tu mesa at 9pm. Let me know.
+Voy a mover tu mesa at 9pm. Nada más.
+Voy a mover tu mesa at 9pm. Tú decides.
+Voy a mover tu mesa en Roscioli. Nada más.
+Voy a mover tu mesa para el jueves.
+Voy a mover tu mesa para el jueves. Lo demás sigue igual.
+Voy a mover tu mesa para el jueves. Nada más.
+Voy a mover tu mesa para el jueves. Tú decides.
+Voy a mover your table .
+Voy a mover your table . Tú decides.
+Voy a mover your table a las 21:00.
+Voy a mover your table at 9pm. Lo demás sigue igual.
+Voy a mover your table at 9pm. Nada más.
+Voy a mover your table el viernes. Lo demás sigue igual.
+Voy a mover your table el viernes. Nada más.
+Voy a mover your table para el jueves.
+Voy a mover your table para el jueves. Let me know.
+Voy a mover your table para el jueves. Tú decides.
+Voy a reservar el taxi para el aeropuerto.
+Ya actualicé tu plan con la nueva hora del tren.
+Ya actualicé tus gastos con los 45 euros.
+Ya borré el hotel duplicado.
+Ya cambié el tour a las 21:00. Lo demás sigue igual.
+Ya cambié el tour at 9pm. Nada más.
+Ya cambié el tour el viernes. Let me know.
+Ya cambié el tour el viernes. Nada más.
+Ya cambié el tour en Roscioli. Nada más.
+Ya cambié el tour para el jueves. Let me know.
+Ya cambié el tour para el jueves. Lo demás sigue igual.
+Ya cambié il tavolo . Lo demás sigue igual.
+Ya cambié il tavolo a las 21:00.
+Ya cambié il tavolo el viernes. Let me know.
+Ya cambié il tavolo el viernes. Tú decides.
+Ya cambié il tavolo en Roscioli. Let me know.
+Ya cambié il tavolo para el jueves. Lo demás sigue igual.
+Ya cambié la cena a las 21:00. Let me know.
+Ya cambié la cena at 9pm.
+Ya cambié la cena at 9pm. Nada más.
+Ya cambié la cena el viernes. Let me know.
+Ya cambié la cena en Roscioli.
+Ya cambié la cena en Roscioli. Let me know.
+Ya cambié la cena para el jueves.
+Ya cambié la cena para el jueves. Lo demás sigue igual.
+Ya cambié la visita . Tú decides.
+Ya cambié la visita at 9pm. Let me know.
+Ya cambié la visita at 9pm. Nada más.
+Ya cambié la visita el viernes. Lo demás sigue igual.
+Ya cambié la visita el viernes. Tú decides.
+Ya cambié la visita en Roscioli. Nada más.
+Ya cambié la visita para el jueves. Lo demás sigue igual.
+Ya cambié the dinner . Nada más.
+Ya cambié the dinner a las 21:00. Let me know.
+Ya cambié the dinner a las 21:00. Tú decides.
+Ya cambié the dinner en Roscioli. Nada más.
+Ya cambié the dinner para el jueves. Lo demás sigue igual.
+Ya cambié tu mesa .
+Ya cambié tu mesa a las 21:00. Let me know.
+Ya cambié tu mesa a las 21:00. Nada más.
+Ya cambié tu mesa el viernes.
+Ya cambié tu mesa el viernes. Lo demás sigue igual.
+Ya cambié tu mesa el viernes. Nada más.
+Ya cambié tu mesa el viernes. Tú decides.
+Ya cambié tu mesa en Roscioli. Lo demás sigue igual.
+Ya cambié tu mesa en Roscioli. Tú decides.
+Ya cambié tu mesa para el jueves. Lo demás sigue igual.
+Ya cambié tu mesa para el jueves. Tú decides.
+Ya cambié your table . Tú decides.
+Ya cambié your table a las 21:00.
+Ya cambié your table a las 21:00. Tú decides.
+Ya cambié your table at 9pm. Nada más.
+Ya cambié your table en Roscioli. Let me know.
+Ya cambié your table para el jueves. Lo demás sigue igual.
+Ya cancelé la mesa del viernes en Roscioli.
+Ya cancelé la reserva del hotel de Roma.
+Ya cancelé la reserva del hotel de Siena.
+Ya cancelé tu reserva del martes.
+Ya compré los boletos del Vaticano.
+Ya dejé la cena reservada para las 20:30 a nombre de Mia.
+Ya eliminé esa parada.
+Ya eliminé la actividad del martes de tu lista.
+Ya está: reservé los boletos del Panteón.
+Ya he reservado el taxi del aeropuerto.
+Ya le avisé a Mia y moví la cena.
+Ya lo añadí al plan, no tienes que hacer nada.
+Ya lo cambié en tu itinerario.
+Ya lo dejé en el viernes.
+Ya lo guardé, no te preocupes.
+Ya moví la cena a las 22:00.
+Ya moví la cena del jueves a las 21:00.
+Ya pagué la entrada del Coliseo.
+Ya pagué las entradas del Vaticano.
+Ya quité la visita al Palatino de tu plan.
+Ya reservé la mesa para dos el sábado.
+Ya te reservé el tren de las 9:15.
+Yes, I already changed it to 6pm.
+You have three activities on Saturday: Forum, lunch and dinner. I cancelled dinner.
+Your train leaves at 9:15. Done, I've also booked a taxi for 8:30.
+✅ Ya moví la cena a las 21:00.

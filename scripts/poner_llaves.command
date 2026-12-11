@@ -4,7 +4,8 @@
 # y la sesión de Claude no las ve (AGENTS.md, regla 3). Se puede volver a correr para cambiar una llave.
 # 9-dic: Anthropic primero (crédito promocional de 200 USD/mes del plan Ultra, auto-recarga apagada: sin cargos);
 # Gemini nivel gratis como respaldo (solo preguntas y datos públicos, nunca correos ni nombres).
-# Google Maps (Places) ya no: pide facturación con tarjeta; la app usa OpenStreetMap.
+# LiteAPI (hoteles) es opcional y va solo con la llave de pruebas («sandbox»). Google (Places y Routes) se descartó el 9-dic:
+# su licencia no permite usarlo con el mapa de la app; la app sigue con OpenStreetMap y tiempos estimados.
 REF=iocoxsgjfnqkmfogwadz
 cd "$(dirname "$0")/.." || exit 1
 echo "Insieme · guardar llaves del asistente en Supabase (proyecto $REF)"
@@ -37,8 +38,15 @@ poner() { # nombre_secreto, inicio_esperado, de_dónde_sacarla
   unset K
 }
 
-poner ANTHROPIC_API_KEY "sk-ant-" "platform.claude.com → API keys → «Create key» (solo se muestra al crearla)"
-poner GEMINI_API_KEY "" "aistudio.google.com → API keys → el ícono de copiar junto a la llave"
+# Una llave a la vez: así una llave copiada no puede acabar guardada con el nombre de otra.
+echo; echo "¿Qué llave vas a poner?"; echo "  1) Anthropic (asistente)"; echo "  2) Gemini (respaldo gratis del asistente)"; echo "  3) LiteAPI (precios de hoteles, llave de pruebas)"
+read -rp "Escribe el número y da Enter: " CUAL
+case "$CUAL" in
+  1) poner ANTHROPIC_API_KEY "sk-ant-" "platform.claude.com → API keys → «Create key» (solo se muestra al crearla)" ;;
+  2) poner GEMINI_API_KEY "" "aistudio.google.com → API keys → el ícono de copiar junto a la llave" ;;
+  3) poner LITEAPI_KEY "sand_" "connect.nuitee.com → API & Developer → API Keys → pestaña «Sandbox» → botón de copiar (solo la de pruebas: empieza con sand_; la de producción no se acepta)" ;;
+  *) echo "No entendí «$CUAL». Cierra esta ventana y vuelve a abrir el archivo."; exit 1 ;;
+esac
 
 # Qué proveedor usa el asistente (no es secreto): Anthropic si está; Gemini gratis de respaldo.
 case "$PUESTAS" in

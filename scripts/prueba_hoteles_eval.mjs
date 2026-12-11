@@ -2,7 +2,7 @@
 // Uso: nice -n 15 node scripts/prueba_hoteles_eval.mjs → termina en «ok N pruebas»
 import assert from 'node:assert/strict';
 import { evaluarHotel as ev, compararHoteles as cmp, costoTotal as costo } from '../web/motor/hoteles_eval.js';
-import { hotelesEvalHTML, hotelesEvalListaHTML, montarHotelesEval } from '../web/hoteles_eval_ui.js';
+import { hotelesEvalHTML, hotelesEvalListaHTML, montarHotelesEval, aplanarHotel } from '../web/hoteles_eval_ui.js';
 import { setIdioma } from '../web/reglas.js';
 { const { configurarAnio } = await import('../web/hoteles.js'); configurarAnio(2029, 9); } // las fechas del viaje las fija la app tras el login
 
@@ -294,6 +294,26 @@ prueba('puentes de Venecia: campos nuevos, campo viejo y «0 min» jamás es un 
   setIdioma('es'); const h = hotelesEvalHTML({ hoteles: [ven({ puentes_desde_llegada: 0, puentes_a_pie_desde_estacion: 4 })], plan, ciudad: 'Venecia', noches: [1, 2], hoy: HOY });
   assert.match(h, /0 puentes; a pie desde la estación, 4/); setIdioma('en');
   assert.match(hotelesEvalHTML({ hoteles: [ven({ puentes_desde_llegada: 0, puentes_a_pie_desde_estacion: 4 })], plan, ciudad: 'Venecia', noches: [1, 2], hoy: HOY }), /0 bridges; on foot from the station, 4/); setIdioma('es');
+});
+
+prueba('fila de lugares tipo hotel (ficha en la columna jsonb `hotel`) se aplana y da lista para Roma', () => {
+  // Forma en que llega de Supabase: columnas de lugares + `hotel` con el resto (como lo escribe scripts/cargar_hoteles.mjs)
+  const fila = h => { const { id, nombre, ciudad, lat, lng, ...resto } = h;
+    return { id: 'hotel-' + id, tipo: 'hotel', nombre, ciudad, lat, lng, barrio: null, web: null, fuente: 'investigación', nota: 'por qué', borrado: null, hotel: resto }; };
+  const filas = [fila(mk('a')), fila(mk('b', { nivel: '€€' }))];
+  setIdioma('es');
+  const planas = filas.map(aplanarHotel);
+  assert.equal(planas[0].id, 'hotel-a'); assert.equal(planas[0].tipo, 'hotel'); assert.ok(planas[0].llegada && planas[0].pareja);
+  const h = hotelesEvalListaHTML({ hoteles: planas, plan: PLAN, ciudad: 'Roma', noches: NOCHES, hoy: HOY });
+  assert.match(h, /Hotel a/); assert.match(h, /Hotel b/);
+  const r = cmp(planas, { plan: PLAN, noches: NOCHES, hoy: HOY });
+  assert.equal(r.ranking.length, 2); assert.ok(!r.ranking[0].eval.faltan_datos.includes('llegada'), JSON.stringify(r.ranking[0].eval.faltan_datos));
+  // sin aplanar, la ficha queda escondida en `hotel` y al asesor le faltan los datos: la guardia de que el aplanado importa
+  const sin = cmp(filas, { plan: PLAN, noches: NOCHES, hoy: HOY });
+  assert.ok(sin.ranking.length === 0 || sin.ranking[0].eval.faltan_datos.length > r.ranking[0].eval.faltan_datos.length);
+  // las columnas mandan sobre la ficha
+  assert.equal(aplanarHotel({ id: 'hotel-x', nombre: 'Columna', hotel: { nombre: 'Ficha', nivel: '€€' } }).nombre, 'Columna');
+  assert.deepEqual(aplanarHotel({ id: 'y', hotel: null }), { id: 'y', hotel: null });
 });
 
 console.log(`ok ${n} pruebas`);

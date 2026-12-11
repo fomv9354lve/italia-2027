@@ -36,8 +36,8 @@ export function benvenutiHTML(b, fuente = 'fecha') {
     filas.push(`<div class="bv-fila"><small>${tr('Tonight', 'Esta noche')}</small><b>${esc(b.hotel.nombre)}</b>${b.hotel.checkin ? `<span>check-in ${esc(b.hotel.checkin)}</span>` : ''}${ir}</div>`);
   }
   if (b.moverse) {
-    const bol = liga(webSegura(b.moverse.sitio), tr('Tickets', 'Boletos'), tr(`${b.moverse.operador} tickets`, `Boletos de ${b.moverse.operador}`));
-    filas.push(`<div class="bv-fila"><small>${tr('Getting around', 'Cómo moverse')}</small><b>${esc(b.moverse.operador)}</b><span>${esc(b.moverse.pago)}</span>${bol}</div>`);
+    const bol = liga(webSegura(b.moverse.sitio), tr('Tickets', 'Boletos'), tr(`${b.moverse.operador_en || b.moverse.operador} tickets`, `Boletos de ${b.moverse.operador}`));
+    filas.push(`<div class="bv-fila"><small>${tr('Getting around', 'Cómo moverse')}</small><b>${esc(tr(b.moverse.operador_en || b.moverse.operador, b.moverse.operador))}</b><span>${esc(tr(b.moverse.pago_en || b.moverse.pago, b.moverse.pago))}</span>${bol}</div>`);
   }
   if (b.clima && CLIMA_TXT()[b.clima.tipo]) {
     const t = Number.isFinite(b.clima.t) ? ` · ${Math.round(b.clima.t)}°` : '';

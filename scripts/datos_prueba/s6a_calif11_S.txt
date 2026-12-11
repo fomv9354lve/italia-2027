@@ -1,0 +1,123 @@
+1|Coliseo a las 9:00 con guía
+1|Visita al Coliseo y Foro Romano
+1|Colosseum + Forum + Palatine
+1|Coliseo (entrada 11:30)
+1|Tour del Colosseo e Foro Romano
+1|Colosseum underground tour
+1|Coliseo y Foro, 8:30 am
+1|Visita guiada Coliseo
+1|colisseo 10am
+1|Entrada al Coliseo, arena incluida
+1|Museos Vaticanos 9:00
+1|Vatican Museums and Sistine Chapel
+1|Musei Vaticani + Cappella Sistina
+1|Capilla Sixtina y Museos Vaticanos con guía
+1|Visita a los Museos Vaticanos (turno 8:00)
+1|Museos Vaticanos, sin tilde: capilla sixtina
+1|Sistine Chapel early entry
+1|Vaticano: museos y Capilla Sixtina, 10:15
+1|Galería Borghese 11:00
+1|Galleria Borghese, reserved slot 3pm
+1|Visita a la Galería Borghese (2 horas)
+1|Borghese Gallery tickets 9am
+1|Galeria Borghese con audioguía
+1|Panteón, visita 10:00
+1|Visita al Pantheon de Roma
+1|Pantheon entrada 9:30
+1|Panteon (entrada) por la mañana
+1|Museo Arqueológico de Nápoles 10:00
+1|Museo Archeologico Nazionale di Napoli
+1|MANN Nápoles, visita 9:30
+1|Naples Archaeological Museum visit
+1|Visita al museo arqueologico de Napoles
+1|Pompeya, ruinas 9:00 con guía
+1|Scavi di Pompei, ingreso 8:45
+1|Visit Pompeii archaeological site
+1|Pompeya (entrada + audioguía)
+1|Excavaciones de Pompeya a las 10
+1|Galería de los Uffizi 8:15
+1|Uffizi Gallery tickets 10:30
+1|Visita a la Galleria degli Uffizi
+1|Uffizi con guía en español
+1|Ufizzi 9:00 (visita)
+1|Galleria dell'Accademia, David, 9:00
+1|Academia de Florencia: el David, 10am
+1|Accademia Gallery Florence visit
+1|Visita a la Academia (David) en Florencia
+1|Subir a la cúpula de Florencia 9:00
+1|Cúpula del Duomo de Florencia con boleto
+1|Duomo di Firenze: cupola + battistero
+1|Climb Brunelleschi's Dome 11:00
+1|Palacio Ducal en Venecia 9:30
+1|Palazzo Ducale visita 10:00
+1|Doge's Palace tour 9am
+1|Basílica de San Marcos, entrada 11:00
+1|St Mark's Basilica visit 10am
+1|Palacio Ducal + Basilica San Marcos
+1|Torre del Mangia, Siena 11:00
+1|Subida a la Torre del Mangia
+1|Duomo de Siena, visita con entrada
+1|Siena: Duomo y Libreria Piccolomini 10:00
+0|Comer cerca del Coliseo
+0|Almuerzo junto al Foro Romano
+0|Taxi al Coliseo 8:30
+0|Metro hacia Museos Vaticanos
+0|Hotel cerca del Panteón
+0|Punto de encuentro frente al Coliseo, 8:45
+0|Foto del Coliseo desde afuera al atardecer
+0|Vista del Coliseo desde la terraza
+0|Tienda de souvenirs del Vaticano
+0|Paseo por los alrededores del Panteón
+0|Boletos del Coliseo comprados
+0|Entradas Uffizi ya resueltas
+0|Cena en Via del Pantheon
+0|Aperitivo con vista a Pompeya
+0|Café en Piazza della Rotonda, frente al Panteón
+0|Llegar a Pompeya en tren desde Nápoles
+0|Tren Roma a Florencia
+0|Traslado del hotel a Museos Vaticanos en Uber
+0|Pizza en Nápoles antes del museo
+0|Hotel Colosseo, check-in 15:00
+0|Check-in en el Hotel Palazzo Ducale
+0|Ristorante Pantheon, cena 20:30
+0|Trattoria Il Colosseo
+0|Bar Uffizi, café rápido
+0|Pizzeria Borghese, cena
+0|Via dei Fori Imperiali, paseo
+0|Plaza de la Academia, caminar
+0|Piazza del Duomo, paseo y gelato
+0|Ponte Vecchio y paseo por el Arno
+0|Comprar ropa cerca de San Marcos
+0|Vaporetto a Piazza San Marco
+0|Fotos de la cúpula desde Piazzale Michelangelo
+0|Pasear por Siena, Piazza del Campo
+0|Cena en Siena tras la Torre del Mangia
+0|Tomar helado frente al Duomo de Florencia
+0|Tren a Pompeya, Circumvesuviana 8:15
+0|Hotel junto al Museo Arqueológico, Nápoles
+0|Quedar con Lia en el Pantheon a las 5
+0|Meeting point: Vatican Museums entrance, 8:45
+0|Lunch near the Colosseum
+0|Dinner next to Doge's Palace
+0|Uber to the Uffizi
+0|Photos of the Pantheon from the piazza
+0|Gift shop near St Mark's Basilica
+0|Walk around the Forum area, no tickets
+0|Hotel by Galleria Borghese
+0|Bus to Pompeii from Naples
+0|Shopping on Via Borghese
+0|Pranzo vicino al Colosseo
+0|Cena a Piazza del Duomo
+0|Passeggiata al Pantheon (fuori)
+0|Caffè davanti agli Uffizi
+0|Hotel vicino a Palazzo Ducale
+0|Autobus per i Musei Vaticani
+0|Biglietti Pompei già comprati
+0|Foto al Duomo di Siena dalla piazza
+0|Via Colosseo 12, taxi pick-up
+0|Pensione Vaticano, desayuno
+0|Souvenir en la tienda del Coliseo
+0|Hotel Accademia, cena en el barrio
+0|Cena Pompeya Scavi restaurante
+0|Entradas del Panteón ya compradas
+0|Volar de Venecia a Roma

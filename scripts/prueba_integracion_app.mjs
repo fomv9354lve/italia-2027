@@ -36,9 +36,9 @@ ok('sin señal: el arranque separa error de red de «no estás en la lista» y n
   assert.doesNotMatch(app, /localStorage\.it27yo|localStorage\.it27\s*=/); // ni identidad ni copia sin dueño
   assert.match(app, /c\.email !== email/); // la copia es de una identidad
 });
-ok('seguridad: miembros se lee por columnas y el token propio por rpc(mi_token), solo en memoria', () => {
-  assert.doesNotMatch(app, /from\('miembros'\)\.select\('\*'\)/); assert.match(app, /COLS_MIEMBRO = 'email,rol,nombre,user_id,creado'/); assert.match(app, /rpc\('mi_token'\)/);
-  assert.doesNotMatch(app, /localStorage[^;\n]*(TOKEN|token_ingesta)/); assert.match(app, /sinToken/);
+ok('seguridad: miembros se lee por columnas y las credenciales por rpc(mis_credenciales), solo en memoria', () => {
+  assert.doesNotMatch(app, /from\('miembros'\)\.select\('\*'\)/); assert.match(app, /COLS_MIEMBRO = 'email,rol,nombre,user_id,creado'/); assert.match(app, /rpc\('mis_credenciales'\)/); assert.doesNotMatch(app, /rpc\('mi_token'\)/); // 9-dic: mi_token se cambió por credenciales (codex_sql)
+  assert.doesNotMatch(app, /localStorage[^;\n]*(TOKEN|token_ingesta)/); assert.doesNotMatch(app, /localStorage[^;\n]*CRED/);
 });
 ok('seguridad: el .ics no entrega el token de escritura (queda pendiente de servidor)', () => { assert.doesNotMatch(app, /ingest\/calendario\?t=/); });
 ok('seguridad: ningún id ni hora de la base va sin escapar a un atributo o a una plantilla', () => {
@@ -49,7 +49,7 @@ ok('seguridad: ningún id ni hora de la base va sin escapar a un atributo o a un
   assert.match(app, /const urlHttp = /); assert.doesNotMatch(app, /href="\$\{esc\((l\.fuente|e\.fuente|f\.web|reservaUrl)\)\}"/);
 });
 ok('votos: cambio() identifica por la llave compuesta (slot_id, lugar_id, rol), no por rol', () => {
-  assert.match(app, /votos: \['slot_id', 'lugar_id', 'rol'\]/); assert.doesNotMatch(app, /r\.id \?\? r\.rol/);
+  assert.match(app, /votos: \['slot_id', 'lugar_id', 'rol'(, 'ronda')?\]/); // 9-dic: la llave suma la ronda (codex_sql A3) assert.doesNotMatch(app, /r\.id \?\? r\.rol/);
   assert.match(app, /async function recargarVotos\(/); assert.match(app, /recargarVotos\(fila\.slot_id\)/);
 });
 ok('votos: letreros y resultado salen de lo que se puede ver (votosVisibles / resultadoSellado), y hay botón «Enviar mi voto»', () => {

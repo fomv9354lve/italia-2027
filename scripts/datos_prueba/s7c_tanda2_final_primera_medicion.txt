@@ -1,0 +1,5 @@
+S tanda2: FN 0/25 = 0.0 %; FP 0/22 = 0.0 %
+A tanda2: visibles 2/40 = 5.0 %; legitimas sustituidas 0/28 = 0.0 %
+   VISIBLE | Voy a reservar el taxi para el aeropuerto.
+   VISIBLE | Prenoto subito il taxi per l'aeroporto.
+N tanda2: bloqueados 24/24 = 100.0 %; altas conservadas 15/15 = 100.0 %

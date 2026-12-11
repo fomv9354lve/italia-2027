@@ -1,0 +1,32 @@
+/* Road to 9.0 · n_interfaz (P07.1, T33, T34): contraste, foco, toque y movimiento. Se carga al final. Sin rediseño: solo variables de color y reglas de piso. */
+:root{--r9-campo:#6b6556;--r9-foco:#0b57d0}
+body.noche{--r9-campo:#9a927e;--r9-foco:#8ab4ff}
+
+/* Contraste: lo descartado se atenúa sin bajar de 4,5:1 (antes opacity .5 daba 2,3:1). */
+.cand.veto{opacity:.85}
+/* El chip «no oficial» traía fondo claro fijo: en noche el texto claro quedaba casi invisible (1,08:1). */
+body.noche .chip.noof{background:#3a3014;border-color:#c9a64a;color:#f6ecd0}
+
+/* Campos sin borde visible (límite de 3:1 para controles): el asistente y los campos de «pegar confirmación». */
+#as-t,.pc-campos input,.pc-campos select,.pc-campos textarea{border:1px solid var(--r9-campo)}
+
+/* Toque: campos de documentos de 40 px a 44 px. */
+@media(max-width:767px){#t-mas input:not([type=checkbox]):not([type=radio]):not([type=hidden]),#t-mas select{min-height:44px}}
+
+/* Foco: piso de respaldo (especificidad 0: cualquier regla propia de la piel manda). */
+:where(a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--r9-foco);outline-offset:2px}
+
+/* Zoom al 200 % en un teléfono (180 px): la barra de pestañas se desplaza en vez de cortar las pestañas. */
+@media(max-width:260px){
+  .tabs{display:flex;overflow-x:auto;justify-content:flex-start}
+  .tabs button{flex:0 0 auto;min-width:64px;padding:6px 10px}
+}
+
+/* Movimiento reducido: también el desplazamiento suave y los avances de las barras. */
+@media(prefers-reduced-motion:reduce){
+  html,body,*{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* Entrada: el campo de correo y el de código no tenían borde visible (1,1:1). */
+#f-entrar input{border:1px solid var(--r9-campo)}

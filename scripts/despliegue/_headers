@@ -1,0 +1,22 @@
+# Cabeceras de seguridad para Cloudflare Pages (LED-020). Va en la RAÍZ del paquete publicado (ver publicar_sh_propuesta.diff, en esta carpeta).
+# Inventario de orígenes que la app usa de verdad (revisado en web/ el 9-dic, versión 44):
+#   - el propio sitio: app, módulos, estilos, fuentes (vendor/fuentes), íconos, fotos locales (web/fotos), datos/transporte_oficial.json
+#   - Supabase: API REST, Auth y funciones por https, tiempo real por wss (*.supabase.co; se puede fijar al subdominio del proyecto)
+#   - api.frankfurter.dev (tipo de cambio) · api.open-meteo.com (clima) · tiles.openfreemap.org (estilo, teselas y letras del mapa)
+#   - upload.wikimedia.org (fotos de recomendaciones con licencia) · MapLibre crea su worker desde blob:
+#   - photon.komoot.io (buscador de lugares de respaldo, OpenStreetMap) · frame-src blob: (el visor de boletos abre el PDF guardado en un marco)
+#   - Enlaces que solo se abren (Google Maps, wa.me, webs oficiales, Booking…) no necesitan permiso: son navegación, no carga.
+#   - style-src lleva 'unsafe-inline' porque las plantillas usan atributos style=; no hay <script> en línea (script-src 'self').
+# Paso 1: la CSP completa va en modo SOLO INFORME (no bloquea nada; los avisos salen en la consola del navegador).
+# Paso 2, tras una semana sin avisos en la consola con la app real: cambiar «Content-Security-Policy-Report-Only» por
+# «Content-Security-Policy». frame-ancestors no vale en modo informe: por eso va desde ya en una CSP mínima que sí se aplica.
+/*
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tiles.openfreemap.org; font-src 'self' data: https://tiles.openfreemap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.frankfurter.dev https://api.open-meteo.com https://tiles.openfreemap.org https://photon.komoot.io; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(self), microphone=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()
+
+/web/sw.js
+  Cache-Control: no-cache

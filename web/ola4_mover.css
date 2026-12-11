@@ -1,0 +1,5 @@
+.hall-mover .hall.fila{border-bottom:0}
+.hall-mover .mover-linea{margin:0;padding:0 0 8px 22px;border-bottom:2px solid #111}
+.hall-mover .mover-linea .liga{min-height:44px}
+.fp-dia-ayuda{margin:2px 0 4px;min-height:1.2em}
+#fp-hora-libre{min-height:44px;margin-bottom:4px}

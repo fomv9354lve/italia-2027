@@ -1,0 +1,4 @@
+/* R9 · p_trip_stays: estado en una línea en la portada de Trip y alternativas por base en Stays. Sin desbordes a 360 y 390 px. */
+.vj-fila .x small, .vj-tarjeta small { overflow-wrap: anywhere; }
+.base-fila .base-alt { display: block; margin-top: 2px; font-style: normal; overflow-wrap: anywhere; opacity: .85; }
+.hall .x small { overflow-wrap: anywhere; }

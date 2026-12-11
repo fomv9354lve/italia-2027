@@ -21,10 +21,11 @@ with sync_playwright() as pw:
     pg.goto(BASE + "/web/?demo")
     pg.wait_for_selector("#dias .on")
     comprobar("Roma ya es 6 de mayo a las 00:30", pg.locator("#dias .on").get_attribute("data-d") == "6" and "00:30" in pg.locator(".hj-ahora").inner_text())
-    pg.clock.set_fixed_time("2032-05-03T07:00:00Z")
+    pg.clock.set_fixed_time("2032-05-06T10:00:00Z")  # el mismo día 6, antes del reencuentro: «voy tarde» solo existe el día en curso
     pg.click('#dias [data-d="6"]')  # día 6 de la demo: separación y reencuentro (café a las 16:30)
     ctx.set_offline(True)
     pg.click('[data-re="tarde"][data-min="10"]')
+    pg.click('.re-confirma [data-re="si"]')  # ola 1 (LED-034): el primer toque pregunta; el aviso sale al confirmar
     pg.wait_for_selector("#pendientes:visible")
     # el bloque de reencuentro dice el estado real (tras la espera de envío, hasta 8 s) en .re-estado; la pastilla dice «Pending (N)»
     pg.wait_for_function("document.querySelector('.re-estado')?.textContent.includes('Pending to send')", timeout=15000)

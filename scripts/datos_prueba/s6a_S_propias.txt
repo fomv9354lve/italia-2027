@@ -1,0 +1,79 @@
+1|Cúpula del Duomo de Florencia 9:30
+1|Subida a la cúpula de Brunelleschi
+1|Galería Borghese, turno 11:00
+1|Visita a la Galleria dell'Accademia (David)
+1|Museos Vaticanos con guía
+1|Vatican Museums tour 8:30
+1|Capilla Sansevero, Cristo velado
+1|Cappella Sansevero 16:00
+1|Scavi di Pompei, recorrido de la mañana
+1|Pompeii archaeological site visit
+1|Castillo de Sant'Angelo, visita
+1|Castel Sant'Angelo 10:00
+1|MAXXI museo, exposición
+1|Galería de los Uffizi 8:15
+1|Uffizi Gallery tour
+1|Palazzo Pitti y jardines de Boboli
+1|Boboli Gardens + Pitti Palace
+1|Museo del Novecento, Florencia
+1|Biennale de Venecia, pabellones
+1|Basílica de San Marcos, entrada
+1|St Mark's Basilica visit
+1|Colección Peggy Guggenheim 14:00
+1|Palacio Ducal de Venecia con itinerarios secretos
+1|Doge's Palace tour
+1|Punta della Dogana, arte contemporáneo
+1|Panteón de Agripa 9:00
+1|Pantheon visit at 10
+1|Foro Romano y Coliseo
+1|Colosseum underground tour
+1|Duomo de Siena, complejo y cripta
+1|Siena Cathedral and Piccolomini Library
+1|Archaeological Museum of Naples (MANN) 9:00
+1|Museo Archeologico Nazionale di Napoli
+1|Museo Arqueológico Nacional de Nápoles, Gabinete secreto
+1|Ufizi 9:00
+1|Galleria Borgese 15:00
+1|Visita guiada al Vaticano y Capilla Sixtina
+1|Capilla Sixtina 8:00
+1|Excursión a Pompeya desde Nápoles
+1|Peggy Guggenheim Collection, Venice
+0|Boletos del Panteón ya comprados
+0|Compré las entradas del Coliseo
+0|Tickets Vatican Museums booked
+0|Biglietti Uffizi già acquistati
+0|Entradas de Pompeya reservadas y pagadas
+0|Comprar boletos del Coliseo
+0|Metro al Vaticano 8:00
+0|Tren de Roma a Florencia
+0|Llegada a Pompeya en autobús desde Sorrento
+0|Arrive at Naples by train, then bus to Pompeii
+0|Hotel cerca del Panteón
+0|Pensione cerca de San Marco
+0|Albergo Uffizi, check-in
+0|B&B near the Colosseum
+0|Hostal Boboli, desayuno
+0|Cena junto a la Galleria Borghese
+0|Aperitivo vicino al Pantheon
+0|Café frente al Duomo de Florencia
+0|Foto del Coliseo desde fuera
+0|Passeggiata fuori dal Colosseo
+0|Fotos de la fachada de la Basílica de San Marcos
+0|Nos vemos frente a los Uffizi 8:45
+0|Lunch near the Vatican
+0|Compras en Via Borghese
+0|Taxi al Castel Sant'Angelo
+0|Walk to the Pantheon from the hotel
+0|Pasear por la plaza del Duomo de Siena
+0|Gelato after the Colosseum
+0|Museo Arqueológico de Atenas 10:00
+0|Duomo de Milán 10:00
+0|Reservar mesa para cenar
+0|Descanso en el hotel
+0|Vuelo a Venecia
+0|Revisar si hace falta reservar Uffizi
+0|Entradas Accademia ya resueltas
+0|Pagar el estacionamiento
+0|Vaporetto hacia San Marco
+0|Panteón da fuori
+0|Tour de comida cerca de Campo de' Fiori

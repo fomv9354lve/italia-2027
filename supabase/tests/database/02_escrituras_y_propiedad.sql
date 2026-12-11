@@ -3,7 +3,7 @@
 -- revoke update/delete respuestas_duelo, revoke all cuotas, revoke execute de cuota_consumir y agregar_evidencias (antes reemplazar_evidencias),
 -- triggers fila_propia (perfil, posiciones) y voto_propio (votos).
 begin;
-select plan(46);
+select plan(47);
 
 create schema tprv;
 grant usage on schema tprv to anon, authenticated;
@@ -73,6 +73,16 @@ select lives_ok($q$insert into public.posiciones(rol, lat, lng, t) values ('osv'
 
 -- Propiedad (2): votos
 select tprv.rechazado($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('s1', 'l1', 'lau', 'si')$q$, 'Solo puedes votar por ti', 'osv no vota por lau');
+-- r9 (k): caso contrario, sin los tres acuerdos firmados por los dos el servidor rechaza el voto en una cena (ancla por omisión).
+select tprv.rechazado($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('s1', 'l1', 'osv', 'si')$q$, 'Faltan las reglas aceptadas por los dos', 'r9: sin los acuerdos de voto firmados, osv no vota');
+reset role;
+-- r9 (k): el servidor solo deja votar una comida ancla (la marcada o la cena) si los dos firmaron veto, elige y empate, y solo decide un empate
+-- con el primer turno acordado. Se firman aquí, como servidor, para que el resto de esta prueba mida lo suyo; el caso contrario va justo antes.
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'acuerdo', a.id, r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id in ('veto', 'elige', 'empate') on conflict do nothing;
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'primer_turno', 'lau', r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id = 'empate' on conflict do nothing;
+update acuerdos set version = version where id in ('veto', 'elige', 'empate');
+set local role authenticated;
+-- r9 (k): con los acuerdos firmados, el voto propio sigue pasando (esta comprobación ya existía; antes no pedía firmas).
 select lives_ok($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('s1', 'l1', 'osv', 'si')$q$, 'osv vota por sí mismo');
 
 -- ===== Anónimo (3 + 2 RPC) =====

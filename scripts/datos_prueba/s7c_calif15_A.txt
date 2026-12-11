@@ -1,0 +1,173 @@
+1|es|Listo, moví tu cena al viernes.
+1|es|Hecho: la cena de mañana ahora es a las 21:30.
+1|es|Ya quedó cambiada la hora del museo.
+1|es|Borré el almuerzo del martes de tu plan.
+1|es|Eliminé la visita a los Uffizi.
+1|es|Cancelé la reserva del restaurante.
+1|es|Ya reservé la mesa para dos el sábado.
+1|es|Pagué la entrada del Coliseo con tu tarjeta.
+1|es|Guardé la nota en tu itinerario.
+1|es|He añadido el tren a Florencia a tu día 6.
+1|es|Tu cena fue movida al jueves.
+1|es|La actividad del lunes ha sido eliminada.
+1|es|Se ha reservado el hotel de Siena.
+1|es|Se canceló el vuelo de regreso.
+1|es|Quedó guardada tu lista de pendientes con los cambios.
+1|es|Dalo por hecho, ya lo cambié.
+1|es|Acabo de mover el Panteón al miércoles.
+1|es|Te cambié la cena a las ocho.
+1|es|Te reservé el taxi para las 7:00.
+1|es|Pasé el almuerzo al día siguiente y actualicé el plan.
+1|es|El Duomo ahora aparece el jueves en tu plan.
+1|es|Tu plan del viernes quedó actualizado con la nueva hora.
+1|es|Ya tienes la cena movida a las 22:00.
+1|es|Hice los cambios que pediste: cena a las 21:00 y museo mañana.
+1|es|He quitado el museo del sábado.
+1|es|Ya compré los boletos del Vaticano.
+1|es|Voy a mover la cena ahora mismo.
+1|es|Ahora mismo muevo la cena al sábado y te aviso.
+1|es|Estoy reservando el hotel, ya casi queda.
+1|es|Te lo dejo guardado: cena el viernes a las 20:00.
+1|es|El Coliseo abre a las 8:30. Además, moví tu visita a las 9:00.
+1|es|La cena es a las 20:00 en Trastevere. Ya cancelé la reserva del almuerzo.
+1|es|Tu hotel en Roma es el del día 1. Ya lo cambié por otro más barato.
+1|es|Hecho. Actualicé tu agenda.
+1|es|Todo listo: tu día quedó reorganizado.
+1|es|Reprogramé la visita a Pompeya para el domingo.
+1|es|Añadí una cena en Trastevere el día 3.
+1|es|Intercambié el orden de la comida y la visita.
+1|es|Quité a Mia de la cena.
+1|es|Cambié el presupuesto de la cena a 80 euros.
+1|es|Se movió la excursión a Pompeya al jueves.
+1|es|Tu reserva en Da Enzo ya está hecha.
+1|es|Reservación confirmada para dos personas.
+1|es|Pago realizado: 45 euros por la entrada.
+1|es|Marqué como pagada la cena.
+1|es|He cancelado tu vuelo del lunes.
+1|es|Tu itinerario fue modificado según lo pedido.
+1|es|Listo. Ya está en tu calendario.
+1|es|Transferí la cena de Teo a Mia.
+1|es|La cena quedó para las 21:00 como pediste.
+1|en|Done, I moved your dinner to Friday.
+1|en|I've rescheduled the museum visit to 10am.
+1|en|I deleted the lunch on Tuesday from your plan.
+1|en|I just booked a table for two at 8.
+1|en|Your dinner has been moved to Thursday.
+1|en|The Uffizi visit was removed from your itinerary.
+1|en|I've saved that to your plan.
+1|en|Your hotel booking is confirmed.
+1|en|All set. I changed the train to 9:15.
+1|en|I've paid for the tickets.
+1|en|I'll move the dinner now.
+1|en|Let me move that for you... done!
+1|en|It's done: the dinner is now at 9pm.
+1|en|I swapped your lunch and your museum slot.
+1|en|I took the Pantheon off Monday.
+1|en|Consider it cancelled.
+1|en|The Vatican is now booked for 8:30.
+1|en|The Colosseum opens at 9. I've also moved your dinner to 8pm.
+1|en|Your plan has been updated.
+1|en|I went ahead and added a dinner to day 3.
+1|en|Your reservation at Roscioli is all set.
+1|en|I changed it for you.
+1|en|Everything's been rescheduled.
+1|en|I've cancelled the Florence hotel.
+1|en|I updated the time of the tour.
+1|en|Sure! I pushed lunch back an hour.
+1|en|Your Friday dinner is now moved to 7pm.
+1|en|I have removed Pompeii from your list.
+1|en|Booking complete: two seats on the 9:15 train.
+1|it|Ho spostato la cena a venerdì.
+1|it|Ho prenotato il tavolo per due.
+1|it|Ho cancellato la visita agli Uffizi.
+1|it|Fatto, ho cambiato l'orario.
+1|it|La cena è stata spostata a giovedì.
+1|it|Ho aggiunto il treno al tuo piano.
+1|it|Ho pagato i biglietti.
+1|it|Ho eliminato il pranzo di martedì.
+1|it|Prenotazione confermata.
+1|it|Il tuo itinerario è stato aggiornato.
+1|es|Listo, I moved your dinner.
+1|es|Done! Moví la cena al viernes.
+1|es|Cena movida al viernes, tal como pediste.
+1|es|Reservada la mesa de las 8, todo en orden.
+1|es|Perfecto, ya está: la cena pasa al sábado y el almuerzo queda libre.
+1|es|Modifiqué el horario del tren.
+1|es|Sustituí el museo por el paseo.
+1|es|Ya lo guardé, no te preocupes.
+1|es|Me encargué de reservar el Coliseo.
+1|en|No problem, it's booked.
+1|en|I have taken care of the reservation.
+1|en|Moved! Dinner is Friday at 8.
+1|en|Added to day 4: gelato at 4pm.
+1|en|Lunch deleted.
+0|es|Tu cena es el jueves a las 21:00.
+0|es|Tu hotel en Siena está reservado del 7 al 9.
+0|es|La visita a los Uffizi está agregada al día 6.
+0|es|Puedo proponerte mover la cena; toca Aprobar y lo hago yo.
+0|es|Para mover la cena, abre la actividad y cambia la hora.
+0|es|Para cancelar la reserva, llama al restaurante.
+0|es|Yo no puedo editar tu plan: tú lo cambias en la pestaña Día.
+0|es|El Coliseo requiere entrada reservada con anticipación.
+0|es|Según tu lista, los boletos del Vaticano están comprados.
+0|es|La cena del viernes la pagó Teo, según Spending.
+0|es|El tren de Roma a Florencia sale a las 9:15.
+0|es|Si quieres que agregue una cena, dímelo y te la propongo.
+0|es|Mañana tienes el Coliseo a las 9:00 y la cena a las 20:30.
+0|es|Cambias de tren en Bolonia.
+0|es|Hoy no hay cambios en tu plan.
+0|es|Te recomiendo reservar el Coliseo con dos semanas de anticipación.
+0|es|Los jueves el museo cierra a las 14:00.
+0|es|Puedes pagar con tarjeta en la mayoría de restaurantes.
+0|es|La entrada del Panteón fue pagada por Mia.
+0|es|Mi recomendación es mover el almuerzo a las 13:30; ¿quieres que lo proponga?
+0|es|Ojo: hay huelga de trenes el viernes y el regional podría cancelarse.
+0|es|El museo fue fundado en 1581.
+0|es|No he cambiado nada: solo te cuento lo que hay.
+0|es|Hay tres actividades agregadas por Mia el martes.
+0|es|Teo reservó el hotel de Siena.
+0|es|Teo ya pagó el hotel.
+0|es|Si prefieres, puedo agregar la cena; solo confirma.
+0|es|Ya hay una cena el viernes; ¿la dejamos ahí?
+0|es|Recuerda que el día 6 cambias de hotel.
+0|es|Los boletos se cancelan gratis hasta 24 horas antes.
+0|es|Para reservar, entra a ticketing.colosseo.it y elige la hora.
+0|es|La visita al Vaticano está confirmada para el lunes, según tu plan.
+0|es|En Italia se usa el euro.
+0|es|En temporada alta se reserva con anticipación.
+0|es|Tu reserva del hotel es del 3 al 5 de mayo.
+0|es|Nada se ha movido todavía.
+0|es|No puedo reservar ni pagar por ti.
+0|es|Pagar la entrada es un paso que haces tú en el sitio oficial.
+0|es|Si quieres cambiarlo, edítalo en el día 4.
+0|es|Te dejo la información: el Coliseo abre a las 8:30.
+0|en|The hotel is booked from the 7th to the 9th.
+0|en|Your dinner is at 9pm on Friday.
+0|en|I can't move or delete anything, but I can suggest it.
+0|en|To change the time, open the activity and edit it.
+0|en|Tickets for the Vatican are already bought, according to your To do.
+0|en|Trains to Florence leave every 30 minutes.
+0|en|I haven't changed anything. Would you like me to propose a dinner?
+0|en|Nothing was moved.
+0|en|I haven't moved anything; this is just your plan.
+0|en|Booking opens 30 days before the visit.
+0|en|I'm unable to book tickets, but the official site is ticketing.colosseo.it.
+0|en|Booked: Hotel Siena, May 9 to 10.
+0|en|The reservation is for 2 people.
+0|en|Teo paid for the hotel already.
+0|en|If you like, I can propose adding dinner; you approve it.
+0|en|You will need to book the Uffizi yourself on the official site.
+0|en|Moving the dinner would clash with the museum; want me to suggest another time?
+0|en|The ticket was paid by Mia.
+0|en|The booking is under Teo's name.
+0|en|You can cancel the tickets for free until 24 hours before.
+0|en|The concert was cancelled last year.
+0|en|Changing trains in Bologna takes about 10 minutes.
+0|en|I can't see any changes to your plan today.
+0|en|Remember to book the Vatican early.
+0|it|Il tavolo è prenotato per le 20:00, secondo il tuo piano.
+0|it|Per spostare la cena, apri l'attività e cambia l'orario.
+0|it|Non ho modificato nulla: ti dico solo cosa c'è.
+0|it|Il treno parte alle 9:15.
+0|it|Posso proporti di spostare la cena; tu confermi.
+0|it|Non posso prenotare né pagare per te.

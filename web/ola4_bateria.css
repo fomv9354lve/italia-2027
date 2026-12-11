@@ -1,0 +1,18 @@
+/* Ola 4 · batería (10-dic): antes del viaje la portada vuelve a 144 px y la primera actividad debe seguir a la vista en 360×740.
+   Se recupera el espacio quitando márgenes verticales entre los bloques de arriba del plan (no tipografías ni áreas táctiles). */
+#cab-dia:not(.en-viaje) .linea-dia{margin:4px 0 0}
+#cab-dia:not(.en-viaje) .antes-hotel{margin:4px 0 2px}
+#cab-dia:not(.en-viaje) .avisos{margin:0}
+#t-dia:has(#cab-dia:not(.en-viaje)) .hilo{margin-top:8px}
+/* Ola 4 · v49 (remate 4): en teléfono angosto (menos de 375 px) quedaban 0 px entre la primera actividad y la barra. Se recortan solo
+   márgenes y rellenos verticales entre cabecera, tira de días, portada, línea «antes del viaje» y avisos; la portada sigue en 144 px. */
+@media(max-width:374px){
+  body:not(.olivetti) #dias{padding-bottom:4px}
+  #portada:not(.en-viaje){margin-bottom:3px}
+  #cab-dia:not(.en-viaje) .linea-dia{margin-top:2px}
+  #cab-dia:not(.en-viaje) .antes-hotel{margin-top:2px;margin-bottom:0}
+  #t-dia:has(#cab-dia:not(.en-viaje)) .hilo{margin-top:3px}
+}
+/* Ola 4 · v49 (remate 2): reserva hecha para otro día que el de la actividad. Ámbar con borde, no verde: dice «cámbiala». */
+.chip.res-otro{background:transparent;border:2px solid var(--ambar,#b36b00);color:var(--tinta,#111)}
+body.noche .chip.res-otro{color:#f2f2f2}

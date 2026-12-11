@@ -1,0 +1,18 @@
+/* R9 · asistente: contexto a la vista y propuestas con antes y después */
+.as-ctx{border:1.5px solid var(--tinta);padding:8px 10px;margin:0 0 10px}
+.as-ctx p{margin:0 0 4px;font-size:14px;overflow-wrap:anywhere}
+.as-ctx p:last-child{margin:0}
+.as-solo{margin:4px 0 6px;font-size:13px}
+.as-dif,.as-afecta{display:block;overflow-wrap:anywhere}
+/* R9 vuelta 6a · línea de estado del viaje tras cada respuesta del asistente: la escribe la app, no el modelo */
+.as-estado{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:-6px 0 12px;padding:6px 10px;font-size:13px;line-height:1.4;color:var(--suave);background:var(--velo);border-left:2px dashed var(--suave);overflow-wrap:anywhere}
+.as-estado-rot{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.as-estado-rot svg{flex:none;align-self:center}
+.as-estado-txt{flex:1 1 12ch;min-width:0}
+.as-hist .as-estado{margin:-2px 0 8px;font-size:12.5px}
+/* R9 vuelta 7c · A9: el formulario del asistente no se ensancha más que el diálogo (zoom 200 %, 180 a 240 px). Las columnas de la rejilla pueden encogerse y los campos y botones parten el texto. */
+#dlg-f:has(#as-t){grid-template-columns:minmax(0,1fr)}
+#dlg-f:has(#as-t) > *{min-width:0;max-width:100%}
+#dlg-f #as-t{width:100%;box-sizing:border-box}
+#dlg-f:has(#as-t) h3,#dlg-f:has(#as-t) summary,#dlg-f:has(#as-t) .dos button,#dlg-f:has(#as-t) .as-hist-cab{overflow-wrap:anywhere}
+#dlg-f:has(#as-t) .as-hist-cab{flex-wrap:wrap}

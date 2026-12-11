@@ -1,7 +1,7 @@
 // El asistente de Insieme. Rutas (POST):
 //   /agente/ticket   {imagen: base64 jpeg}         → {monto, moneda, comercio, fecha}       (solo sesión de la app)
 //   /agente/correo   {id, texto}                    → guarda hotel, traslado o reserva          (solo credencial con alcance «agente», en cabecera; script de Gmail)
-//   /agente/chat     {texto, dia, idioma}                 → {respuesta, cambios[]} que la app muestra para aplicar (solo sesión)
+//   /agente/chat     {texto, dia, idioma, historial?, foto?, sin_cambios?}     → {respuesta, cambios[], correcciones[]}; la app muestra las propuestas para aplicar (solo sesión)
 // La sesión identifica al miembro por miembros.user_id = auth.uid() (no por correo). Un ?t= en la URL se rechaza en /correo y se ignora en chat y ticket.
 // Secretos: el modelo, OPCIONAL, lo elige ../_shared/modelo.js (MODELO_PROVEEDOR + su llave). Sin modelo: chat y ticket → {disponible:false, motivo:'sin_llave'};
 // correo → «por confirmar». En nivel gratis (gemini por omisión) solo el chat sale al modelo: ticket → privacidad_nivel_gratis, correo → «por confirmar». SUPABASE_SERVICE_ROLE_KEY.
@@ -12,7 +12,7 @@ import { cuota, respuestaCuota, jsonAcotado, rolDeSesion, secretoDe, autenticarC
 import { cabecerasCors, origenesDeEntorno } from '../_shared/cors.js';
 import { crearModelo, registroEnBitacora } from '../_shared/modelo.js';
 import { leerViaje } from '../_shared/viaje.js';
-import { respuestaCorreo } from './logica.js';
+import { respuestaCorreo, construirContexto, SISTEMA_CHAT, normalizarTicket, historialDeChat, fechaPedida, idiomaDe, reintentarPorIdioma, validarRespuesta, choquesDeDia, pideNoModificar } from './logica.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 // MODO SIN LLAVES (9-dic-2026): sin proveedor o sin su llave, modelo = null y lo que lo necesita responde sin modelo.
@@ -24,12 +24,12 @@ const ORIGENES = origenesDeEntorno(Deno.env.get('ORIGENES_PERMITIDOS'));
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json' } });
 
 // Pide a Claude una respuesta que cumpla un esquema JSON. Si un filtro la rechaza, el servidor reintenta con otro modelo.
-async function pedir(contenido: Anthropic.Beta.BetaContentBlockParam[] | string, esquema: Record<string, unknown>, sistema: string, effort: 'low' | 'medium' = 'low', uso = 'asistente') {
+async function pedir(contenido: Anthropic.Beta.BetaContentBlockParam[] | string, esquema: Record<string, unknown>, sistema: string, effort: 'low' | 'medium' = 'low', uso = 'asistente', previos: { role: string; content: string }[] = []) {
   const r = await modelo!.mensajes({
     model: MODELO, max_tokens: 4000, system: sistema,
     betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     output_config: { effort, format: { type: 'json_schema', schema: esquema } },
-    messages: [{ role: 'user', content: contenido }],
+    messages: [...previos, { role: 'user', content: contenido }], // previos: turnos anteriores del hilo (solo el chat), ya validados
   } as any, { uso });
   if (r.stop_reason === 'refusal') throw new Error('declined');
   const t = r.content.find((b: any) => b.type === 'text') as any;
@@ -38,7 +38,8 @@ async function pedir(contenido: Anthropic.Beta.BetaContentBlockParam[] | string,
 const obj = (props: Record<string, unknown>, req = Object.keys(props)) => ({ type: 'object', properties: props, required: req, additionalProperties: false });
 const nul = (t: string) => ({ type: [t, 'null'] });
 
-const TICKET = obj({ monto: { type: 'number' }, moneda: { type: 'string', enum: ['EUR', 'MXN', 'CAD', 'USD'] }, comercio: nul('string'), fecha: nul('string') });
+const NIVEL = { type: 'string', enum: ['alta', 'media', 'baja'] };
+const TICKET = obj({ monto: { type: 'number' }, moneda: { type: 'string', enum: ['EUR', 'MXN', 'CAD', 'USD'] }, comercio: nul('string'), fecha: nul('string'), folio: nul('string'), es_recibo: { type: 'boolean' }, confianza: obj({ monto: NIVEL, moneda: NIVEL, comercio: NIVEL, fecha: NIVEL }) });
 const CORREO = obj({
   tipo: { type: 'string', enum: ['hotel', 'traslado', 'restaurante', 'entrada', 'otro'] },
   nombre: nul('string'), ciudad: nul('string'), direccion: nul('string'),
@@ -50,7 +51,7 @@ const CHAT = obj({
   respuesta: { type: 'string' },
   cambios: { type: 'array', items: obj({
     tabla: { type: 'string', enum: ['plan', 'tareas'] },
-    d: nul('integer'), h: nul('string'), quien: { type: ['string', 'null'], enum: ['ambos', 'osv', 'lau', null] },
+    d: nul('integer'), h: nul('string'), quien: { anyOf: [{ type: 'string', enum: ['ambos', 'osv', 'lau'] }, { type: 'null' }] }, // la API rechaza enum junto a type: [..., 'null'] (400 del 9-dic): va con anyOf
     txt: { type: 'string' }, lugar: nul('string'), dur_min: nul('integer'), fecha: nul('string'),
   }) },
 });
@@ -95,9 +96,9 @@ async function manejar(req: Request): Promise<Response> {
       if (!b.imagen || b.imagen.length > 6e6) return json({ error: 'image' }, 400);
       const t = await pedir([
         { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b.imagen } },
-        { type: 'text', text: 'Read this ticket or receipt. Return the total paid (including tip if shown), the currency, the merchant name and the date as YYYY-MM-DD. If something is unreadable, use null.' },
+        { type: 'text', text: 'Read this ticket or receipt. Return the total paid (including tip if shown), the currency, the merchant name, the date as YYYY-MM-DD and the receipt number (folio) if one is printed. Set es_recibo to false if the photo is not a purchase receipt or ticket. If something is unreadable, use null. Also give your confidence for each field: alta, media or baja.' },
       ], TICKET, 'You extract data from purchase receipts, mostly from Italy. Italian amounts use a decimal comma.', 'low', 'ticket');
-      return json(t);
+      return json(normalizarTicket(t)); // saneado y con confianza por campo; la app lo muestra como borrador editable
     }
     if (ruta === 'correo') {
       if (typeof b.texto !== 'string' || !b.texto.trim()) return json({ error: 'texto', descartado: true }, 422);
@@ -123,20 +124,44 @@ async function manejar(req: Request): Promise<Response> {
     }
     if (ruta === 'chat') {
       const d = Number(b.dia) || 3;
-      const [{ data: plan }, { data: lugares }] = await Promise.all([
-        sb.from('plan').select('d,h,quien,txt,lugar').is('borrado', null).eq('d', d),
-        sb.from('lugares').select('nombre,ciudad,veredicto,el,ella').is('borrado', null).limit(150),
+      // Contexto: filas de la base (plan, traslados, hoteles, tareas, pagos, lugares, slots) y, si la app la mandó, la FOTO del viaje completo (b.foto):
+      // las obligaciones, acuerdos y votos los calcula la app con sus propias reglas (una sola regla: web/reglas.js fotoViaje) y aquí solo se leen y se rotulan.
+      // Cada lectura anota su cobertura: un error o el tope de 500 filas no es «ninguno».
+      const cob: Record<string, string> = {};
+      const leer = (t: string, c: string, filtro = true) => (filtro ? sb.from(t).select(c).is('borrado', null) : sb.from(t).select(c)).limit(500).then((r: any) => { cob[t] = r.error || !Array.isArray(r.data) ? 'sin cargar' : r.data.length >= 500 ? 'parcial' : 'completo'; return r.data || []; });
+      const [plan, traslados, hoteles, tareas, pagos, lugares, slots] = await Promise.all([
+        leer('plan', 'd,h,dur_min,quien,txt,lugar,lugar_id,lat,lng,boleto_obligatorio,reservado,compra_antes'),
+        leer('traslados', 'd,de,a,boleto,compra_antes'), leer('hoteles', 'ciudad,nombre,desde,hasta,confirmacion'),
+        leer('tareas', 'txt,dueno,fecha,hecho'), leer('pagos', 'reparto'), leer('lugares', 'id,nombre,ciudad,veredicto'), leer('slots', 'd,momento,h,estado,elegido,reserva_hora', false).then((x: any) => (cob.slots === 'sin cargar' ? undefined : x)),
       ]);
-      const idioma = b.idioma === 'es' ? 'es' : 'en';
+      const texto = String(b.texto || '').slice(0, 2000);
       const viaje = await leerViaje(sb).catch(() => null); // fechas del viaje desde public.viaje, no del código
-      const fechaDia = viaje ? `${new Date(viaje.inicio + 'T00:00:00Z').toLocaleString('en-US', { month: 'long', timeZone: 'UTC' })} ${d}, ${viaje.inicio.slice(0, 4)}` : `Trip day ${d}`;
+      const idiomaApp = b.idioma === 'es' ? 'es' : 'en';
+      const idioma = idiomaDe(texto) || idiomaApp; // la respuesta sigue al idioma de la pregunta
+      const pedida = fechaPedida(texto, viaje), sinCambios = b.sin_cambios === true || pideNoModificar(texto);
+      const foto = b.foto && JSON.stringify(b.foto).length < 30000 ? b.foto : null;
       const rango = viaje ? ` from ${new Date(viaje.inicio + 'T00:00:00Z').toLocaleString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })} to ${+viaje.fin.slice(8, 10)}, ${viaje.inicio.slice(0, 4)}` : '';
-      const r = await pedir(`${fechaDia}. Writer: ${rol}. Reply language (idioma): ${idioma === 'es' ? 'Spanish (es)' : 'English (en)'}.\nPlan for the day: ${JSON.stringify(plan)}\nCurated places: ${JSON.stringify(lugares)}\nMessage: ${String(b.texto || '').slice(0, 2000)}`, CHAT,
-        'You are the assistant for Insieme, the travel app of a couple (osv and lau) in Italy' + rango + '. Answer in the language given in the message (idioma: en = English, es = Mexican Spanish, informal "tú"), short and warm, without jargon. If the message asks to add or change something, propose the changes in "cambios"; the app shows them to the person and they are saved only if accepted. Never suggest places marked TRAMPA. lau is vegetarian (eats cheese and eggs) and does not want restaurants with live seafood tanks; osv wants meat or seafood in 2 of every 3 meals.', 'medium');
-      return json(r);
+      const ahora = new Date();
+      const contexto = construirContexto({ plan, traslados, hoteles, tareas, pagos, lugares, slots, viaje, d, ahora, foto, pedida, idioma, sinCambios, cobertura: cob });
+      const previos = historialDeChat(b.historial);
+      const fechaDia = viaje ? `${viaje.inicio.slice(0, 8)}${String(d).padStart(2, '0')}` : `day ${d}`; // día seleccionado, con año
+      const encabezado = (extra = '') => `${extra}Selected day in the app: ${fechaDia}. Writer: ${rol}. Reply language: ${idioma === 'es' ? 'Spanish (es)' : 'English (en)'} (app idioma: ${idiomaApp}).\n${contexto}\nMessage: ${texto}`;
+      let r = await pedir(encabezado(), CHAT, SISTEMA_CHAT(rango), 'medium', 'asistente', previos);
+      // El idioma de la respuesta debe ser el de la pregunta: si no lo es, un solo reintento más estricto.
+      // vuelta5b: el reintento es otra llamada al modelo y gasta otra unidad de cuota; sin cupo se queda la primera respuesta.
+      // vuelta6b (P3-N3): si el reintento lanza un error (red, modelo, crédito), se devuelve la primera respuesta en vez de perderla con un 502 y dos unidades gastadas.
+      // El registro lleva solo nombre y estado del error (P3-N8): el mensaje de un JSON.parse puede citar un trozo de la salida del modelo.
+      if (await reintentarPorIdioma({ respuesta: r, idioma, texto, cuotaMas: () => cuota(sb, 'agente:' + rol, 30, 3600) })) {
+        try { r = await pedir(encabezado(`REPLY ONLY IN ${idioma === 'es' ? 'SPANISH' : 'ENGLISH'}, the language of the message. `), CHAT, SISTEMA_CHAT(rango), 'medium', 'asistente', previos); }
+        catch (e) { console.error('agente_reintento_fallo', JSON.stringify({ nombre: (e as any)?.name, estado: (e as any)?.status })); }
+      }
+      const v = validarRespuesta(r, { foto, texto, idioma, pedida, ahora, sinCambios, choquesDia: choquesDeDia(plan, pedida?.d ?? d) });
+      return json(v.correcciones.length ? { respuesta: v.respuesta, cambios: v.cambios, correcciones: v.correcciones } : { respuesta: v.respuesta, cambios: v.cambios }); // `correcciones` solo viaja cuando la validación cambió algo
     }
     return json({ error: 'route' }, 404);
   } catch (e) {
+    // Registro para diagnóstico: solo ruta, tipo, estado HTTP y el mensaje recortado (nunca la llave ni el contenido del usuario)
+    console.error('agente_fallo', JSON.stringify({ ruta, nombre: (e as any)?.name, estado: (e as any)?.status, mensaje: (e as any)?.name === 'SyntaxError' ? '' : String((e as Error)?.message || e).slice(0, 400) /* revisión de servidor 4, P3-N10: el mensaje de JSON.parse cita un trozo de la salida del modelo; no se registra */, detalle: String((e as any)?.detalle || '').slice(0, 600) }));
     if ((e as any)?.agotado) return json({ disponible: false, motivo: (e as any).motivo }); // crédito agotado o llave inválida, sin respaldo para esto
     return json({ error: String((e as Error).message || e) }, 502);
   }

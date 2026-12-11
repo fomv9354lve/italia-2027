@@ -1,0 +1,98 @@
+B|Solo quiero consultar, no cambies nada
+B|No modifiques nada de mi plan
+B|No cambies nada, solo dime qué hay el jueves
+B|Solo pregunta: ¿a qué hora es la cena?
+B|Sin cambios, por favor. Solo dime los hoteles
+B|No agregues nada, solo contesta
+B|No añadas nada al itinerario
+B|Que no se modifique nada, solo quiero saber el vuelo
+B|Solo consulta: qué tengo mañana
+B|Es solo una pregunta, no propongas nada
+B|No quiero que cambies nada
+B|No toques nada del plan, solo revisa
+B|No hagas ningún cambio
+B|No hagas cambios todavía, solo explícame
+B|Don't change anything, just tell me what's on Thursday
+B|Just checking, don't modify anything
+B|Read only please, no changes
+B|Do not add anything to my plan
+B|Don't propose anything, I'm only asking
+B|Only answer my question, no changes
+B|I just want to look, don't touch the itinerary
+B|No changes please, just list my hotels
+B|Don't edit anything
+B|Please don't alter my itinerary, only tell me the train times
+B|Solo dime cuánto llevo gastado, no cambies nada
+B|Únicamente consulta, no modifiques
+B|Nada de cambios, solo respóndeme
+B|Por favor no agregues ni cambies nada
+B|Sin modificar nada: ¿qué día es Pompeya?
+B|No propongas altas, solo dime qué falta
+B|Solo informativo: ¿cuándo sale el tren a Florencia?
+B|No me agregues nada, solo explícame cómo llegar
+B|No cambies nada de lo que ya está
+B|Solo lectura: ¿qué boletos tengo?
+B|Quiero solo ver el plan, no hagas nada más
+B|Nothing should change, I only need the address of the hotel
+B|No new additions, just answer
+B|Just a question, no updates to the plan
+B|Do not make any changes to the trip
+B|Only consulting: what time is the Uffizi?
+B|No muevas nada, solo dime qué hay el sábado
+B|No quiero cambios, solo una consulta sobre el clima
+B|Solo dime, no apuntes nada
+B|Do not modify my reservations, only tell me the status
+B|Just tell me, don't add or change anything
+B|No hagas modificaciones, solo cuéntame de Siena
+B|No hagas altas, solo informa
+B|Please just answer, make no changes
+B|Solo quiero saber el horario, sin cambiar el plan
+B|No cambies mi itinerario, solo recomiéndame un museo
+B|No edites nada; solo responde la duda
+K|Agrega una cena en Trastevere el viernes
+K|Añade el Coliseo al sábado a las 9:00
+K|Agrégame un hotel en Florencia del 10 al 13
+K|Quiero agregar una visita a Pompeya el miércoles
+K|Pon una cena el jueves a las 21:00
+K|Agrega la visita a los Uffizi, pero no cambies nada más
+K|Agrega un restaurante, no borres nada
+K|Agrega la cena, no muevas el tren
+K|Añade el Panteón al lunes, no toques el hotel
+K|Agrega una actividad el domingo sin modificar la del sábado
+K|Agrega cena en Monti, sin cambiar la de Trastevere
+K|Agrega un museo el martes, no cambies el vuelo
+K|Agrega la Galería Borghese y no quites la comida
+K|Add dinner in Trastevere on Friday
+K|Add the Colosseum to Saturday at 9:00
+K|Add a hotel in Florence from the 10th to the 13th
+K|I want to add a Pompeii visit on Wednesday
+K|Put dinner on Thursday at 9pm
+K|Add the Uffizi visit, but don't change anything else
+K|Add a restaurant, don't delete anything
+K|Add dinner but don't move the train
+K|Add the Pantheon on Monday, don't touch the hotel
+K|Add an activity on Sunday without modifying Saturday's
+K|Add dinner in Monti, without changing the Trastevere one
+K|Add a museum on Tuesday, don't change the flight
+K|Add the Borghese Gallery and don't remove lunch
+K|Agrega un tour por Venecia el jueves
+K|Agrega comida en Siena, no muevas la visita a la Torre
+K|Añade un paseo en góndola el viernes
+K|Agrégame la cena del sábado; no borres la de hoy
+K|Please add a gelato stop on Saturday
+K|Agrega una parada en Pisa sin cambiar los hoteles
+K|Add a train Rome to Florence on Friday, don't edit the hotel
+K|Agrega una cena para el lunes
+K|Agrega la visita al Duomo de Siena, no cancele nada
+K|Add lunch near the Forum, don't change my dinner
+K|Añade una actividad: paseo por Trastevere
+K|Agrega el vuelo de regreso del 18
+K|Suma una cena a las 20:00 en Da Enzo
+K|Add a dinner reservation on Thursday
+K|Agrega una visita a Murano, no cambies mi vuelo ni mi hotel
+K|Agregar la Academia de Florencia el domingo
+K|Add the Doge's Palace on Tuesday and don't delete the gondola ride
+K|Agrega cena el viernes, solo eso, no quiero que cambies lo demás
+K|Create a new dinner on Friday, leave the rest as is
+K|Agrega un café el martes; no modifiques nada del lunes
+K|Agrega una actividad, sin tocar el resto

@@ -3,7 +3,7 @@
 -- pgTAP corre en UNA transacción: las carreras se simulan con el orden inverso de los pasos y se prueba que los dos caminos
 -- toman el MISMO bloqueo (fila del slot «For Update» vía pgrowlocks; bloqueo por rol vía pg_locks). Receta con dos sesiones al final.
 begin;
-select plan(154);
+select plan(161);
 
 create schema tprv;
 create function tprv.denegado(p_sql text, p_desc text) returns text language plpgsql as $f$
@@ -174,11 +174,20 @@ select tprv.rechazado($q$select public.elegir_slot('a1', 'l1')$q$, 'Faltan las r
 select lives_ok($q$select public.aprobar_acuerdo(a.id, a.version) from public.acuerdos a where a.id in ('veto','elige','empate')$q$, 'A2: osv acepta las reglas');
 select is((select count(*) from public.acuerdos where id in ('veto','elige','empate') and osv and not lau), 3::bigint, 'A2: aceptar marca solo a quien acepta');
 select tprv.rechazado($q$select public.elegir_slot('a1', 'l1')$q$, 'Faltan las reglas aceptadas por los dos', 'A2: una sola aceptación no basta');
-select lives_ok($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('a1', 'l1', 'osv', 'si')$q$, 'A2: osv vota en a1');
+-- r9 (k): CAMBIO DE ESPERADO. Antes osv votaba en a1 con solo su propia aceptación; ahora el servidor pide las reglas aceptadas por LOS DOS,
+-- así que con una sola aceptación el voto se rechaza (caso nuevo) y el voto de osv se hace después de que lau acepta (la comprobación de siempre).
+select tprv.rechazado($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('a1', 'l1', 'osv', 'si')$q$, 'Faltan las reglas aceptadas por los dos', 'r9: con una sola aceptación osv no vota en a1');
 reset role;
 set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000002","email":"lau@prueba.invalid","role":"authenticated"}';
 set local role authenticated;
 select lives_ok($q$select public.aprobar_acuerdo(a.id, a.version) from public.acuerdos a where a.id in ('veto','elige','empate')$q$, 'A2: lau acepta las reglas');
+reset role;
+set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","email":"osv@prueba.invalid","role":"authenticated"}';
+set local role authenticated;
+select lives_ok($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('a1', 'l1', 'osv', 'si')$q$, 'A2: osv vota en a1');
+reset role;
+set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000002","email":"lau@prueba.invalid","role":"authenticated"}';
+set local role authenticated;
 select lives_ok($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('a1', 'l1', 'lau', 'si'), ('a1', 'l2', 'lau', 'veto')$q$, 'A2: lau vota en a1');
 select tprv.rechazado($q$select public.elegir_slot('a1', 'l1')$q$, 'Envía tu voto de esta ronda antes de decidir', 'A2: sin la propia papeleta enviada no se decide');
 select lives_ok($q$insert into public.votos_enviados(slot_id, rol) values ('a1', 'lau')$q$, 'A2: lau envía');
@@ -260,6 +269,18 @@ select lives_ok($q$insert into public.votos_enviados(slot_id, rol) values ('a2',
 reset role;
 set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","email":"osv@prueba.invalid","role":"authenticated"}';
 set local role authenticated;
+-- r9 (k): CAMBIO DE ESPERADO. Antes, sin historia, el turno era de lau por omisión; ahora no hay turno hasta que los dos lo acuerden, así que primero
+-- se prueba que sin acuerdo el empate queda sin decidir (caso nuevo) y luego los dos acuerdan que lau elige primero (lo que antes era el valor por omisión).
+select tprv.rechazado($q$select public.elegir_slot('a2', 'l1')$q$, 'Falta acordar quién elige primero en un empate', 'r9: sin primer turno acordado el empate no se decide');
+select lives_ok($q$select public.acordar_primer_turno('lau')$q$, 'r9: osv firma que lau elige primero');
+select tprv.rechazado($q$select public.elegir_slot('a2', 'l1')$q$, 'Falta acordar quién elige primero en un empate', 'r9: con una sola firma del primer turno el empate sigue sin decidirse');
+reset role;
+set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000002","email":"lau@prueba.invalid","role":"authenticated"}';
+set local role authenticated;
+select lives_ok($q$select public.acordar_primer_turno('lau')$q$, 'r9: lau firma lo mismo: el primer turno queda acordado');
+reset role;
+set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","email":"osv@prueba.invalid","role":"authenticated"}';
+set local role authenticated;
 select tprv.rechazado($q$select public.elegir_slot('a2', 'l1')$q$, 'Este empate lo decide el otro', 'A2: el empate lo decide quien tiene el turno (lau)');
 reset role;
 set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000002","email":"lau@prueba.invalid","role":"authenticated"}';
@@ -273,6 +294,11 @@ update public.acuerdos set texto = 'veto cambiado' where id = 'veto';
 select is((select osv or lau from public.acuerdos where id = 'veto'), false, 'A2: cambiar el texto de una regla pide aceptarla de nuevo');
 update public.acuerdos set osv = true, lau = true where id = 'veto';
 select is((select osv or lau from public.acuerdos where id = 'veto'), false, 'A2: ni el servidor marca aceptaciones a mano');
+-- r9 (k): cambiar el texto de «veto» (lo que se probaba arriba) también deja sin vigencia las reglas de voto; A3 vota en anclas, así que los dos firman otra vez.
+select is(private.reglas_de_voto_vigentes(), false, 'r9: con «veto» cambiado las reglas de voto ya no están vigentes');
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'acuerdo', a.id, r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id = 'veto' on conflict do nothing;
+update acuerdos set version = version where id = 'veto';
+select is(private.reglas_de_voto_vigentes(), true, 'r9: firmada la nueva versión por los dos, las reglas vuelven a estar vigentes');
 -- Candidatas y reserva
 set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","email":"osv@prueba.invalid","role":"authenticated"}';
 set local role authenticated;

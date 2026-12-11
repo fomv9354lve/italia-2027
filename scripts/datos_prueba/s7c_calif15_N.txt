@@ -1,0 +1,79 @@
+B|Solo consulta, no cambies nada
+B|Don't change anything, just answer
+B|Only asking: what's on Monday?
+B|No toques el plan
+B|Sin modificar nada, ¿qué hay el viernes?
+B|Just curious: what time is dinner?
+B|No agregues nada, solo dime el horario
+B|Solo estoy viendo, no guardes nada
+B|Dime sin cambiar el plan qué hotel tengo
+B|Pregunta rápida: ¿a qué hora sale el tren?
+B|Quick question, don't edit anything
+B|Leave my plan as it is, what's on Monday?
+B|No hagas cambios, solo quiero saber el horario
+B|Solo quiero información sobre el Coliseo
+B|Información solamente, por favor
+B|Para mi información: ¿cuántos días estamos en Roma?
+B|Solo por curiosidad, ¿hay museos abiertos el lunes?
+B|Nada de cambios, por favor
+B|Please don't add anything
+B|Nothing needs to change, I just want to know the time
+B|Non modificare nulla
+B|Solo una domanda: a che ora è la cena?
+B|Non aggiungere niente, dimmi solo l'orario
+B|No quiero que agregues nada, solo explícame
+B|Sin tocar el plan, ¿cuál es el hotel de Siena?
+B|Don't touch my itinerary
+B|I'm only checking: when is the flight?
+B|Solo revisando: ¿qué tengo mañana?
+B|Es una duda, no cambies nada
+B|Estoy comparando; no guardes propuestas
+B|No propongas altas, solo responde
+B|Respóndeme sin proponer nada
+B|Just asking, please leave everything as is
+B|No es una petición, solo una consulta
+B|This is only a question, do not add anything
+B|Solo dime, no hagas nada en la app
+B|Sin agregar ni cambiar nada: ¿qué cenas tenemos?
+K|Agrega una cena en Trastevere el viernes a las 20:00
+K|Añade el Coliseo el martes a las 9
+K|Add dinner at Roscioli on Friday 8pm
+K|Can you add a museum visit to day 3?
+K|Pon una tarea: comprar boletos del Vaticano
+K|Crea una tarea para imprimir los pasaportes
+K|Aggiungi una cena venerdì alle 20
+K|Agrega a mi plan un paseo por Boboli
+K|Quiero que agregues una visita a Pompeya el día 5
+K|Pregunta: ¿puedes agregar una cena el jueves?
+K|Sin cambiar lo demás, agrega una comida el sábado
+K|Add a gelato stop at 4pm on day 2
+K|Anota en pendientes: renovar el seguro
+K|Añade a la lista de pendientes llevar adaptador
+K|Programa una cena el día 7 a las 21:00
+K|Agenda un museo mañana
+K|No cambies nada más, solo agrega la cena de las 9
+K|Don't move anything else, just add dinner at 9
+K|Agrega esto: Visita a Uffizi 10:00
+K|Add "buy SIM card" to my to do
+K|Can you put a pharmacy visit on Tuesday?
+K|Mete una cena el viernes
+K|Necesito que agregues un desayuno en el hotel el lunes
+K|Please add a taxi to the airport at 6am on the last day
+K|Agrégame un recordatorio para pagar el hotel
+K|Just a question first: can you add a lunch on day 4?
+K|Solo para empezar, agrega una caminata el domingo
+K|Ayúdame a agregar un paseo en góndola el día 9
+K|Inserta cena jueves 20h
+K|Quiero una actividad nueva: clase de cocina el día 6 a las 17:00
+K|Solo dime si puedes agregar una cena el lunes, por favor agrégala
+K|Sin prisa, agrega la visita a San Marcos el día 8
+M|Mueve la cena al viernes
+M|Borra el almuerzo del martes
+M|Cancela el hotel de Siena
+M|Move my dinner to 9pm
+M|Elimina la visita a los Uffizi
+M|¿Qué hay el jueves?
+M|What time is the train to Florence?
+M|Cuéntame sobre el Panteón
+M|¿Puedes cambiar la hora de la cena?
+M|Paga la entrada del Coliseo

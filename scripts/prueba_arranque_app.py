@@ -80,15 +80,15 @@ with sync_playwright() as p:
     ok('en la copia no hay ningún token de ingesta', 'token_ingesta' not in json.dumps(ch))
     ok('tras entrar la app llama a rpc(vincular_miembro) y nunca escribe user_id en miembros', any(m == 'POST' and '/rpc/vincular_miembro' in u for (m, u, _) in srv.pedidos) and not any(m in ('PATCH', 'POST', 'PUT') and '/rest/v1/miembros' in u for (m, u, _) in srv.pedidos), [(m, u) for (m, u, _) in srv.pedidos if 'miembros' in u or 'vincular' in u])
     ok('el itinerario sale de la tabla viaje (hay días en la tira)', any(m == 'GET' and '/rest/v1/viaje' in u for (m, u, _) in srv.pedidos) and pg.locator('#dias [data-d]').count() > 10, pg.locator('#dias [data-d]').count())
-    tab(pg, 'mas'); pg.evaluate("document.querySelectorAll('#t-mas details.avanzado').forEach(d => d.open = true)"); pg.wait_for_timeout(600)
-    ok('Conexiones: sin credenciales emitidas no se muestra ningún secreto ni link con «?t=»', TOKEN not in pg.inner_text('#t-mas') and not pg.evaluate("[...document.querySelectorAll('#t-mas .copiar input')].some(i => /[?&]t=/.test(i.value))"), pg.inner_text('#conexiones')[:300])
+    pg.evaluate("document.querySelector('#yo').click()"); pg.wait_for_timeout(300); pg.evaluate("document.querySelectorAll('#t-cuenta details.avanzado').forEach(d => d.open = true)"); pg.wait_for_timeout(600)
+    ok('Conexiones: sin credenciales emitidas no se muestra ningún secreto ni link con «?t=»', TOKEN not in pg.inner_text('#t-cuenta') and not pg.evaluate("[...document.querySelectorAll('#t-cuenta .copiar input')].some(i => /[?&]t=/.test(i.value))"), pg.inner_text('#conexiones')[:300])
     for al in ('pagos', 'calendario'):
-        pg.click(f'#conexiones [data-cred=emitir][data-alcance={al}]'); pg.wait_for_timeout(700)
-    links = pg.evaluate("[...document.querySelectorAll('#t-mas .copiar input')].map(i => i.value)")
-    ok('el secreto llega por rpc(emitir_credencial) y se ve al emitirlo; solo el calendario (solo lectura) lo lleva en la liga (?t=)', any('/rpc/emitir_credencial' in u for (_, u, _) in srv.pedidos) and TOKEN in pg.inner_text('#t-mas') + ' '.join(links) and any(v.endswith('/ingest/calendario?t=' + TOKEN) for v in links) and not any('?t=' in v for v in links if 'ingest/pago' in v), links)
+        pg.click(f'#conexiones [data-cred=emitir][data-alcance={al}]'); pg.wait_for_timeout(400); pg.click('#dlg-f [value=si]'); pg.wait_for_timeout(700)  # ola 5: Conectar pide confirmar
+    links = pg.evaluate("[...document.querySelectorAll('#t-cuenta .copiar input')].map(i => i.value)")
+    ok('el secreto llega por rpc(emitir_credencial) y se ve al emitirlo; solo el calendario (solo lectura) lo lleva en la liga (?t=)', any('/rpc/emitir_credencial' in u for (_, u, _) in srv.pedidos) and TOKEN in pg.inner_text('#t-cuenta') + ' '.join(links) and any(v.endswith('/ingest/calendario?t=' + TOKEN) for v in links) and not any('?t=' in v for v in links if 'ingest/pago' in v), links)
     ok('el calendario no recibe el token de escritura', not any('ingest/ubicacion?t=' in v or 'ingest/pago?t=' in v for v in links))
-    tab(pg, 'dia'); tab(pg, 'mas'); pg.evaluate("document.querySelectorAll('#t-mas details.avanzado').forEach(d => d.open = true)"); pg.wait_for_timeout(500)
-    ok('el secreto se ve una sola vez: al salir de Más y volver ya no está (queda «Active ····pista»)', TOKEN not in pg.inner_text('#t-mas') and not any(TOKEN in v for v in pg.evaluate("[...document.querySelectorAll('#t-mas input')].map(i => i.value)")) and 'Active' in pg.inner_text('#conexiones'), pg.inner_text('#conexiones')[:300])
+    tab(pg, 'dia'); pg.evaluate("document.querySelector('#yo').click()"); pg.wait_for_timeout(300); pg.evaluate("document.querySelectorAll('#t-cuenta details.avanzado').forEach(d => d.open = true)"); pg.wait_for_timeout(500)
+    ok('el secreto se ve una sola vez: al salir de la cuenta y volver ya no está (queda «Active ····pista»)', TOKEN not in pg.inner_text('#t-cuenta') and not any(TOKEN in v for v in pg.evaluate("[...document.querySelectorAll('#t-cuenta input')].map(i => i.value)")) and 'Active' in pg.inner_text('#conexiones'), pg.inner_text('#conexiones')[:300])
     ok('NADA de token en localStorage ni sessionStorage', TOKEN not in pg.evaluate("JSON.stringify(localStorage) + JSON.stringify(sessionStorage)"))
     for k in ('it27', 'it27yo'): ok(f'no existe la clave vieja «{k}»', pg.evaluate(f"localStorage.getItem('{k}')") is None)
     pg.close()
@@ -114,7 +114,7 @@ with sync_playwright() as p:
 
     print('«No estás en la lista» solo cuando el servidor responde que no')
     srv2 = Servidor(); srv2.miembro = False; c2 = contexto(b, srv2); pg, errs = abrir(c2)
-    ok('miembros vacío con servidor sano: «isn\'t on the list for this trip»', "isn't on the list" in pg.inner_text('#entrar') and pg.locator('#app').is_hidden(), pg.inner_text('#entrar')); pg.close(); c2.close()
+    ok('miembros vacío con servidor sano: «isn\'t on this trip\'s list. Ask the person who organizes…» (C5)', "isn't on this trip's list. Ask the person who organizes" in pg.inner_text('#entrar') and pg.locator('#app').is_hidden(), pg.inner_text('#entrar')); pg.close(); c2.close()
 
     print('La copia de otra persona no se abre')
     srv3 = Servidor('lau@x.com'); c3 = contexto(b, srv3, 'lau@x.com')
@@ -138,6 +138,12 @@ with sync_playwright() as p:
     ok('el chip y el aviso desaparecen', not pg.is_visible('#pendientes') and not pg.is_visible('#offline')); pg.close()
 
     print('Votos: se relee el slot tras votar y enviar (RLS decide qué se ve)')
+    # ola 4 (C1): sin las reglas de voto aceptadas por los dos, ♥ y ✕ están apagados y un toque no escribe nada
+    srv5.pedidos.clear(); pg, errs = abrir(c5); tab(pg, 'comer')
+    apagado = pg.locator('button.voto.si[data-lugar="arm"]').is_disabled()
+    pg.evaluate("document.querySelector('button.voto.si[data-lugar=arm]').click()"); pg.wait_for_timeout(800)
+    ok('sin reglas de voto aceptadas, ♥ está apagado y un toque forzado no escribe votos', apagado and not any(m == 'POST' and '/rest/v1/votos' in u for (m, u, _) in srv5.pedidos), [(m, u) for (m, u, _) in srv5.pedidos if m == 'POST']); pg.close()
+    srv5.datos['acuerdos'] = [{'id': i, 'texto': i, 'osv': True, 'lau': True} for i in ('veto', 'elige', 'empate')]  # con las reglas aceptadas por los dos, votar funciona como siempre
     srv5.pedidos.clear(); pg, errs = abrir(c5); tab(pg, 'comer'); pg.click('button.voto.si[data-lugar="arm"]'); pg.wait_for_timeout(1800)
     ok('después del voto propio se vuelve a leer ese slot (votos y votos_enviados filtrados por slot_id)', any(m == 'GET' and '/rest/v1/votos?' in u and 'slot_id=eq.d03-cena' in u for (m, u, _) in srv5.pedidos) and any(m == 'GET' and '/rest/v1/votos_enviados?' in u and 'slot_id=eq.d03-cena' in u for (m, u, _) in srv5.pedidos), [u for (m, u, _) in srv5.pedidos][:12])
     ok('el voto se envió con la llave compuesta (on_conflict=slot_id,lugar_id,rol,ronda)', any(m == 'POST' and '/rest/v1/votos?' in u and 'on_conflict=slot_id%2Clugar_id%2Crol%2Cronda' in u.replace(',', '%2C') for (m, u, _) in srv5.pedidos), [u for (m, u, _) in srv5.pedidos if m == 'POST'])

@@ -1,0 +1,7 @@
+/* Ola 5 · d_dia_ficha */
+/* LED-067: actividades sin hora, al final del día */
+.sin-hora { margin: 14px 0 6px; padding-top: 10px; border-top: 1px dashed var(--linea, #d0d0d0); }
+.sin-hora-t { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--tenue, #6b6b6b); text-transform: none; }
+.sin-hora-fila { display: block; padding: 6px 0; }
+/* LED-217: línea corta bajo el mapa cuando no hay conexión */
+.mapa-parcial { color: var(--tenue, #6b6b6b); }

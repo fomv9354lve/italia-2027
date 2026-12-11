@@ -3,7 +3,7 @@
 -- leer de votos_enviados (la marca del otro solo si yo ya envié), triggers voto_no_tras_enviar y enviar_exige_voto,
 -- borrar_voto (solo el propio) y revoke update/delete de votos_enviados.
 begin;
-select plan(27);
+select plan(29);
 
 create schema tprv;
 grant usage on schema tprv to anon, authenticated;
@@ -33,6 +33,18 @@ insert into votos(slot_id, lugar_id, rol, valor) values
   ('s3','l1','osv','si'), ('s3','l1','lau','si'),
   ('s4','l1','lau','veto');
 insert into votos_enviados(slot_id, rol) values ('s2', 'osv');
+
+-- r9 (k): caso contrario, sin los tres acuerdos firmados el servidor rechaza votar y enviar en una cena (ancla por omisión); borrar un voto propio sigue permitido.
+set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","email":"osv@prueba.invalid","role":"authenticated"}';
+set local role authenticated;
+select tprv.rechazado($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('s5', 'l1', 'osv', 'si')$q$, 'Faltan las reglas aceptadas por los dos', 'r9: sin los acuerdos firmados no se vota en una cena');
+select tprv.rechazado($q$insert into public.votos_enviados(slot_id, rol) values ('s1', 'osv')$q$, 'Faltan las reglas aceptadas por los dos', 'r9: sin los acuerdos firmados no se envía en una cena');
+reset role;
+-- r9 (k): el servidor solo deja votar una comida ancla (la marcada o la cena) si los dos firmaron veto, elige y empate, y solo decide un empate
+-- con el primer turno acordado. Se firman aquí, como servidor, para que el resto de esta prueba mida lo suyo; el caso contrario va justo antes.
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'acuerdo', a.id, r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id in ('veto', 'elige', 'empate') on conflict do nothing;
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'primer_turno', 'lau', r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id = 'empate' on conflict do nothing;
+update acuerdos set version = version where id in ('veto', 'elige', 'empate');
 
 -- Premisa (1): el voto de lau en s2 existe.
 select is((select count(*) from public.votos where slot_id = 's2' and rol = 'lau'), 1::bigint, 'premisa: el voto de lau en s2 existe');

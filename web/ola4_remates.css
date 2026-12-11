@@ -1,0 +1,19 @@
+/* Ola 4 (10-dic): la portada del Día recupera su tamaño completo antes del viaje. La ola 3 la había dejado a la mitad en todo momento
+   y perdió presencia (queja del dueño). Durante el viaje sigue compacta, porque ahí manda «¿qué toca ahora?» (D04 / LED-115).
+   La fecha se queda dentro de la portada (LED-281), como rótulo apoyado sobre la caja del clima.
+   Solo la piel Memphis (la de omisión): las pieles Olivetti e Italia no se probaron y quedan como estaban. */
+body:not(.olivetti) #portada:not(.en-viaje){zoom:1;height:144px}
+@media(min-width:900px){body:not(.olivetti) #portada:not(.en-viaje){height:156px}}
+body:not(.olivetti) #portada:not(.en-viaje) .pt-clima{zoom:1}
+body:not(.olivetti) #portada:not(.en-viaje) .pt-fecha{zoom:1;left:auto;right:14px;top:auto;bottom:47px;transform:none;max-width:calc(100% - 28px);padding:3px 8px}
+body:not(.olivetti) #portada.v1:not(.en-viaje) .pt-fecha{right:auto;left:14px}
+body:not(.olivetti) #portada:not(.en-viaje) .pt-fecha b{font-size:16px}
+
+/* Ola 4 (10-dic): leyenda del mapa del Día. «No entiendo bien los puntos, quién es quién» (el dueño). */
+#mapa .mapa-ley{position:absolute;left:6px;top:6px;z-index:2;display:flex;flex-wrap:wrap;gap:2px 10px;max-width:calc(100% - 72px);padding:4px 8px;background:var(--papel,#fff);border:1.5px solid var(--tinta,#111);font-size:12px;line-height:1.35;color:var(--tinta,#111)}
+#mapa .mapa-ley[hidden]{display:none}
+#mapa .mapa-ley span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#mapa .mapa-ley .ley-pin{display:inline-block;width:12px;height:12px;flex:none;border-radius:50%;border:1.5px solid var(--tinta,#111)}
+/* mismos colores que marca.css da a los .pin de cada viajero en la piel Memphis */
+body:not(.olivetti) #mapa .mapa-ley .ley-pin[style*="255, 95, 162"]{background:var(--ins-traveler-a)!important}
+body:not(.olivetti) #mapa .mapa-ley .ley-pin[style*="15, 139, 141"]{background:var(--ins-traveler-b)!important}

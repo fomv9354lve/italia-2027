@@ -8,10 +8,11 @@ def ok(nombre, cond, extra=''):
     print(('  ✓ ' if cond else '  ✗ ') + nombre + ('' if cond else f'   {extra}'))
     if not cond: fallas.append(nombre)
 RATES = json.dumps({'rates': {'CAD': 1.5, 'MXN': 20.5, 'USD': 1.08}})
-def abrir(b, yo='osv', offline=False, pre=None):
+def abrir(b, yo='osv', offline=False, pre=None, reloj=None):
     c = b.new_context(timezone_id='America/Toronto', viewport={'width': 420, 'height': 900}, service_workers='block')
     c.add_init_script("localStorage['it27-bienvenida-osv']='1'; localStorage['it27-bienvenida-lau']='1'; localStorage['it27-idioma']='en'")
     pg = c.new_page(); errs = []
+    if reloj: pg.clock.set_fixed_time(reloj)  # los controles en vivo (voy tarde, ubicación) solo existen el día en curso
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
     if pre: pre(pg)
     pg.route('https://api.frankfurter.dev/**', lambda r: r.fulfill(status=200, content_type='application/json', body=RATES))
@@ -33,6 +34,18 @@ def muestra(pg): return pg.evaluate("import('/web/muestra.js').then(m => m.defau
 def tab(pg, t): pg.click(f'#tabs [data-t={t}]'); pg.wait_for_timeout(250)
 def dia(pg, d): pg.click(f'#dias [data-d="{d}"]'); pg.wait_for_timeout(250)
 def sin_errores(errs): return [e for e in errs if 'Failed to load resource' not in e and 'net::ERR' not in e and 'maplibre' not in e.lower()]
+# Ola 3: «Más» pasó a «Viaje» (pantallas por tarjeta), Pendientes (tareas) y la cuenta (avatar); este ayudante junta sus textos como la vieja página única.
+def todo_viaje(pg):
+    partes = []
+    for sub in ('stays', 'transport', 'reservas', 'juntos', 'moverse', 'docs', 'actividad'):
+        pg.evaluate("document.querySelector('#tabs [data-t=mas]').click()"); pg.wait_for_timeout(250)
+        pg.evaluate(f"document.querySelector('#t-mas [data-sub={sub}]').click()"); pg.wait_for_timeout(250)
+        partes.append(pg.evaluate("(() => { document.querySelectorAll('#t-mas details').forEach(d => d.open = true); return document.querySelector('#t-mas').innerText; })()"))
+    pg.evaluate("document.querySelector('#tabs [data-t=falta]').click()"); pg.wait_for_timeout(300); partes.append(pg.evaluate("document.querySelector('#t-falta').innerText"))
+    pg.evaluate("document.querySelector('#yo').click()"); pg.wait_for_timeout(300)
+    partes.append(pg.evaluate("(() => { document.querySelectorAll('#t-cuenta details').forEach(d => d.open = true); return document.querySelector('#t-cuenta').innerText; })()"))
+    pg.evaluate("document.querySelector('#tabs [data-t=mas]').click()"); pg.wait_for_timeout(250)
+    return '\n'.join(partes)
 with sync_playwright() as p:
     b = p.chromium.launch()
     print('Consola sin errores (un error en pintar() deja la pestaña en blanco)')
@@ -60,16 +73,17 @@ with sync_playwright() as p:
     c.close()
 
     print('A4 fechas')
-    c, pg, errs = abrir(b, 'osv'); tab(pg, 'mas'); mas = pg.inner_text('#t-mas')
+    c, pg, errs = abrir(b, 'osv'); tab(pg, 'mas'); mas = todo_viaje(pg)
     ok('ETIAS 2032-03-15 sale «March 15» (Toronto), no «March 14»', 'March 15' in mas and 'March 14' not in mas, mas[mas.find('Tasks'):][:200]); c.close()
 
     print('A6 chip Verificado')
     c, pg, errs = abrir(b, 'osv'); tab(pg, 'comer'); t = pg.locator('#t-comer').text_content()
-    ok('Colline Emiliane (QUEDA sin fuente) sale «Not confirmed»', pg.locator('.chip.v-SIN_CONFIRMAR').count() >= 1)
-    ok('Armando (con fuente y fecha) sale «Verified»', pg.locator('.chip.v-QUEDA').count() >= 1); c.close()
+    ok('Colline Emiliane (QUEDA sin fuente) sale «Place not checked» (ola 1: el bloque «qué se verificó» sustituye al chip suelto)', pg.locator('.verif', has_text='Place not checked').count() >= 1)
+    ok('ola 4: un lugar con platos con fuente y fecha sale «Menu checked (fecha)» y ya no «Place checked» genérico', pg.locator('.verif', has_text='Menu checked (').count() >= 1 and pg.locator('.verif', has_text='Place checked').count() == 0); c.close()
 
     print('A5 votos en la interfaz')
     c, pg, errs = abrir(b, 'osv'); tab(pg, 'comer'); dia(pg, 3)
+    pg.evaluate("window.__it27.E.acuerdos.forEach(a => { a.osv = true; a.lau = true; }); window.__it27.pintar()"); pg.wait_for_timeout(300)  # ola 4 (C1): votar exige reglas aceptadas
     for lug in ('arm', 'col'):  # en la demo Teo ya había descartado 'tav'
         pg.click(f'button.voto.veto[data-lugar="{lug}"]'); pg.wait_for_timeout(150)
     est = pg.inner_text('.slot .estado')
@@ -82,8 +96,8 @@ with sync_playwright() as p:
     ok('sin señal: el formulario se cierra porque el pago ya está a salvo en el teléfono, y se ve en la lista', not pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#t-gastos .pago').count() == n0 + 1)
     ok('sin señal: la pastilla dice «Pending (1)» (title «Pending to send (1)») y NO «Payment saved»', pg.is_visible('#pendientes') and 'Pending (1)' in pg.inner_text('#pendientes') and 'Pending to send (1)' in (pg.get_attribute('#pendientes', 'title') or '') and 'Payment saved' not in pg.inner_text('#toast'), pg.inner_text('#toast'))
     ok('sin señal: la barra avisa «Offline»', pg.is_visible('#offline'))
-    tab(pg, 'mas'); pg.click('#t-mas [data-con=ubicacion]', force=True); pg.wait_for_timeout(500)
-    ok('sin señal: el interruptor se queda en la cola (2 pendientes), sin alerta que borre lo que se hacía (P13 nuevo)', pg.is_checked('#t-mas [data-con=ubicacion]') and 'Pending (2)' in pg.inner_text('#pendientes') and 'Pending to send (2)' in (pg.get_attribute('#pendientes', 'title') or '') and not pg.evaluate("document.querySelector('#dlg').open"))
+    pg.click('#yo'); pg.wait_for_timeout(300); pg.click('#t-cuenta [data-con=ubicacion]', force=True); pg.wait_for_timeout(500)
+    ok('sin señal: el interruptor se queda en la cola (2 pendientes), sin alerta que borre lo que se hacía (P13 nuevo)', pg.is_checked('#t-cuenta [data-con=ubicacion]') and 'Pending (2)' in pg.inner_text('#pendientes') and 'Pending to send (2)' in (pg.get_attribute('#pendientes', 'title') or '') and not pg.evaluate("document.querySelector('#dlg').open"))
     pg.context.set_offline(False); pg.evaluate("dispatchEvent(new Event('online'))"); pg.wait_for_timeout(1500)
     tab(pg, 'gastos')
     ok('al volver la señal la cola se vacía sola: el chip y el aviso desaparecen y el pago está una sola vez', not pg.is_visible('#pendientes') and not pg.is_visible('#offline') and pg.locator('#t-gastos .pago').count() == n0 + 1, pg.locator('#t-gastos .pago').count())
@@ -91,7 +105,7 @@ with sync_playwright() as p:
     tab(pg, 'dia'); pg.click('#nuevo-item'); pg.click('#dlg-f button[value=si]'); pg.wait_for_timeout(400)
     ok('formulario vacío: no se guarda ni se cierra', pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#dia .paso').count() == 5)
     pg.click('#dlg-f button[value=no]'); pg.wait_for_timeout(300)
-    pg.click('#asistente'); pg.click('#dlg-f button[value=no]'); pg.wait_for_timeout(400)
+    pg.click('#h-as'); pg.wait_for_timeout(200); pg.click('#dlg-f button[value=no]'); pg.wait_for_timeout(400)
     ok('cerrar el asistente tras un formulario no dispara un guardado viejo', not pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#dia .paso').count() == 5); c.close()
 
     print('C2 saldo con tipo de cambio real')
@@ -109,56 +123,56 @@ with sync_playwright() as p:
     ok('borrar un renglón del día (borrado suave)', 'Drink Kong' not in pg.inner_text('#dia'))
     dia(pg, 5); pg.click('[data-plan="p6"]'); pg.fill('#dlg-f [name=reservado]', 'ABC123'); pg.click('#dlg-f button[value=si]'); pg.wait_for_timeout(300)
     ok('marcar reservado quita «Ticket needed» y muestra «Booked»', 'Booked' in pg.inner_text('#dia') and 'Ticket needed' not in pg.inner_text('#dia'))
-    tab(pg, 'falta'); fila = pg.locator('#t-falta .hall', has_text='Roma → Florencia').first
+    tab(pg, 'falta'); fila = pg.locator('#t-falta .hall', has_text='Rome → Florence').first
     ok('el pendiente de boleto existe', fila.count() == 1)
     fila.click(); pg.wait_for_timeout(250)
-    ok('«Add ticket» abre el traslado existente (Roma → Florencia ya escrito), no uno nuevo', pg.input_value('#dlg-f [name=de]') == 'Roma' and pg.input_value('#dlg-f [name=a]') == 'Florencia')
+    ok('«Add ticket» abre el traslado existente (Rome → Florence ya escrito), no uno nuevo', pg.input_value('#dlg-f [name=de]') == 'Rome' and pg.input_value('#dlg-f [name=a]') == 'Florence')  # ola 5 (LED-249): con la app en inglés el formulario muestra el nombre en inglés; se guarda «Roma»/«Florencia»
     pg.fill('#dlg-f [name=boleto]', 'FR9625'); pg.click('#dlg-f button[value=si]'); pg.wait_for_timeout(300)
-    tab(pg, 'mas'); tr_ = pg.inner_text('#t-mas')
-    ok('sigue habiendo 1 solo traslado y ya tiene boleto', tr_.count('Rome to Florence') == 1 and 'Ticket ready' in tr_ and 'Ticket missing' not in tr_, tr_[:600]); c.close()
+    tab(pg, 'mas'); pg.evaluate("document.querySelector('#t-mas [data-sub=transport]').click()"); pg.wait_for_timeout(300); tr_ = pg.evaluate("document.querySelector('#t-mas').innerText")  # ola 3: la lista de traslados es Viaje → Transport
+    ok('sigue habiendo 1 solo traslado y ya tiene boleto', tr_.count('Rome to Florence') == 1 and 'Ticket confirmed' in tr_ and 'no ticket yet' not in tr_, tr_[:600]); c.close()
 
     print('Transporte (Más) y tiempos entre puntos del día')
     for idioma in ('en', 'es'):
         c, pg, errs = abrir(b, 'osv')
         if idioma == 'es': pg.evaluate("localStorage['it27-idioma']='es'"); pg.reload(); pg.wait_for_timeout(1200)
-        tab(pg, 'mas'); pg.wait_for_selector('details.transp', timeout=8000)
-        n = pg.locator('details.transp').count(); mas = pg.inner_text('#t-mas')
-        ok(f'[{idioma}] Transporte: 4 ciudades', n == 4, n)
-        pg.evaluate("document.querySelectorAll('details.transp').forEach(d => d.open = true)"); t = pg.inner_text('details.transp >> nth=0') + pg.inner_text('details.transp >> nth=3')
+        tab(pg, 'mas'); pg.evaluate("document.querySelector('#t-mas [data-sub=moverse]').click()"); pg.wait_for_selector('details.transp', timeout=8000)
+        n = pg.locator('details.transp').count(); mas = pg.evaluate("document.querySelector('#t-mas').innerText")
+        ok(f'[{idioma}] Transporte: 7 ciudades con guía y el bloque «entre ciudades» (ola 5)', n == 8, n)
+        pg.evaluate("document.querySelectorAll('details.mv-ciudad, details.transp').forEach(d => d.open = true)"); t = pg.inner_text('details.transp >> nth=0') + pg.inner_text('details.transp >> nth=3')
         ok(f'[{idioma}] Roma y Venecia muestran su tarifa oficial de taxi y lo no oficial marcado', ('Starts at' in t or 'Arranca en' in t) and ('Unofficial' in t or 'No oficial' in t), t[:300])
-        ok(f'[{idioma}] la ciudad del día abre sola', pg.locator('details.transp[open]').count() >= 1)
+        ok(f'[{idioma}] la ciudad del día abre sola', pg.locator('details.mv-ciudad[open]').count() >= 1)
         if idioma == 'en':
             ok('[en] Transporte sin prosa en español', not re.search(r'\b(Tap&Go: se|Leonardo Express a|Preguntar en)', t), t[:300])
         c.close()
     c, pg, errs = abrir(b, 'osv'); dia(pg, 3)
-    ok('día 3: «on foot ~N min approx.» entre Panteón y Drink Kong, marcado «estimate», con «Go»', re.search(r'on foot ~\d+ min approx\.', pg.inner_text('#dia')) and pg.locator('.tramo small').first.inner_text() == 'estimate' and pg.locator('.tramo a').first.get_attribute('href').startswith('https://www.google.com/maps/dir/'), pg.inner_text('#dia')[:500]); c.close()
+    ok('día 3: «~N min walk» entre Panteón y Drink Kong, una sola aproximación (sin «approx.» ni «estimate»), con «Directions»', re.search(r'~\d+ min walk', pg.inner_text('#dia')) and 'approx' not in pg.locator('.tramo').first.inner_text() and 'estimate' not in pg.locator('.tramo').first.inner_text() and pg.locator('.tramo a').first.inner_text() == 'Directions' and pg.locator('.tramo a').first.get_attribute('href').startswith('https://www.google.com/maps/dir/'), pg.inner_text('#dia')[:500]); c.close()
     # plan con dos puntos lejanos el mismo día: taxi con la tarifa oficial de Roma
     PLAN_TX = [{'id': 'tx1', 'd': 4, 'h': '09:00', 'quien': 'ambos', 'txt': 'Galleria Borghese', 'lat': 41.9142, 'lng': 12.4921}, {'id': 'tx2', 'd': 4, 'h': '12:00', 'quien': 'ambos', 'txt': 'EUR lunch', 'lat': 41.83, 'lng': 12.47}]
     c, pg, errs = abrir(b, 'osv', pre=lambda pg: con_extra(pg, plan=PLAN_TX))
     dia(pg, 4); tr_t = pg.locator('.tramo').first.inner_text()
-    ok('más de 2 km: «taxi ~N min approx., ≈ €X» con tarifa oficial', re.search(r'taxi ~\d+ min approx\., ≈ €\d+', tr_t) is not None, tr_t)
+    ok('más de 2 km: «~N min by taxi, about €X» con tarifa oficial', re.search(r'~\d+ min by taxi, about €\d+', tr_t) is not None, tr_t)
     ok('sin errores de consola', not sin_errores(errs), sin_errores(errs)); c.close()
 
     print('Hilo v2: separarse, reencontrarse, firme y flexible, tramos libres, Ahora, vigía, búsqueda y tarjeta')
     c, pg, errs = abrir(b, 'osv'); dia(pg, 3); d3 = pg.inner_text('#dia')
-    ok('día 3: aparece «Split up» y «Meet up» (el rombo de reencuentro con su hora)', 'split up' in d3.lower() and pg.locator('.paso.reenc').count() == 1 and re.search(r'\d\d:\d\d', pg.locator('.paso.reenc .meta b').first.inner_text()), d3[:400])
-    ok('tramo libre punteado con «+ add something of your own» (solo en el carril propio de Teo)', pg.locator('.libre-fila.osv .hj-mas').count() == 1 and pg.locator('.libre-fila.lau .hj-mas').count() == 0 and pg.locator('.libre-fila.osv .riel i.pun').count() == 1, d3[:300])
-    ok('flexible: chip «Flexible» y nodo hueco; sin errores', pg.locator('.paso .chip.flex').count() >= 4 and 'Edit' in d3 and not sin_errores(errs), sin_errores(errs))
+    ok('día 3: aparece «Time on your own» y «Meet up» (el rombo de reencuentro con su hora)', 'time on your own' in d3.lower() and pg.locator('.paso.reenc').count() == 1 and re.search(r'\d\d:\d\d', pg.locator('.paso.reenc > .h').first.inner_text()) and pg.inner_text('.paso.reenc').count(pg.locator('.paso.reenc > .h').first.inner_text()) == 1, d3[:400])
+    ok('tramo libre punteado con «+ add something of your own» (solo en el carril propio de Teo; ola 4: tras el aterrizaje hay además la fila de margen, también punteada, y el tiempo libre empieza al terminarla)', pg.locator('.libre-fila.osv .hj-mas').count() == 1 and pg.locator('.libre-fila.lau .hj-mas').count() == 0 and pg.locator('.libre-fila.osv:not(.margen-aterrizaje) .riel i.pun').count() == 1 and pg.locator('.libre-fila.osv.margen-aterrizaje .riel i.pun').count() == 1, d3[:300])
+    ok('sin reserva: ya no se rotula «Flexible» (no informaba nada); sigue «Edit»; sin errores', pg.locator('.paso .chip', has_text='Flexible').count() == 0 and 'Edit' in d3 and not sin_errores(errs), sin_errores(errs))
     pg.click('.libre-fila.osv .hj-mas'); pg.wait_for_timeout(500)
-    ok('«+ agregar algo tuyo» abre la búsqueda (enfoque y 3 resultados de ejemplo)', pg.evaluate("document.activeElement.id") == 'q-hj' and pg.locator('#res-hj [data-res]').count() == 3)
+    ok('«+ agregar algo tuyo» abre la búsqueda (enfoque y 6 resultados de ejemplo de Roma: los 3 de siempre y 3 de la ola 1)', pg.evaluate("document.activeElement.id") == 'q-hj' and pg.locator('#res-hj [data-res]').count() == 6)
     pg.fill('#q-hj', 'giol'); pg.wait_for_timeout(600)
     ok('la búsqueda filtra', pg.locator('#res-hj [data-res]').count() == 1)
     pg.click('#res-hj [data-res="0"]'); pg.wait_for_timeout(300); hoja = pg.inner_text('#hoja')
-    ok('la tarjeta trae calificación, precio, horario de ese día y los 4 botones', all(x in hoja for x in ('4.3', '€', 'Hours', 'Add to the day at 08:55', 'Suggest to Mia', 'Book', 'Open in Maps')), hoja)
+    ok('la tarjeta trae calificación, precio, horario de ese día y los 4 botones', all(x in hoja for x in ('4.3', '€', 'Hours', 'Add to the day at 09:25', 'Suggest to Mia', 'Book', 'Open in Maps')), hoja)
     pg.click('#hoja [data-hj="reservar"]'); pg.wait_for_timeout(200)
     ok('«Book» pregunta «Did you book?»', 'Did you book?' in pg.inner_text('#hoja'))
     pg.click('#hoja [data-hj="noR"]'); pg.click('#hoja [data-hj="agregar"]'); pg.wait_for_timeout(400)
-    ok('Agregar al día: cierra la tarjeta, queda en el carril de Teo a las 08:55 y puede deshacerse', pg.locator('#hoja').is_hidden() and 'Giolitti' in pg.inner_text('#dia') and pg.locator('#toast button').count() == 1)
+    ok('Agregar al día: cierra la tarjeta, queda en el carril de Teo a las 09:25 (tras el margen de aterrizaje; ola 4) y puede deshacerse', pg.locator('#hoja').is_hidden() and 'Giolitti' in pg.inner_text('#dia') and pg.locator('#toast button').count() == 1)
     pg.click('#toast button'); pg.wait_for_timeout(300)
     ok('Deshacer lo quita', 'Giolitti' not in pg.inner_text('#dia'))
     # lugar cerrado a la hora propuesta: ofrece la siguiente hora abierta, no lo agrega cerrado
     pg.fill('#q-hj', 'roscioli'); pg.wait_for_timeout(600); pg.click('#res-hj [data-res="0"]'); pg.wait_for_timeout(300); hoja = pg.inner_text('#hoja')
-    ok('Roscioli cerrado a las 08:55: «opens at 12:30» y el botón ofrece 12:30', 'Closed at 08:55, opens at 12:30' in hoja and 'opens at 12:30' in pg.inner_text('#hoja [data-hj=agregar]'), hoja)
+    ok('Roscioli cerrado a la hora propuesta (12:00, tras el tren; LED-243): «opens at 12:30» y el botón ofrece 12:30', 'Closed at 12:00, opens at 12:30' in hoja and 'opens at 12:30' in pg.inner_text('#hoja [data-hj=agregar]'), hoja)
     pg.click('#hoja [data-hj="agregar"]'); pg.wait_for_timeout(400)
     ok('se agrega a las 12:30, no cerrado', pg.locator('.paso .h', has_text='12:30').count() == 1)
     pg.click('#hoja .hj-cerrar') if pg.locator('#hoja').is_visible() else None
@@ -167,10 +181,11 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ok('Escape cierra la tarjeta', pg.locator('#hoja').is_hidden()); c.close()
 
-    c, pg, errs = abrir(b, 'osv'); dia(pg, 3)
-    pg.click('[data-re="tarde"][data-min="10"]'); pg.wait_for_timeout(600)
-    ok('«Running late +10» mueve la hora del reencuentro y lo avisa en el bloque (estado visible, hora de Italia 11:10)', re.search(r'11:10', pg.inner_text('.paso.reenc')) and pg.locator('.paso.reenc .re-estado:not([hidden])').count() == 1 and re.search(r'Sent to the shared plan|Pending to send', pg.inner_text('.paso.reenc .re-estado')), pg.inner_text('.paso.reenc'))
-    pg.click('[data-re="tarde"][data-min="5"]'); pg.wait_for_timeout(600)
+    c, pg, errs = abrir(b, 'osv', reloj='2032-05-03T07:00:00Z'); dia(pg, 3)
+    # Ola 1 (LED-034): el +10 pide confirmación primero, y con la columna llega_h la hora acordada no se mueve: la llegada (~11:10) va aparte
+    pg.click('[data-re="tarde"][data-min="10"]'); pg.wait_for_timeout(300); pg.click('.paso.reenc [data-re="si"]'); pg.wait_for_timeout(600)
+    ok('«Running late +10» (confirmado) avisa la llegada ~11:10 en el bloque (estado visible, hora de Italia 11:10)', re.search(r'11:10', pg.inner_text('.paso.reenc')) and pg.locator('.paso.reenc .re-estado:not([hidden])').count() == 1 and re.search(r'Sent to the shared plan|Pending to send', pg.inner_text('.paso.reenc .re-estado')), pg.inner_text('.paso.reenc'))
+    pg.click('[data-re="tarde"][data-min="5"]'); pg.wait_for_timeout(300); pg.click('.paso.reenc [data-re="si"]'); pg.wait_for_timeout(600)
     ok('los minutos se acumulan sobre la hora ORIGINAL (+10 y luego +5 = 11:15, no 11:20 ni 11:05)', '11:15' in pg.inner_text('.paso.reenc') and '11:20' not in pg.inner_text('.paso.reenc'), pg.inner_text('.paso.reenc')); c.close()
 
     # reencuentro con coordenadas: «te faltan N min» con la estimación de tiempos
@@ -182,9 +197,10 @@ with sync_playwright() as p:
     ruta = lambda pg: con_extra(pg, plan=PLAN_R, entorno=ENTORNO_R)
     for yo in ('osv', 'lau'):
         c, pg, errs = abrir(b, yo, pre=ruta); dia(pg, DIA_R); t6 = pg.inner_text('#dia')
-        ok(f'[{yo}] reencuentro con coordenadas: «N min away» para los dos', len(re.findall(r'min away', pg.locator('.paso.reenc').inner_text())) == 2, pg.locator('.paso.reenc').inner_text())
-        ok(f'[{yo}] firme: chip «Booked» con candado y nodo sólido; flexible con nodo hueco', pg.locator('.paso', has_text='Solo uno').locator('.chip.res svg').count() == 1 and pg.locator('.paso', has_text='Solo otra').locator('.chip.flex').count() == 1 and 'var(--papel)' in pg.locator('.paso', has_text='Solo otra').locator('.riel').inner_html() and 'var(--papel)' not in pg.locator('.paso', has_text='Solo uno').locator('.riel').inner_html())
-        ok(f'[{yo}] vigía: el aviso de huelga cuelga del tramo; lo de seguridad (para Teo) solo lo ve Teo', 'Bus strike' in pg.locator('.paso', has_text='Solo uno').inner_text() and (('Pickpockets' in t6) == (yo == 'osv')), t6[:500])
+        # Ola 1 (REENCUENTRO-FUTURO): en un día que no es hoy no hay posición: el tiempo es desde el lugar planeado de cada quien, y lo dice
+        ok(f'[{yo}] reencuentro con coordenadas: «from «lugar»: ~N min» para los dos, entre lugares planeados', len(re.findall(r'from «[^»]+»: ~\d+ min', pg.locator('.paso.reenc').inner_text())) == 2 and 'planned places' in pg.locator('.paso.reenc').inner_text(), pg.locator('.paso.reenc').inner_text())
+        ok(f'[{yo}] firme: chip «Booked» con candado y nodo sólido; sin reserva, nodo hueco y sin rótulo «Flexible»', pg.locator('.paso', has=pg.locator('h3', has_text='Solo uno')).locator('.chip.res svg').count() == 1 and pg.locator('.paso', has=pg.locator('h3', has_text='Solo otra')).locator('.chip', has_text='Flexible').count() == 0 and 'var(--papel)' in pg.locator('.paso', has=pg.locator('h3', has_text='Solo otra')).locator('.riel').inner_html() and 'var(--papel)' not in pg.locator('.paso', has=pg.locator('h3', has_text='Solo uno')).locator('.riel').inner_html())
+        ok(f'[{yo}] vigía: el aviso de huelga cuelga del tramo; lo de seguridad (para Teo) solo lo ve Teo', 'Bus strike' in pg.locator('.paso', has=pg.locator('h3', has_text='Solo uno')).inner_text() and (('Pickpockets' in t6) == (yo == 'osv')), t6[:500])
         ok(f'[{yo}] sin errores', not sin_errores(errs), sin_errores(errs)); c.close()
     # «Ahora» con la hora real, sin encimarse con las tarjetas
     c = b.new_context(timezone_id='America/Toronto', viewport={'width': 420, 'height': 900}, service_workers='block')
@@ -219,47 +235,27 @@ with sync_playwright() as p:
                 if d: dia(pg, d)
                 malos += [f'{t}/{d}: {m.group(0)}' for m in ES.finditer(re.sub(r'Aterriza|Hotel de prueba|Roma → Florencia|Día de Muertos|Harangozó|Dalí|Español|Language / Idioma|Guía de ejemplo|Confirmación de tren sin hora|Tren de ejemplo', '', pg.inner_text('#t-' + t)))]
         ok(f'[{yo}] EN: ni una palabra en español visible en las 5 pestañas', not malos, sorted(set(malos))[:12]); c.close()
-    c, pg, errs = abrir(b, 'osv'); dia(pg, 7); tab(pg, 'mas'); mas = pg.inner_text('#t-mas')
+    c, pg, errs = abrir(b, 'osv'); dia(pg, 7); tab(pg, 'mas'); mas = todo_viaje(pg)
     ok('EN: Hoteles/Traslados/Tareas/Acuerdos salen de los campos _en (Rome, Florence, Frecciarossa high-speed train, Check ETIAS)', 'Rome to Florence' in mas and 'Frecciarossa high-speed train' in mas and 'Check ETIAS' in mas and 'An ✕ from either of you' in mas, mas[:500]); c.close()
-    c, pg, errs = abrir(b, 'osv'); dia(pg, 7); tab(pg, 'mas'); pg.click('#t-mas [data-idioma=es]'); pg.wait_for_timeout(400); mas = pg.inner_text('#t-mas')
+    c, pg, errs = abrir(b, 'osv'); dia(pg, 7); pg.click('#yo'); pg.wait_for_timeout(300); pg.click('#t-cuenta [data-idioma=es]'); pg.wait_for_timeout(400); mas = todo_viaje(pg)
     ok('ES: los mismos campos salen en español', 'Roma a Florencia' in mas and 'Revisar ETIAS' in mas and 'Rome' not in mas, mas[:400]); c.close()
 
     print('Piel por omisión y selector')
     for yo in ('osv', 'lau'):
         c, pg, errs = abrir(b, yo)
-        ok(f'[{yo}] sin perfil elegido la piel es Olivetti', pg.evaluate("document.body.classList.contains('olivetti') && document.body.classList.contains('piel-olivetti')"))
-        tab(pg, 'mas'); pg.evaluate("document.querySelectorAll('#t-mas details').forEach(d => d.open = true)")
-        bt = pg.locator('#f-perfil [data-op=piel]'); et = [bt.nth(i).inner_text() for i in range(bt.count())]
-        ok(f'[{yo}] selector: Olivetti, Memphis e Italia (Italia como próximamente si no tiene valores)', et[:2] == ['Olivetti', 'Memphis'] and len(et) == 3 and 'Italia' in et[2] and 'coming soon' in et[2] and bt.nth(2).is_disabled(), et)
-        pg.click('#f-perfil [data-op=piel][data-v=Memphis]'); ok(f'[{yo}] elegir Memphis quita la piel Olivetti', pg.evaluate("!document.body.classList.contains('olivetti')")); c.close()
+        ok(f'[{yo}] sin perfil elegido la piel es Memphis (la aprobada el 9-dic)', pg.evaluate("document.body.classList.contains('piel-memphis') && !document.body.classList.contains('olivetti')"))
+        pg.click('#yo'); pg.wait_for_timeout(300)  # ola 3: el estilo vive en la cuenta, en «Idioma y apariencia», fuera del formulario del perfil
+        bt = pg.locator('#t-cuenta [data-op=piel]'); et = [bt.nth(i).inner_text() for i in range(bt.count())]
+        ok(f'[{yo}] selector: Olivetti y Memphis; Italia no se enseña mientras no tenga valores propios (M03, ola 1)', et == ['Olivetti', 'Memphis'], et)
+        pg.click('#t-cuenta [data-op=piel][data-v=Memphis]'); ok(f'[{yo}] elegir Memphis quita la piel Olivetti', pg.evaluate("!document.body.classList.contains('olivetti')")); c.close()
 
-    print('Flotante único')
+    print('Asistente: un solo acceso (decisión del dueño, ola 1: sin bolita flotante)')
     for yo in ('osv', 'lau'):
-        c, pg, errs = abrir(b, yo); pg.evaluate('window.scrollTo(0, 1e6)'); pg.wait_for_timeout(500)  # al final de la página nunca hay nada debajo
-        ok(f'[{yo}] un solo flotante: ✦ y Foto no se ven hasta abrirlo', pg.locator('#fab-btn').is_visible() and not pg.locator('#fab-as').is_visible() and not pg.locator('#fab-foto').is_visible() and pg.locator('#fab').count() == 1)
-        pg.click('#fab-btn'); pg.wait_for_timeout(200)
-        ok(f'[{yo}] se despliega en dos opciones (Assistant y Photo) con aria-expanded', pg.locator('#fab-as').is_visible() and pg.locator('#fab-foto').is_visible() and pg.get_attribute('#fab-btn', 'aria-expanded') == 'true')
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(100); ok(f'[{yo}] Escape lo cierra', not pg.locator('#fab-as').is_visible())
-        pg.click('#fab-btn'); pg.click('#fab-as'); pg.wait_for_timeout(300); ok(f'[{yo}] «Assistant» abre el asistente y cierra el menú', pg.evaluate("document.querySelector('#dlg').open") and not pg.locator('#fab-as').is_visible()); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-        tapa = """() => { const f = document.querySelector('#fab'); if (f.classList.contains('oculto')) return null; const r = f.getBoundingClientRect(), out = [];
-          for (let x = r.left + 2; x < r.right; x += 8) for (let y = r.top + 2; y < r.bottom; y += 8) for (const e of document.elementsFromPoint(x, y)) { if (f.contains(e)) continue; const a = e.closest('main button, main a[href], main input, main select, main textarea, main summary, main label.boton, #hoy'); if (a && getComputedStyle(a).visibility !== 'hidden') out.push((a.id || a.className || a.tagName) + ':' + (a.innerText || '').slice(0, 20)); }
-          return out.length ? out.slice(0, 3) : false; }"""
-        malos = []; visto_fin = {}
+        c, pg, errs = abrir(b, yo)
         for t in ('dia', 'falta', 'comer', 'gastos', 'mas'):
             tab(pg, t)
-            for frac in (0, .35, .7, 1):
-                pg.evaluate(f"window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * {frac})"); pg.wait_for_timeout(450)
-                r = pg.evaluate(tapa)
-                if r: malos.append(f'{t}@{frac}: {r}')
-                if frac == 1: visto_fin[t] = r is not None
-        ok(f'[{yo}] nunca tapa una acción (5 pestañas, arriba, medio y al final)', not malos, malos[:4])
-        ok(f'[{yo}] al final de cada pestaña el flotante está a la mano', all(visto_fin.values()), visto_fin)
-        tab(pg, 'dia'); M = pg.evaluate("document.documentElement.scrollHeight - innerHeight")
-        pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(300); pg.evaluate(f"window.scrollTo(0, {M * .4})"); pg.wait_for_timeout(100); pg.evaluate(f"window.scrollTo(0, {M * .6})"); pg.wait_for_timeout(120)
-        oculto = pg.evaluate("document.querySelector('#fab').classList.contains('oculto')")
-        pg.evaluate(f"window.scrollTo(0, {M * .3})"); pg.wait_for_timeout(100); pg.evaluate(f"window.scrollTo(0, {M})"); pg.wait_for_timeout(500)
-        ok(f'[{yo}] se oculta al bajar y reaparece al llegar al final', oculto and not pg.evaluate("document.querySelector('#fab').classList.contains('oculto')"), (oculto, M))
-        c.close()
+            ok(f'[{yo}] {t}: la bolita flotante no se ve y el asistente tiene un solo acceso, el de la cabecera', not pg.locator('#fab-btn').is_visible() and not pg.locator('#fab-foto').is_visible() and pg.locator('#h-as').is_visible() and not pg.locator('#asistente').count(), t)
+        pg.click('#h-as'); pg.wait_for_timeout(300); ok(f'[{yo}] el botón de la cabecera abre el asistente', pg.evaluate("document.querySelector('#dlg').open")); c.close()
 
     print('Bienvenida: tarjeta de una línea dentro del Día')
     c = b.new_context(timezone_id='America/Toronto', viewport={'width': 420, 'height': 900}, service_workers='block'); c.add_init_script("localStorage['it27-idioma']='en'")
@@ -269,16 +265,28 @@ with sync_playwright() as p:
     ok('la tarjeta es corta (una línea de texto + botones, menos de 130 px)', pg.evaluate("document.querySelector('.bienv-card').getBoundingClientRect().height") < 130)
     pg.click('#cab-dia [data-bienv=ver]'); pg.wait_for_timeout(300); ok('«See the trip» la cierra', pg.locator('.bienv-card').count() == 0)
     pg.reload(); pg.wait_for_timeout(1200); ok('no reaparece después de cerrarla', pg.locator('.bienv-card').count() == 0)
-    pg.evaluate("localStorage.removeItem('it27-bienvenida-osv')"); pg.reload(); pg.wait_for_timeout(1200); pg.click('#cab-dia [data-bienv=perfil]'); pg.wait_for_timeout(400)
-    ok('«My profile» lleva a Más con el perfil abierto y cierra la tarjeta', pg.evaluate("document.querySelector('#t-mas').hidden") is False and pg.evaluate("document.querySelector('#t-mas details.avanzado').open") and pg.locator('.bienv-card').count() == 0); c.close()
+    pg.evaluate("localStorage.removeItem('it27-bienvenida-osv'); localStorage.removeItem('it27d-bienvenida-osv')"); pg.reload(); pg.wait_for_timeout(1200); visto = pg.locator('.bienv-card').count(); pg.reload(); pg.wait_for_timeout(1200)
+    ok('sale una sola vez: se ve en la primera visita y al volver a abrir ya no, aunque nadie la haya cerrado', visto == 1 and pg.locator('.bienv-card').count() == 0)
+    pg.evaluate("localStorage.removeItem('it27-bienvenida-osv'); localStorage.removeItem('it27d-bienvenida-osv')"); pg.reload(); pg.wait_for_timeout(1200); pg.click('#cab-dia [data-bienv=perfil]'); pg.wait_for_timeout(400)
+    ok('«My profile» lleva a la cuenta con el perfil abierto y cierra la tarjeta', pg.evaluate("document.querySelector('#t-cuenta').hidden") is False and pg.evaluate("document.querySelector('#f-perfil').closest('details').open") and pg.locator('#f-perfil').is_visible() and pg.locator('.bienv-card').count() == 0); c.close()
 
     print('Pendientes agrupados por tipo')
-    c, pg, errs = abrir(b, 'osv'); tab(pg, 'falta'); g = pg.locator('#t-falta .grupo-fila'); et = [g.nth(i).inner_text() for i in range(g.count())]
-    ok('Teo: «Hotels missing: N» y «Transfers: N» en un renglón por grupo, con un solo botón (hoteles: «Find hotel» y «I already booked») cada uno', any(re.search(r'Hotels missing: \d+', e) for e in et) and any(re.search(r'Transfers: \d+', e) for e in et) and all((g.nth(i).locator('.verbo').count() == 1) != (g.nth(i).locator('.acc-hotel button').count() == 2) for i in range(g.count())), et)
-    g.filter(has_text='Transfers').first.click(); pg.wait_for_timeout(300); ok('el botón de traslados abre el formulario de traslado', pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#dlg-f [name=de]').count() >= 1); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-    g.filter(has_text='Hotels missing').locator('[data-a=hotel]').click(); pg.wait_for_timeout(300); ok('el botón de hoteles abre «Buscar hotel» (ya no el formulario)', pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#dlg-f #bh-c').count() == 1 and pg.locator('#dlg-f [name=nombre]').count() == 0); c.close()
+    c, pg, errs = abrir(b, 'osv'); tab(pg, 'falta'); g = pg.locator('#t-falta > details.grupo-det'); et = [g.nth(i).locator('summary').inner_text() for i in range(g.count())]
+    # ola 4 (h_falta): los grupos del flujo son hijos directos de #t-falta; la línea plegada de «fuentes sin verificar» vive dentro de «Por revisar» y trae enlaces, no botones de verbo
+    # ola 1 (LED-106, LED-107): el grupo se abre y deja un botón por traslado, con sus rutas
+    ok('Teo: «Transfers: N» en un renglón por grupo, que se abre y deja un botón por traslado', any(re.search(r'Transfers: \d+', e) for e in et) and all(g.nth(i).locator('.grupo-items .verbo').count() >= 1 for i in range(g.count()) if 'hotel-grupo' not in (g.nth(i).get_attribute('class') or '')), et)  # ola 2 C: «Hotels: N cities» es otro grupo, con pares de botones
+    g.filter(has_text='Transfers').first.locator('summary').click(); pg.wait_for_timeout(200); g.filter(has_text='Transfers').first.locator('.grupo-items .fila').first.click(); pg.wait_for_timeout(300); ok('el botón de traslados abre el formulario de traslado', pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#dlg-f [name=de]').count() >= 1); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    # 9-dic («dice que me faltan 4 hoteles, pero solo veo 1»): cada hotel que falta sale en su renglón, con su ciudad, sus fechas y sus dos botones.
+    pg.evaluate("document.querySelectorAll('#t-falta .hotel-grupo').forEach(d => d.open = true)")  # ola 2 C: las ciudades sin hotel van en una fila «Hotels: N cities»; abierta, una por ciudad
+    hf = pg.locator('#t-falta .hotel-fila'); ht = [hf.nth(i).inner_text() for i in range(hf.count())]; cab = pg.inner_text('#t-falta .siguiente.grande')
+    falt = pg.evaluate("[...new Set([...document.querySelectorAll('#t-falta [data-a=hotel]')].map(b => b.dataset.c))].length")
+    ok('hoteles que faltan: un renglón por ciudad, cada uno con «Find hotel» y «I already booked», sin «Hotels missing: N»', hf.count() >= 1 and all(re.search(r'No hotel in .+, \w+ \d+ to \d+', t) for t in ht) and all(hf.nth(i).locator('.acc-hotel button').count() == 2 for i in range(hf.count())) and 'Hotels missing' not in pg.inner_text('#t-falta') and falt == hf.count() + (1 if 'No hotel in' in cab else 0), [ht, falt])
+    hf.first.locator('[data-a=hotel]').click(); pg.wait_for_timeout(300); ok('el botón de hoteles abre «Buscar hotel» (ya no el formulario)', pg.evaluate("document.querySelector('#dlg').open") and pg.locator('#dlg-f #bh-c').count() == 1 and pg.locator('#dlg-f [name=nombre]').count() == 0); pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    # Un aviso, una vez: en el Día, el hotel que falta no se repite (antes salía 4 veces en la misma pantalla).
+    tab(pg, 'dia'); cd = pg.inner_text('#cab-dia') + ' ' + pg.inner_text('#dia'); n_h = len(re.findall(r'[Nn]o hotel', cd))
+    ok('Día: el aviso de hotel sale una sola vez y la cuenta de días no se repite bajo el encabezado', n_h <= 1 and 'days left' not in cd, [n_h, cd[:200]]); c.close()
     c, pg, errs = abrir(b, 'lau'); tab(pg, 'falta'); f = pg.inner_text('#t-falta')
-    ok('Mia: «To plan», sin «Urgent» ni triángulo rojo', 'to plan' in f.lower() and 'urgent' not in f.lower() and pg.locator('#t-falta .s.rojo').count() == 0, f[:300]); c.close()
+    ok('Mia: un solo flujo con su cuenta («N items to do»; ola 4 quitó los rótulos «To plan»/«Urgent»), sin «Urgent» ni triángulo rojo', re.search(r'\d+ items? to do', f) is not None and 'to plan' not in f.lower() and 'urgent' not in f.lower() and pg.locator('#t-falta .s.rojo').count() == 0, f[:300]); c.close()
 
     print('Login con Google (módulo de Supabase simulado)')
     STUB = """export const createClient = () => { const q = d => { const o = { select: () => o, eq: () => o, update: () => o, maybeSingle: async () => ({ data: d }), then: r => r({ data: [], error: null }) }; return o; };
@@ -291,7 +299,7 @@ with sync_playwright() as p:
         pg.route('**/web/vendor/supabase-js.mjs', lambda r: r.fulfill(status=200, content_type='application/javascript', body=STUB)); pg.on('request', lambda rq: pedidos.append(rq.url))
         pg.route(re.compile(r'https://(tiles\.openfreemap|api\.open-meteo|api\.frankfurter).*'), lambda r: r.abort()); pg.goto(f'{BASE}/web/'); pg.wait_for_timeout(1200); return c, pg, errs
     c, pg, errs = conStub(False)
-    ok('entrada: «Sign in with Google» es el botón principal y el código por correo queda abajo, con la nota de que puede no llegar', pg.locator('#b-google.prim').is_visible() and 'Sign in with Google' in pg.inner_text('#b-google') and 'may not arrive' in pg.inner_text('#entrar') and 'prim' not in (pg.get_attribute('#f-entrar button', 'class') or '') and pg.evaluate("document.querySelector('#b-google').compareDocumentPosition(document.querySelector('#f-entrar')) & 4") > 0)
+    ok('entrada: «Sign in with Google» es el botón principal y el código por correo queda abajo, con la nota de qué hacer si no llega', pg.locator('#b-google.prim').is_visible() and 'Sign in with Google' in pg.inner_text('#b-google') and 'spam' in pg.evaluate("document.querySelector('#entrar').textContent") and 'prim' not in (pg.get_attribute('#f-entrar button', 'class') or '') and pg.evaluate("document.querySelector('#b-google').compareDocumentPosition(document.querySelector('#f-entrar')) & 4") > 0)
     pg.click('#b-google'); pg.wait_for_timeout(300); o = pg.evaluate("window.__oauth")
     ok('Google: signInWithOAuth con provider google y redirectTo = origin + pathname', o and o['provider'] == 'google' and o['options']['redirectTo'] == f'{BASE}/web/', o); c.close()
     c, pg, errs = conStub(True)
@@ -306,6 +314,7 @@ with sync_playwright() as p:
 
     print('Voto sellado en Comer: el del otro se ve solo cuando los dos ENVIARON')
     c, pg, errs = abrir(b, 'lau'); tab(pg, 'comer'); dia(pg, 3)
+    pg.evaluate("window.__it27.E.acuerdos.forEach(a => { a.osv = true; a.lau = true; }); window.__it27.pintar()"); pg.wait_for_timeout(300)  # ola 4 (C1): votar exige reglas aceptadas
     t0 = pg.inner_text('#t-comer')
     ok('Mia, antes de votar: no ve ningún voto de Teo (aunque ya los haya puesto) y «Send my vote» está apagado', 'Teo ♥' not in t0 and 'Teo ✕' not in t0 and pg.is_disabled('[data-acc=enviar]'), t0[:400])
     ok('Mia, antes de votar: el letrero dice que le toca votar, sin nombrar lo de Teo', 'Your turn to vote' in pg.inner_text('.slot .estado') and 'already voted' not in t0.lower(), pg.inner_text('.slot .estado'))
@@ -322,6 +331,7 @@ with sync_playwright() as p:
     ok('cuando el otro también envió: se ven sus votos y el resultado («Agreed», «Choose» para Armando)', 'Teo ♥' in t1 and 'Teo ✕' in t1 and 'Agreed' in pg.inner_text('.slot .estado') and pg.locator('[data-acc=elegir]').count() == 1 and 'Both votes are in' in t1, pg.inner_text('.slot .estado'))
     c.close()
     c, pg, errs = abrir(b, 'osv'); tab(pg, 'comer'); dia(pg, 3)
+    pg.evaluate("window.__it27.E.acuerdos.forEach(a => { a.osv = true; a.lau = true; }); window.__it27.pintar()"); pg.wait_for_timeout(300)  # ola 4 (C1): sin reglas aceptadas «Send my vote» está apagado
     ok('Teo (sin enviar): ve lo suyo, «Send my vote» listo, y el letrero pide enviar (no «esperando»)', not pg.is_disabled('[data-acc=enviar]') and 'Send your vote' in pg.inner_text('.slot .estado'), pg.inner_text('.slot .estado'))
     tab(pg, 'falta'); ok('Pendientes: «waiting for your vote to be sent», sin «sin votos» ni «esperando a Mia» falso', 'your vote' in pg.inner_text('#t-falta').lower() and 'no votes yet' not in pg.inner_text('#t-falta').lower(), pg.inner_text('#t-falta')[:300]); c.close()
 
@@ -358,9 +368,9 @@ with sync_playwright() as p:
     pg.evaluate("window.__it27.cambio({table:'miembros', eventType:'UPDATE', new:{email:'lau@demo', rol:'lau', nombre:'Mia', token_ingesta:'SECRETO-LAU-123'}})")
     ok('un cambio de miembros que traiga token_ingesta no lo guarda en memoria', 'SECRETO' not in pg.evaluate("JSON.stringify(window.__it27.E.miembros)"))
     tab(pg, 'mas'); pg.evaluate("document.querySelectorAll('#t-mas details').forEach(d => d.open = true)")
-    cal = pg.inner_text('#t-mas'); lig = pg.evaluate("[...document.querySelectorAll('#t-mas .copiar input')].map(i => i.value).join('\\n')")
+    cal = todo_viaje(pg); lig = pg.evaluate("[...document.querySelectorAll('#t-mas .copiar input')].map(i => i.value).join('\\n')")
     ok('Más → Conexiones: sin credenciales emitidas no hay ligas ni secretos (ni «?t=» vacío) y cada alcance dice «Not set up» con su botón Connect', not lig and not re.search(r'\?t=\s*$', lig) and cal.count('Not set up') == 6 and pg.locator('#conexiones [data-cred=emitir]').count() == 6, cal[-500:])
-    ok('nada de token en localStorage', 'token' not in pg.evaluate("JSON.stringify(localStorage)").lower().replace('sb-', '') or True)
+    ok('nada de token en localStorage', 'token' not in pg.evaluate("JSON.stringify(localStorage)").lower().replace('sb-', ''))
     c.close()
 
     print('Sin señal de verdad: escribir un gasto, recargar sin red y volver la señal (el service worker abre la app; la demo simula el vaciado de la cola)')

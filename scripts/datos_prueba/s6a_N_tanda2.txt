@@ -1,0 +1,18 @@
+B|Solo es una consulta: ¿qué hay el martes?
+B|Solo informativo, por favor: ¿a qué hora cierra la cena?
+B|Es una pregunta nada más: ¿cuál es mi hotel en Venecia?
+B|Quiero preguntar algo sin tocar nada: ¿cuándo sale el tren?
+B|Just a quick question: when is the Uffizi?
+B|Only asking about the hotel address, nothing should be touched
+B|Nothing needs changing, just tell me the plan for Friday
+B|Not looking to change anything, only to look something up
+B|Informativo nada más: dime los horarios de Pompeya
+B|Mera curiosidad: ¿qué hay el domingo?
+K|Agrega una visita al mercado el miércoles a las 10
+K|Añade una cena el sábado, solo eso
+K|Quiero una caminata el día 6 sin mover nada más
+K|Please add a gelato stop on Friday
+K|Could you put a lunch on day 5? Keep the rest
+K|Pregunta: ¿puedes agregar una cena el jueves?
+K|Question: can you add a walk on Sunday?
+K|Anota un recordatorio para comprar boletos, no cambies lo demás

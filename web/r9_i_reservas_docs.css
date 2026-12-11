@@ -1,0 +1,20 @@
+/* Reservas y Documentos de viaje (Road to 9.0). Usa las variables de estilo.css; sin desbordes a 360 px. */
+.res-fila{flex-wrap:wrap}
+.res-fila .x{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.res-acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 100%}
+.res-acciones .res-ya{min-height:44px}
+.res-estados{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;font-size:13px}
+.res-estados li span{font-weight:700;margin-right:4px}
+.res-estados li span::after{content:":"}
+.res-plazo.desconocido{color:var(--piedra);font-style:italic}
+.res-enl{display:flex;flex-direction:column;gap:4px;margin-top:8px;align-items:flex-start}
+.res-enl small{margin:0}
+.res-oficial{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;max-width:100%;text-align:left}
+.res-enl-e.no_confirmado{color:var(--piedra)}
+.res-repetido{background:var(--velo);border:1px solid var(--ambar);color:var(--tinta)}
+.res-cuenta{margin:0 0 6px}
+.docs-cta{display:flex;gap:8px;flex-wrap:wrap}
+.docs-nota{margin-top:14px}
+.bol-det{font-size:13px;color:var(--piedra);overflow-wrap:anywhere}
+.bol-huerfano{border-left:4px solid var(--ambar);padding:8px 12px;font-size:14px;background:var(--velo)}
+#docs-indice .bol{margin-top:0}

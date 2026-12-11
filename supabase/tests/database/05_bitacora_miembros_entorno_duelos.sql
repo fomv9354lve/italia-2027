@@ -3,7 +3,7 @@
 -- credenciales con alcance de 2026-12-09_codex_sql.sql (emitir_credencial / verificar_credencial; mi_token ya no existe), política leer de entorno (para = 'ambos' o rol osv), leer_sellada/responder de respuestas_duelo
 -- y trigger respuesta_duelo_propia (vio_otro lo fija el servidor).
 begin;
-select plan(28);
+select plan(29);
 
 create schema tprv;
 grant usage on schema tprv to anon, authenticated, service_role;
@@ -39,6 +39,16 @@ set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","
 set local role authenticated;
 select is((select count(*) from public.bitacora where tabla = 'votos'), 0::bigint, 'osv no ve votos en la bitácora');
 select ok((select count(*) from public.bitacora where tabla = 'slots') >= 1, 'osv sí ve otros cambios en la bitácora');
+-- r9 (k): caso contrario, sin los tres acuerdos firmados no vota; ya firmados (como servidor), vota (la comprobación de siempre).
+select tprv.rechazado($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('s1', 'l2', 'osv', 'si')$q$, 'Faltan las reglas aceptadas por los dos', 'r9: sin los acuerdos firmados osv no vota otra candidata');
+reset role;
+-- r9 (k): el servidor solo deja votar una comida ancla (la marcada o la cena) si los dos firmaron veto, elige y empate, y solo decide un empate
+-- con el primer turno acordado. Se firman aquí, como servidor, para que el resto de esta prueba mida lo suyo; el caso contrario va justo antes.
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'acuerdo', a.id, r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id in ('veto', 'elige', 'empate') on conflict do nothing;
+insert into aprobaciones(objeto, objeto_id, rol, ronda) select 'primer_turno', 'lau', r.rol, a.version from acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id = 'empate' on conflict do nothing;
+update acuerdos set version = version where id in ('veto', 'elige', 'empate');
+set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","email":"osv@prueba.invalid","role":"authenticated"}';
+set local role authenticated;
 select lives_ok($q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('s1', 'l2', 'osv', 'si')$q$, 'osv vota otra candidata');
 select is((select count(*) from public.bitacora where tabla = 'votos'), 0::bigint, 'el voto nuevo tampoco aparece en la bitácora');
 select lives_ok($q$insert into public.hoteles(ciudad, nombre, desde, hasta) values ('Roma', 'Hotel de prueba', 3, 5)$q$, 'osv inserta un hotel');

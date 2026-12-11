@@ -1,3 +1,15 @@
+-- ATENCIÓN (r9, 10-dic-2026): este archivo NO es el esquema completo. La fuente de verdad son las migraciones de supabase/migraciones/, aplicadas EN ORDEN
+-- (el de scripts/auditoria/base_local.sh): schema.sql, endurecer, funciones_codex, codex_sql, viaje, lugares_hotel, vigia_sin_fecha, lugares_reco, ola1_dia,
+-- ola1_gastos, ola1_integridad, ola1_pendientes, ola3_reabrir_ronda, plan_reservado_d, r9_i, r9_m, r9_k, r9_u_votos y, al final, registro_solo_admitidos.
+-- Este archivo cubre hasta 2026-12-10_r9_w_todo_trip.sql (plan.cancelada, plan.sin_boleto). NO trae: el esquema private ni lo de endurecer/codex_sql, lo de
+-- 2026-12-10_r9_m_seguridad_cuenta.sql (base_editado, borrar_mi_cuenta, restaurar_fila, sesión viva), lo de 2026-12-10_r9_k_acuerdos_comer.sql
+-- (acuerdos.primer_turno, acordar_primer_turno, reglas de voto), lo de 2026-12-10_r9_u_votos.sql (salida de una ronda sin decisión en elegir_slot,
+-- aprobaciones «salida», private.lugar_cerrado y la reabrir_slot que deja volver a votar si el resultado es un lugar cerrado) ni acuerdos.texto_en (datos/aplicar/7_gastos_cuenta.sql).
+-- Orden de aplicación en la base real: r9_i, r9_m, r9_k, r9_u_votos, r9_s_vuelta2b, r9_w. r9_k trae una guarda: si r9_u o r9_s ya están aplicadas, aborta (correrla sola las deshace);
+-- para repetir se repite desde el archivo que falló y todos los que siguen (k, u, s), con «set insieme.repetir_bloque = 'si';» antes de r9_k (r9_s_vuelta2b termina con «reset insieme.repetir_bloque;»). Tampoco trae el disparador
+-- t_a_revision_* (before insert or update), ni sesion_viva() con not_after, ni el vaciado de acuerdos.texto_en (r9_m y r9_s_vuelta2b).
+-- Regenerarlo con pg_dump no se hizo: perdería datos de siembra (acuerdos), el cron y las extensiones, y no se pudo validar contra una base vacía sin riesgo.
+-- Verificado: base vacía + este archivo + las migraciones en ese orden da la base de las 18 pruebas pgTAP en verde.
 -- Italia 2027 · esquema. Correr una vez en el SQL editor de Supabase.
 -- Todo vive detrás de RLS: solo los correos de la tabla miembros pueden leer o escribir.
 
@@ -48,7 +60,7 @@ create table traslados (
 -- Fichas: restaurantes, bares, museos, lugares.
 create table lugares (
   id text primary key,
-  nombre text not null, tipo text not null default 'comida' check (tipo in ('comida','bar','actividad','cafe','helado')),
+  nombre text not null, tipo text not null default 'comida' check (tipo in ('comida','bar','actividad','cafe','helado','hotel')),
   ciudad text, barrio text, lat double precision, lng double precision,
   para text default 'juntos' check (para in ('juntos','osv','lau')),
   el text, ella text, eur text,
@@ -58,7 +70,9 @@ create table lugares (
   google numeric, google_n int, guia text, veredicto text check (veredicto in ('QUEDA','DUDOSO','TRAMPA','CERRADO')),
   tanque boolean, fuente text, verificado date,
   top boolean default false, nota text,
-  borrado timestamptz, editado_por text, editado timestamptz default now()
+  borrado timestamptz, editado_por text, editado timestamptz default now(),
+  hotel jsonb,                 -- ficha del asesor de hoteles; solo en tipo 'hotel' (migración 2026-12-09_lugares_hotel)
+  reco jsonb                   -- ficha de recomendación del día; solo en lugares recomendados (migración 2026-12-09_lugares_reco)
 );
 
 -- Plan del día: actividades y bloques.
@@ -546,3 +560,69 @@ alter publication supabase_realtime add table votos_enviados;
 -- al enviar (o al ver que el otro envió) la app vuelve a consultar los votos de ese slot.
 -- El tiempo real no aplica los permisos por columna: si miembros estuviera publicada, el token de ingesta del otro viajaría en cada cambio.
 do $$ begin alter publication supabase_realtime drop table miembros; exception when others then null; end $$;
+
+-- ===== Ola 1 (9-dic-2026): columnas de supabase/migraciones/2026-12-09_ola1_*.sql =====
+-- 2026-12-09_ola1_dia.sql
+alter table public.plan add column if not exists costo_eur numeric(10,2);
+alter table public.plan add column if not exists enlace text;
+alter table public.plan add column if not exists llega_h text;
+alter table public.plan add column if not exists llega_quien text;
+alter table public.plan drop constraint if exists plan_costo_eur_check;
+alter table public.plan add constraint plan_costo_eur_check check (costo_eur is null or (costo_eur >= 0 and costo_eur <= 100000));
+alter table public.plan drop constraint if exists plan_enlace_check;
+alter table public.plan add constraint plan_enlace_check check (enlace is null or (enlace ~ '^https://' and length(enlace) <= 2000));
+alter table public.plan drop constraint if exists plan_llega_h_check;
+alter table public.plan add constraint plan_llega_h_check check (llega_h is null or llega_h ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$');
+alter table public.plan drop constraint if exists plan_llega_quien_check;
+alter table public.plan add constraint plan_llega_quien_check check (llega_quien is null or llega_quien in ('osv','lau'));
+comment on column public.plan.costo_eur is 'Costo estimado en euros (opcional). No es un pago: los pagos viven en public.pagos.';
+comment on column public.plan.enlace is 'Enlace oficial de compra o reserva (solo https).';
+comment on column public.plan.llega_h is 'Llegada estimada «HH:MM» de quien avisó que va tarde; la hora acordada sigue en h.';
+comment on column public.plan.llega_quien is 'Quién avisó el retraso: osv o lau.';
+-- 2026-12-10_plan_reservado_d.sql
+alter table public.plan add column if not exists reservado_d smallint;
+alter table public.plan drop constraint if exists plan_reservado_d_check;
+alter table public.plan add constraint plan_reservado_d_check check (reservado_d is null or (reservado_d >= 1 and reservado_d <= 31));
+comment on column public.plan.reservado_d is 'Día del viaje para el que se hizo la reserva, solo cuando la actividad se movió de día; null = el mismo día de la actividad.';
+-- 2026-12-09_ola1_gastos.sql
+alter table public.pagos add column if not exists categoria text;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'pagos_categoria_valida') then
+    alter table public.pagos add constraint pagos_categoria_valida check (categoria is null or categoria in ('comida','hospedaje','transporte','entradas','compras','otro'));
+  end if;
+end $$;
+-- 2026-12-09_ola1_integridad.sql
+-- (r9 base) El esquema private lo crea 2026-12-09_endurecer.sql, que va DESPUÉS: sin esta línea schema.sql falla en una base vacía.
+create schema if not exists private;
+create or replace function private.no_editar_quitado() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if old.borrado is not null and new.borrado is not null and private.mi_rol() is not null
+     and (to_jsonb(new) - 'editado' - 'editado_por' - 'borrado') is distinct from (to_jsonb(old) - 'editado' - 'editado_por' - 'borrado') then
+    raise exception 'Esto ya se quitó: restáuralo para cambiarlo' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+revoke all on function private.no_editar_quitado() from public, anon, authenticated;
+do $$ declare t text; begin
+  foreach t in array array['plan', 'traslados', 'hoteles', 'pagos', 'tareas', 'lugares'] loop
+    execute format('drop trigger if exists t_no_editar_quitado_%1$s on public.%1$s', t);
+    execute format('create trigger t_no_editar_quitado_%1$s before update on public.%1$s for each row execute function private.no_editar_quitado()', t);
+  end loop;
+end $$;
+-- 2026-12-09_ola1_pendientes.sql
+alter table hoteles add column if not exists cancela_hasta date;
+alter table hoteles add column if not exists habitaciones int check (habitaciones is null or habitaciones between 1 and 9);
+alter table hoteles add column if not exists huespedes int check (huespedes is null or huespedes between 1 and 20);
+alter table hoteles add column if not exists telefono text;
+alter table hoteles add column if not exists enlace text;
+alter table traslados add column if not exists estacion_sale text;
+alter table traslados add column if not exists estacion_llega text;
+alter table traslados add column if not exists numero_servicio text;
+alter table traslados add column if not exists pagado boolean default false;
+
+-- 2026-12-10_r9_i_reservas_docs.sql
+alter table public.plan add column if not exists cancelada boolean not null default false;
+comment on column public.plan.cancelada is 'La reserva de esta actividad se canceló. El código y el pago registrados no se borran: son datos aparte.';
+alter table public.plan add column if not exists sin_boleto boolean not null default false;
+comment on column public.plan.sin_boleto is 'La persona dijo que esta actividad no requiere boleto, aunque la sede oficial venda entradas. Saca la actividad de Reservas y de los avisos de boleto.';

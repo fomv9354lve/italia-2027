@@ -116,7 +116,7 @@ const LUG = [
 const ev = (lugar_id, campo, valor, extra = {}) => ({ lugar_id, campo, valor, fragmento: 'x', fuente_url: 'https://e.it/' + lugar_id, verificado: '2026-12-01T00:00:00Z', ...extra });
 const EVS = [
   ev('a', 'plato_lau', { nombre: 'Cacio e pepe (evitar la parmigiana: lleva guanciale)' }), ev('a', 'plato_osv', { nombre: 'Abbacchio' }),
-  ev('a', 'alerta:pecera', { valor: 'no', base: 'evidencia' }), ev('a', 'horario', { texto: '12:30-15:00', dias_cerrado: [0], dias_abierto_viaje: [3, 4] }),
+  ev('a', 'alerta:pecera', { valor: 'no', base: 'foto' }), ev('a', 'horario', { texto: '12:30-15:00', dias_cerrado: [0], dias_abierto_viaje: [3, 4] }),
   ev('a', 'aval', { guia: 'Gambero Rosso', distincion: 'Tre Gamberi', anio: 2026 }), ev('a', 'confianza', { confianza: 'alta', comidas: ['almuerzo', 'cena'], dias_abierto_viaje: [3, 4] }),
   ev('b', 'plato_lau', { nombre: 'Gnocchi' }), ev('b', 'plato_osv', { nombre: 'Bistecca' }), ev('b', 'alerta:pecera', { valor: 'no', base: 'inferido' }),
   ev('b', 'confianza', { confianza: 'media', comidas: ['cena'], dias_abierto_viaje: [3] }),
@@ -126,7 +126,7 @@ await ok('D: por día y comida, primero lo que cumple a los dos (plato de ella, 
   const r = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' });
   assert.deepEqual(r.almuerzo.map(o => o.id), ['a']);
   assert.deepEqual(r.cena.map(o => o.id), ['a', 'b']);
-  const a = r.cena[0]; assert.equal(a.cumple, true); assert.equal(a.pecera, 'evidencia'); assert.equal(r.cena[1].cumple, false); assert.equal(r.cena[1].pecera, 'inferido');
+  const a = r.cena[0]; assert.equal(a.cumple, true); assert.equal(a.pecera, 'local'); assert.equal(r.cena[1].cumple, false); assert.equal(r.cena[1].pecera, 'inferido');
   assert.equal(a.horario.fuente, 'https://e.it/a'); assert.equal(a.horario.fecha, '2026-12-01'); assert.equal(a.aval[0].guia, 'Gambero Rosso');
 });
 await ok('D: el día que cierra no sale (c solo abre el 4); otra ciudad no sale; orden estable sin barajar', () => {
@@ -142,11 +142,11 @@ await ok('D: avisos de la carta tal cual (anchoa, guanciale, lardo, jamón), de 
   const a = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' }).cena[0];
   assert.ok(a.avisos.some(t => t.includes('lleva guanciale'))); assert.ok(a.avisos.some(t => t.includes('lleva anchoas')));
 });
-await ok('D: el HTML dice pecera «evidencia / inferido / desconocido», el horario con fuente y fecha, y «verificar en abril 2027»', () => {
+await ok('D: el HTML dice pecera «local / inferido / desconocido», el horario con fuente y fecha, y «revisar de nuevo en abril» (ola 4: una vez, arriba)', () => {
   R.setIdioma('es');
   const r = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' });
   const h = C.comerHTML(r, { nombres: { osv: 'Teo', lau: 'Mia' }, hoy: false });
-  for (const t of ['Sin pecera: con evidencia', 'Sin pecera: inferido', 'Fuente', '1 de diciembre de 2026', 'Verificar en abril', 'Para Mia', 'Para Teo', 'Gambero Rosso']) assert.ok(h.includes(t), t);
+  for (const t of ['Sin pecera: con evidencia del local', 'Sin pecera: solo inferido', 'Fuente', '1 de diciembre de 2026', 'Revisar de nuevo en abril', 'Para Mia', 'Para Teo', 'Gambero Rosso']) assert.ok(h.includes(t), t);
   assert.doesNotMatch(h, /<script|javascript:/);
 });
 
@@ -233,8 +233,8 @@ await ok('B: sin nombres de pila reales en web/', () => {
   const malos = []; const andar = d => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) andar(p); else if (/\.(js|mjs|css|html|json|webmanifest|svg|md)$/.test(f) && new RegExp('\\b(' + ['Os' + 'valdo', 'La' + 'ura', 'La' + 'u', 'Os' + 'v'].join('|') + ')\\b').test(readFileSync(p, 'utf8'))) malos.push(p.slice(raiz.length + 1)); } };
   andar(resolve(raiz, 'web')); assert.deepEqual(malos, []);
 });
-await ok('B: la app no lee ../datos/ salvo el transporte oficial; la demo vive en web/ y el SW no precachea datos privados', () => {
-  const datos = [...app.matchAll(/\.\.\/datos\/([a-z_]+\.json)/g)].map(m => m[1]); assert.deepEqual([...new Set(datos)], ['transporte_oficial.json']);
+await ok('B: la app no lee ../datos/ salvo el transporte (público); la demo vive en web/ y el SW no precachea datos privados', () => {
+  const datos = [...app.matchAll(/\.\.\/datos\/([a-z_]+\.json)/g)].map(m => m[1]); assert.deepEqual([...new Set(datos)].sort(), ['transporte_oficial.json']); // Road to 9: entradas y estaciones viajan como módulo (web/datos_publicos.js), porque de datos/ solo se publica el transporte
   assert.doesNotMatch(leer('web/recos.js'), /\.\.\/datos\//); assert.doesNotMatch(sw, /recomendaciones|demo\.json/);
   assert.ok(existsSync(resolve(raiz, 'web/muestra.js'))); assert.doesNotMatch(leer('web/muestra.js'), /Hotel (Raphael|Santa Maria|Palazzo)|@|2027-05/); // JSON no entra al paquete: la muestra es un módulo
 });
@@ -251,9 +251,10 @@ await ok('P2 turno de empate: decide quien NO decidió el último empate en el T
     { id: 'd05-cena', d: 5, momento: 'cena', decidido_por: 'osv', decidido_en: '2026-12-02T10:00:00Z' }];
   assert.equal(R.turnoEmpate(s), 'lau');
   assert.equal(R.turnoEmpate([s[1], s[0]]), 'lau', 'no depende del orden del arreglo');
-  // sin decidido_en (filas viejas) se usa el orden del viaje, como antes; sin historia decide lau
+  // sin decidido_en (filas viejas) se usa el orden del viaje, como antes
   assert.equal(R.turnoEmpate([{ id: 'a', d: 3, momento: 'cena', decidido_por: 'lau' }, { id: 'b', d: 9, momento: 'comida', decidido_por: 'osv' }]), 'lau');
-  assert.equal(R.turnoEmpate([]), 'lau');
+  // Road to 9 (S03.1): sin historia y sin primer turno acordado por los dos no decide nadie; con el acuerdo registrado, decide quien se acordó.
+  assert.equal(R.turnoEmpate([]), null); assert.equal(R.turnoEmpate([], 'lau'), 'lau'); assert.equal(R.turnoEmpate([], 'osv'), 'osv');
   // una fila con decidido_en gana sobre las que no lo tienen (es más reciente que cualquier decisión vieja)
   assert.equal(R.turnoEmpate([{ id: 'a', d: 3, momento: 'cena', decidido_por: 'lau', decidido_en: '2026-12-03T00:00:00Z' }, { id: 'b', d: 9, momento: 'cena', decidido_por: 'osv' }]), 'osv');
 });
@@ -268,7 +269,7 @@ await ok('F: Supabase en pausa no se confunde con «sin señal»', () => {
 });
 await ok('F: PKCE, persistencia, iconos PNG y apple-touch-icon', () => {
   assert.match(app, /flowType: 'pkce'/); assert.match(app, /storage\?\.persist|storage\.persist/);
-  assert.match(html, /apple-touch-icon" href="icono-192\.png"/); assert.match(leer('web/manifest.webmanifest'), /icono-512\.png/);
+  assert.match(html, /apple-touch-icon" href="marca\/app-icon-180\.png"/); assert.match(leer('web/manifest.webmanifest'), /app-icon-512\.png/);
 });
 
 console.log(fallas.length ? `FALLAN ${fallas.length}; ok ${n}` : `ok ${n}`);

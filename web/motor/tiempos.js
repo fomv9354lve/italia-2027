@@ -146,3 +146,53 @@ export function comoFuncion(nodos, resultado, ciudad, factores) {
     return i != null && j != null ? (i === j ? 0 : resultado.min[i * n + j]) : minutosCapa0(a, b, ciudad, factores);
   };
 }
+
+// ---------- Capa 1 en el cliente (ola 4): tiempos de ruta para pares sueltos de un día ----------
+export const LOTE_ELEMENTOS_DIA = 100; // k orígenes × k destinos con k ≤ 10: cabe en el tope de la función (valhalla.js) y en LIMITE_ELEMENTOS.WALK
+
+/**
+ * Respuesta de la función `rutas` → { real:[{i,j,min,metros}], estimado:bool, respaldo:bool }.
+ *   arreglo de elementos (formato Routes, también el que arma valhalla.js) → ruta real;
+ *   objeto {estimado:true,...} (con o sin respaldo:true) → NO es ruta: el cliente se queda con la capa 0.
+ */
+export function leerRespuestaRutas(resp) {
+  if (Array.isArray(resp)) return { real: leerMatriz(resp), estimado: false, respaldo: false };
+  return { real: [], estimado: true, respaldo: !!(resp && resp.respaldo) || !(resp && resp.estimado) };
+}
+
+/**
+ * Pide UNA matriz por lote para los pares pendientes (a→b) y guarda en la caché lo que vuelve como ruta real.
+ * pares: [{a:{id,lat,lng}, b:{id,lat,lng}}]  · pedir: async(cuerpo)→respuesta de la función `rutas` (la app lo conecta a la sesión).
+ * Se saltan los pares ya en caché y los de más de CERCA_MAX_M. Un lote junta pares mientras haya ≤10 orígenes y ≤10 destinos distintos.
+ * Nunca lanza: → { peticiones, reales, estimados, fallback:false|motivo }.
+ */
+export async function tiemposDePares(pares, { pedir, cache, modo = 'WALK' } = {}) {
+  const r = { peticiones: 0, reales: 0, estimados: 0, fallback: false };
+  const pend = []; const vistos = new Set();
+  for (const p of pares || []) {
+    const k = CacheTiempos.clave(p.a.id, p.b.id, modo);
+    if (vistos.has(k) || cache?.get(p.a.id, p.b.id, modo) || distM(p.a, p.b) > CERCA_MAX_M) continue;
+    vistos.add(k); pend.push(p);
+  }
+  if (!pend.length) return r;
+  if (typeof pedir !== 'function') { r.fallback = 'sin red'; return r; }
+  const raiz = Math.floor(Math.sqrt(Math.min(LOTE_ELEMENTOS_DIA, LIMITE_ELEMENTOS[modo])));
+  const lotes = []; let cur = null;
+  for (const p of pend) {
+    if (!cur || (!cur.o.has(p.a.id) && cur.o.size >= raiz) || (!cur.d.has(p.b.id) && cur.d.size >= raiz)) { cur = { o: new Map(), d: new Map() }; lotes.push(cur); }
+    cur.o.set(p.a.id, p.a); cur.d.set(p.b.id, p.b);
+  }
+  for (const l of lotes) {
+    const O = [...l.o.values()], D = [...l.d.values()];
+    let resp;
+    try { resp = await pedir(cuerpoMatriz(O, D, modo)); } catch (e) { r.fallback = 'error de red'; break; }
+    r.peticiones++;
+    const lei = leerRespuestaRutas(resp);
+    if (lei.estimado) { r.estimados++; r.fallback = lei.respaldo ? 'respaldo' : 'estimado'; break; } // el servidor no está dando rutas: no se piden los demás lotes
+    for (const e of lei.real) {
+      const a = O[e.i], b = D[e.j]; if (!a || !b || a.id === b.id) continue;
+      cache?.set(a.id, b.id, { min: e.min, metros: e.metros }, modo); r.reales++;
+    }
+  }
+  return r;
+}

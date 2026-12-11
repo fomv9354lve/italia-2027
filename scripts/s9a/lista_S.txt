@@ -1,0 +1,111 @@
+1|R|Coliseo con arena y subsuelos
+1|R|Colosseo 9:00
+1|R|Colosseum guided tour
+1|R|Visita al Anfiteatro Flavio
+1|R|Foro Romano y Palatino
+1|R|Roman Forum and Palatine Hill
+1|R|Museos Vaticanos y Capilla Sixtina
+1|R|Musei Vaticani ore 8:30
+1|R|Vatican Museums early entry
+1|R|Cappella Sistina
+1|R|Galería Borghese 11:00
+1|R|Galleria Borghese slot
+1|R|Castel Sant'Angelo
+1|R|Basílica de San Pedro, subida a la cúpula
+1|R|St. Peter's Basilica dome climb
+1|R|Panteón (entrada)
+1|R|Pantheon visit 10:30
+1|R|Catacumbas de San Calixto
+1|R|Domus Aurea
+1|R|Visita guiada al Colosseo y poi Foro
+1|R|Museos Capitolinos
+1|R|Musei Capitolini
+1|R|Capitoline Museums
+1|R|Termas de Caracalla
+1|R|Pompeya excursión
+1|R|Scavi di Pompei
+1|R|Pompeii ruins tour
+1|R|Museo Arqueológico Nacional de Nápoles
+1|R|Museo Archeologico Nazionale di Napoli
+1|F|Galería de los Uffizi
+1|F|Galleria degli Uffizi 10:15
+1|F|Uffizi Gallery
+1|F|Galería de la Academia (David)
+1|F|Galleria dell'Accademia, David
+1|F|Accademia Gallery to see David
+1|F|Cúpula del Duomo de Florencia
+1|F|Cupola del Brunelleschi
+1|F|Santa Maria del Fiore, subir a la cúpula
+1|F|Palazzo Pitti y Jardín de Boboli
+1|F|Pitti Palace
+1|F|Museo del Bargello
+1|F|Palazzo Vecchio
+1|F|Baptisterio de San Juan
+1|F|Torre de Pisa
+1|F|Leaning Tower of Pisa
+1|F|Duomo di Siena
+1|V|Palacio Ducal
+1|V|Palazzo Ducale visit
+1|V|Basílica de San Marcos
+1|V|St Mark's Basilica
+1|V|Gallerie dell'Accademia
+1|V|Galería de la Academia de Venecia
+1|V|Peggy Guggenheim Collection
+0|R|Cena en Trastevere
+0|R|Dinner near the Colosseum
+0|R|Foto del Coliseo desde fuera
+0|R|Caminata por fuera del Coliseo
+0|R|Walk past the Pantheon
+0|R|Paseo por la Piazza Navona
+0|R|Fontana di Trevi, tirar la moneda
+0|R|Escalinata de Plaza de España
+0|R|Comprar boletos para el Vaticano
+0|R|Buy Colosseum tickets online
+0|R|Revisar horarios del Vaticano
+0|R|Check Vatican opening hours
+0|R|Comprar entradas Borghese
+0|R|Comprar boletos de los Museos Capitolinos
+0|R|Tren a Florencia 9:15
+0|R|Train to Florence
+0|R|Check-in hotel Roma
+0|R|Hotel checkout and luggage
+0|R|Compras en Via del Corso
+0|R|Gelato en Giolitti
+0|R|Aperitivo con vista al Foro desde la terraza
+0|R|Cena cerca del Vaticano
+0|R|Duomo (visita rápida)
+0|R|Mercado de Campo de' Fiori
+0|R|Llamar al banco
+0|R|Lavar ropa
+0|F|Comida en el Mercato Centrale
+0|F|Walk across Ponte Vecchio
+0|F|Foto en Piazzale Michelangelo
+0|F|Cena en Oltrarno
+0|F|Pick up rental car
+0|F|Comprar boletos para los Uffizi
+0|F|Reservar mesa en Trattoria Mario
+0|F|Paseo por fuera del Duomo
+0|F|Walk around the Boboli neighborhood
+0|F|Tren a Pisa
+0|V|Paseo en góndola
+0|V|Cena en Cannaregio
+0|V|Vaporetto al aeropuerto
+0|V|Walk over the Rialto Bridge
+0|V|Plaza de San Marcos al atardecer
+0|V|Comprar boletos Palacio Ducal
+0|V|Compra de entradas a San Marcos
+0|V|Aperitivo cerca del Palacio Ducal
+0|N|Pizza en Nápoles
+0|N|Paseo por Spaccanapoli
+0|N|Tren a Pompeya
+0|N|Comprar boletos de Pompeya
+0|N|Cena frente al mar
+0|N|Check-in hotel Nápoles
+0|N|Walk the waterfront
+1|N|Excavaciones de Herculano
+1|R|Visit Colosseum, then Forum
+1|R|Cena y luego Vaticano a las 16:00
+1|F|Almuerzo y luego Uffizi 15:00
+1|R|Tour Coliseo + comida
+0|R|Coliseo desde el hotel
+0|F|Desayuno junto a los Uffizi

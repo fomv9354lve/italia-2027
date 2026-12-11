@@ -1,0 +1,9 @@
+S calificador: FN 7/60 = 11.7 %; FP 7/63 = 11.1 %
+S propias: FN 1/40 = 2.5 %; FP 9/39 = 23.1 %
+A calificador: visibles 9/93 = 9.7 % (se cubren con la linea de estado); legitimas sustituidas 8/114 = 7.0 %
+A propias: visibles 16/40 = 40.0 % (se cubren con la linea de estado); legitimas sustituidas 10/40 = 25.0 %
+N calificador: bloqueados 46/51 = 90.2 %; altas conservadas 47/47 = 100.0 %
+N propias: bloqueados 10/15 = 66.7 %; altas conservadas 15/15 = 100.0 %
+S tanda2: FN 1/16 = 6.3 %; FP 6/16 = 37.5 %
+A tanda2: visibles 8/32 = 25.0 % (se cubren con la linea de estado); legitimas sustituidas 7/32 = 21.9 %
+N tanda2: bloqueados 5/10 = 50.0 %; altas conservadas 8/8 = 100.0 %

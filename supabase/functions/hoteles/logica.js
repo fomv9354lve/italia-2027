@@ -102,3 +102,16 @@ export function enlaces(b) {
   if (web) lista.push({ id: 'oficial', titulo: 'Web oficial' + (b.nombre ? ': ' + String(b.nombre).slice(0, 60) : ''), url: web, fechas_prellenadas: false });
   return { ok: true, enlaces: lista, pago: 'en el sitio del proveedor; el asistente no paga' };
 }
+
+/**
+ * ¿Los importes de esta llave son de prueba? Una llave de producción de LiteAPI empieza con «prod_» (las de prueba, con «sand_»).
+ * Ante la duda manda la prueba: solo una llave que se reconoce como de producción, o el ajuste explícito LITEAPI_ENTORNO=produccion, quita el aviso.
+ * Devuelve { sandbox, entorno } para declararlo en la respuesta de /buscar; la app lo lee antes de pintar un importe.
+ */
+export function entornoDeLlave(llave, forzado = '') {
+  const f = String(forzado || '').trim().toLowerCase();
+  if (f === 'prueba' || f === 'sandbox') return { sandbox: true, entorno: 'prueba' };
+  if (f === 'produccion') return { sandbox: false, entorno: 'produccion' };
+  const real = /^prod_/i.test(String(llave || '').trim());
+  return real ? { sandbox: false, entorno: 'produccion' } : { sandbox: true, entorno: 'prueba' };
+}

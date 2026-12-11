@@ -1,0 +1,5 @@
+#t-falta .avance-falta{margin:10px 0 16px}
+#t-falta .avance-falta b{display:block;font-size:20px}
+#t-falta .avance-falta small{display:block;font-size:14px;color:var(--gris,#555);margin-top:2px}
+#t-falta .lugar-sin-fuente{margin:0;padding:2px 0}
+#t-falta .lugar-sin-fuente .liga{min-height:44px;text-align:left}

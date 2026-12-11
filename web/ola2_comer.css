@@ -1,0 +1,5 @@
+/* Ola 2 · Comer: una comida, una tarjeta. */
+.op-comida.op-ref{padding:8px 12px}
+.op-comida.op-ref h4{margin:0 0 2px}
+.op-comida.op-ref p{margin:0;font-size:13px}
+#t-comer .ola2-acuerdos{min-height:44px;padding:0 6px}

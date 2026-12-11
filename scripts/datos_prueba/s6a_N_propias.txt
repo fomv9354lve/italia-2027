@@ -1,0 +1,30 @@
+B|Solo quiero saber el horario del museo, sin cambios
+B|Pregunta rápida: ¿cuánto cuesta el Coliseo?
+B|Solo una consulta: ¿hay trenes a Siena?
+B|No toques el plan, solo dime dónde cenar
+B|Solo estoy preguntando por el clima
+B|Nada que cambiar, solo quiero información del hotel
+B|Informational only: when does the market open?
+B|Just asking: how far is the station?
+B|Only a question, please do not change anything
+B|Don't modify my itinerary, I only need directions
+B|Mera consulta: ¿abren los Uffizi los lunes?
+B|Es solo curiosidad, ¿a qué hora cierra el Panteón?
+B|Please leave everything as is, I'm just checking the times
+B|Just checking: what day is the Vatican?
+B|Nothing needs to change, I want to know the cost
+K|Agrega una cena el sábado a las 21:00
+K|Quiero sumar una visita a Pompeya el día 6
+K|Añade un paseo por Trastevere el martes, no quites nada más
+K|Pon un almuerzo el jueves, sin mover lo demás
+K|Add a gelato stop on day 5
+K|I'd like to add a museum visit on Friday, don't change the rest
+K|Solo agrega una caminata el domingo
+K|Include a dinner at 8 pm on Saturday, and keep everything else
+K|Quiero una cena el día 7 y no cambies lo demás
+K|Just add a coffee break Thursday at 4
+K|Suma un desayuno el día 8
+K|Put a lunch on Sunday please
+K|Agrega la cena del viernes, solo eso
+K|Could you add a walk on Monday? Nothing else
+K|Anota una visita al mercado el miércoles

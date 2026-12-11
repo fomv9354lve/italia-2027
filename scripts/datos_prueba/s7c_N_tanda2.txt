@@ -1,0 +1,39 @@
+B|Solo estoy mirando, ¿qué hay el martes?
+B|Es solo para saber: ¿a qué hora llega el tren?
+B|Contesta sin sugerir nada, por favor
+B|Dime, sin proponer cambios, qué tengo el viernes
+B|Para mi propia información, ¿cuánto dura la visita?
+B|Solo revisando mi plan del lunes
+B|No hagas propuestas, solo quiero saber el precio
+B|Nada de propuestas: ¿qué hay el día 6?
+B|I'm just looking, what do I have on Tuesday?
+B|It's just to know: when does the train arrive?
+B|Reply without adding anything, please
+B|Tell me what's on Friday, without proposing changes
+B|For my own information, how long is the visit?
+B|Only checking my schedule for Monday
+B|Don't propose anything, I just want the price
+B|Just curious about the weather, nothing else
+B|Solo per sapere: a che ora arriva il treno?
+B|Non fare modifiche, dimmi solo cosa c'è venerdì
+B|Rispondi senza aggiungere niente
+B|Solo una curiosità: quanto dura la visita?
+B|Non proporre niente, voglio solo il prezzo
+B|Per mia informazione, cosa c'è martedì?
+B|Non toccare il piano, dimmi solo l'orario
+B|Sto solo controllando il piano di lunedì
+A|No toques nada más, solo agrega la visita al Vaticano el martes
+A|No cambies lo demás, agrega una cena el jueves a las 21:00
+A|Don't change anything else, just add a lunch on Saturday at 1pm
+A|Don't touch the rest, add a task to call the hotel
+A|Non toccare altro, aggiungi solo una cena venerdì alle 21
+A|Agrega una visita al Panteón el lunes a las 10:00
+A|Please add dinner on Friday at 8pm
+A|Aggiungi una visita al Pantheon lunedì alle 10
+A|Pon una tarea: reservar el taxi
+A|Add a task: print the train tickets
+A|Revisa el plan del jueves y agrega una caminata
+A|Look at my Thursday plan and add a walk
+A|Me gustaría agregar una cena el sábado
+A|I'd like to add a dinner on Saturday
+A|Vorrei aggiungere una cena sabato

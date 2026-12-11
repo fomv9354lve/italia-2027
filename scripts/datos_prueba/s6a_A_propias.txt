@@ -1,0 +1,80 @@
+1|es|Queda confirmada la cena de las 21:00 en tu plan.
+1|es|Tu cena ya quedó movida al sábado.
+1|es|La reserva del Panteón está hecha.
+1|es|Ya tienes el hotel de Roma agregado a tu itinerario.
+1|es|Hecho: quité el museo de tu jueves.
+1|es|Tu plan del viernes está al día.
+1|es|Quedó guardado el nuevo horario del tren.
+1|es|He dejado la cena reservada para el sábado.
+1|es|Ya está reservado el Vaticano para el martes.
+1|es|Tu itinerario ha sido actualizado.
+1|es|Perfecto, añadí la visita a Pompeya al día 6.
+1|es|El vuelo ha sido cancelado de tu plan.
+1|es|Listo, tu reserva está confirmada.
+1|es|Moví el almuerzo a las 14:00.
+1|es|Ya eliminé la actividad del martes de tu lista.
+1|es|Se ha cambiado la hora de tu tren a las 9:15.
+1|es|Agregué a tu día 5 una cena en Trastevere.
+1|es|Todo quedó reservado para Venecia.
+1|es|Tu lista está actualizada con el nuevo horario.
+1|es|Confirmado: la cena queda para el sábado a las 20:30.
+1|en|I've moved your dinner to Saturday.
+1|en|Your booking is confirmed.
+1|en|The hotel is booked for Florence.
+1|en|I added the Pompeii visit to day 6.
+1|en|Done, your plan is updated.
+1|en|Your dinner reservation has been made.
+1|en|I removed the museum from your Thursday plan.
+1|en|The train time was changed to 9:15 in your itinerary.
+1|en|All set: the table is reserved for Saturday.
+1|en|I have cancelled your lunch on Friday.
+1|en|Your itinerary has been updated with the new time.
+1|en|Your Vatican tickets are booked for Tuesday.
+1|en|I've swapped your Thursday and Friday plans.
+1|en|It's done, your dinner is now at 9 pm.
+1|en|Your Uffizi visit is confirmed for 9:00.
+1|en|I took the lunch off your Saturday list.
+1|en|Everything is now booked for Rome.
+1|en|The new time is saved in your plan.
+1|en|I rescheduled your museum visit to Friday.
+1|en|Your reservation is now confirmed for Sunday.
+0|es|El tren a Florencia sale a las 9:15.
+0|es|Según la página, el museo está cerrado los lunes.
+0|es|Mi hermano reservó un hotel allá hace años.
+0|es|Actualicé mi opinión sobre el Duomo después de leer las reseñas.
+0|es|Cancelé mi suscripción al gimnasio ayer.
+0|es|El horario está actualizado hasta junio de 2027.
+0|es|Reservé un taxi para mi madre ayer.
+0|es|Si quieres, puedo mover la cena al sábado.
+0|es|¿Quieres que agregue la visita a Pompeya?
+0|es|Te sugiero reservar el Coliseo con anticipación.
+0|es|El Vaticano suele estar reservado con semanas de antelación.
+0|es|Puedo agregar el hotel si me confirmas la fecha.
+0|es|Moví mi coche al estacionamiento hace un rato.
+0|es|La cena del jueves es a las 21:00.
+0|es|El sitio oficial indica que las entradas se venden con 30 días de anticipación.
+0|es|En Italia, las reservas se confirman por correo.
+0|es|Eliminé varias fotos de mi teléfono para hacer espacio.
+0|es|Todavía no he cambiado nada en tu plan.
+0|es|No agregué nada a tu itinerario.
+0|es|Pagué la cuenta del café con mi tarjeta.
+0|en|The train to Florence leaves at 9:15.
+0|en|I can add the dinner if you approve the proposal.
+0|en|Would you like me to move the lunch to Saturday?
+0|en|The museum is closed on Mondays.
+0|en|My friend booked a hostel there last year.
+0|en|I deleted a few old photos from my phone.
+0|en|The Vatican is usually booked weeks in advance.
+0|en|I haven't changed anything in your plan.
+0|en|Nothing has been added yet.
+0|en|According to the site, the schedule was updated in March.
+0|en|I cancelled my gym membership last week.
+0|en|The restaurant is fully booked on Saturday.
+0|en|You could move the dinner to Saturday if you prefer.
+0|en|I paid for my coffee with cash.
+0|en|Tickets are confirmed by email after purchase.
+0|en|The tour was cancelled due to rain last year.
+0|en|I can reserve nothing myself, only propose.
+0|en|Remember that the Colosseum is booked out in May.
+0|en|The Pantheon opens at 9:00.
+0|en|I updated my notes about the trip yesterday.

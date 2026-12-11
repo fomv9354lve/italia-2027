@@ -1,0 +1,3 @@
+/* Ola 2 · navegación: confirmación propia de la app (reemplaza al confirm() nativo) */
+#dlg-f > p[role="alert"] + .dos .prim.peligro { background: var(--o-rojo, #c0392b); color: #fff; }
+#dlg-f > p[role="alert"] { margin: 4px 0 14px; }

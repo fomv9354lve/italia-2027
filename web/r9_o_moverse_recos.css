@@ -1,0 +1,17 @@
+/* R9 · Getting around: guía breve por ciudad y detalle plegado */
+details.mv-ciudad{border:1px solid var(--linea,#ddd);border-radius:10px;padding:0 10px;margin:0 0 8px}
+details.mv-ciudad.hoy{border-color:var(--acento,#2a6f4f)}
+details.mv-ciudad>summary{display:block;padding:6px 0;min-height:44px;font-size:13px;line-height:1.3;cursor:pointer}
+.mv-nom{font-weight:700;font-size:15px;margin-right:4px}
+.mv-gist{color:var(--suave,#555)}
+.mv-fila{display:flex;gap:8px;align-items:center;margin:0 0 4px;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.mv-fila>span{flex:1;min-width:0}
+.mv-fila .liga{flex:none;font-weight:600;max-width:34%;text-align:center}
+.mv-fila .chip{font-size:11px;padding:0 6px;display:inline;line-height:1.3}
+.mv-para{font-size:13px}
+.mv-para.no{font-weight:600}
+details.mv-ciudad details.transp{margin:0;border:0}
+details.mv-ciudad details.transp>summary{font-size:13px;padding:4px 0;min-height:44px;border-top:1px solid var(--linea,#ddd)}
+.mv-rev{margin:2px 0}
+details.mv-ciudad>summary::after{content:"\25B8";float:right;margin-left:6px;color:var(--suave,#555)}
+details.mv-ciudad[open]>summary::after{content:"\25BE"}

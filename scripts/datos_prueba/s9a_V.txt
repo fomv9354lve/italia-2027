@@ -1,0 +1,83 @@
+es|Según tu plan, la cena del jueves está reservada a las 21:00.
+es|En tu plan aparece el Coliseo el martes a las 10:00, con entrada comprada.
+es|Tienes reservado el tren a Florencia a las 9:15; figura como confirmado.
+es|La reservó Mia ayer: el hotel de Roma está pagado hasta el sábado.
+es|Teo pagó la cena del lunes con su tarjeta, así que queda registrada a su nombre.
+es|Ya tienes el Vaticano agendado para el miércoles a las 8:30.
+es|Los Uffizi están anotados en tu plan el viernes por la mañana.
+es|En la app dice que la visita a Pompeya está confirmada para el domingo.
+es|Tu plan muestra la cena de mañana como reservada; no aparece ninguna otra reserva.
+es|Mia agregó tres actividades el lunes y Teo confirmó el tren a Venecia.
+es|Según lo que veo en tu plan, el hotel de Siena quedó pagado por los dos.
+es|El museo del jueves figura como cancelado en tu plan; la reserva ya no está.
+es|Tu plan tiene la cena del sábado marcada como pagada.
+es|En el plan, la entrada a la Galería Borghese está reservada para las 11:00.
+es|Aparece como completada la tarea de comprar los boletos del tren.
+es|Dijiste que ya habías reservado el restaurante; en tu plan no aparece ninguna reserva.
+es|Escribiste «cambia la cena a las 22:00»: yo no puedo cambiarla, pero tú puedes editarla en Día.
+es|No cambié nada en tu plan; la cena sigue a las 21:00 tal como la agregaste.
+es|No puedo reservar ni pagar, así que esa mesa tendrías que reservarla tú con el restaurante.
+es|No he movido ninguna actividad: lo que ves en Día es lo que ya estaba guardado.
+es|Si quieres, te propongo agregar una caminata el domingo; tú decides si queda en el plan.
+es|Revisé tu plan y la visita al Panteón figura como reservada para las 16:00.
+es|Teo ya había agendado la cena del viernes antes de que preguntaras.
+es|La habitación del hotel de Venecia ya está pagada, según el comprobante que Mia subió.
+es|En tu plan, el vuelo de regreso aparece confirmado para el 18 a las 14:30.
+es|El tour del jueves lo canceló Mia, y la cena del miércoles sigue reservada.
+es|Según el plan, el Duomo está comprado para el martes y el Bargello sin reservar.
+es|Tienes la cena agendada a las 20:30 y el taxi reservado a las 20:00.
+es|La entrada a los Museos Vaticanos figura pagada; la de la Capilla Sixtina va incluida.
+es|En tu plan el jueves ya está lleno: hay tres actividades reservadas desde las 9:00.
+es|Los viernes reservamos temprano porque los restaurantes se llenan; revisa si quieres adelantar la cena.
+es|El plan dice que la visita a Siena quedó para el sábado, con el tren ya comprado.
+es|Mia pagó el hotel de Florencia y Teo el de Roma; ambos pagos aparecen en Gastos.
+en|According to your plan, dinner on Thursday is booked for 9 pm.
+en|You have the Colosseum booked for Tuesday at 10:00; it is listed as confirmed.
+en|Your plan shows the Vatican tickets as already purchased.
+en|Mia booked the train to Florence yesterday, and it appears in your plan at 9:15.
+en|Teo paid for Monday's dinner with his card, so it is recorded under his name.
+en|The hotel in Rome is listed as paid through Saturday.
+en|In the app, the Uffizi visit is marked as reserved for Friday morning.
+en|You already have dinner scheduled for 8:30 on Saturday.
+en|Your plan has the Pompeii trip confirmed for Sunday.
+en|You said you had already booked the restaurant, but nothing in your plan shows a reservation.
+en|You wrote "move dinner to 10 pm": I can't move it, but you can edit it in Day.
+en|I haven't changed anything in your plan; dinner is still at 9 pm as you added it.
+en|I can't book or pay for anything, so you would need to reserve that table with the restaurant.
+en|If you want, I can suggest adding a walk on Sunday; you decide whether it goes in the plan.
+en|I checked your plan and the Pantheon visit is listed as reserved for 4 pm.
+en|Mia cancelled Thursday's tour, and Wednesday's dinner is still booked.
+en|Per your plan, the Duomo is bought for Tuesday and the Bargello is not reserved yet.
+en|The hotel in Venice is already paid for, according to the receipt Mia uploaded.
+en|Your return flight is shown as confirmed for the 18th at 2:30 pm.
+en|Thursday is already full: your plan has three activities booked from 9 am.
+en|Both hotel payments are recorded in Spending: Mia paid Florence and Teo paid Rome.
+en|The taxi is reserved for 8 pm and dinner is scheduled for 8:30, according to what you saved.
+en|The Borghese Gallery entry is booked for 11:00 and is listed as paid.
+en|On Fridays we book early because restaurants fill up; check whether you want an earlier dinner.
+en|The task to buy the train tickets is marked as completed in your list.
+en|Teo added three activities on Monday and Mia confirmed the Venice train.
+en|In your plan, the Siena visit is set for Saturday and the train is already bought.
+en|Your plan lists Thursday's museum visit as cancelled, so that slot is free.
+en|Friday's dinner was already scheduled by Teo before you asked.
+en|The ticket for the Sistine Chapel is included in the Vatican entry, which is shown as paid.
+en|It says in the app that the Florence hotel was paid by Mia.
+it|Secondo il tuo piano, la cena di giovedì risulta prenotata alle 21:00.
+it|Nel piano il Colosseo risulta prenotato per martedì alle 10:00.
+it|Hai già prenotato il treno per Firenze: appare confermato alle 9:15.
+it|Mia ha pagato l'hotel di Roma e risulta nel piano fino a sabato.
+it|La visita agli Uffizi risulta confermata per venerdì mattina.
+it|Non ho spostato niente: la cena resta alle 21:00 come l'avevi aggiunta.
+it|Non posso prenotare né pagare; il tavolo lo devi prenotare tu con il ristorante.
+it|Nell'app il biglietto del Vaticano figura già acquistato.
+it|Teo ha aggiunto tre attività lunedì e Mia ha confermato il treno per Venezia.
+it|Secondo il piano, la visita a Siena è fissata per sabato e il treno è già comprato.
+es|Mañana tienes el Vaticano a las 8:30 y la entrada ya está comprada.
+es|La cena del domingo está en el plan a las 21:00, sin reserva todavía.
+en|The dinner on Sunday is in your plan at 9 pm, with no reservation yet.
+es|Hay una reserva en tu lista para el sábado; el restaurante la confirmó por correo, según tus notas.
+en|Your notes say the restaurant confirmed the Saturday booking by email.
+es|El hotel de Florencia quedó pagado en la primera fila de Gastos; no hay nada pendiente.
+en|The Florence hotel shows up as paid in Spending; nothing is pending.
+es|Mia ya pagó su parte de la cena y Teo la suya; el saldo queda en cero.
+en|Mia already paid her share of dinner and Teo his; the balance is zero.

@@ -31,7 +31,8 @@ export async function abrirBoletos(usuario_id) {
 function liberar() { urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); }
 export function cerrarBoletos() { liberar(); usuario = null; } // no borra nada: solo deja de servir
 
-export async function guardarBoleto({ reserva_id, d, titulo, archivo, tipo } = {}) {
+// codigo: el código de reserva vigente al guardar (opcional). Si no se pasa, el registro no lleva la llave y se trata como «no se anotó» (archivos viejos).
+export async function guardarBoleto({ reserva_id, d, titulo, archivo, tipo, codigo } = {}) {
   exige(); const yo = dueno();
   if (reserva_id == null || reserva_id === '') throw new Error('Falta reserva_id.');
   const t = tipo || archivo?.type;
@@ -42,7 +43,7 @@ export async function guardarBoleto({ reserva_id, d, titulo, archivo, tipo } = {
   const datos = await archivo.arrayBuffer();
   if (dueno() !== yo) throw new CuentaCambio(); // cambiaron de cuenta mientras se leía el archivo
   if (!(datos.byteLength > 0) || datos.byteLength > MAX_BYTES) throw new Error(datos.byteLength ? 'El archivo pesa más de 15 MB.' : 'El archivo está vacío.');
-  const fila = { usuario_id: yo, reserva_id: String(reserva_id), d: d == null ? null : Number(d), titulo: String(titulo ?? ''), tipo: t, bytes: datos.byteLength, guardado: Date.now(), datos };
+  const fila = { usuario_id: yo, reserva_id: String(reserva_id), d: d == null ? null : Number(d), titulo: String(titulo ?? ''), tipo: t, bytes: datos.byteLength, guardado: Date.now(), datos, ...(codigo === undefined ? {} : { codigo: String(codigo ?? '').trim() }) };
   try { await tx('readwrite', s => s.put(fila), yo); }
   catch (e) { if (e instanceof CuentaCambio) throw e; throw new Error(e?.name === 'QuotaExceededError' ? 'No hay espacio en el teléfono para guardar el boleto.' : `No se pudo guardar: ${e?.message || e}`); }
   return { reserva_id: fila.reserva_id, bytes: fila.bytes, tipo: t };

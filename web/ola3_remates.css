@@ -1,0 +1,5 @@
+/* Ola 3 · remates (v47): la inicial del avatar queda centrada en todas las pieles */
+.avatar{display:inline-flex!important;justify-content:center;align-items:center;text-align:center}
+
+/* Ola 4 (10-dic): botones de alta que quedaban pegados a la línea divisoria de arriba (Agregar tarea, Buscar hotel, Agregar traslado). */
+#n-tarea-p,#n-hotel,#n-tras{margin-top:16px}

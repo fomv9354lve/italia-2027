@@ -109,5 +109,5 @@ if __name__ == '__main__':
     f = correr('normal')
     s = open(MOD).read(); assert "const dueno = () => usuario;" in s
     roto = correr('separación rota a propósito', lambda t: t.replace("const dueno = () => usuario;", "const dueno = () => (usuario == null ? null : 'COMUN');"))
-    print('--- resumen ---'); print('normal, fallas:', f or 'ninguna'); print('roto, falló en', len(roto), 'casos:', roto)
+    print('--- resumen ---'); print('normal, fallas:', f or 'ninguna'); print('roto (rotura a propósito: ESPERADO que falle; la prueba pasa si falla), falló en', len(roto), 'casos:', roto)
     sys.exit(0 if (not f and roto) else 1)

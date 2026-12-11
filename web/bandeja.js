@@ -57,9 +57,9 @@ export function bandejaHTML(filas, { buscar = () => null } = {}) {
       cuerpo = registro(buscar(x.ref_tabla, x.ref_id) || p.fila || p, tr('Removed record', 'Registro quitado'));
       si = tr('Bring it back', 'Restaurarlo'); no = tr('Leave it removed', 'Dejarlo quitado');
     }
-    return `<div class="hall bandeja-item" data-pc="${esc(x.id)}" data-tipo="${esc(x.tipo)}"><div class="x"><small>${esc(TIPO()[x.tipo] || x.tipo)}${x.creado ? ` · ${esc(fechaTxt(String(x.creado).slice(0, 10)))}` : ''}</small>
+    return `<div class="hall bandeja-item" data-pc="${esc(x.id)}" data-tipo="${esc(x.tipo)}"><div class="x"><small>${esc(TIPO()[x.tipo] || x.tipo)}${x.creado ? ` · ${esc(fechaTxt(x.creado))}` : ''}</small>
       <b>${esc(x.motivo || '')}</b>${x.recorte ? `<q class="pc-recorte">${esc(x.recorte)}</q>` : ''}${cuerpo}</div>
-      <div class="acc"><button type="button" class="prim" data-bandeja="${esc(x.id)}" data-accion="confirmar">${si}</button><button type="button" class="liga" data-bandeja="${esc(x.id)}" data-accion="descartar">${no}</button></div></div>`;
+      <div class="acc"><button type="button" class="prim" data-bandeja="${esc(x.id)}" data-accion="confirmar">${si}</button><button type="button" class="liga" data-bandeja="${esc(x.id)}" data-accion="descartar" ${x.tipo === 'pago' || x.tipo === 'reserva' ? ` aria-label="${esc(`${no} ${TIPO()[x.tipo].toLowerCase()}${x.motivo ? ': ' + x.motivo : ''}`)}"` : ''}>${no}</button></div></div>`;
   };
   return `<section class="bandeja" aria-labelledby="bandeja-t"><h2 id="bandeja-t">${tr('To confirm', 'Por confirmar')} <span class="n">${xs.length}</span></h2>
     <p class="tenue">${tr('The server didn\'t file these on its own because something was unclear. Check and confirm, or discard.', 'El servidor no los anotó solo porque algo no estaba claro. Revisa y confirma, o descarta.')}</p>${xs.map(item).join('')}</section>`;
@@ -90,4 +90,125 @@ export function datosDe(x, campos = {}) {
     return { datos: { tabla: t, fila } };
   }
   return { datos: null };
+}
+
+// ---------- Pegar una confirmación a mano (ola 5) ----------
+// Lector por reglas, sin modelo, sin red y sin guardar nada: de un texto pegado saca lo que se ve con claridad y deja el resto en blanco.
+// Devuelve { estado: 'no'|'ok'|'parcial', tipo, pre, leido, faltan }. `pre` ya trae los nombres de campo de los formularios de la app
+// (hotel: nombre, ciudad, desde, hasta, checkin, checkout, confirmacion; traslado: d, de, a, sale, llega, medio, boleto; plan: txt, d, h, reservado).
+// Nunca inventa: un dato dudoso queda en `faltan`. La persona revisa el formulario y lo guarda (o no).
+const MES = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
+  january: 1, february: 2, march: 3, april: 4, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  gennaio: 1, febbraio: 2, aprile: 4, maggio: 5, giugno: 6, luglio: 7, settembre: 9, ottobre: 10, dicembre: 12,
+  ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6, jul: 7, ago: 8, sep: 9, sept: 9, oct: 10, nov: 11, dic: 12, jan: 1, apr: 4, aug: 8, dec: 12, gen: 1, mag: 5, giu: 6, lug: 7, set: 9, ott: 10 };
+const ALIAS_CIUDAD = { roma: ['roma', 'rome'], florencia: ['florencia', 'florence', 'firenze'], venecia: ['venecia', 'venice', 'venezia'], napoles: ['napoles', 'naples', 'napoli'], pompeya: ['pompeya', 'pompeii', 'pompei'], siena: ['siena'], 'san gimignano': ['san gimignano'] };
+const sinAcento = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+const MESES_RE = Object.keys(MES).sort((a, b) => b.length - a.length).join('|');
+const RE_FECHAS = [
+  [new RegExp(`(\\d{4})-(\\d{2})-(\\d{2})`, 'g'), m => [+m[1], +m[2], +m[3]]],
+  [new RegExp(`(\\d{1,2})(?:st|nd|rd|th|o)?\\s*(?:de\\s+|of\\s+)?(${MESES_RE})\\b\\.?,?\\s*(?:de\\s+|del\\s+)?(\\d{4})?`, 'g'), m => [m[3] ? +m[3] : null, MES[m[2]], +m[1]]],
+  [new RegExp(`\\b(${MESES_RE})\\b\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s*(\\d{4})?`, 'g'), m => [m[3] ? +m[3] : null, MES[m[1]], +m[2]]],
+  [/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/g, m => [+m[3], +m[2], +m[1]]],
+];
+// Fechas en orden de aparición: [{ y, m, d, pos }]
+function fechasDe(n) {
+  const out = [];
+  for (const [re, f] of RE_FECHAS) { re.lastIndex = 0; let m; while ((m = re.exec(n))) { const [y, mes, d] = f(m); if (mes >= 1 && mes <= 12 && d >= 1 && d <= 31) out.push({ y, m: mes, d, pos: m.index }); } }
+  return out.sort((a, b) => a.pos - b.pos).filter((x, i, xs) => !xs.some((o, j) => j < i && Math.abs(o.pos - x.pos) < 3));
+}
+function horasDe(n) {
+  const out = []; let m; const re = /(?:^|[^\d:.])([01]?\d|2[0-3])(?::|h)([0-5]\d)\s*(am|pm)?(?![\d])/g;
+  while ((m = re.exec(n))) { let h = +m[1]; if (m[3] === 'pm' && h < 12) h += 12; if (m[3] === 'am' && h === 12) h = 0; out.push({ h: String(h).padStart(2, '0') + ':' + m[2], pos: m.index }); }
+  return out;
+}
+// Lo que sigue a una etiqueta, hasta `tope` letras o hasta la siguiente etiqueta de `otras`.
+function tras(n, etiqueta, otras, tope = 90) {
+  const m = etiqueta.exec(n); if (!m) return '';
+  let seg = n.slice(m.index + m[0].length, m.index + m[0].length + tope);
+  const o = otras && otras.exec(seg); if (o) seg = seg.slice(0, o.index);
+  return seg;
+}
+const TIPOS_PEGADO = [
+  ['hotel', /check-?in|check-?out|\bnoches?\b|\bnights?\b|habitaci|\broom\b|\bhotel\b|alojamiento|albergo|\bcamera\b|b&b/g],
+  ['traslado', /trenitalia|\bitalo\b|frecciarossa|frecciargento|frecciabianca|intercity|\btren\b|\btrain\b|\btreno\b|vagon|carrozza|\bcoach\b|binario|\bplatform\b|\banden\b|\bposto\b|\bseat\b|autobus|\bbus\b|flixbus/g],
+  ['entrada', /\bentradas?\b|\btickets?\b|biglietto|admission|\bmuseo\b|museum|galleri|colosse|\btour\b|visita|vatican|uffizi|acceso/g],
+  ['restaurante', /\bmesa\b|table for|ristorante|restaurante|trattoria|osteria|\bcena\b|dinner|\bcomida\b|\blunch\b|party of/g],
+];
+const SENAL = /confirm|reserva|booking|prenot|reservation|biglietto|ticket|entrada|voucher/;
+const MAL_NOMBRE = /confirm|reserva|booking|check|direcci|address|total|gracias|thank|estimad|dear|precio|price|\bcodigo\b/i;
+const limpia = (s, max = 80) => String(s ?? '').replace(/\s+/g, ' ').replace(/^[\s:–—-]+|[\s.,;:–—-]+$/g, '').slice(0, max);
+
+export function leerConfirmacion(texto, ctx = {}) {
+  const t = String(texto ?? '').slice(0, 20000), n = sinAcento(t).toLowerCase();
+  const no = { estado: 'no', tipo: null, pre: {}, leido: [], faltan: [] };
+  if (n.trim().length < 25) return no;
+  const puntos = TIPOS_PEGADO.map(([k, re]) => [k, (n.match(re) || []).length]).sort((a, b) => b[1] - a[1]);
+  const [tipoBase, pts] = puntos[0];
+  const fechas = fechasDe(n);
+  // Código: con etiqueta y con un dígito (o seis letras mayúsculas, como un PNR); no se adivina de otro modo.
+  let codigo = null;
+  for (const m of t.matchAll(/(?:confirmaci[oó]n|confirmation|booking|reserva|reservation|prenotazione|pnr|codice|c[oó]digo|ticket|biglietto|boleto|referencia|reference)\s*(?:n[uú]mero|number|no\.?|nº|n\.º|#|code|id|ref\.?)?\s*[:#-]?\s*([A-Z0-9][A-Z0-9-]{4,19})(?![A-Za-z0-9])/gi)) {
+    if (/\d/.test(m[1]) || /^[A-Z]{6}$/.test(m[1])) { codigo = m[1].toUpperCase(); break; }
+  }
+  if (!SENAL.test(n) || (!codigo && !(fechas.length && pts >= 2)) || pts < 1) return no;
+  const tipo = tipoBase, pre = {}, faltan = [], leido = [];
+  const ciudades = ctx.ciudades || [];
+  const dentro = f => (f && (f.y == null || f.y === ctx.anio) && f.m === ctx.mes ? f.d : null);
+  const ciudadDe = s => { const x = sinAcento(s).toLowerCase(); let mejor = null; for (const c of ciudades) { const k = sinAcento(c).toLowerCase(), al = ALIAS_CIUDAD[k] || [k]; for (const a of al) { const i = x.indexOf(a); if (i >= 0 && (!mejor || i < mejor.i)) mejor = { i, c }; } } return mejor?.c || null; };
+  const poner = (k, v, etiqueta) => { if (v != null && v !== '') { pre[k] = v; leido.push(etiqueta || k); } else faltan.push(etiqueta || k); };
+  const fechaEn = seg => { const f = fechasDe(seg)[0]; return f ? dentro(f) : undefined; };
+  const nombreEtiquetado = re => { const m = re.exec(t); return m ? limpia(m[1], 120) : ''; };
+  if (tipo === 'hotel') {
+    const rIn = /check-?in|fecha de entrada|llegada|arrival|arrivo/, rOut = /check-?out|fecha de salida|salida|departure|partenza/;
+    let desde = fechaEn(tras(n, rIn, rOut)), hasta = fechaEn(tras(n, rOut, rIn));
+    if (desde === undefined && fechas.length) desde = dentro(fechas[0]);
+    if (hasta === undefined && fechas.length > 1) hasta = dentro(fechas[1]);
+    const nombre = nombreEtiquetado(/^\s*(?:hotel|alojamiento|property|propiedad|accommodation|struttura|nombre del (?:hotel|alojamiento))\s*[:–-]\s*(.{3,100})$/im)
+      || limpia((/\b((?:Hotel|Albergo|B&B|Residenza|Palazzo|Locanda)[ \t]+[A-ZÀ-Ý][\w'’À-ÿ.&-]*(?:[ \t]+[A-ZÀ-Ý][\w'’À-ÿ.&-]*){0,4})/.exec(t) || [])[1], 120);
+    poner('nombre', nombre && !MAL_NOMBRE.test(nombre) ? nombre : '', 'nombre');
+    poner('ciudad', ciudadDe(t), 'ciudad');
+    poner('desde', desde, 'primera noche'); poner('hasta', hasta, 'día de salida');
+    const hi = horasDe(tras(n, rIn, rOut, 120))[0], ho = horasDe(tras(n, rOut, rIn, 120))[0];
+    if (hi) { pre.checkin = hi.h; leido.push('check-in'); } if (ho) { pre.checkout = ho.h; leido.push('check-out'); }
+    poner('confirmacion', codigo, 'confirmación');
+  } else if (tipo === 'traslado') {
+    let de = '', a = '';
+    const lin = t.split(/\r?\n/);
+    for (const l of lin) { const p = l.split(/\s*(?:→|->|➔|➝|=>)\s*/); if (p.length === 2 && p[0].trim() && p[1].trim()) { de = limpia(p[0].replace(/^.*?:\s*/, '').replace(/\d{1,2}[:h]\d{2}/g, '')); a = limpia(p[1].replace(/\d{1,2}[:h]\d{2}.*$/, '').replace(/\d{1,2}[:h]\d{2}/g, '')); break; } }
+    if (!de) de = nombreEtiquetado(/^\s*(?:origen|origin|from|da|partenza|salida desde)\s*:\s*(.{2,60})$/im);
+    if (!a) a = nombreEtiquetado(/^\s*(?:destino|destination|to|arrivo|llegada a)\s*:\s*(.{2,60})$/im);
+    if (!de || !a) { const m = /\b(?:de|from|da)\s+([A-ZÀ-Ý][^\n,.]{1,40}?)\s+(?:a|to|per|hasta)\s+([A-ZÀ-Ý][^\n,.]{1,40}?)(?=[,.\n]|\s+(?:el|on|il|the)\b|\s+\d|$)/.exec(t); if (m) { de = de || limpia(m[1]); a = a || limpia(m[2]); } }
+    const cde = ciudadDe(de), ca = ciudadDe(a);
+    poner('de', cde || de, 'de'); poner('a', ca || a, 'a');
+    if (cde && de && de !== cde) pre.estacion_sale = de; if (ca && a && a !== ca) pre.estacion_llega = a;
+    poner('d', fechas.length ? dentro(fechas[0]) : null, 'día');
+    const rS = /salida|sale|departure|depart|partenza|partida/, rL = /llegada|llega|arrival|arrive|arrivo/;
+    const hs = horasDe(tras(n, rS, rL, 60))[0] || horasDe(n)[0], hl = horasDe(tras(n, rL, rS, 60))[0] || (horasDe(n)[1]);
+    if (hs) { pre.sale = hs.h; leido.push('sale'); } else faltan.push('hora de salida');
+    if (hl && (!hs || hl.h !== hs.h)) { pre.llega = hl.h; leido.push('llega'); }
+    const med = /\b(Frecciarossa|Frecciargento|Frecciabianca|Italo|Intercity|Regionale Veloce|Regionale|FlixBus)\b\s*(\d{2,5})?/i.exec(t);
+    if (med) { pre.medio = limpia(med[1] + (med[2] ? ' ' + med[2] : ''), 60); leido.push('medio'); }
+    if (codigo) { pre.boleto = codigo; leido.push('boleto'); } else faltan.push('boleto');
+  } else {
+    const nombre = nombreEtiquetado(/^\s*(?:evento|actividad|experiencia|atraccion|atracción|museo|tour|restaurante|ristorante|lugar|venue|activity|event|attraction|restaurant)\s*[:–-]\s*(.{3,100})$/im)
+      || limpia((/\b((?:Museo|Galleria|Museum|Gallery|Restaurante|Ristorante|Trattoria|Osteria|Basilica|Colosseo|Musei)[ \t]+[A-ZÀ-Ý][\w'’À-ÿ.&-]*(?:[ \t]+(?:(?:de|di|del|dell'|della|and|e)[ \t]+)?[A-ZÀ-Ý][\w'’À-ÿ.&-]*){0,4})/.exec(t) || [])[1], 120);
+    poner('txt', nombre && !MAL_NOMBRE.test(nombre) ? nombre : '', 'qué es');
+    poner('d', fechas.length ? dentro(fechas[0]) : null, 'día');
+    const h = horasDe(n)[0]; if (h) { pre.h = h.h; leido.push('hora'); } else faltan.push('hora');
+    if (codigo) { pre.reservado = codigo; leido.push('confirmación'); } else faltan.push('confirmación');
+  }
+  // Una fecha leída pero fuera del mes del viaje se avisa por su nombre, no se pone.
+  const fuera = fechas.length > 0 && fechas.every(f => dentro(f) == null);
+  if (fuera) faltan.push('fecha dentro del viaje');
+  const clave = tipo === 'hotel' ? ['nombre', 'desde', 'hasta'] : tipo === 'traslado' ? ['d', 'de', 'a'] : ['txt', 'd'];
+  return { estado: clave.every(k => pre[k] != null && pre[k] !== '') ? 'ok' : 'parcial', tipo: tipo === 'restaurante' ? 'entrada' : tipo, subtipo: tipo, pre, leido, faltan: [...new Set(faltan)] };
+}
+
+/** Entrada «Pegar una confirmación»: siempre disponible, aunque no haya nada por confirmar. El texto se lee en el aparato y no se guarda. */
+export function pegarHTML() {
+  return `<details class="avanzado pegar" id="d-pegar"><summary>${tr('Paste a booking confirmation', 'Pegar una confirmación de reserva')}</summary>
+    <p class="tenue">${tr('Copy the text of a hotel, train or ticket email and paste it here. The app reads it on your phone, fills in the booking and shows it to you to check. Nothing is saved until you press Save, and the text is not sent anywhere.', 'Copia el texto de un correo de hotel, tren o entrada y pégalo aquí. La app lo lee en tu teléfono, llena la reserva y te la muestra para que la revises. No se guarda nada hasta que toques Guardar, y el texto no se manda a ningún lado.')}</p>
+    <label>${tr('Confirmation text', 'Texto de la confirmación')}<textarea id="pegar-texto" rows="6" maxlength="20000" autocomplete="off" spellcheck="false"></textarea></label>
+    <p id="pegar-msg" class="tenue" role="status"></p>
+    <div class="acc"><button type="button" class="prim" data-pegar="leer">${tr('Read it', 'Leer')}</button></div></details>`;
 }

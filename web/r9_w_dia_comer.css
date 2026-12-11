@@ -1,0 +1,2 @@
+/* B4: el origen del tiempo de traslado va en su propia línea, de alto fijo, para que no mueva el hilo cuando llega la ruta. */
+.tramo-origen{font-size:11px;line-height:14px;height:14px;margin:2px 0 0;color:var(--gris,#555);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

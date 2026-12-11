@@ -1,0 +1,793 @@
+{
+ "semilla": 5301,
+ "desarrollo": [
+  {
+   "t": "Compras en la Via Borghese",
+   "v": 0,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Aperitivo frente a los Uffizi",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Almuerzo junto al Panteón",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Cena de despedida (Pompeya fue ayer)",
+   "v": 0,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Foto frente al Coliseo",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Tickets for Colosseum (already bought)",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Paseo por fuera de la Academia",
+   "v": 0,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pizzería Vaticano",
+   "v": 0,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "View of the Pantheon from the cafe",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Brunch en el bar del Panteón",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Camino al Coliseo: desayuno",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Dinner near the Colosseum",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Photos in front of the Colosseum",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Aperitivo around the Uffizi",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Brunch near the Uffizi",
+   "v": 0,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cena vicino al Pantheon",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Passeggiata fuori dal Pantheon",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Hotel cerca de Galleria Borghese",
+   "v": 0,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Gelato by the Pantheon",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Foto fuori dal Pantheon",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Souvenir shop at the Vatican Museums",
+   "v": 0,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Hotel junto al Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Trattoria Panteón",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Foto en el Coliseo al atardecer",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Vistas del Duomo desde la terraza",
+   "v": 0,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tren a Pompeya",
+   "v": 0,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Clase en la academia de cocina",
+   "v": 0,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cena junto al Panteón",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Academia de idiomas: recoger a Mia",
+   "v": 0,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Selfie frente al Panteón",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Walk to the Colosseum from the hotel",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Vista del Coliseo desde la terraza",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Lunch by the Uffizi",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Check-in hotel near the Pantheon",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Punto de encuentro frente a los Museos Vaticanos",
+   "v": 0,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pranzo davanti agli Uffizi",
+   "v": 0,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visit the Uffizi Gallery",
+   "v": 1,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pompeii archaeological park",
+   "v": 1,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Castel Sant'Angelo",
+   "v": 1,
+   "sede": "castel_sant_angelo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visita a la Galería Borghese",
+   "v": 1,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Bienal de Venecia",
+   "v": 1,
+   "sede": "biennale",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Punta della Dogana",
+   "v": 1,
+   "sede": "punta_dogana",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Coliseo, Foro Romano y Palatino",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Basílica de San Marcos",
+   "v": 1,
+   "sede": "basilica_san_marco",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pantheon, Rome",
+   "v": 1,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visit the Accademia to see David",
+   "v": 1,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Vatican Museums",
+   "v": 1,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Galleria Borghese",
+   "v": 1,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visit the Colosseum",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Academia: ver el David",
+   "v": 1,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visita al Pantheon",
+   "v": 1,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Coliseo y Foro Romano",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visita al Coliseo",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Paseo por el Foro Romano",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Visit Pompeii with a guide",
+   "v": 1,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Subida a la cupola",
+   "v": 1,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Museos Vaticanos y Capilla Sixtina",
+   "v": 1,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Palazzo Pitti y Boboli",
+   "v": 1,
+   "sede": "pitti_boboli",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Capilla Sixtina",
+   "v": 1,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Foro Romano y Palatino",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "MANN Nápoles",
+   "v": 1,
+   "sede": "mann",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Borghese Gallery timed entry",
+   "v": 1,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visita agli Uffizi",
+   "v": 1,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Peggy Guggenheim Collection",
+   "v": 1,
+   "sede": "guggenheim",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Colosseo, ingresso alle 9",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Palacio Ducal",
+   "v": 1,
+   "sede": "palazzo_ducale",
+   "fuente": "rev10"
+  }
+ ],
+ "reserva": [
+  {
+   "t": "Meeting point outside the Vatican Museums",
+   "v": 0,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Passeggiata fuori dal Colosseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Almuerzo frente a los Uffizi",
+   "v": 0,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Drinks next to the Pantheon",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Lunch next to the Pantheon",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Descanso en el hotel",
+   "v": 0,
+   "sede": "-",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Recoger el coche cerca de Pompeya",
+   "v": 0,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Comprar regalos cerca de los Museos Vaticanos",
+   "v": 0,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Coliseo por fuera",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Meet in front of the Colosseum",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Taxi al Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Restaurante Borghese en Roma",
+   "v": 0,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tiempo libre cerca del Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Café cerca de la Academia",
+   "v": 0,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cena cerca del Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pizza after the Uffizi",
+   "v": 0,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pizza en una pizzería cerca del Panteón",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Camino al Coliseo en metro",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Aperitivo con vista al Duomo de Florencia",
+   "v": 0,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Paseo alrededor del Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Paseo en bici cerca de Villa Borghese",
+   "v": 0,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tienda del museo Uffizi",
+   "v": 0,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Café alrededor del Panteón",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Foto davanti all Accademia",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Walk outside the Accademia",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Colosseum from outside",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Punto de encuentro frente al Panteón",
+   "v": 0,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cena vicino al Colosseo",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Vista desde el Coliseo hacia el Foro",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cena en Trastevere, de regreso del Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Caminar por fuera de Uffizi",
+   "v": 0,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Foto por fuera del Coliseo",
+   "v": 0,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Trattoria Pompeya",
+   "v": 0,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Drinks around the Duomo cupola area",
+   "v": 0,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tour exterior del Coliseo",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Visita al Coliseo con subida a la arena",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Vaticano: museos y Sixtina",
+   "v": 1,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Colosseum tour with arena floor",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visita guiada al Colliseo",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Galleria dell'Accademia (David)",
+   "v": 1,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "MAXXI Roma",
+   "v": 1,
+   "sede": "maxxi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Uffizi: Botticelli y Leonardo",
+   "v": 1,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Scavi di Pompei",
+   "v": 1,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Galeria Uffizi 8:30",
+   "v": 1,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pantheon tour",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Brunelleschi dome climb",
+   "v": 1,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Museo Archeologico Nazionale di Napoli",
+   "v": 1,
+   "sede": "mann",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Excursión a Pompeya",
+   "v": 1,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Accademia di Firenze, il David",
+   "v": 1,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Duomo di Siena",
+   "v": 1,
+   "sede": "duomo_siena",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Collezione Guggenheim",
+   "v": 1,
+   "sede": "guggenheim",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Galería Uffizi",
+   "v": 1,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Sistine Chapel visit",
+   "v": 1,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Museo Novecento",
+   "v": 1,
+   "sede": "novecento",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Borghese: Bernini y Caravaggio",
+   "v": 1,
+   "sede": "borghese",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Coliseo 9:00 (entrada reservada)",
+   "v": 1,
+   "sede": "colosseo",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Palazzo Ducale tour",
+   "v": 1,
+   "sede": "palazzo_ducale",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cúpula del Duomo, subir",
+   "v": 1,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Duomo de Florencia con cúpula de Brunelleschi",
+   "v": 1,
+   "sede": "duomo_cupola",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pompeya, ruinas",
+   "v": 1,
+   "sede": "pompeya",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cappella Sansevero (Cristo velado)",
+   "v": 1,
+   "sede": "sansevero",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Uffizi con audioguía",
+   "v": 1,
+   "sede": "uffizi",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Panteón",
+   "v": 1,
+   "sede": "panteon",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Galería de la Academia",
+   "v": 1,
+   "sede": "accademia",
+   "fuente": "rev10"
+  },
+  {
+   "t": "Musei Vaticani - Cappella Sistina",
+   "v": 1,
+   "sede": "vaticano",
+   "fuente": "rev10"
+  }
+ ]
+}

@@ -5,7 +5,7 @@
 -- o = osv, l = lau (authenticated con su JWT), s = llave de servicio. Esas sesiones CONFIRMAN sus datos; todo se borra al
 -- final (incluida la bitácora nueva). Dominio .invalid y ids q*/k*: sin datos reales.
 begin;
-select plan(40);
+select plan(41);
 
 create schema tprv;
 create extension if not exists dblink with schema tprv;
@@ -45,10 +45,16 @@ select tprv.dblink_exec('a', $q$insert into public.lugares(id, nombre) values ('
 select tprv.dblink_exec('a', $q$insert into public.slots(id, d, momento, ancla, estado, elegido, ronda) values
   ('k1', 21, 'cena', false, 'abierto', null, 1), ('k2', 22, 'cena', false, 'elegido', 'q1', 1),
   ('k3', 23, 'cena', true, 'elegido', 'q1', 1), ('k4', 24, 'cena', true, 'abierto', null, 2),
-  ('k5', 25, 'cena', false, 'abierto', null, 1), ('k6', 26, 'cena', false, 'abierto', null, 1)$q$);
+  ('k5', 25, 'cena', false, 'abierto', null, 1), ('k6', 26, 'cena', false, 'abierto', null, 1),
+  ('k8', 27, 'comida', false, 'abierto', null, 1)$q$);   -- r9 (k): k8 es un respaldo de verdad (comida sin marcar): ahí se conserva lo que antes medía k5
 select tprv.dblink_exec('a', $q$insert into public.candidatas(slot_id, lugar_id) values
-  ('k1','q1'), ('k1','q2'), ('k2','q1'), ('k3','q1'), ('k4','q1'), ('k5','q1'), ('k6','q1')$q$);
+  ('k1','q1'), ('k1','q2'), ('k2','q1'), ('k3','q1'), ('k4','q1'), ('k5','q1'), ('k6','q1'), ('k8','q1')$q$);
 select tprv.dblink_exec('a', $q$insert into public.acuerdos(id, texto) values ('c8', 'texto uno')$q$);
+-- r9 (k): las cenas sin marcar (k1, k5, k6) son anclas; el servidor pide veto, elige y empate firmados por los dos y, para decidir un empate, el primer turno acordado.
+-- Se firman con el servidor (se deshace en la limpieza de abajo); lo que se prueba aquí son las carreras, no las firmas.
+select tprv.dblink_exec('a', $q$insert into public.aprobaciones(objeto, objeto_id, rol, ronda) select 'acuerdo', a.id, r.rol, a.version from public.acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id in ('veto', 'elige', 'empate') on conflict do nothing$q$);
+select tprv.dblink_exec('a', $q$insert into public.aprobaciones(objeto, objeto_id, rol, ronda) select 'primer_turno', 'lau', r.rol, a.version from public.acuerdos a, (values ('osv'), ('lau')) r(rol) where a.id = 'empate' on conflict do nothing$q$);
+select tprv.dblink_exec('a', $q$update public.acuerdos set version = version where id in ('veto', 'elige', 'empate')$q$);
 select tprv.dblink_exec('a', $q$insert into public.perfil(rol, respuestas) values ('osv', '{"conecta":{"ubicacion":true}}')
   on conflict (rol) do update set respuestas = excluded.respuestas$q$);
 
@@ -90,10 +96,17 @@ select is(tprv.q('s', format('select public.ingresar_posicion(%L, 41.9, 12.5, no
 
 -- ===== A2: decisiones =====
 -- Un veto en borrador (sin enviar) no cuenta ni se revela.
+-- r9 (k): CAMBIO DE ESPERADO en k5 (cena sin marcar = ancla): ya no se decide con un solo voto enviado, hacen falta los dos; el servidor lo rechaza.
+-- La comprobación de siempre (un veto sin enviar no cuenta ni se revela) pasa a k8, un respaldo de verdad (comida sin marcar).
 select tprv.q('l', $q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('k5', 'q1', 'lau', 'veto')$q$);
 select tprv.q('o', $q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('k5', 'q1', 'osv', 'si')$q$);
 select tprv.q('o', $q$insert into public.votos_enviados(slot_id, rol) values ('k5', 'osv')$q$);
-select matches(tprv.q('o', $q$select public.elegir_slot('k5', 'q1')$q$), '"elegido": "q1"',
+select matches(tprv.q('o', $q$select public.elegir_slot('k5', 'q1')$q$), '^ERROR: Faltan los dos votos enviados',
+  'r9: una cena sin marcar (ancla) no se decide con un solo voto enviado');
+select tprv.q('l', $q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('k8', 'q1', 'lau', 'veto')$q$);
+select tprv.q('o', $q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('k8', 'q1', 'osv', 'si')$q$);
+select tprv.q('o', $q$insert into public.votos_enviados(slot_id, rol) values ('k8', 'osv')$q$);
+select matches(tprv.q('o', $q$select public.elegir_slot('k8', 'q1')$q$), '"elegido": "q1"',
   'A2: el veto sin enviar del otro no cuenta ni se revela');
 -- Decidir un respaldo exige haber enviado la propia papeleta de la ronda (así nada se ve antes de votar).
 select tprv.q('o', $q$insert into public.votos(slot_id, lugar_id, rol, valor) values ('k6', 'q1', 'osv', 'si')$q$);
@@ -177,7 +190,8 @@ select tprv.dblink_exec('a', $q$delete from public.votos_enviados where slot_id 
 select tprv.dblink_exec('a', $q$delete from public.votos where slot_id like 'k_'$q$);
 select tprv.dblink_exec('a', $q$delete from public.candidatas where slot_id like 'k_'$q$);
 select tprv.dblink_exec('a', $q$delete from public.slots where id like 'k_'$q$);
-select tprv.dblink_exec('a', $q$delete from public.aprobaciones where objeto_id = 'c8' or objeto_id like 'k_'$q$);
+select tprv.dblink_exec('a', $q$delete from public.aprobaciones where objeto_id = 'c8' or objeto_id like 'k_' or objeto = 'primer_turno' or (objeto = 'acuerdo' and objeto_id in ('veto', 'elige', 'empate'))$q$);
+select tprv.dblink_exec('a', $q$update public.acuerdos set version = version where id in ('veto', 'elige', 'empate')$q$);
 select tprv.dblink_exec('a', $q$delete from public.acuerdos where id = 'c8'$q$);
 select tprv.dblink_exec('a', $q$delete from public.lugares where id in ('q1', 'q2')$q$);
 select tprv.dblink_exec('a', $q$delete from public.perfil where rol = 'osv'$q$);

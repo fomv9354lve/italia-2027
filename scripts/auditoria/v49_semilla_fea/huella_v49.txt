@@ -1,0 +1,1384 @@
+col private.credenciales.alcance text NO 
+col private.credenciales.caduca timestamp with time zone YES 
+col private.credenciales.creada timestamp with time zone NO now()
+col private.credenciales.hash bytea NO 
+col private.credenciales.id uuid NO gen_random_uuid()
+col private.credenciales.nombre text YES 
+col private.credenciales.pista text YES 
+col private.credenciales.revocada timestamp with time zone YES 
+col private.credenciales.rol text NO 
+col private.credenciales.usada timestamp with time zone YES 
+col private.ubicacion_desde.desde timestamp with time zone NO 
+col private.ubicacion_desde.rol text NO 
+col public.acuerdos.id text NO 
+col public.acuerdos.lau boolean YES false
+col public.acuerdos.osv boolean YES false
+col public.acuerdos.texto text NO 
+col public.acuerdos.version integer NO 1
+col public.aprobaciones.creado timestamp with time zone NO now()
+col public.aprobaciones.objeto text NO 
+col public.aprobaciones.objeto_id text NO 
+col public.aprobaciones.rol text NO 
+col public.aprobaciones.ronda integer NO 
+col public.bitacora.accion text YES 
+col public.bitacora.antes jsonb YES 
+col public.bitacora.despues jsonb YES 
+col public.bitacora.fila text YES 
+col public.bitacora.id bigint NO nextval('bitacora_id_seq'::regclass)
+col public.bitacora.quien text YES 
+col public.bitacora.t timestamp with time zone YES now()
+col public.bitacora.tabla text YES 
+col public.candidatas.lugar_id text NO 
+col public.candidatas.propuesta_por text YES 
+col public.candidatas.slot_id text NO 
+col public.cuotas.clave text NO 
+col public.cuotas.n integer NO 0
+col public.cuotas.ventana timestamp with time zone NO 
+col public.duelos.a_lugar text NO 
+col public.duelos.b_lugar text NO 
+col public.duelos.creado timestamp with time zone NO now()
+col public.duelos.id uuid NO gen_random_uuid()
+col public.duelos.mostrar_otro_primero boolean NO false
+col public.duelos.orden_aleatorio boolean NO false
+col public.duelos.semana date NO 
+col public.entorno.accion jsonb NO 
+col public.entorno.afecta jsonb YES '[]'::jsonb
+col public.entorno.borrado timestamp with time zone YES 
+col public.entorno.bruto jsonb YES 
+col public.entorno.ciudad text YES 
+col public.entorno.d integer YES 
+col public.entorno.desde timestamp with time zone YES 
+col public.entorno.fuente text NO 
+col public.entorno.hasta timestamp with time zone YES 
+col public.entorno.id text NO 
+col public.entorno.para text NO 'ambos'::text
+col public.entorno.revisado timestamp with time zone NO 
+col public.entorno.severidad text NO 'info'::text
+col public.entorno.tipo text NO 
+col public.entorno.titulo jsonb NO 
+col public.evidencias.caduca timestamp with time zone NO 
+col public.evidencias.campo text NO 
+col public.evidencias.fragmento text NO 
+col public.evidencias.fuente_url text NO 
+col public.evidencias.id uuid NO gen_random_uuid()
+col public.evidencias.lugar_id text YES 
+col public.evidencias.tipo_fuente text YES 
+col public.evidencias.valor jsonb NO 
+col public.evidencias.verificado timestamp with time zone NO 
+col public.hoteles.borrado timestamp with time zone YES 
+col public.hoteles.cancela_hasta date YES 
+col public.hoteles.checkin text YES 
+col public.hoteles.checkout text YES 
+col public.hoteles.ciudad text NO 
+col public.hoteles.confirmacion text YES 
+col public.hoteles.costo_eur numeric YES 
+col public.hoteles.desde integer NO 
+col public.hoteles.direccion text YES 
+col public.hoteles.editado timestamp with time zone YES now()
+col public.hoteles.editado_por text YES 
+col public.hoteles.enlace text YES 
+col public.hoteles.habitaciones integer YES 
+col public.hoteles.hasta integer NO 
+col public.hoteles.huespedes integer YES 
+col public.hoteles.id uuid NO gen_random_uuid()
+col public.hoteles.ingesta_clave text YES 
+col public.hoteles.lat double precision YES 
+col public.hoteles.lng double precision YES 
+col public.hoteles.nombre text NO 
+col public.hoteles.nota text YES 
+col public.hoteles.origen text YES 'manual'::text
+col public.hoteles.pagado_por text YES 
+col public.hoteles.telefono text YES 
+col public.lugares.antelacion_dias integer YES 
+col public.lugares.barrio text YES 
+col public.lugares.borrado timestamp with time zone YES 
+col public.lugares.canal text YES 
+col public.lugares.ciudad text YES 
+col public.lugares.editado timestamp with time zone YES now()
+col public.lugares.editado_por text YES 
+col public.lugares.el text YES 
+col public.lugares.ella text YES 
+col public.lugares.eur text YES 
+col public.lugares.foto_credito text YES 
+col public.lugares.foto_url text YES 
+col public.lugares.fuente text YES 
+col public.lugares.google numeric YES 
+col public.lugares.google_n integer YES 
+col public.lugares.guia text YES 
+col public.lugares.horario jsonb YES 
+col public.lugares.hotel jsonb YES 
+col public.lugares.id text NO 
+col public.lugares.lat double precision YES 
+col public.lugares.lng double precision YES 
+col public.lugares.maps_url text YES 
+col public.lugares.nombre text NO 
+col public.lugares.nota text YES 
+col public.lugares.para text YES 'juntos'::text
+col public.lugares.precio_nivel text YES 
+col public.lugares.reco jsonb YES 
+col public.lugares.reserva text YES 
+col public.lugares.reservable boolean YES 
+col public.lugares.tanque boolean YES 
+col public.lugares.tel text YES 
+col public.lugares.tipo text NO 'comida'::text
+col public.lugares.top boolean YES false
+col public.lugares.veredicto text YES 
+col public.lugares.verificado date YES 
+col public.lugares.web text YES 
+col public.miembros.creado timestamp with time zone YES now()
+col public.miembros.email text NO 
+col public.miembros.nombre text NO 
+col public.miembros.rol text NO 
+col public.miembros.token_ingesta text YES 
+col public.miembros.user_id uuid YES 
+col public.pagos.borrado timestamp with time zone YES 
+col public.pagos.bruto jsonb YES 
+col public.pagos.categoria text YES 
+col public.pagos.ciudad text YES 
+col public.pagos.comercio text YES 
+col public.pagos.editado timestamp with time zone YES now()
+col public.pagos.editado_por text YES 
+col public.pagos.fecha timestamp with time zone NO now()
+col public.pagos.fuente text YES 
+col public.pagos.huella text YES 
+col public.pagos.id uuid NO gen_random_uuid()
+col public.pagos.moneda text NO 'EUR'::text
+col public.pagos.monto numeric NO 
+col public.pagos.monto_eur numeric YES 
+col public.pagos.monto_mxn numeric YES 
+col public.pagos.nota text YES 
+col public.pagos.pagado_por text YES 
+col public.pagos.plan_id uuid YES 
+col public.pagos.previo boolean YES false
+col public.pagos.reparto text YES 
+col public.pagos.slot_id text YES 
+col public.pagos.tc_eur numeric YES 
+col public.perfil.editado timestamp with time zone YES now()
+col public.perfil.listo boolean YES false
+col public.perfil.respuestas jsonb YES '{}'::jsonb
+col public.perfil.rol text NO 
+col public.plan.alerta text YES 
+col public.plan.boleto_obligatorio boolean YES false
+col public.plan.borrado timestamp with time zone YES 
+col public.plan.compra_antes date YES 
+col public.plan.costo_eur numeric YES 
+col public.plan.d integer NO 
+col public.plan.dur_min integer YES 
+col public.plan.editado timestamp with time zone YES now()
+col public.plan.editado_por text YES 
+col public.plan.enlace text YES 
+col public.plan.h text NO 
+col public.plan.id uuid NO gen_random_uuid()
+col public.plan.ingesta_clave text YES 
+col public.plan.lat double precision YES 
+col public.plan.llega_h text YES 
+col public.plan.llega_quien text YES 
+col public.plan.lng double precision YES 
+col public.plan.lugar text YES 
+col public.plan.lugar_id text YES 
+col public.plan.nota text YES 
+col public.plan.origen text YES 'manual'::text
+col public.plan.propuesta_por text YES 
+col public.plan.quien text NO 'ambos'::text
+col public.plan.reservado text YES 
+col public.plan.reservado_d smallint YES 
+col public.plan.txt text NO 
+col public.por_confirmar.creado timestamp with time zone NO now()
+col public.por_confirmar.estado text NO 'pendiente'::text
+col public.por_confirmar.huella text NO 
+col public.por_confirmar.id uuid NO gen_random_uuid()
+col public.por_confirmar.motivo text NO 
+col public.por_confirmar.propuesta jsonb YES 
+col public.por_confirmar.recorte text YES 
+col public.por_confirmar.ref_id text YES 
+col public.por_confirmar.ref_tabla text YES 
+col public.por_confirmar.resuelto_en timestamp with time zone YES 
+col public.por_confirmar.resuelto_por text YES 
+col public.por_confirmar.rol text YES 
+col public.por_confirmar.tipo text NO 
+col public.posiciones.bateria integer YES 
+col public.posiciones.capturada_en timestamp with time zone NO 
+col public.posiciones.etiqueta text YES 
+col public.posiciones.fuente text YES 
+col public.posiciones.lat double precision YES 
+col public.posiciones.lng double precision YES 
+col public.posiciones.precision_m integer YES 
+col public.posiciones.recibida_en timestamp with time zone NO now()
+col public.posiciones.rol text NO 
+col public.posiciones.t timestamp with time zone YES 
+col public.presupuesto.id integer NO 1
+col public.presupuesto.moneda_liquidacion text YES 'MXN'::text
+col public.presupuesto.total_eur numeric YES 
+col public.respuestas_duelo.duelo_id uuid NO 
+col public.respuestas_duelo.eleccion text NO 
+col public.respuestas_duelo.ms integer YES 
+col public.respuestas_duelo.rol text NO 
+col public.respuestas_duelo.t timestamp with time zone NO now()
+col public.respuestas_duelo.vio_otro boolean NO false
+col public.slots.ancla boolean YES false
+col public.slots.d integer NO 
+col public.slots.decidido_en timestamp with time zone YES 
+col public.slots.decidido_por text YES 
+col public.slots.desbloqueo jsonb YES '{}'::jsonb
+col public.slots.editado timestamp with time zone YES now()
+col public.slots.editado_por text YES 
+col public.slots.elegido text YES 
+col public.slots.estado text NO 'abierto'::text
+col public.slots.h text YES 
+col public.slots.id text NO 
+col public.slots.momento text NO 
+col public.slots.reserva_conf text YES 
+col public.slots.reserva_hora text YES 
+col public.slots.reserva_nombre text YES 
+col public.slots.reserva_pax integer YES 
+col public.slots.ronda integer NO 1
+col public.sugerencias.creado timestamp with time zone YES now()
+col public.sugerencias.estado text YES 'nueva'::text
+col public.sugerencias.id uuid NO gen_random_uuid()
+col public.sugerencias.origen text YES 'asistente'::text
+col public.sugerencias.place_id text YES 
+col public.sugerencias.txt text NO 
+col public.tareas.borrado timestamp with time zone YES 
+col public.tareas.dueno text YES 
+col public.tareas.editado timestamp with time zone YES now()
+col public.tareas.editado_por text YES 
+col public.tareas.fecha date YES 
+col public.tareas.hecho boolean YES false
+col public.tareas.id uuid NO gen_random_uuid()
+col public.tareas.origen text YES 'manual'::text
+col public.tareas.regla text YES 
+col public.tareas.txt text NO 
+col public.traslados.a text NO 
+col public.traslados.boleto text YES 
+col public.traslados.borrado timestamp with time zone YES 
+col public.traslados.compra_antes date YES 
+col public.traslados.costo_eur numeric YES 
+col public.traslados.d integer NO 
+col public.traslados.de text NO 
+col public.traslados.editado timestamp with time zone YES now()
+col public.traslados.editado_por text YES 
+col public.traslados.estacion_llega text YES 
+col public.traslados.estacion_sale text YES 
+col public.traslados.id uuid NO gen_random_uuid()
+col public.traslados.ingesta_clave text YES 
+col public.traslados.llega text YES 
+col public.traslados.medio text YES 
+col public.traslados.nota text YES 
+col public.traslados.numero_servicio text YES 
+col public.traslados.origen text YES 'manual'::text
+col public.traslados.pagado boolean YES false
+col public.traslados.quien text NO 'ambos'::text
+col public.traslados.sale text YES 
+col public.trenes_vigilados.a text YES 
+col public.trenes_vigilados.d integer NO 
+col public.trenes_vigilados.de text YES 
+col public.trenes_vigilados.numero text YES 
+col public.trenes_vigilados.operador text NO 'Trenitalia'::text
+col public.trenes_vigilados.traslado_id uuid NO 
+col public.viaje.ciudad_dia jsonb NO 
+col public.viaje.ciudad_noche jsonb NO 
+col public.viaje.fin date NO 
+col public.viaje.id integer NO 1
+col public.viaje.inicio date NO 
+col public.viaje.tramos jsonb NO '[]'::jsonb
+col public.vigia_corridas.altas integer NO 0
+col public.vigia_corridas.aplicado timestamp with time zone NO now()
+col public.vigia_corridas.bajas integer NO 0
+col public.vigia_corridas.prefijo text NO 
+col public.vigia_corridas.revisado timestamp with time zone NO 
+col public.votos.creado timestamp with time zone YES now()
+col public.votos.lugar_id text NO 
+col public.votos.rol text NO 
+col public.votos.ronda integer NO 1
+col public.votos.slot_id text NO 
+col public.votos.valor text NO 
+col public.votos_enviados.rol text NO 
+col public.votos_enviados.ronda integer NO 1
+col public.votos_enviados.slot_id text NO 
+col public.votos_enviados.t timestamp with time zone NO now()
+con acuerdos acuerdos_pkey PRIMARY KEY (id)
+con aprobaciones aprobaciones_objeto_check CHECK ((objeto = ANY (ARRAY['acuerdo'::text, 'reabrir'::text])))
+con aprobaciones aprobaciones_pkey PRIMARY KEY (objeto, objeto_id, rol, ronda)
+con aprobaciones aprobaciones_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con aprobaciones aprobaciones_ronda_check CHECK ((ronda >= 1))
+con bitacora bitacora_pkey PRIMARY KEY (id)
+con candidatas candidatas_lugar_id_fkey FOREIGN KEY (lugar_id) REFERENCES lugares(id)
+con candidatas candidatas_pkey PRIMARY KEY (slot_id, lugar_id)
+con candidatas candidatas_slot_id_fkey FOREIGN KEY (slot_id) REFERENCES slots(id) ON DELETE CASCADE
+con cuotas cuotas_pkey PRIMARY KEY (clave, ventana)
+con duelos duelos_check CHECK ((b_lugar <> a_lugar))
+con duelos duelos_pkey PRIMARY KEY (id)
+con entorno entorno_para_check CHECK ((para = ANY (ARRAY['ambos'::text, 'osv'::text])))
+con entorno entorno_pkey PRIMARY KEY (id)
+con entorno entorno_severidad_check CHECK ((severidad = ANY (ARRAY['info'::text, 'ambar'::text, 'rojo'::text])))
+con entorno entorno_tipo_check CHECK ((tipo = ANY (ARRAY['transporte'::text, 'clima'::text, 'huelga'::text, 'tren'::text, 'seguridad'::text, 'noticia'::text])))
+con evidencias evidencias_caduca_posterior CHECK ((caduca > verificado))
+con evidencias evidencias_fragmento_no_vacio CHECK ((length(btrim(fragmento)) > 0))
+con evidencias evidencias_lugar_id_fkey FOREIGN KEY (lugar_id) REFERENCES lugares(id) ON DELETE CASCADE
+con evidencias evidencias_pkey PRIMARY KEY (id)
+con evidencias evidencias_tipo_fuente_check CHECK ((tipo_fuente = ANY (ARRAY['places'::text, 'web_oficial'::text, 'resena'::text, 'foto_menu'::text, 'correo'::text])))
+con hoteles hoteles_habitaciones_check CHECK (((habitaciones IS NULL) OR ((habitaciones >= 1) AND (habitaciones <= 9))))
+con hoteles hoteles_huespedes_check CHECK (((huespedes IS NULL) OR ((huespedes >= 1) AND (huespedes <= 20))))
+con hoteles hoteles_ingesta_clave_key UNIQUE (ingesta_clave)
+con hoteles hoteles_pagado_por_check CHECK ((pagado_por = ANY (ARRAY['osv'::text, 'lau'::text, 'ambos'::text])))
+con hoteles hoteles_pkey PRIMARY KEY (id)
+con lugares lugares_para_check CHECK ((para = ANY (ARRAY['juntos'::text, 'osv'::text, 'lau'::text])))
+con lugares lugares_pkey PRIMARY KEY (id)
+con lugares lugares_reserva_check CHECK ((reserva = ANY (ARRAY['obligatoria'::text, 'recomendada'::text, 'no_acepta'::text, 'no_hace_falta'::text])))
+con lugares lugares_tipo_check CHECK ((tipo = ANY (ARRAY['comida'::text, 'bar'::text, 'actividad'::text, 'cafe'::text, 'helado'::text, 'hotel'::text])))
+con lugares lugares_veredicto_check CHECK ((veredicto = ANY (ARRAY['QUEDA'::text, 'DUDOSO'::text, 'TRAMPA'::text, 'CERRADO'::text])))
+con miembros miembros_pkey PRIMARY KEY (email)
+con miembros miembros_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con miembros miembros_token_ingesta_key UNIQUE (token_ingesta)
+con miembros miembros_user_id_key UNIQUE (user_id)
+con pagos pagos_categoria_valida CHECK (((categoria IS NULL) OR (categoria = ANY (ARRAY['comida'::text, 'hospedaje'::text, 'transporte'::text, 'entradas'::text, 'compras'::text, 'otro'::text]))))
+con pagos pagos_huella_key UNIQUE (huella)
+con pagos pagos_pagado_por_check CHECK ((pagado_por = ANY (ARRAY['osv'::text, 'lau'::text])))
+con pagos pagos_pkey PRIMARY KEY (id)
+con pagos pagos_reparto_check CHECK ((reparto = ANY (ARRAY['mitad'::text, 'osv'::text, 'lau'::text])))
+con perfil perfil_pkey PRIMARY KEY (rol)
+con perfil perfil_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con plan plan_costo_eur_check CHECK (((costo_eur IS NULL) OR ((costo_eur >= (0)::numeric) AND (costo_eur <= (100000)::numeric))))
+con plan plan_enlace_check CHECK (((enlace IS NULL) OR ((enlace ~ '^https://'::text) AND (length(enlace) <= 2000))))
+con plan plan_ingesta_clave_key UNIQUE (ingesta_clave)
+con plan plan_llega_h_check CHECK (((llega_h IS NULL) OR (llega_h ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'::text)))
+con plan plan_llega_quien_check CHECK (((llega_quien IS NULL) OR (llega_quien = ANY (ARRAY['osv'::text, 'lau'::text]))))
+con plan plan_lugar_id_fkey FOREIGN KEY (lugar_id) REFERENCES lugares(id)
+con plan plan_pkey PRIMARY KEY (id)
+con plan plan_propuesta_por_check CHECK ((propuesta_por = ANY (ARRAY['osv'::text, 'lau'::text])))
+con plan plan_quien_check CHECK ((quien = ANY (ARRAY['osv'::text, 'lau'::text, 'ambos'::text])))
+con plan plan_reservado_d_check CHECK (((reservado_d IS NULL) OR ((reservado_d >= 1) AND (reservado_d <= 31))))
+con por_confirmar por_confirmar_estado_check CHECK ((estado = ANY (ARRAY['pendiente'::text, 'confirmado'::text, 'descartado'::text])))
+con por_confirmar por_confirmar_huella_key UNIQUE (huella)
+con por_confirmar por_confirmar_pkey PRIMARY KEY (id)
+con por_confirmar por_confirmar_recorte_check CHECK (((recorte IS NULL) OR (length(recorte) <= 280)))
+con por_confirmar por_confirmar_ref_tabla_check CHECK (((ref_tabla IS NULL) OR (ref_tabla = ANY (ARRAY['pagos'::text, 'hoteles'::text, 'traslados'::text, 'plan'::text]))))
+con por_confirmar por_confirmar_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con por_confirmar por_confirmar_tipo_check CHECK ((tipo = ANY (ARRAY['pago'::text, 'reserva'::text, 'posible_duplicado'::text, 'reingreso'::text])))
+con posiciones posiciones_pkey PRIMARY KEY (rol)
+con posiciones posiciones_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con presupuesto presupuesto_pkey PRIMARY KEY (id)
+con private.credenciales credenciales_alcance_check CHECK ((alcance = ANY (ARRAY['calendario'::text, 'posicion'::text, 'pagos'::text, 'reservas'::text, 'compartir'::text, 'agente'::text])))
+con private.credenciales credenciales_hash_check CHECK ((length(hash) = 32))
+con private.credenciales credenciales_hash_key UNIQUE (hash)
+con private.credenciales credenciales_nombre_check CHECK ((length(nombre) <= 60))
+con private.credenciales credenciales_pkey PRIMARY KEY (id)
+con private.credenciales credenciales_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con private.ubicacion_desde ubicacion_desde_pkey PRIMARY KEY (rol)
+con private.ubicacion_desde ubicacion_desde_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con respuestas_duelo respuestas_duelo_duelo_id_fkey FOREIGN KEY (duelo_id) REFERENCES duelos(id) ON DELETE CASCADE
+con respuestas_duelo respuestas_duelo_eleccion_check CHECK ((eleccion = ANY (ARRAY['a'::text, 'b'::text])))
+con respuestas_duelo respuestas_duelo_ms_check CHECK ((ms >= 0))
+con respuestas_duelo respuestas_duelo_pkey PRIMARY KEY (duelo_id, rol)
+con respuestas_duelo respuestas_duelo_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con slots slots_elegido_fkey FOREIGN KEY (elegido) REFERENCES lugares(id)
+con slots slots_estado_check CHECK ((estado = ANY (ARRAY['abierto'::text, 'elegido'::text, 'reservado'::text, 'hecho'::text])))
+con slots slots_momento_check CHECK ((momento = ANY (ARRAY['desayuno'::text, 'comida'::text, 'aperitivo'::text, 'cena'::text])))
+con slots slots_pkey PRIMARY KEY (id)
+con slots slots_ronda_positiva CHECK ((ronda >= 1))
+con sugerencias sugerencias_estado_check CHECK ((estado = ANY (ARRAY['nueva'::text, 'tarea'::text, 'descartada'::text])))
+con sugerencias sugerencias_pkey PRIMARY KEY (id)
+con tareas tareas_dueno_check CHECK ((dueno = ANY (ARRAY['osv'::text, 'lau'::text, 'ambos'::text])))
+con tareas tareas_pkey PRIMARY KEY (id)
+con traslados traslados_ingesta_clave_key UNIQUE (ingesta_clave)
+con traslados traslados_pkey PRIMARY KEY (id)
+con traslados traslados_quien_check CHECK ((quien = ANY (ARRAY['osv'::text, 'lau'::text, 'ambos'::text])))
+con trenes_vigilados trenes_vigilados_pkey PRIMARY KEY (traslado_id)
+con trenes_vigilados trenes_vigilados_traslado_id_fkey FOREIGN KEY (traslado_id) REFERENCES traslados(id) ON DELETE CASCADE
+con viaje viaje_id_check CHECK ((id = 1))
+con viaje viaje_pkey PRIMARY KEY (id)
+con vigia_corridas vigia_corridas_pkey PRIMARY KEY (prefijo)
+con votos votos_pkey PRIMARY KEY (slot_id, lugar_id, rol, ronda)
+con votos votos_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con votos votos_slot_id_lugar_id_fkey FOREIGN KEY (slot_id, lugar_id) REFERENCES candidatas(slot_id, lugar_id) ON DELETE CASCADE
+con votos votos_valor_check CHECK ((valor = ANY (ARRAY['si'::text, 'veto'::text])))
+con votos_enviados votos_enviados_pkey PRIMARY KEY (slot_id, rol, ronda)
+con votos_enviados votos_enviados_rol_check CHECK ((rol = ANY (ARRAY['osv'::text, 'lau'::text])))
+con votos_enviados votos_enviados_slot_id_fkey FOREIGN KEY (slot_id) REFERENCES slots(id) ON DELETE CASCADE
+cpriv public.acuerdos.id authenticated SELECT
+cpriv public.acuerdos.lau authenticated SELECT
+cpriv public.acuerdos.osv authenticated SELECT
+cpriv public.acuerdos.texto authenticated SELECT
+cpriv public.acuerdos.version authenticated SELECT
+cpriv public.aprobaciones.creado authenticated SELECT
+cpriv public.aprobaciones.objeto authenticated SELECT
+cpriv public.aprobaciones.objeto_id authenticated SELECT
+cpriv public.aprobaciones.rol authenticated SELECT
+cpriv public.aprobaciones.ronda authenticated SELECT
+cpriv public.bitacora.accion authenticated SELECT
+cpriv public.bitacora.antes authenticated SELECT
+cpriv public.bitacora.despues authenticated SELECT
+cpriv public.bitacora.fila authenticated SELECT
+cpriv public.bitacora.id authenticated SELECT
+cpriv public.bitacora.quien authenticated SELECT
+cpriv public.bitacora.t authenticated SELECT
+cpriv public.bitacora.tabla authenticated SELECT
+cpriv public.candidatas.lugar_id authenticated INSERT
+cpriv public.candidatas.lugar_id authenticated SELECT
+cpriv public.candidatas.propuesta_por authenticated INSERT
+cpriv public.candidatas.propuesta_por authenticated SELECT
+cpriv public.candidatas.slot_id authenticated INSERT
+cpriv public.candidatas.slot_id authenticated SELECT
+cpriv public.duelos.a_lugar authenticated SELECT
+cpriv public.duelos.b_lugar authenticated SELECT
+cpriv public.duelos.creado authenticated SELECT
+cpriv public.duelos.id authenticated SELECT
+cpriv public.duelos.mostrar_otro_primero authenticated SELECT
+cpriv public.duelos.orden_aleatorio authenticated SELECT
+cpriv public.duelos.semana authenticated SELECT
+cpriv public.entorno.accion authenticated SELECT
+cpriv public.entorno.afecta authenticated SELECT
+cpriv public.entorno.borrado authenticated SELECT
+cpriv public.entorno.bruto authenticated SELECT
+cpriv public.entorno.ciudad authenticated SELECT
+cpriv public.entorno.d authenticated SELECT
+cpriv public.entorno.desde authenticated SELECT
+cpriv public.entorno.fuente authenticated SELECT
+cpriv public.entorno.hasta authenticated SELECT
+cpriv public.entorno.id authenticated SELECT
+cpriv public.entorno.para authenticated SELECT
+cpriv public.entorno.revisado authenticated SELECT
+cpriv public.entorno.severidad authenticated SELECT
+cpriv public.entorno.tipo authenticated SELECT
+cpriv public.entorno.titulo authenticated SELECT
+cpriv public.evidencias.caduca authenticated SELECT
+cpriv public.evidencias.campo authenticated SELECT
+cpriv public.evidencias.fragmento authenticated SELECT
+cpriv public.evidencias.fuente_url authenticated SELECT
+cpriv public.evidencias.id authenticated SELECT
+cpriv public.evidencias.lugar_id authenticated SELECT
+cpriv public.evidencias.tipo_fuente authenticated SELECT
+cpriv public.evidencias.valor authenticated SELECT
+cpriv public.evidencias.verificado authenticated SELECT
+cpriv public.hoteles.borrado authenticated INSERT
+cpriv public.hoteles.borrado authenticated SELECT
+cpriv public.hoteles.borrado authenticated UPDATE
+cpriv public.hoteles.cancela_hasta authenticated INSERT
+cpriv public.hoteles.cancela_hasta authenticated SELECT
+cpriv public.hoteles.cancela_hasta authenticated UPDATE
+cpriv public.hoteles.checkin authenticated INSERT
+cpriv public.hoteles.checkin authenticated SELECT
+cpriv public.hoteles.checkin authenticated UPDATE
+cpriv public.hoteles.checkout authenticated INSERT
+cpriv public.hoteles.checkout authenticated SELECT
+cpriv public.hoteles.checkout authenticated UPDATE
+cpriv public.hoteles.ciudad authenticated INSERT
+cpriv public.hoteles.ciudad authenticated SELECT
+cpriv public.hoteles.ciudad authenticated UPDATE
+cpriv public.hoteles.confirmacion authenticated INSERT
+cpriv public.hoteles.confirmacion authenticated SELECT
+cpriv public.hoteles.confirmacion authenticated UPDATE
+cpriv public.hoteles.costo_eur authenticated INSERT
+cpriv public.hoteles.costo_eur authenticated SELECT
+cpriv public.hoteles.costo_eur authenticated UPDATE
+cpriv public.hoteles.desde authenticated INSERT
+cpriv public.hoteles.desde authenticated SELECT
+cpriv public.hoteles.desde authenticated UPDATE
+cpriv public.hoteles.direccion authenticated INSERT
+cpriv public.hoteles.direccion authenticated SELECT
+cpriv public.hoteles.direccion authenticated UPDATE
+cpriv public.hoteles.editado authenticated INSERT
+cpriv public.hoteles.editado authenticated SELECT
+cpriv public.hoteles.editado authenticated UPDATE
+cpriv public.hoteles.editado_por authenticated INSERT
+cpriv public.hoteles.editado_por authenticated SELECT
+cpriv public.hoteles.editado_por authenticated UPDATE
+cpriv public.hoteles.enlace authenticated INSERT
+cpriv public.hoteles.enlace authenticated SELECT
+cpriv public.hoteles.enlace authenticated UPDATE
+cpriv public.hoteles.habitaciones authenticated INSERT
+cpriv public.hoteles.habitaciones authenticated SELECT
+cpriv public.hoteles.habitaciones authenticated UPDATE
+cpriv public.hoteles.hasta authenticated INSERT
+cpriv public.hoteles.hasta authenticated SELECT
+cpriv public.hoteles.hasta authenticated UPDATE
+cpriv public.hoteles.huespedes authenticated INSERT
+cpriv public.hoteles.huespedes authenticated SELECT
+cpriv public.hoteles.huespedes authenticated UPDATE
+cpriv public.hoteles.id authenticated INSERT
+cpriv public.hoteles.id authenticated SELECT
+cpriv public.hoteles.id authenticated UPDATE
+cpriv public.hoteles.ingesta_clave authenticated INSERT
+cpriv public.hoteles.ingesta_clave authenticated SELECT
+cpriv public.hoteles.ingesta_clave authenticated UPDATE
+cpriv public.hoteles.lat authenticated INSERT
+cpriv public.hoteles.lat authenticated SELECT
+cpriv public.hoteles.lat authenticated UPDATE
+cpriv public.hoteles.lng authenticated INSERT
+cpriv public.hoteles.lng authenticated SELECT
+cpriv public.hoteles.lng authenticated UPDATE
+cpriv public.hoteles.nombre authenticated INSERT
+cpriv public.hoteles.nombre authenticated SELECT
+cpriv public.hoteles.nombre authenticated UPDATE
+cpriv public.hoteles.nota authenticated INSERT
+cpriv public.hoteles.nota authenticated SELECT
+cpriv public.hoteles.nota authenticated UPDATE
+cpriv public.hoteles.origen authenticated INSERT
+cpriv public.hoteles.origen authenticated SELECT
+cpriv public.hoteles.origen authenticated UPDATE
+cpriv public.hoteles.pagado_por authenticated INSERT
+cpriv public.hoteles.pagado_por authenticated SELECT
+cpriv public.hoteles.pagado_por authenticated UPDATE
+cpriv public.hoteles.telefono authenticated INSERT
+cpriv public.hoteles.telefono authenticated SELECT
+cpriv public.hoteles.telefono authenticated UPDATE
+cpriv public.lugares.antelacion_dias authenticated INSERT
+cpriv public.lugares.antelacion_dias authenticated SELECT
+cpriv public.lugares.antelacion_dias authenticated UPDATE
+cpriv public.lugares.barrio authenticated INSERT
+cpriv public.lugares.barrio authenticated SELECT
+cpriv public.lugares.barrio authenticated UPDATE
+cpriv public.lugares.borrado authenticated INSERT
+cpriv public.lugares.borrado authenticated SELECT
+cpriv public.lugares.borrado authenticated UPDATE
+cpriv public.lugares.canal authenticated INSERT
+cpriv public.lugares.canal authenticated SELECT
+cpriv public.lugares.canal authenticated UPDATE
+cpriv public.lugares.ciudad authenticated INSERT
+cpriv public.lugares.ciudad authenticated SELECT
+cpriv public.lugares.ciudad authenticated UPDATE
+cpriv public.lugares.editado authenticated INSERT
+cpriv public.lugares.editado authenticated SELECT
+cpriv public.lugares.editado authenticated UPDATE
+cpriv public.lugares.editado_por authenticated INSERT
+cpriv public.lugares.editado_por authenticated SELECT
+cpriv public.lugares.editado_por authenticated UPDATE
+cpriv public.lugares.el authenticated INSERT
+cpriv public.lugares.el authenticated SELECT
+cpriv public.lugares.el authenticated UPDATE
+cpriv public.lugares.ella authenticated INSERT
+cpriv public.lugares.ella authenticated SELECT
+cpriv public.lugares.ella authenticated UPDATE
+cpriv public.lugares.eur authenticated INSERT
+cpriv public.lugares.eur authenticated SELECT
+cpriv public.lugares.eur authenticated UPDATE
+cpriv public.lugares.foto_credito authenticated INSERT
+cpriv public.lugares.foto_credito authenticated SELECT
+cpriv public.lugares.foto_credito authenticated UPDATE
+cpriv public.lugares.foto_url authenticated INSERT
+cpriv public.lugares.foto_url authenticated SELECT
+cpriv public.lugares.foto_url authenticated UPDATE
+cpriv public.lugares.fuente authenticated INSERT
+cpriv public.lugares.fuente authenticated SELECT
+cpriv public.lugares.fuente authenticated UPDATE
+cpriv public.lugares.google authenticated INSERT
+cpriv public.lugares.google authenticated SELECT
+cpriv public.lugares.google authenticated UPDATE
+cpriv public.lugares.google_n authenticated INSERT
+cpriv public.lugares.google_n authenticated SELECT
+cpriv public.lugares.google_n authenticated UPDATE
+cpriv public.lugares.guia authenticated INSERT
+cpriv public.lugares.guia authenticated SELECT
+cpriv public.lugares.guia authenticated UPDATE
+cpriv public.lugares.horario authenticated INSERT
+cpriv public.lugares.horario authenticated SELECT
+cpriv public.lugares.horario authenticated UPDATE
+cpriv public.lugares.hotel authenticated INSERT
+cpriv public.lugares.hotel authenticated SELECT
+cpriv public.lugares.hotel authenticated UPDATE
+cpriv public.lugares.id authenticated INSERT
+cpriv public.lugares.id authenticated SELECT
+cpriv public.lugares.id authenticated UPDATE
+cpriv public.lugares.lat authenticated INSERT
+cpriv public.lugares.lat authenticated SELECT
+cpriv public.lugares.lat authenticated UPDATE
+cpriv public.lugares.lng authenticated INSERT
+cpriv public.lugares.lng authenticated SELECT
+cpriv public.lugares.lng authenticated UPDATE
+cpriv public.lugares.maps_url authenticated INSERT
+cpriv public.lugares.maps_url authenticated SELECT
+cpriv public.lugares.maps_url authenticated UPDATE
+cpriv public.lugares.nombre authenticated INSERT
+cpriv public.lugares.nombre authenticated SELECT
+cpriv public.lugares.nombre authenticated UPDATE
+cpriv public.lugares.nota authenticated INSERT
+cpriv public.lugares.nota authenticated SELECT
+cpriv public.lugares.nota authenticated UPDATE
+cpriv public.lugares.para authenticated INSERT
+cpriv public.lugares.para authenticated SELECT
+cpriv public.lugares.para authenticated UPDATE
+cpriv public.lugares.precio_nivel authenticated INSERT
+cpriv public.lugares.precio_nivel authenticated SELECT
+cpriv public.lugares.precio_nivel authenticated UPDATE
+cpriv public.lugares.reco authenticated INSERT
+cpriv public.lugares.reco authenticated SELECT
+cpriv public.lugares.reco authenticated UPDATE
+cpriv public.lugares.reserva authenticated INSERT
+cpriv public.lugares.reserva authenticated SELECT
+cpriv public.lugares.reserva authenticated UPDATE
+cpriv public.lugares.reservable authenticated INSERT
+cpriv public.lugares.reservable authenticated SELECT
+cpriv public.lugares.reservable authenticated UPDATE
+cpriv public.lugares.tanque authenticated INSERT
+cpriv public.lugares.tanque authenticated SELECT
+cpriv public.lugares.tanque authenticated UPDATE
+cpriv public.lugares.tel authenticated INSERT
+cpriv public.lugares.tel authenticated SELECT
+cpriv public.lugares.tel authenticated UPDATE
+cpriv public.lugares.tipo authenticated INSERT
+cpriv public.lugares.tipo authenticated SELECT
+cpriv public.lugares.tipo authenticated UPDATE
+cpriv public.lugares.top authenticated INSERT
+cpriv public.lugares.top authenticated SELECT
+cpriv public.lugares.top authenticated UPDATE
+cpriv public.lugares.veredicto authenticated INSERT
+cpriv public.lugares.veredicto authenticated SELECT
+cpriv public.lugares.veredicto authenticated UPDATE
+cpriv public.lugares.verificado authenticated INSERT
+cpriv public.lugares.verificado authenticated SELECT
+cpriv public.lugares.verificado authenticated UPDATE
+cpriv public.lugares.web authenticated INSERT
+cpriv public.lugares.web authenticated SELECT
+cpriv public.lugares.web authenticated UPDATE
+cpriv public.miembros.creado authenticated SELECT
+cpriv public.miembros.email authenticated SELECT
+cpriv public.miembros.nombre authenticated SELECT
+cpriv public.miembros.rol authenticated SELECT
+cpriv public.miembros.user_id authenticated SELECT
+cpriv public.pagos.borrado authenticated INSERT
+cpriv public.pagos.borrado authenticated SELECT
+cpriv public.pagos.borrado authenticated UPDATE
+cpriv public.pagos.bruto authenticated INSERT
+cpriv public.pagos.bruto authenticated SELECT
+cpriv public.pagos.bruto authenticated UPDATE
+cpriv public.pagos.categoria authenticated INSERT
+cpriv public.pagos.categoria authenticated SELECT
+cpriv public.pagos.categoria authenticated UPDATE
+cpriv public.pagos.ciudad authenticated INSERT
+cpriv public.pagos.ciudad authenticated SELECT
+cpriv public.pagos.ciudad authenticated UPDATE
+cpriv public.pagos.comercio authenticated INSERT
+cpriv public.pagos.comercio authenticated SELECT
+cpriv public.pagos.comercio authenticated UPDATE
+cpriv public.pagos.editado authenticated INSERT
+cpriv public.pagos.editado authenticated SELECT
+cpriv public.pagos.editado authenticated UPDATE
+cpriv public.pagos.editado_por authenticated INSERT
+cpriv public.pagos.editado_por authenticated SELECT
+cpriv public.pagos.editado_por authenticated UPDATE
+cpriv public.pagos.fecha authenticated INSERT
+cpriv public.pagos.fecha authenticated SELECT
+cpriv public.pagos.fecha authenticated UPDATE
+cpriv public.pagos.fuente authenticated INSERT
+cpriv public.pagos.fuente authenticated SELECT
+cpriv public.pagos.fuente authenticated UPDATE
+cpriv public.pagos.huella authenticated INSERT
+cpriv public.pagos.huella authenticated SELECT
+cpriv public.pagos.huella authenticated UPDATE
+cpriv public.pagos.id authenticated INSERT
+cpriv public.pagos.id authenticated SELECT
+cpriv public.pagos.id authenticated UPDATE
+cpriv public.pagos.moneda authenticated INSERT
+cpriv public.pagos.moneda authenticated SELECT
+cpriv public.pagos.moneda authenticated UPDATE
+cpriv public.pagos.monto authenticated INSERT
+cpriv public.pagos.monto authenticated SELECT
+cpriv public.pagos.monto authenticated UPDATE
+cpriv public.pagos.monto_eur authenticated INSERT
+cpriv public.pagos.monto_eur authenticated SELECT
+cpriv public.pagos.monto_eur authenticated UPDATE
+cpriv public.pagos.monto_mxn authenticated INSERT
+cpriv public.pagos.monto_mxn authenticated SELECT
+cpriv public.pagos.monto_mxn authenticated UPDATE
+cpriv public.pagos.nota authenticated INSERT
+cpriv public.pagos.nota authenticated SELECT
+cpriv public.pagos.nota authenticated UPDATE
+cpriv public.pagos.pagado_por authenticated INSERT
+cpriv public.pagos.pagado_por authenticated SELECT
+cpriv public.pagos.pagado_por authenticated UPDATE
+cpriv public.pagos.plan_id authenticated INSERT
+cpriv public.pagos.plan_id authenticated SELECT
+cpriv public.pagos.plan_id authenticated UPDATE
+cpriv public.pagos.previo authenticated INSERT
+cpriv public.pagos.previo authenticated SELECT
+cpriv public.pagos.previo authenticated UPDATE
+cpriv public.pagos.reparto authenticated INSERT
+cpriv public.pagos.reparto authenticated SELECT
+cpriv public.pagos.reparto authenticated UPDATE
+cpriv public.pagos.slot_id authenticated INSERT
+cpriv public.pagos.slot_id authenticated SELECT
+cpriv public.pagos.slot_id authenticated UPDATE
+cpriv public.pagos.tc_eur authenticated INSERT
+cpriv public.pagos.tc_eur authenticated SELECT
+cpriv public.pagos.tc_eur authenticated UPDATE
+cpriv public.perfil.editado authenticated INSERT
+cpriv public.perfil.editado authenticated SELECT
+cpriv public.perfil.editado authenticated UPDATE
+cpriv public.perfil.listo authenticated INSERT
+cpriv public.perfil.listo authenticated SELECT
+cpriv public.perfil.listo authenticated UPDATE
+cpriv public.perfil.respuestas authenticated INSERT
+cpriv public.perfil.respuestas authenticated SELECT
+cpriv public.perfil.respuestas authenticated UPDATE
+cpriv public.perfil.rol authenticated INSERT
+cpriv public.perfil.rol authenticated SELECT
+cpriv public.perfil.rol authenticated UPDATE
+cpriv public.plan.alerta authenticated INSERT
+cpriv public.plan.alerta authenticated SELECT
+cpriv public.plan.alerta authenticated UPDATE
+cpriv public.plan.boleto_obligatorio authenticated INSERT
+cpriv public.plan.boleto_obligatorio authenticated SELECT
+cpriv public.plan.boleto_obligatorio authenticated UPDATE
+cpriv public.plan.borrado authenticated INSERT
+cpriv public.plan.borrado authenticated SELECT
+cpriv public.plan.borrado authenticated UPDATE
+cpriv public.plan.compra_antes authenticated INSERT
+cpriv public.plan.compra_antes authenticated SELECT
+cpriv public.plan.compra_antes authenticated UPDATE
+cpriv public.plan.costo_eur authenticated INSERT
+cpriv public.plan.costo_eur authenticated SELECT
+cpriv public.plan.costo_eur authenticated UPDATE
+cpriv public.plan.d authenticated INSERT
+cpriv public.plan.d authenticated SELECT
+cpriv public.plan.d authenticated UPDATE
+cpriv public.plan.dur_min authenticated INSERT
+cpriv public.plan.dur_min authenticated SELECT
+cpriv public.plan.dur_min authenticated UPDATE
+cpriv public.plan.editado authenticated INSERT
+cpriv public.plan.editado authenticated SELECT
+cpriv public.plan.editado authenticated UPDATE
+cpriv public.plan.editado_por authenticated INSERT
+cpriv public.plan.editado_por authenticated SELECT
+cpriv public.plan.editado_por authenticated UPDATE
+cpriv public.plan.enlace authenticated INSERT
+cpriv public.plan.enlace authenticated SELECT
+cpriv public.plan.enlace authenticated UPDATE
+cpriv public.plan.h authenticated INSERT
+cpriv public.plan.h authenticated SELECT
+cpriv public.plan.h authenticated UPDATE
+cpriv public.plan.id authenticated INSERT
+cpriv public.plan.id authenticated SELECT
+cpriv public.plan.id authenticated UPDATE
+cpriv public.plan.ingesta_clave authenticated INSERT
+cpriv public.plan.ingesta_clave authenticated SELECT
+cpriv public.plan.ingesta_clave authenticated UPDATE
+cpriv public.plan.lat authenticated INSERT
+cpriv public.plan.lat authenticated SELECT
+cpriv public.plan.lat authenticated UPDATE
+cpriv public.plan.llega_h authenticated INSERT
+cpriv public.plan.llega_h authenticated SELECT
+cpriv public.plan.llega_h authenticated UPDATE
+cpriv public.plan.llega_quien authenticated INSERT
+cpriv public.plan.llega_quien authenticated SELECT
+cpriv public.plan.llega_quien authenticated UPDATE
+cpriv public.plan.lng authenticated INSERT
+cpriv public.plan.lng authenticated SELECT
+cpriv public.plan.lng authenticated UPDATE
+cpriv public.plan.lugar authenticated INSERT
+cpriv public.plan.lugar authenticated SELECT
+cpriv public.plan.lugar authenticated UPDATE
+cpriv public.plan.lugar_id authenticated INSERT
+cpriv public.plan.lugar_id authenticated SELECT
+cpriv public.plan.lugar_id authenticated UPDATE
+cpriv public.plan.nota authenticated INSERT
+cpriv public.plan.nota authenticated SELECT
+cpriv public.plan.nota authenticated UPDATE
+cpriv public.plan.origen authenticated INSERT
+cpriv public.plan.origen authenticated SELECT
+cpriv public.plan.origen authenticated UPDATE
+cpriv public.plan.propuesta_por authenticated INSERT
+cpriv public.plan.propuesta_por authenticated SELECT
+cpriv public.plan.propuesta_por authenticated UPDATE
+cpriv public.plan.quien authenticated INSERT
+cpriv public.plan.quien authenticated SELECT
+cpriv public.plan.quien authenticated UPDATE
+cpriv public.plan.reservado authenticated INSERT
+cpriv public.plan.reservado authenticated SELECT
+cpriv public.plan.reservado authenticated UPDATE
+cpriv public.plan.reservado_d authenticated INSERT
+cpriv public.plan.reservado_d authenticated SELECT
+cpriv public.plan.reservado_d authenticated UPDATE
+cpriv public.plan.txt authenticated INSERT
+cpriv public.plan.txt authenticated SELECT
+cpriv public.plan.txt authenticated UPDATE
+cpriv public.por_confirmar.creado authenticated SELECT
+cpriv public.por_confirmar.estado authenticated SELECT
+cpriv public.por_confirmar.huella authenticated SELECT
+cpriv public.por_confirmar.id authenticated SELECT
+cpriv public.por_confirmar.motivo authenticated SELECT
+cpriv public.por_confirmar.propuesta authenticated SELECT
+cpriv public.por_confirmar.recorte authenticated SELECT
+cpriv public.por_confirmar.ref_id authenticated SELECT
+cpriv public.por_confirmar.ref_tabla authenticated SELECT
+cpriv public.por_confirmar.resuelto_en authenticated SELECT
+cpriv public.por_confirmar.resuelto_por authenticated SELECT
+cpriv public.por_confirmar.rol authenticated SELECT
+cpriv public.por_confirmar.tipo authenticated SELECT
+cpriv public.posiciones.bateria authenticated INSERT
+cpriv public.posiciones.bateria authenticated SELECT
+cpriv public.posiciones.bateria authenticated UPDATE
+cpriv public.posiciones.capturada_en authenticated INSERT
+cpriv public.posiciones.capturada_en authenticated SELECT
+cpriv public.posiciones.capturada_en authenticated UPDATE
+cpriv public.posiciones.etiqueta authenticated INSERT
+cpriv public.posiciones.etiqueta authenticated SELECT
+cpriv public.posiciones.etiqueta authenticated UPDATE
+cpriv public.posiciones.fuente authenticated INSERT
+cpriv public.posiciones.fuente authenticated SELECT
+cpriv public.posiciones.fuente authenticated UPDATE
+cpriv public.posiciones.lat authenticated INSERT
+cpriv public.posiciones.lat authenticated SELECT
+cpriv public.posiciones.lat authenticated UPDATE
+cpriv public.posiciones.lng authenticated INSERT
+cpriv public.posiciones.lng authenticated SELECT
+cpriv public.posiciones.lng authenticated UPDATE
+cpriv public.posiciones.precision_m authenticated INSERT
+cpriv public.posiciones.precision_m authenticated SELECT
+cpriv public.posiciones.precision_m authenticated UPDATE
+cpriv public.posiciones.recibida_en authenticated INSERT
+cpriv public.posiciones.recibida_en authenticated SELECT
+cpriv public.posiciones.recibida_en authenticated UPDATE
+cpriv public.posiciones.rol authenticated INSERT
+cpriv public.posiciones.rol authenticated SELECT
+cpriv public.posiciones.rol authenticated UPDATE
+cpriv public.posiciones.t authenticated INSERT
+cpriv public.posiciones.t authenticated SELECT
+cpriv public.posiciones.t authenticated UPDATE
+cpriv public.presupuesto.id authenticated INSERT
+cpriv public.presupuesto.id authenticated SELECT
+cpriv public.presupuesto.id authenticated UPDATE
+cpriv public.presupuesto.moneda_liquidacion authenticated INSERT
+cpriv public.presupuesto.moneda_liquidacion authenticated SELECT
+cpriv public.presupuesto.moneda_liquidacion authenticated UPDATE
+cpriv public.presupuesto.total_eur authenticated INSERT
+cpriv public.presupuesto.total_eur authenticated SELECT
+cpriv public.presupuesto.total_eur authenticated UPDATE
+cpriv public.respuestas_duelo.duelo_id authenticated INSERT
+cpriv public.respuestas_duelo.duelo_id authenticated SELECT
+cpriv public.respuestas_duelo.eleccion authenticated INSERT
+cpriv public.respuestas_duelo.eleccion authenticated SELECT
+cpriv public.respuestas_duelo.ms authenticated INSERT
+cpriv public.respuestas_duelo.ms authenticated SELECT
+cpriv public.respuestas_duelo.rol authenticated INSERT
+cpriv public.respuestas_duelo.rol authenticated SELECT
+cpriv public.respuestas_duelo.t authenticated INSERT
+cpriv public.respuestas_duelo.t authenticated SELECT
+cpriv public.respuestas_duelo.vio_otro authenticated INSERT
+cpriv public.respuestas_duelo.vio_otro authenticated SELECT
+cpriv public.slots.ancla authenticated SELECT
+cpriv public.slots.d authenticated SELECT
+cpriv public.slots.decidido_en authenticated SELECT
+cpriv public.slots.decidido_por authenticated SELECT
+cpriv public.slots.desbloqueo authenticated SELECT
+cpriv public.slots.editado authenticated SELECT
+cpriv public.slots.editado_por authenticated SELECT
+cpriv public.slots.elegido authenticated SELECT
+cpriv public.slots.estado authenticated SELECT
+cpriv public.slots.h authenticated SELECT
+cpriv public.slots.id authenticated SELECT
+cpriv public.slots.momento authenticated SELECT
+cpriv public.slots.reserva_conf authenticated SELECT
+cpriv public.slots.reserva_hora authenticated SELECT
+cpriv public.slots.reserva_nombre authenticated SELECT
+cpriv public.slots.reserva_pax authenticated SELECT
+cpriv public.slots.ronda authenticated SELECT
+cpriv public.sugerencias.creado authenticated INSERT
+cpriv public.sugerencias.creado authenticated SELECT
+cpriv public.sugerencias.creado authenticated UPDATE
+cpriv public.sugerencias.estado authenticated INSERT
+cpriv public.sugerencias.estado authenticated SELECT
+cpriv public.sugerencias.estado authenticated UPDATE
+cpriv public.sugerencias.id authenticated INSERT
+cpriv public.sugerencias.id authenticated SELECT
+cpriv public.sugerencias.id authenticated UPDATE
+cpriv public.sugerencias.origen authenticated INSERT
+cpriv public.sugerencias.origen authenticated SELECT
+cpriv public.sugerencias.origen authenticated UPDATE
+cpriv public.sugerencias.place_id authenticated INSERT
+cpriv public.sugerencias.place_id authenticated SELECT
+cpriv public.sugerencias.place_id authenticated UPDATE
+cpriv public.sugerencias.txt authenticated INSERT
+cpriv public.sugerencias.txt authenticated SELECT
+cpriv public.sugerencias.txt authenticated UPDATE
+cpriv public.tareas.borrado authenticated INSERT
+cpriv public.tareas.borrado authenticated SELECT
+cpriv public.tareas.borrado authenticated UPDATE
+cpriv public.tareas.dueno authenticated INSERT
+cpriv public.tareas.dueno authenticated SELECT
+cpriv public.tareas.dueno authenticated UPDATE
+cpriv public.tareas.editado authenticated INSERT
+cpriv public.tareas.editado authenticated SELECT
+cpriv public.tareas.editado authenticated UPDATE
+cpriv public.tareas.editado_por authenticated INSERT
+cpriv public.tareas.editado_por authenticated SELECT
+cpriv public.tareas.editado_por authenticated UPDATE
+cpriv public.tareas.fecha authenticated INSERT
+cpriv public.tareas.fecha authenticated SELECT
+cpriv public.tareas.fecha authenticated UPDATE
+cpriv public.tareas.hecho authenticated INSERT
+cpriv public.tareas.hecho authenticated SELECT
+cpriv public.tareas.hecho authenticated UPDATE
+cpriv public.tareas.id authenticated INSERT
+cpriv public.tareas.id authenticated SELECT
+cpriv public.tareas.id authenticated UPDATE
+cpriv public.tareas.origen authenticated INSERT
+cpriv public.tareas.origen authenticated SELECT
+cpriv public.tareas.origen authenticated UPDATE
+cpriv public.tareas.regla authenticated INSERT
+cpriv public.tareas.regla authenticated SELECT
+cpriv public.tareas.regla authenticated UPDATE
+cpriv public.tareas.txt authenticated INSERT
+cpriv public.tareas.txt authenticated SELECT
+cpriv public.tareas.txt authenticated UPDATE
+cpriv public.traslados.a authenticated INSERT
+cpriv public.traslados.a authenticated SELECT
+cpriv public.traslados.a authenticated UPDATE
+cpriv public.traslados.boleto authenticated INSERT
+cpriv public.traslados.boleto authenticated SELECT
+cpriv public.traslados.boleto authenticated UPDATE
+cpriv public.traslados.borrado authenticated INSERT
+cpriv public.traslados.borrado authenticated SELECT
+cpriv public.traslados.borrado authenticated UPDATE
+cpriv public.traslados.compra_antes authenticated INSERT
+cpriv public.traslados.compra_antes authenticated SELECT
+cpriv public.traslados.compra_antes authenticated UPDATE
+cpriv public.traslados.costo_eur authenticated INSERT
+cpriv public.traslados.costo_eur authenticated SELECT
+cpriv public.traslados.costo_eur authenticated UPDATE
+cpriv public.traslados.d authenticated INSERT
+cpriv public.traslados.d authenticated SELECT
+cpriv public.traslados.d authenticated UPDATE
+cpriv public.traslados.de authenticated INSERT
+cpriv public.traslados.de authenticated SELECT
+cpriv public.traslados.de authenticated UPDATE
+cpriv public.traslados.editado authenticated INSERT
+cpriv public.traslados.editado authenticated SELECT
+cpriv public.traslados.editado authenticated UPDATE
+cpriv public.traslados.editado_por authenticated INSERT
+cpriv public.traslados.editado_por authenticated SELECT
+cpriv public.traslados.editado_por authenticated UPDATE
+cpriv public.traslados.estacion_llega authenticated INSERT
+cpriv public.traslados.estacion_llega authenticated SELECT
+cpriv public.traslados.estacion_llega authenticated UPDATE
+cpriv public.traslados.estacion_sale authenticated INSERT
+cpriv public.traslados.estacion_sale authenticated SELECT
+cpriv public.traslados.estacion_sale authenticated UPDATE
+cpriv public.traslados.id authenticated INSERT
+cpriv public.traslados.id authenticated SELECT
+cpriv public.traslados.id authenticated UPDATE
+cpriv public.traslados.ingesta_clave authenticated INSERT
+cpriv public.traslados.ingesta_clave authenticated SELECT
+cpriv public.traslados.ingesta_clave authenticated UPDATE
+cpriv public.traslados.llega authenticated INSERT
+cpriv public.traslados.llega authenticated SELECT
+cpriv public.traslados.llega authenticated UPDATE
+cpriv public.traslados.medio authenticated INSERT
+cpriv public.traslados.medio authenticated SELECT
+cpriv public.traslados.medio authenticated UPDATE
+cpriv public.traslados.nota authenticated INSERT
+cpriv public.traslados.nota authenticated SELECT
+cpriv public.traslados.nota authenticated UPDATE
+cpriv public.traslados.numero_servicio authenticated INSERT
+cpriv public.traslados.numero_servicio authenticated SELECT
+cpriv public.traslados.numero_servicio authenticated UPDATE
+cpriv public.traslados.origen authenticated INSERT
+cpriv public.traslados.origen authenticated SELECT
+cpriv public.traslados.origen authenticated UPDATE
+cpriv public.traslados.pagado authenticated INSERT
+cpriv public.traslados.pagado authenticated SELECT
+cpriv public.traslados.pagado authenticated UPDATE
+cpriv public.traslados.quien authenticated INSERT
+cpriv public.traslados.quien authenticated SELECT
+cpriv public.traslados.quien authenticated UPDATE
+cpriv public.traslados.sale authenticated INSERT
+cpriv public.traslados.sale authenticated SELECT
+cpriv public.traslados.sale authenticated UPDATE
+cpriv public.trenes_vigilados.a authenticated SELECT
+cpriv public.trenes_vigilados.d authenticated SELECT
+cpriv public.trenes_vigilados.de authenticated SELECT
+cpriv public.trenes_vigilados.numero authenticated SELECT
+cpriv public.trenes_vigilados.operador authenticated SELECT
+cpriv public.trenes_vigilados.traslado_id authenticated SELECT
+cpriv public.viaje.ciudad_dia authenticated SELECT
+cpriv public.viaje.ciudad_noche authenticated SELECT
+cpriv public.viaje.fin authenticated SELECT
+cpriv public.viaje.id authenticated SELECT
+cpriv public.viaje.inicio authenticated SELECT
+cpriv public.viaje.tramos authenticated SELECT
+cpriv public.votos.creado authenticated INSERT
+cpriv public.votos.creado authenticated SELECT
+cpriv public.votos.creado authenticated UPDATE
+cpriv public.votos.lugar_id authenticated INSERT
+cpriv public.votos.lugar_id authenticated SELECT
+cpriv public.votos.lugar_id authenticated UPDATE
+cpriv public.votos.rol authenticated INSERT
+cpriv public.votos.rol authenticated SELECT
+cpriv public.votos.rol authenticated UPDATE
+cpriv public.votos.ronda authenticated INSERT
+cpriv public.votos.ronda authenticated SELECT
+cpriv public.votos.ronda authenticated UPDATE
+cpriv public.votos.slot_id authenticated INSERT
+cpriv public.votos.slot_id authenticated SELECT
+cpriv public.votos.slot_id authenticated UPDATE
+cpriv public.votos.valor authenticated INSERT
+cpriv public.votos.valor authenticated SELECT
+cpriv public.votos.valor authenticated UPDATE
+cpriv public.votos_enviados.rol authenticated INSERT
+cpriv public.votos_enviados.rol authenticated SELECT
+cpriv public.votos_enviados.ronda authenticated INSERT
+cpriv public.votos_enviados.ronda authenticated SELECT
+cpriv public.votos_enviados.slot_id authenticated INSERT
+cpriv public.votos_enviados.slot_id authenticated SELECT
+cpriv public.votos_enviados.t authenticated INSERT
+cpriv public.votos_enviados.t authenticated SELECT
+fn private.acuerdo_derivado() 05b97fbcb40396a20f135da57b9509a0 acl={postgres=X/postgres}
+fn private.acuerdos_vigentes(p_ids text[]) 5189d9396ae1bd9cd0b858e0328e7825 acl={postgres=X/postgres}
+fn private.bloquear(p_clave text) cce01c9fa09062b33a9e991ad11c713c acl={postgres=X/postgres}
+fn private.borra_posicion_si_apaga() 4d8825ec70cf9a74a4938f75b318d213 acl={postgres=X/postgres}
+fn private.cambiar_borrado(p_tabla text, p_id text, p_valor timestamp with time zone) 11d6cf229bce52e6960ba5340f65acd4 acl={postgres=X/postgres}
+fn private.candidata_guardia() 458548eb68826f1054fc4c5760c04dcc acl={postgres=X/postgres}
+fn private.condicion_jsonb(p_obj jsonb) 80e2fdb20694991889617ebc869b1b11 acl={postgres=X/postgres}
+fn private.duelo_visible(p_duelo uuid) 89c54f407b58fe93f4ab765907a75ec1 acl={postgres=X/postgres,authenticated=X/postgres}
+fn private.envio_guardia() 42d078a08f5a1ac3dc700333e969cb99 acl={postgres=X/postgres}
+fn private.es_miembro() e23802985ccc7a282dedef2857c59118 acl={postgres=X/postgres,authenticated=X/postgres}
+fn private.fila_propia() 0676ca113c8bfea38044bf5b473655a2 acl={postgres=X/postgres}
+fn private.ingresar_pago(p_rol text, p_fila jsonb) ec978fce17f82e617d1f1aac863c6fd7 acl={postgres=X/postgres}
+fn private.ingresar_reserva(p_rol text, p_item jsonb) 30ee66c1d2299154f4f6869757236fd9 acl={postgres=X/postgres}
+fn private.insertar_reserva(p_tabla text, p_fila jsonb, p_quien text) 9e33925252bf1eb7e4c8690ffbd0a643 acl={postgres=X/postgres}
+fn private.mi_rol() 53edc0de3f9e80e43898085fcb3155c7 acl={postgres=X/postgres,authenticated=X/postgres}
+fn private.no_editar_quitado() f8589dd2c9a35dd5403290b316ba88c5 acl={postgres=X/postgres}
+fn private.posicion_permitida() 05d503250af093629aea0a8b73afd826 acl={postgres=X/postgres}
+fn private.registrar() 314ec45e49db090d417acebe9475b27d acl={postgres=X/postgres}
+fn private.respuesta_duelo_propia() 605253063babf05ccfedd25ab0dbfb88 acl={postgres=X/postgres}
+fn private.resultado_slot(p_slot text, p_ronda integer) fe3f715661c73fc787ee650ef91e687a acl={postgres=X/postgres}
+fn private.ronda_revelada(p_slot text, p_ronda integer) 694bf6b59ee9ac18e7393662c80f2b72 acl={postgres=X/postgres,authenticated=X/postgres}
+fn private.ronda_slot(p_slot text) 8b03f7cc282ddbafb3770f61cdda3533 acl={postgres=X/postgres,authenticated=X/postgres}
+fn private.sello() d35fb395d2adc7ba1c86a082861b0a0e acl={postgres=X/postgres}
+fn private.slot_guardia() 0ef5583503f7166181becf1b3776507c acl={postgres=X/postgres}
+fn private.turno_empate() 28072ec67fc68290487124a13113c822 acl={postgres=X/postgres}
+fn private.ubicacion_consentida(p_rol text) 53effe73d2ea04c05826abb30be11eb3 acl={postgres=X/postgres,authenticated=X/postgres}
+fn private.voto_guardia() c355e65f0a592b1897e9783a2a0e2fc6 acl={postgres=X/postgres}
+fn private.voto_propio() 531309dab3a8c15c891e244a4233ab29 acl={postgres=X/postgres}
+fn private.yo_envie(p_slot text, p_ronda integer) b04c0ab9d39aa69aa1a955fa0d3f0cea acl={postgres=X/postgres,authenticated=X/postgres}
+fn public.agregar_evidencias(p_lugar text, p_filas jsonb) ced41a67ae0b4c5f136558add5a9aed6 acl={postgres=X/postgres,service_role=X/postgres}
+fn public.aprobar_acuerdo(p_id text, p_version integer, p_acepto boolean) a9e834ba65fdb2199556ea00f4337da1 acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.cuota_consumir(p_clave text, p_ventana_s integer, p_max integer, p_peso integer) a82632fbaf8066b2c3adeb65190098ed acl={postgres=X/postgres,service_role=X/postgres}
+fn public.elegir_slot(p_slot text, p_lugar text) 07582bcbca482661dd3a7c0ba541ab9c acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.emitir_credencial(p_alcance text, p_nombre text) aa75c8a471db779048752f47e0da9701 acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.ingresar_pago_verificado(p_secreto text, p_fila jsonb) 23b8115c10718a278041524378265dd8 acl={postgres=X/postgres,service_role=X/postgres}
+fn public.ingresar_posicion(p_secreto text, p_lat double precision, p_lng double precision, p_capturada_en timestamp with time zone, p_precision_m integer, p_bateria integer, p_etiqueta text, p_fuente text) 9c6e9912ec8b23901f6c03636920fe0d acl={postgres=X/postgres,service_role=X/postgres}
+fn public.ingresar_reservas_verificado(p_secreto text, p_alcance text, p_items jsonb) f3b5050409dbdedbdec4563c2b339367 acl={postgres=X/postgres,service_role=X/postgres}
+fn public.mis_credenciales() 427795092eebd405eae5cbda418a8a43 acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.reabrir_slot(p_slot text, p_quiero boolean) 50b76099780a431565845ce86f8610ff acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.registro_solo_admitidos() 42b5dfdc73b699c3f93dbc30a5e7a05f acl={postgres=X/postgres,service_role=X/postgres}
+fn public.reservar_slot(p_slot text, p_hora text, p_pax integer, p_conf text, p_nombre text) 492dcaa0c226f0042e94713fc0c6a0c5 acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.resolver_por_confirmar(p_id uuid, p_decision text, p_datos jsonb) 1d09264b96b89b212e0157ee7d5a9f15 acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.revocar_credencial(p_alcance text) 22feb9e2f64336d03ba639ebeee0fafc acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+fn public.verificar_credencial(p_secreto text, p_alcance text) 023160a266003c45dec6c75fada98ae0 acl={postgres=X/postgres,service_role=X/postgres}
+fn public.vigia_aplicar(p_prefijo text, p_filas jsonb, p_cancelar text[], p_revisado timestamp with time zone) cfcfc4cec852a505c91a5eaea050e4e2 acl={postgres=X/postgres,service_role=X/postgres}
+fn public.vincular_miembro() a9d4971f24e91702c3edf8b54ae85513 acl={postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+pol public.acuerdos leer 436edba5bf6fffa18a96803880e0b994
+pol public.aprobaciones leer 436edba5bf6fffa18a96803880e0b994
+pol public.bitacora leer 80f5484e0603efe9e80ef76ce7df4bc8
+pol public.candidatas leer 436edba5bf6fffa18a96803880e0b994
+pol public.candidatas proponer 683de6d4ff655a224b3db97239f405a7
+pol public.duelos leer 436edba5bf6fffa18a96803880e0b994
+pol public.entorno leer 71091a5bd6b17dcb07e2646a48698262
+pol public.evidencias leer 436edba5bf6fffa18a96803880e0b994
+pol public.hoteles todo c5be8c50c37dbc51af637983df518468
+pol public.lugares todo c5be8c50c37dbc51af637983df518468
+pol public.miembros leer 436edba5bf6fffa18a96803880e0b994
+pol public.pagos todo c5be8c50c37dbc51af637983df518468
+pol public.perfil todo c5be8c50c37dbc51af637983df518468
+pol public.plan todo c5be8c50c37dbc51af637983df518468
+pol public.por_confirmar leer f800cea2172a6ecb786a28b5785cd88a
+pol public.posiciones borrar e0975570f460c4cc5c03496f05b74332
+pol public.posiciones cambiar 343521854c883db17b1d33744ff4df0f
+pol public.posiciones escribir 683de6d4ff655a224b3db97239f405a7
+pol public.posiciones leer f06e88bc0b339c9e9b8ffba217550e16
+pol public.presupuesto todo c5be8c50c37dbc51af637983df518468
+pol public.respuestas_duelo leer_sellada 7aa5ef37a85c440f3119aa6f8e1f4b90
+pol public.respuestas_duelo responder 43cfe113c846fbca7cbf7367a01d4a50
+pol public.slots leer 436edba5bf6fffa18a96803880e0b994
+pol public.sugerencias todo c5be8c50c37dbc51af637983df518468
+pol public.tareas todo c5be8c50c37dbc51af637983df518468
+pol public.traslados todo c5be8c50c37dbc51af637983df518468
+pol public.trenes_vigilados leer 436edba5bf6fffa18a96803880e0b994
+pol public.viaje leer 436edba5bf6fffa18a96803880e0b994
+pol public.votos borrar_voto a70f661604cfebbcb3b53af75cfb4fb3
+pol public.votos cambiar_voto 90b4bac5a2683daa559a7ebab26a032c
+pol public.votos escribir_voto 43cfe113c846fbca7cbf7367a01d4a50
+pol public.votos leer_sellado bc3b23d814180af53d0fec7db2e6a645
+pol public.votos_enviados enviar 43cfe113c846fbca7cbf7367a01d4a50
+pol public.votos_enviados leer e53db45d7b6f165d5455c221e9047c0d
+tpriv public.acuerdos authenticated SELECT
+tpriv public.acuerdos service_role DELETE
+tpriv public.acuerdos service_role INSERT
+tpriv public.acuerdos service_role REFERENCES
+tpriv public.acuerdos service_role SELECT
+tpriv public.acuerdos service_role TRIGGER
+tpriv public.acuerdos service_role TRUNCATE
+tpriv public.acuerdos service_role UPDATE
+tpriv public.aprobaciones authenticated SELECT
+tpriv public.aprobaciones service_role DELETE
+tpriv public.aprobaciones service_role INSERT
+tpriv public.aprobaciones service_role REFERENCES
+tpriv public.aprobaciones service_role SELECT
+tpriv public.aprobaciones service_role TRIGGER
+tpriv public.aprobaciones service_role TRUNCATE
+tpriv public.aprobaciones service_role UPDATE
+tpriv public.bitacora authenticated SELECT
+tpriv public.bitacora service_role DELETE
+tpriv public.bitacora service_role INSERT
+tpriv public.bitacora service_role REFERENCES
+tpriv public.bitacora service_role SELECT
+tpriv public.bitacora service_role TRIGGER
+tpriv public.bitacora service_role TRUNCATE
+tpriv public.bitacora service_role UPDATE
+tpriv public.candidatas authenticated INSERT
+tpriv public.candidatas authenticated SELECT
+tpriv public.candidatas service_role DELETE
+tpriv public.candidatas service_role INSERT
+tpriv public.candidatas service_role REFERENCES
+tpriv public.candidatas service_role SELECT
+tpriv public.candidatas service_role TRIGGER
+tpriv public.candidatas service_role TRUNCATE
+tpriv public.candidatas service_role UPDATE
+tpriv public.cuotas service_role DELETE
+tpriv public.cuotas service_role INSERT
+tpriv public.cuotas service_role REFERENCES
+tpriv public.cuotas service_role SELECT
+tpriv public.cuotas service_role TRIGGER
+tpriv public.cuotas service_role TRUNCATE
+tpriv public.cuotas service_role UPDATE
+tpriv public.duelos authenticated SELECT
+tpriv public.duelos service_role DELETE
+tpriv public.duelos service_role INSERT
+tpriv public.duelos service_role REFERENCES
+tpriv public.duelos service_role SELECT
+tpriv public.duelos service_role TRIGGER
+tpriv public.duelos service_role TRUNCATE
+tpriv public.duelos service_role UPDATE
+tpriv public.entorno authenticated SELECT
+tpriv public.entorno service_role DELETE
+tpriv public.entorno service_role INSERT
+tpriv public.entorno service_role REFERENCES
+tpriv public.entorno service_role SELECT
+tpriv public.entorno service_role TRIGGER
+tpriv public.entorno service_role TRUNCATE
+tpriv public.entorno service_role UPDATE
+tpriv public.evidencias authenticated SELECT
+tpriv public.evidencias service_role DELETE
+tpriv public.evidencias service_role INSERT
+tpriv public.evidencias service_role REFERENCES
+tpriv public.evidencias service_role SELECT
+tpriv public.evidencias service_role TRIGGER
+tpriv public.evidencias service_role TRUNCATE
+tpriv public.evidencias service_role UPDATE
+tpriv public.hoteles authenticated INSERT
+tpriv public.hoteles authenticated SELECT
+tpriv public.hoteles authenticated UPDATE
+tpriv public.hoteles service_role DELETE
+tpriv public.hoteles service_role INSERT
+tpriv public.hoteles service_role REFERENCES
+tpriv public.hoteles service_role SELECT
+tpriv public.hoteles service_role TRIGGER
+tpriv public.hoteles service_role TRUNCATE
+tpriv public.hoteles service_role UPDATE
+tpriv public.lugares authenticated INSERT
+tpriv public.lugares authenticated SELECT
+tpriv public.lugares authenticated UPDATE
+tpriv public.lugares service_role DELETE
+tpriv public.lugares service_role INSERT
+tpriv public.lugares service_role REFERENCES
+tpriv public.lugares service_role SELECT
+tpriv public.lugares service_role TRIGGER
+tpriv public.lugares service_role TRUNCATE
+tpriv public.lugares service_role UPDATE
+tpriv public.miembros service_role DELETE
+tpriv public.miembros service_role INSERT
+tpriv public.miembros service_role REFERENCES
+tpriv public.miembros service_role SELECT
+tpriv public.miembros service_role TRIGGER
+tpriv public.miembros service_role TRUNCATE
+tpriv public.miembros service_role UPDATE
+tpriv public.pagos authenticated INSERT
+tpriv public.pagos authenticated SELECT
+tpriv public.pagos authenticated UPDATE
+tpriv public.pagos service_role DELETE
+tpriv public.pagos service_role INSERT
+tpriv public.pagos service_role REFERENCES
+tpriv public.pagos service_role SELECT
+tpriv public.pagos service_role TRIGGER
+tpriv public.pagos service_role TRUNCATE
+tpriv public.pagos service_role UPDATE
+tpriv public.perfil authenticated DELETE
+tpriv public.perfil authenticated INSERT
+tpriv public.perfil authenticated SELECT
+tpriv public.perfil authenticated UPDATE
+tpriv public.perfil service_role DELETE
+tpriv public.perfil service_role INSERT
+tpriv public.perfil service_role REFERENCES
+tpriv public.perfil service_role SELECT
+tpriv public.perfil service_role TRIGGER
+tpriv public.perfil service_role TRUNCATE
+tpriv public.perfil service_role UPDATE
+tpriv public.plan authenticated INSERT
+tpriv public.plan authenticated SELECT
+tpriv public.plan authenticated UPDATE
+tpriv public.plan service_role DELETE
+tpriv public.plan service_role INSERT
+tpriv public.plan service_role REFERENCES
+tpriv public.plan service_role SELECT
+tpriv public.plan service_role TRIGGER
+tpriv public.plan service_role TRUNCATE
+tpriv public.plan service_role UPDATE
+tpriv public.por_confirmar authenticated SELECT
+tpriv public.por_confirmar service_role DELETE
+tpriv public.por_confirmar service_role INSERT
+tpriv public.por_confirmar service_role REFERENCES
+tpriv public.por_confirmar service_role SELECT
+tpriv public.por_confirmar service_role TRIGGER
+tpriv public.por_confirmar service_role TRUNCATE
+tpriv public.por_confirmar service_role UPDATE
+tpriv public.posiciones authenticated DELETE
+tpriv public.posiciones authenticated INSERT
+tpriv public.posiciones authenticated SELECT
+tpriv public.posiciones authenticated UPDATE
+tpriv public.posiciones service_role DELETE
+tpriv public.posiciones service_role INSERT
+tpriv public.posiciones service_role REFERENCES
+tpriv public.posiciones service_role SELECT
+tpriv public.posiciones service_role TRIGGER
+tpriv public.posiciones service_role TRUNCATE
+tpriv public.posiciones service_role UPDATE
+tpriv public.presupuesto authenticated DELETE
+tpriv public.presupuesto authenticated INSERT
+tpriv public.presupuesto authenticated SELECT
+tpriv public.presupuesto authenticated UPDATE
+tpriv public.presupuesto service_role DELETE
+tpriv public.presupuesto service_role INSERT
+tpriv public.presupuesto service_role REFERENCES
+tpriv public.presupuesto service_role SELECT
+tpriv public.presupuesto service_role TRIGGER
+tpriv public.presupuesto service_role TRUNCATE
+tpriv public.presupuesto service_role UPDATE
+tpriv public.respuestas_duelo authenticated INSERT
+tpriv public.respuestas_duelo authenticated SELECT
+tpriv public.respuestas_duelo service_role DELETE
+tpriv public.respuestas_duelo service_role INSERT
+tpriv public.respuestas_duelo service_role REFERENCES
+tpriv public.respuestas_duelo service_role SELECT
+tpriv public.respuestas_duelo service_role TRIGGER
+tpriv public.respuestas_duelo service_role TRUNCATE
+tpriv public.respuestas_duelo service_role UPDATE
+tpriv public.slots authenticated SELECT
+tpriv public.slots service_role DELETE
+tpriv public.slots service_role INSERT
+tpriv public.slots service_role REFERENCES
+tpriv public.slots service_role SELECT
+tpriv public.slots service_role TRIGGER
+tpriv public.slots service_role TRUNCATE
+tpriv public.slots service_role UPDATE
+tpriv public.sugerencias authenticated DELETE
+tpriv public.sugerencias authenticated INSERT
+tpriv public.sugerencias authenticated SELECT
+tpriv public.sugerencias authenticated UPDATE
+tpriv public.sugerencias service_role DELETE
+tpriv public.sugerencias service_role INSERT
+tpriv public.sugerencias service_role REFERENCES
+tpriv public.sugerencias service_role SELECT
+tpriv public.sugerencias service_role TRIGGER
+tpriv public.sugerencias service_role TRUNCATE
+tpriv public.sugerencias service_role UPDATE
+tpriv public.tareas authenticated INSERT
+tpriv public.tareas authenticated SELECT
+tpriv public.tareas authenticated UPDATE
+tpriv public.tareas service_role DELETE
+tpriv public.tareas service_role INSERT
+tpriv public.tareas service_role REFERENCES
+tpriv public.tareas service_role SELECT
+tpriv public.tareas service_role TRIGGER
+tpriv public.tareas service_role TRUNCATE
+tpriv public.tareas service_role UPDATE
+tpriv public.traslados authenticated INSERT
+tpriv public.traslados authenticated SELECT
+tpriv public.traslados authenticated UPDATE
+tpriv public.traslados service_role DELETE
+tpriv public.traslados service_role INSERT
+tpriv public.traslados service_role REFERENCES
+tpriv public.traslados service_role SELECT
+tpriv public.traslados service_role TRIGGER
+tpriv public.traslados service_role TRUNCATE
+tpriv public.traslados service_role UPDATE
+tpriv public.trenes_vigilados authenticated SELECT
+tpriv public.trenes_vigilados service_role DELETE
+tpriv public.trenes_vigilados service_role INSERT
+tpriv public.trenes_vigilados service_role REFERENCES
+tpriv public.trenes_vigilados service_role SELECT
+tpriv public.trenes_vigilados service_role TRIGGER
+tpriv public.trenes_vigilados service_role TRUNCATE
+tpriv public.trenes_vigilados service_role UPDATE
+tpriv public.viaje authenticated SELECT
+tpriv public.viaje service_role DELETE
+tpriv public.viaje service_role INSERT
+tpriv public.viaje service_role REFERENCES
+tpriv public.viaje service_role SELECT
+tpriv public.viaje service_role TRIGGER
+tpriv public.viaje service_role TRUNCATE
+tpriv public.viaje service_role UPDATE
+tpriv public.vigia_corridas service_role DELETE
+tpriv public.vigia_corridas service_role INSERT
+tpriv public.vigia_corridas service_role REFERENCES
+tpriv public.vigia_corridas service_role SELECT
+tpriv public.vigia_corridas service_role TRIGGER
+tpriv public.vigia_corridas service_role TRUNCATE
+tpriv public.vigia_corridas service_role UPDATE
+tpriv public.votos authenticated DELETE
+tpriv public.votos authenticated INSERT
+tpriv public.votos authenticated SELECT
+tpriv public.votos authenticated UPDATE
+tpriv public.votos service_role DELETE
+tpriv public.votos service_role INSERT
+tpriv public.votos service_role REFERENCES
+tpriv public.votos service_role SELECT
+tpriv public.votos service_role TRIGGER
+tpriv public.votos service_role TRUNCATE
+tpriv public.votos service_role UPDATE
+tpriv public.votos_enviados authenticated INSERT
+tpriv public.votos_enviados authenticated SELECT
+tpriv public.votos_enviados service_role DELETE
+tpriv public.votos_enviados service_role INSERT
+tpriv public.votos_enviados service_role REFERENCES
+tpriv public.votos_enviados service_role SELECT
+tpriv public.votos_enviados service_role TRIGGER
+tpriv public.votos_enviados service_role TRUNCATE
+tpriv public.votos_enviados service_role UPDATE
+trg acuerdos t_acuerdo_derivado 2e88ad6a647ee468eb22f209b6ff94ad
+trg acuerdos t_bit_acuerdos fe310d7c132d1921389aee4df5ada4b1
+trg auth.users t_registro_solo_admitidos 8d857c089d37204601f09771ca6460a3
+trg candidatas t_bit_candidatas 96f9e04e572166354da19c11822284a2
+trg candidatas t_candidata_guardia 40729c1d3cb48b1b234e50c697dac2d0
+trg hoteles t_bit_hoteles 8d2674fb342e90d0a26f171650e51a2a
+trg hoteles t_no_editar_quitado_hoteles ba5fed056c2f4043989f01b1d8d33c26
+trg hoteles t_sello_hoteles df94d22f92cda5ac2666ace81c4cef58
+trg lugares t_bit_lugares 4987e747f5bfb206501802e0dfd610ec
+trg lugares t_no_editar_quitado_lugares 712d230b356cc1d7cfe87adcf5d21998
+trg lugares t_sello_lugares 3a2112ac423d6fad3d667f0042a91203
+trg pagos t_bit_pagos 400934c07e17c7bf190cb1f4202e443d
+trg pagos t_no_editar_quitado_pagos eb0d4d5d981976e988dd52a3aaba51e2
+trg pagos t_sello_pagos ed384d9e8f273f7d643d449f71447c45
+trg perfil t_bit_perfil 041edb812c6a0c56ee71fc3a2db3dce1
+trg perfil t_perfil_propio 226779cdc3214b1a9c8d711a702f0a10
+trg perfil t_ubicacion_apagada 4cb454d47c89cc0787f10f3424bf876d
+trg plan t_bit_plan 9673bbd8c3fb3124a215fa701cd89f5c
+trg plan t_no_editar_quitado_plan 68e822bfb0fd873f0de4674b161d87db
+trg plan t_sello_plan fe315ca261106d6e5bdf2ec6a0decae1
+trg posiciones t_posicion_permitida c293f2a16df2a163d18cd05b536737df
+trg posiciones t_posicion_propia 758a7fbebc1c021c1a26849b4b6b85d5
+trg presupuesto t_bit_presupuesto cb9dc4e30ad0540a8cd4a05cfa516136
+trg respuestas_duelo t_respuesta_duelo_propia 4535d2383b6edfbf34d9bfa587305c70
+trg slots t_bit_slots 1b9bb51841eaec61e658a711c0baa2eb
+trg slots t_candado 24ccfed8d2b853497770325b2504538c
+trg slots t_sello_slots 4cd144e2024d9fe3dd0d1fb1afe18aa0
+trg sugerencias t_bit_sugerencias 8ab92ed005109c827c047fa7b1f1f8fb
+trg tareas t_bit_tareas 078de7d6c7b8ca5009e6ef5151c4a159
+trg tareas t_no_editar_quitado_tareas 14153c6fd317c097fbbd6672e7aef9c5
+trg tareas t_sello_tareas 4dfdf05e709f7683bcdd8edd46035498
+trg traslados t_bit_traslados 7cabef1276af368ce4f1e1a9d2c5def8
+trg traslados t_no_editar_quitado_traslados 886642a680c5887e1d72198b088f8503
+trg traslados t_sello_traslados e981edbf6464f1e0f9b26ce8aa447609
+trg votos t_bit_votos d725b994d7e2d41e372a97f7eb000a2c
+trg votos t_voto_guardia 3f81f495796acc95a02f04c287dfe0cf
+trg votos t_voto_propio fe57d1432daddac00bcd43bcdb810a69
+trg votos_enviados t_envio_guardia 889a29a3314216620a7c2a17bc04c3f8

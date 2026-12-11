@@ -77,6 +77,18 @@ with sync_playwright() as p:
     def _():
         v = votos_de(po, 'osv'); return ({(x['lugar_id'], x['valor']) for x in v} == {('arm', 'si'), ('tav', 'veto')}, v)
 
+    # ola 4 (i_comer2, C1): sin las reglas de voto aceptadas por los dos, ♥ y ✕ están apagados y un toque no escribe nada
+    @caso('voto: con las reglas sin aceptar, ♥ y ✕ están apagados y un toque (incluso forzado) no escribe ningún voto')
+    def _():
+        antes = (po.evaluate("window.__it27.E.votos.length"), sorted((x['lugar_id'], x['valor']) for x in votos_de(po, 'osv')))
+        apagados = po.evaluate("[...document.querySelectorAll('button.voto')].every(b => b.disabled)")
+        po.evaluate("(() => { const b = document.querySelector('button.voto.si[data-lugar=col]'); b.disabled = false; b.click(); })()"); po.wait_for_timeout(500)
+        despues = (po.evaluate("window.__it27.E.votos.length"), sorted((x['lugar_id'], x['valor']) for x in votos_de(po, 'osv')))
+        po.evaluate("window.__it27.pintar()")
+        return (apagados and antes == despues, (apagados, antes, despues))
+    # las reglas se aceptan antes de votar (en los dos contextos), como en la pantalla «Ver los acuerdos»
+    for pg_ in (po, pl): pg_.evaluate("window.__it27.E.acuerdos.forEach(a => { a.osv = true; a.lau = true; }); window.__it27.pintar()"); pg_.wait_for_timeout(300)
+
     @caso('voto: un solo lado votó -> «esperando»')
     def _():
         r = resultado(po, votos_de(po, 'osv')); return (r['tipo'] == 'esperando' and r['falta'] == 'lau', r)
@@ -113,6 +125,7 @@ with sync_playwright() as p:
     @caso('voto: doble toque en ✕ no deja el voto en un estado raro (0 o 1 voto por candidata)')
     def _():
         po.reload(); po.wait_for_timeout(1000); tab(po, 'comer'); dia(po, 3)
+        po.evaluate("window.__it27.E.acuerdos.forEach(a => { a.osv = true; a.lau = true; }); window.__it27.pintar()"); po.wait_for_timeout(300)  # ola 4 (C1): recargar la demo borra las reglas aceptadas
         po.dblclick('button.voto.veto[data-lugar="col"]'); po.wait_for_timeout(300)
         n = po.locator('button.voto.on[data-lugar="col"]').count(); return (n <= 1, f'{n} botones encendidos en col')
 
@@ -171,7 +184,7 @@ with sync_playwright() as p:
 
     @caso('Escape en el asistente y luego abrir un formulario: no dispara guardado viejo')
     def _():
-        n0 = po.locator('#dia .paso').count(); po.click('#asistente'); po.wait_for_timeout(200); po.keyboard.press('Escape'); po.wait_for_timeout(300)
+        n0 = po.locator('#dia .paso').count(); po.click('#h-as'); po.wait_for_timeout(200); po.keyboard.press('Escape'); po.wait_for_timeout(300)
         po.click('#nuevo-item'); po.keyboard.press('Escape'); po.wait_for_timeout(300)
         return (po.locator('#dia .paso').count() == n0 and not abierto(po), f'pasos {n0}->{po.locator("#dia .paso").count()}')
 
@@ -205,16 +218,16 @@ with sync_playwright() as p:
         if abierto(po): po.keyboard.press('Escape'); po.wait_for_timeout(200)
         txt = po.inner_text('#t-gastos'); return guardo, cerrado, txt, limpios(eo[eb:])
 
-    @caso('monto 0: no revienta (se guarda o se rechaza, sin NaN ni error)')
+    @caso('monto 0: se rechaza (no se guarda), sin NaN ni error')
     def _():
-        g, c, t, e = monto('0'); return ('NaN' not in t and not e, f'guardó={g} cerró={c} {e}')
-    @caso('monto -25: no revienta ni muestra NaN')
+        g, c, t, e = monto('0'); return ('NaN' not in t and not e and not g, f'guardó={g} cerró={c} {e}')
+    @caso('monto -25: se rechaza (los reembolsos no se registran), sin NaN')
     def _():
-        g, c, t, e = monto('-25'); return ('NaN' not in t and 'Infinity' not in t and not e, f'guardó={g} cerró={c} {e}')
-    @caso('monto 1e9: la pantalla sigue legible y sin NaN/Infinity')
+        g, c, t, e = monto('-25'); return ('NaN' not in t and 'Infinity' not in t and not e and not g, f'guardó={g} cerró={c} {e}')
+    @caso('monto 1e9: se rechaza (tope 100 000), la pantalla sigue legible y sin NaN/Infinity')
     def _():
         g, c, t, e = monto('1e9'); desborda = po.evaluate("document.documentElement.scrollWidth > innerWidth + 2")
-        return ('NaN' not in t and 'Infinity' not in t and not e and not desborda, f'guardó={g} desborde-horizontal={desborda} {e}')
+        return ('NaN' not in t and 'Infinity' not in t and not e and not desborda and not g, f'guardó={g} desborde-horizontal={desborda} {e}')
     @caso('monto 12,50 con coma: se rechaza o se lee 12.50, nunca 12 ni NaN')
     def _():
         # input type=number en Chromium no admite coma: fill falla o queda vacío. Cualquiera de las dos es válida.
@@ -299,9 +312,9 @@ with sync_playwright() as p:
 
     @caso('cambiar de idioma en vivo (Más) deja las 5 pestañas en un solo idioma')
     def _():
-        c, pg, errs = abrir(b, 'osv', 'en'); tab(pg, 'mas')
+        c, pg, errs = abrir(b, 'osv', 'en'); pg.evaluate("document.querySelector('#yo').click()"); pg.wait_for_timeout(400)
         btn = pg.locator('button[data-idioma="es"]').first
-        if btn.count() == 0: c.close(); return (False, 'no hay botón de idioma visible en Más')
+        if btn.count() == 0: c.close(); return (False, 'no hay botón de idioma visible en la cuenta')
         btn.click(); pg.wait_for_timeout(600); mezcla = []
         for t in ('dia', 'falta', 'comer', 'gastos', 'mas'):
             tab(pg, t); mezcla += [f'{t}:{m}' for m in set(ES_MARC.findall(chrome_ui(pg)))]

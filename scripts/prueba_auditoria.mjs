@@ -12,16 +12,17 @@ let n = 0; const ok = (nombre, f) => { f(); n++; console.log('  ✓', nombre); }
 console.log('C2 saldo con otras monedas');
 const TC = { r: { EUR: 1, MXN: 20.5, CAD: 1.5, USD: 1.08 } };
 ok('EUR pasa igual', () => assert.equal(aEur({ monto: 30, moneda: 'EUR' }, TC), 30));
-ok('MXN usa el TC real, no 20 fijo', () => assert.equal(aEur({ monto: 410, moneda: 'MXN' }, TC), 20));
-ok('CAD ya no se toma como EUR', () => assert.equal(aEur({ monto: 150, moneda: 'CAD' }, TC), 100));
+ok('MXN usa el TC fijado en el pago (tc_eur), no 20 fijo', () => assert.equal(aEur({ monto: 410, moneda: 'MXN', tc_eur: 20.5 }, TC), 20));
+ok('[ola 1 S03] sin tc_eur ni monto_eur NO se recalcula con el TC de hoy: queda pendiente', () => assert.equal(aEur({ monto: 410, moneda: 'MXN' }, TC), null));
+ok('CAD ya no se toma como EUR', () => assert.equal(aEur({ monto: 150, moneda: 'CAD', tc_eur: 1.5 }, TC), 100));
 ok('monto_eur guardado manda sobre el TC del día', () => assert.equal(aEur({ monto: 150, moneda: 'CAD', monto_eur: 95 }, TC), 95));
 ok('sin TC no adivina', () => assert.equal(aEur({ monto: 100, moneda: 'USD' }, null), null));
 ok('saldo mezclado', () => {
   const ps = [{ monto: 40, moneda: 'EUR', pagado_por: 'osv', reparto: 'mitad' },   // lau debe 20
-              { monto: 150, moneda: 'CAD', pagado_por: 'lau', reparto: 'osv' },    // osv debe 100
+              { monto: 150, moneda: 'CAD', tc_eur: 1.5, pagado_por: 'lau', reparto: 'osv' },    // osv debe 100
               { monto: 999, moneda: 'EUR', pagado_por: 'osv', reparto: null },     // sin repartir: fuera
               { monto: 50, moneda: 'EUR', pagado_por: 'osv', reparto: 'lau', borrado: '2029-09-04' }]; // borrado: fuera
-  const r = saldo(ps, TC); assert.equal(r.saldo, -80); assert.equal(r.gastado, 140); assert.equal(r.sinTC.length, 0);
+  const r = saldo(ps, TC); assert.equal(r.saldo, -80); assert.equal(r.liquidado, 140); assert.equal(r.gastado, 1139); /* [ola 1 S01] el gasto del viaje incluye lo no repartido */ assert.equal(r.sinTC.length, 0);
 });
 ok('sin TC el pago queda aparte y se cuenta', () => {
   const r = saldo([{ monto: 100, moneda: 'USD', pagado_por: 'osv', reparto: 'mitad' }, { monto: 10, moneda: 'EUR', pagado_por: 'osv', reparto: 'mitad' }], null);
@@ -45,7 +46,8 @@ ok('1 cand: ♥ de uno + ✕ del otro = vetada, no «sin votos»', () => { asser
 ok('1 cand: doble veto = ninguna, sin empate de cero opciones', () => assert.equal(R(1, [v('osv', 'a', 'veto'), v('lau', 'a', 'veto')]).tipo, 'ninguna'));
 ok('2 cands: todas vetadas = ninguna', () => assert.equal(R(2, [v('osv', 'a', 'veto'), v('lau', 'b', 'veto')]).tipo, 'ninguna'));
 ok('2 cands: ♥ sobre lo que el otro vetó ya no da empate con una opción', () => { const r = R(2, [v('osv', 'a', 'si'), v('lau', 'a', 'veto'), v('lau', 'b', 'si')]); assert.deepEqual(r, { tipo: 'esperando', falta: 'osv' }); });
-ok('2 cands: ♥ cruzado sin vetos = empate entre las dos', () => assert.deepEqual(R(2, [v('osv', 'a', 'si'), v('lau', 'b', 'si')]), { tipo: 'empate', opciones: ['a', 'b'], decide: 'lau' }));
+// Road to 9 (S03.1): ♥ cruzado sin ninguna coincidencia ya no es empate: queda sin decisión y nadie elige por el otro.
+ok('2 cands: ♥ cruzado sin vetos = sin decisión (sin coincidencia), no empate', () => assert.deepEqual(R(2, [v('osv', 'a', 'si'), v('lau', 'b', 'si')]), { tipo: 'sin_decision', motivo: 'sin_coincidencia', opciones: ['a', 'b'] }));
 ok('2 cands: ♥ de los dos a una y ✕ a la otra = elegida', () => assert.deepEqual(R(2, [v('osv', 'a', 'si'), v('lau', 'a', 'si'), v('osv', 'b', 'veto')]), { tipo: 'elegida', lugar_id: 'a' }));
 ok('2 cands: un veto sin ♥ no es empate ni elegida', () => assert.equal(R(2, [v('osv', 'a', 'veto')]).tipo, 'sin_votos'));
 ok('3 cands: ♥♥ a una, otra con veto y la tercera sin votos = elegida', () => assert.equal(R(3, [v('osv', 'a', 'si'), v('lau', 'a', 'si'), v('lau', 'b', 'veto')]).lugar_id, 'a'));
@@ -98,22 +100,22 @@ ok('puntajes: 6 barras con ancho proporcional a 3', () => { const p = puntajes(r
 ok('fechaCorta en los dos idiomas y sin fecha válida = vacío', () => { assert.equal(fechaCorta('2026-12-09', 'es'), '9 dic 2026'); assert.equal(fechaCorta('2026-12-09', 'en'), 'Dec 9, 2026'); assert.equal(fechaCorta('xx'), ''); assert.equal(fechaCorta(null), ''); });
 ok('compraOficial: URL suelta, objeto, http no seguro y vacío', () => {
   assert.equal(compraOficial(reco({ compra_oficial: 'https://a.it/' }), 'es').url, 'https://a.it/');
-  assert.ok(compraOficial(reco({ compra_oficial: 'https://a.it/' }), 'es').aviso.includes('revendedores'));
+  assert.equal(compraOficial(reco({ compra_oficial: 'https://a.it/' }), 'es').aviso, ''); // R9 P01.2: sin aviso general de fraude; solo el que traiga la ficha
   const o = compraOficial(reco({ compra_oficial: { url: 'https://b.it', como: { es: 'En línea', en: 'Online' }, aviso: { es: 'Ojo', en: 'Careful' } } }), 'en'); assert.equal(o.como, 'Online'); assert.equal(o.aviso, 'Careful');
   assert.equal(compraOficial(reco({ compra_oficial: 'javascript:alert(1)' })), null); assert.equal(compraOficial(reco({ compra_oficial: 'http://x.it' })), null); assert.equal(compraOficial(reco()), null);
 });
 ok('cerradoEseDia: dias_cerrado Tuesday cierra el martes 4 y no el miércoles 5', () => { const r = reco({ dias_cerrado: ['Tuesday'] }); assert.ok(cerradoEseDia(r, 4)); assert.ok(!cerradoEseDia(r, 5)); assert.ok(!cerradoEseDia(r, null)); assert.ok(cerradoEseDia(reco({ dias_cerrado: ['martes'] }), 4)); });
-ok('ficha: sin datos nuevos no pinta nada; con ellos es plegable y con aviso anti-reventa', () => {
+ok('ficha: sin datos nuevos no pinta nada; con ellos es plegable y sin aviso general de fraude', () => {
   assert.ok(!fichaHTML(reco(), 4).includes('<details'));
   const h = fichaHTML(reco({ criterios: crit, por_que: { en: 'Because.', es: 'Porque sí.' }, compra_oficial: 'https://a.it/', verificado: { fuente: 'https://f.it/', fecha: '2026-12-09' } }), 4);
-  assert.ok(h.includes('<details class="ficha"><summary><span>Por qué te lo recomendamos</span>') && h.includes('<p class="ficha-uno">Porque sí.</p>')); assert.equal((h.match(/class="barra"/g) || []).length, 6);
-  assert.ok(h.includes('href="https://a.it/"') && h.includes('revendedores')); assert.ok(h.includes('Verificado el 9 dic 2026') && h.includes('href="https://f.it/"') && h.indexOf('Verificado el') < h.indexOf('<details')); assert.ok(!h.includes('Cerrado ese día'));
+  assert.ok(h.includes('<details class="ficha"><summary><span>Por qué te lo recomendamos</span>') && h.includes('<p class="ficha-uno">Porque sí.</p>')); assert.equal((h.match(/class="barra"/g) || []).length, 6); assert.ok(/Foto/.test(h) && /Mayo 2027/.test(h)); // Ola 4: se muestran los seis criterios (antes se ocultaban Foto y Mayo 2027)
+  assert.ok(h.includes('href="https://a.it/"') && !h.includes('revendedores') && !h.includes('ficha-aviso')); assert.ok(h.includes('Verificado el 9 dic 2026') && h.includes('href="https://f.it/"') && h.indexOf('Verificado el') < h.indexOf('<details')); assert.ok(!h.includes('Cerrado ese día'));
 });
-ok('ficha: verificado null = «Sin confirmar»; fuente no https tampoco cuenta', () => { assert.ok(fichaHTML(reco({ por_que: { en: 'x', es: 'y' }, verificado: null }), 4).includes('Sin confirmar')); assert.ok(fichaHTML(reco({ por_que: { en: 'x', es: 'y' }, verificado: { fuente: 'http://f.it', fecha: '2026-12-09' } }), 4).includes('Sin confirmar')); });
+ok('ficha: verificado null = «Sin confirmar»; fuente no https tampoco cuenta', () => { assert.ok(fichaHTML(reco({ por_que: { en: 'x', es: 'y' }, verificado: null }), 4).includes('Datos sin verificar')); assert.ok(fichaHTML(reco({ por_que: { en: 'x', es: 'y' }, verificado: { fuente: 'http://f.it', fecha: '2026-12-09' } }), 4).includes('Datos sin verificar')); });
 ok('ficha: «Cerrado ese día» por dias_cerrado, y un solo idioma (inglés)', () => {
   assert.ok(fichaHTML(reco({ dias_cerrado: ['Tuesday'] }), 4).includes('Cerrado ese día'));
   setIdioma('en'); const h = fichaHTML(reco({ criterios: crit, por_que: { en: 'Because.', es: 'Porque sí.' }, verificado: null }), 4);
-  assert.ok(h.includes('Why we recommend it') && h.includes('Not confirmed') && !/Por qué|Sin confirmar|Porque/.test(h)); setIdioma('es');
+  assert.ok(h.includes('Why we recommend it') && h.includes('Details unverified') && !/Por qué|sin verificar|Porque/.test(h)); setIdioma('es');
 });
 ok('recosHTML sigue igual de firma: con dias_cerrado el martes no ofrece «Agregar al día»', () => { const m = reco({ dias_cerrado: ['Tuesday'], por_que: { en: 'x', es: 'y' } }); const t = recosHTML('Roma', 'osv', 'Mia', [], NM, 4, [m]); assert.ok(!t.includes('data-reco') && t.includes('Cerrado ese día') && t.includes('<details class="ficha">')); });
 
@@ -136,16 +138,18 @@ ok('recomendaciones: nota, compra_nota y cierra_txt son {en, es} y compra_oficia
 });
 ok('fotos: las 3 de Lighthouse existen local y cada reco tiene foto (local o remota de respaldo), autor, licencia y página', () => {
   for (const id of ['quartiere-coppede', 'santa-prassede', 'santa-maria-trastevere']) assert.ok(existsSync(new URL(`../web/fotos/${id}.jpg`, import.meta.url)), id);
-  for (const r of RECOS) { assert.ok(existsSync(new URL(`../web/fotos/${r.id}.jpg`, import.meta.url)) || /^https:\/\//.test(r.foto), r.id); assert.ok(r.foto_autor && r.foto_licencia && /^https:\/\/commons\.wikimedia\.org\//.test(r.foto_pagina), r.id); }
+  // Una recomendación sin foto libre lo declara con foto_sin {en, es} y entonces no lleva foto ni crédito; todas las demás llevan foto y crédito completo.
+  for (const r of RECOS) { if (r.foto_sin) { assert.ok(r.foto_sin.en && r.foto_sin.es && !r.foto && !r.foto_autor && !existsSync(new URL(`../web/fotos/${r.id}.jpg`, import.meta.url)), `${r.id}: foto_sin con foto`); continue; } assert.ok(existsSync(new URL(`../web/fotos/${r.id}.jpg`, import.meta.url)) || /^https:\/\//.test(r.foto), r.id); assert.ok(r.foto_autor && r.foto_licencia && /^https:\/\/commons\.wikimedia\.org\//.test(r.foto_pagina), r.id); }
+  assert.ok(RECOS.filter(r => r.foto_sin).length <= 4, 'más de 4 recomendaciones sin foto'); // vuelta5b: forte-prenestino pasó a foto_sin (autor «Enviar a un amigo» era texto de interfaz)
 });
-ok('favicon: index.html enlaza icono.svg y solo hay Arial sin font-weight 900 en recos.css', () => {
-  assert.ok(/<link rel="icon" href="icono\.svg"/.test(LEER('web/index.html'))); assert.ok(existsSync(new URL('../web/icono.svg', import.meta.url)));
+ok('favicon: index.html enlaza el icono del kit de marca y solo hay Arial sin font-weight 900 en recos.css', () => {
+  assert.ok(/<link rel="icon" href="marca\/app-icon-micro\.svg"/.test(LEER('web/index.html'))); assert.ok(existsSync(new URL('../web/marca/app-icon-micro.svg', import.meta.url)));
   assert.ok(!/font-weight:\s*900/.test(LEER('web/recos.css')));
 });
 ok('recos.js lee string viejo u objeto y en EN no mezcla idiomas (sin tildes ni palabras en español)', () => {
   setIdioma('en');
   assert.equal(bi('viejo'), 'viejo'); assert.equal(bi({ en: 'a', es: 'b' }), 'a'); assert.equal(bi(null), '');
-  const ESP = /[áéíóúñ¿¡]|\b(Cerrado|Compra|Verificado|Sin confirmar|Agregar|Para ti|Para los dos|Por qué|cierra|reservar|Ir\b)/;
+  const ESP = /[áéíóúñ¿¡]|\b(Cerrado|Compra|Verificado|sin verificar|Agregar|Para ti|Para los dos|Por qué|cierra|reservar|Ir\b)/;
   const lista = RECOS.map(r => ({ ...r, dias_cerrado: r.dias_cerrado }));
   const html = recosHTML('Roma', 'osv', 'Mia', [], NM, 4, lista) + recosHTML('Nápoles', 'lau', 'Teo', [], NM, 4, lista) + recosHTML('Florencia', 'osv', 'Mia', [], NM, 5, lista) + recosHTML('Venecia', 'lau', 'Teo', [], NM, 4, lista);
   const visible = html.replace(/<figcaption>.*?<\/figcaption>/gs, ' ').replace(/<[^>]+>/g, ' ').replace(/Día de Muertos|Dalí|Coppedè|Nápoles/g, ' ').replace(/https?:\S+/g, '');

@@ -46,7 +46,7 @@ with sync_playwright() as p:
     ok('con el hotel elegido aparece su web oficial entre los enlaces', pg.locator('#bh-enlaces a', has_text='Hotel website').count() == 1)
     pg.click('#bh-ok'); pg.wait_for_timeout(700)
     ok('«Yes, this is my hotel» guarda y cierra la hoja', pg.locator('#dlg[open]').count() == 0, pg.inner_text('#toast') if pg.locator('#toast').count() else '')
-    tab(pg, 'mas'); ok('el hotel aparece en Más sin haber tecleado nada', nombre in pg.inner_text('#t-mas'), pg.inner_text('#t-mas')[:300]); c.close()
+    tab(pg, 'mas'); pg.evaluate("document.querySelector('#t-mas [data-sub=stays]').click()"); pg.wait_for_timeout(400); ok('el hotel aparece en Viaje → Hoteles sin haber tecleado nada', nombre in pg.inner_text('#t-mas'), pg.inner_text('#t-mas')[:300]); c.close()
 
     # «Ya reservé» enfoca la búsqueda
     c, pg, errs = abrir(b); tab(pg, 'falta'); pg.locator('.acc-hotel:visible [data-a=hotel-ya]').first.click(); pg.wait_for_timeout(500)
@@ -58,19 +58,21 @@ with sync_playwright() as p:
     ok('los días se ven como «Monday, May 3», no como un número suelto', re.search(r'\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), May \d+', pg.locator('#fh-a option').first.inner_text()) is not None, pg.locator('#fh-a option').first.inner_text())
     ok('ningún campo de «a mano» queda cortado (cada uno cabe en el ancho del teléfono)', pg.evaluate("[...document.querySelectorAll('#dlg-f input,#dlg-f select')].every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth })"))
     pg.fill('#dlg-f [name=nombre]', 'Hotel Manual'); pg.click('#dlg-f .dos .prim'); pg.wait_for_timeout(600)
-    tab(pg, 'mas'); ok('guardar a mano sigue funcionando', 'Hotel Manual' in pg.inner_text('#t-mas')); c.close()
+    tab(pg, 'mas'); pg.evaluate("document.querySelector('#t-mas [data-sub=stays]').click()"); pg.wait_for_timeout(400); ok('guardar a mano sigue funcionando', 'Hotel Manual' in pg.inner_text('#t-mas')); c.close()
 
     # Traslados
-    c, pg, errs = abrir(b); tab(pg, 'mas'); pg.click('#n-tras'); pg.wait_for_timeout(400)
+    c, pg, errs = abrir(b); tab(pg, 'mas'); pg.evaluate("document.querySelector('#t-mas [data-sub=transport]').click()"); pg.wait_for_timeout(400); pg.click('#n-tras'); pg.wait_for_timeout(400)
     t = pg.locator('#tren-links a'); hrefs = [t.nth(i).get_attribute('href') for i in range(t.count())]
-    ok('Traslado: botones a Trenitalia e Italo con la fecha del día', t.count() == 2 and 'Trenitalia' in t.nth(0).inner_text() and 'Italo' in t.nth(1).inner_text() and re.search(r'May 3', t.nth(0).inner_text()) is not None and all(h.startswith('https://') for h in hrefs), (hrefs, pg.inner_text('#tren-links')))
-    pg.fill('#dlg-f [name=d]', '7'); pg.wait_for_timeout(200)
-    ok('al cambiar el día del traslado cambia la fecha del botón', 'May 7' in pg.locator('#tren-links a').first.inner_text(), pg.inner_text('#tren-links')); c.close()
+    # ola 1 (LED-155): el traslado nuevo arranca el día en que se cambia de ciudad (7), no el 3
+    # ola 1 (LED-114): la fecha va en el texto de arriba y cada botón dice que abre la página de inicio
+    ok('Traslado: botones a Trenitalia e Italo con la fecha del día', t.count() == 2 and 'Trenitalia' in t.nth(0).inner_text() and 'Italo' in t.nth(1).inner_text() and 'May 7' in pg.inner_text('#tren-links') and 'home page' in t.nth(0).inner_text() and all(h.startswith('https://') for h in hrefs), (hrefs, pg.inner_text('#tren-links')))
+    pg.fill('#dlg-f [name=d]', '8'); pg.wait_for_timeout(200)
+    ok('al cambiar el día del traslado cambia la fecha del botón', 'May 8' in pg.inner_text('#tren-links'), pg.inner_text('#tren-links')); c.close()
 
     # Español
     c, pg, errs = abrir(b, 'lau', idioma='es'); tab(pg, 'falta'); pg.locator('.acc-hotel:visible [data-a=hotel]').first.click(); pg.wait_for_timeout(500)
     f = pg.inner_text('#dlg-f')
-    ok('en español: «Buscar hotel», «Primera noche», «¿Ya reservaste?» y nada en inglés suelto', all(x in f for x in ('Buscar hotel', 'Primera noche', '¿Ya reservaste?', 'Agregar a mano')) and 'Check-out' not in f.replace('Salida', ''), f[:300]); c.close()
+    ok('en español: «Buscar hotel», «Primera noche», «¿Ya reservaste?» y nada en inglés suelto', all(x in f for x in ('Buscar hotel', 'Primera noche', '¿Ya reservaste?', 'Escribir los datos a mano')) and 'Check-out' not in f.replace('Salida', ''), f[:300]); c.close()
     # la otra persona también (mismo flujo)
     c, pg, errs = abrir(b, 'lau'); tab(pg, 'falta'); ok('Mia ve los mismos dos botones', pg.locator('.acc-hotel:visible [data-a=hotel-ya]').count() >= 1); c.close()
     b.close()

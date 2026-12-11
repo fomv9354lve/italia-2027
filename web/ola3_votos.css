@@ -1,0 +1,23 @@
+/* Ola 3 · paquete «votos y entradas» (v47). Solo clases nuevas. */
+.slot .falta-voto, .slot .resultado-voto { margin: 6px 0; font-size: .92rem; }
+.slot .falta-voto .liga { min-height: 44px; }
+.slot .resultado-voto { padding: 6px 8px; border-left: 3px solid var(--acento, #888); }
+.slot .nota-elegir b { font-weight: 700; }
+.hj-plan-t { margin: 14px 0 4px; font-size: 1rem; }
+.hj-plan { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 0 0 10px; }
+.hj-plan dt { font-weight: 600; }
+.hj-plan dd { margin: 0; overflow-wrap: anywhere; }
+.chip.dato-sin-dato { background: transparent; border: 1px dashed currentColor; opacity: .8; }
+.chip.dato-sin-verificar { opacity: .9; }
+.hj-entrada { margin: 12px 0; padding: 10px; border: 1px solid currentColor; border-radius: 8px; display: grid; gap: 8px; }
+.hj-entrada h3 { margin: 0; font-size: 1rem; }
+.hj-entrada .boton, .hj-entrada button { min-height: 44px; }
+.hj-entrada .hj-num { display: grid; gap: 4px; }
+.hj-entrada .hj-num input { min-height: 44px; }
+.aviso-fecha-tarea { display: block; margin-top: 4px; font-size: .88rem; }
+.aviso-fecha-tarea .liga { min-height: 44px; }
+.fp-busca { margin: 6px 0 10px; display: grid; gap: 4px; }
+.fp-busca input { min-height: 44px; }
+.fp-busca .hj-res button { min-height: 44px; }
+.fp-real { margin: 4px 0 10px; }
+.fp-real .liga { min-height: 44px; }

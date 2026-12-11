@@ -81,7 +81,7 @@ const idsVerificados = new Set();
 
 for (const v of verificadas) {
   const id = v.id; idsVerificados.add(id);
-  const hf = aFecha(v.horario?.fecha_fuente);
+  const hf = 'verificado' in v ? (v.verificado ? aFecha(v.verificado) : null) : aFecha(v.horario?.fecha_fuente);
   lugares.set(id, {
     id, nombre: v.nombre, tipo: 'comida', ciudad: v.ciudad, barrio: v.zona || null,
     lat: v.lat ?? null, lng: v.lng ?? null, para: 'juntos',
@@ -91,7 +91,7 @@ for (const v of verificadas) {
     google: null, google_n: null,
     guia: (v.aval || []).map((a) => `${a.guia}${a.anio ? ' ' + a.anio : ''}`).join('; ') || null,
     veredicto: null,
-    tanque: v.pecera?.valor === 'no' && v.pecera?.base === 'evidencia' ? false : v.pecera?.valor === 'si' ? true : null,
+    tanque: v.pecera?.valor === 'no' && ['foto', 'resena', 'llamada'].includes(v.pecera?.base) ? false : v.pecera?.valor === 'si' ? true : null,
     fuente: v.horario?.fuente_url || 'comida_verificada', verificado: hf, top: false,
     nota: partes(v.por_que, v.auditoria && `Auditoría 8-dic: ${v.auditoria}`, v.ojo && `Ojo: ${v.ojo}`, v.notas, v.riesgo_dias && `Riesgo: ${JSON.stringify(v.riesgo_dias)}`, v.precio_nota, v.nota_fuentes),
     web: null, origen_dato: 'verificada',
@@ -108,8 +108,8 @@ for (const v of verificadas) {
   };
   if (v.plato_osv) ev('plato_osv', { nombre: v.plato_osv.nombre }, v.plato_osv.nombre, v.plato_osv.fuente_url, tipoFuente(v.plato_osv.fuente_url), v.plato_osv.fecha_fuente);
   if (v.plato_lau) ev('plato_lau', { nombre: v.plato_lau.nombre }, v.plato_lau.nombre, v.plato_lau.fuente_url, tipoFuente(v.plato_lau.fuente_url), v.plato_lau.fecha_fuente);
-  if (v.pecera) ev('alerta:pecera', { valor: v.pecera.valor, base: v.pecera.base }, v.pecera.evidencia, v.pecera.fuente_url, v.pecera.base === 'evidencia' ? tipoFuente(v.pecera.fuente_url) : null, v.horario?.fecha_fuente);
-  if (v.horario) ev('horario', { texto: v.horario.texto, dias_cerrado: v.horario.dias_cerrado, dias_abierto_viaje: v.dias_abierto_viaje ?? null }, v.horario.texto, v.horario.fuente_url, tipoFuente(v.horario.fuente_url), v.horario.fecha_fuente);
+  if (v.pecera) ev('alerta:pecera', { valor: v.pecera.valor, base: v.pecera.base }, v.pecera.evidencia, v.pecera.fuente_url, v.pecera.base !== 'inferido' ? tipoFuente(v.pecera.fuente_url) : null, v.horario?.fecha_fuente);
+  if (v.horario) ev('horario', { texto: v.horario.texto, dias_cerrado: v.horario.dias_cerrado, cierres_servicio: v.horario.cierres_servicio ?? [], ...(v.horario.franjas ? { franjas: v.horario.franjas } : {}), dias_abierto_viaje: v.dias_abierto_viaje ?? null }, v.horario.texto, v.horario.fuente_url, tipoFuente(v.horario.fuente_url), v.horario.fecha_fuente);
   (v.aval || []).forEach((a) => ev('aval', { guia: a.guia, distincion: a.distincion, anio: a.anio }, a.distincion, a.url, tipoFuente(a.url), '2026-12-09'));
   if (v.reserva) ev('reserva_ventana', { texto: v.reserva }, v.reserva, v.horario?.fuente_url, tipoFuente(v.horario?.fuente_url), v.horario?.fecha_fuente);
   ev('confianza', { confianza: v.confianza, verificar_antes: v.verificar_antes ?? null, dias: v.dias, comidas: v.comidas, dias_abierto_viaje: v.dias_abierto_viaje ?? null }, `Confianza ${v.confianza}; verificar antes de ${v.verificar_antes || 'abril 2027'}`, v.horario?.fuente_url || v.plato_osv?.fuente_url, null, v.horario?.fecha_fuente);
@@ -146,6 +146,19 @@ for (const f of food0) {
     web: x.url || null, origen_dato: 'portal',
   });
   alias.set(k, f.id); aliasPortal.set(f.id, f.id);
+}
+// Ola 4 (comer2) · tipo de local de OpenStreetMap (datos/tipo_local_osm.json, lo deriva scripts/derivar_tipo_local.py): evidencia `tipo_local` para el bar/café (no es almuerzo ni cena) y,
+// cuando OSM dice cocina 100 % vegetariana/vegana (diet:vegan=only) o local de paso (fast_food), la pecera por tipo de local. Solo lugares del portal sin verificar.
+const TIPO_OSM = fs.existsSync(path.join(DATOS, 'tipo_local_osm.json')) ? leer('tipo_local_osm.json') : [];
+for (const t of TIPO_OSM) {
+  const l = lugares.get(t.id); if (!l || l.origen_dato !== 'portal') continue;
+  const url = `https://www.openstreetmap.org/${t.osm}`, verif = '2026-12-09T00:00:00.000Z', caduca = '2027-04-30T00:00:00Z';
+  const base = { lugar_id: t.id, fuente_url: url, tipo_fuente: 'resena', verificado: verif, caduca };
+  evidencias.push({ id: uuid(`ev:${t.id}:tipo_local:0`), ...base, campo: 'tipo_local', valor: { fuente: 'osm', osm: t.osm, amenity: t.amenity, cocina: t.cocina, veg: t.veg, vegan: t.vegan }, fragmento: `OpenStreetMap ${t.osm}: amenity=${t.amenity}${t.cocina ? ', cuisine=' + t.cocina : ''}${t.vegan ? ', diet:vegan=' + t.vegan : ''}${t.veg ? ', diet:vegetarian=' + t.veg : ''}` });
+  if (t.base) {
+    evidencias.push({ id: uuid(`ev:${t.id}:alerta:pecera:0`), ...base, campo: 'alerta:pecera', valor: { valor: 'no', base: t.base }, fragmento: t.base === 'tipo_local' ? `OpenStreetMap ${t.osm}: cocina 100 % vegetariana o vegana (diet:vegan=${t.vegan}, diet:vegetarian=${t.veg}): no hay mariscos vivos que mantener.` : `OpenStreetMap ${t.osm}: amenity=${t.amenity} (local de paso o mostrador): una pecera no tiene sentido.` });
+    if (t.base === 'tipo_local') l.tanque = false;
+  }
 }
 const idCanon = (id) => idsVerificados.has(id) ? id : (aliasPortal.get(id) || id);
 
@@ -242,6 +255,8 @@ const lit = (v, tipo) => {
   let tag = 'q'; while (t.includes(`$${tag}$`) || t.endsWith(`$${tag}`)) tag += 'q';
   return `$${tag}$${t}$${tag}$` + (['jsonb', 'uuid', 'date', 'timestamptz'].includes(tipo) ? `::${tipo}` : '');
 };
+// --json-todo <archivo>: vuelca las filas (lugares, evidencias, slots, candidatas, plan, tareas) como JSON, para analizar o probar sin base.
+if (valor('--json-todo')) { fs.writeFileSync(path.resolve(valor('--json-todo')), JSON.stringify(FILAS)); console.log(JSON.stringify(resumen.filas)); process.exit(0); }
 if (valor('--sql')) {
   const archivo = path.resolve(valor('--sql'));
   if (archivo.startsWith(RAIZ)) { console.error('El SQL lleva datos personales: escríbelo fuera del repo (scratchpad).'); process.exit(2); }

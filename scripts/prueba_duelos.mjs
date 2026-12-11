@@ -6,7 +6,9 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; }; const eq = (a, b, m) 
 
 const recos = JSON.parse(readFileSync(new URL('../datos/recomendaciones.json', import.meta.url)));
 const L = D.elegibles(recos, [{ id: 'cena-x', nombre: 'Cena X', ciudad: 'Roma', tipo: 'comida' }, { id: 'tr', nombre: 'Trampa', ciudad: 'Roma', tipo: 'comida', veredicto: 'TRAMPA' }]);
-ok(L.length === 25 && !L.some(l => l.id === 'tr'), 'elegibles sin trampa');
+// El total sigue a los datos (eran 24 recomendaciones cuando se escribió; el 9-dic pasaron a 55): todas las recomendaciones más la cena, y la trampa fuera.
+const nRecos = (Array.isArray(recos) ? recos : Object.values(recos).find(Array.isArray)).length;
+ok(nRecos >= 24 && L.length === nRecos + 1 && L.some(l => l.id === 'cena-x') && !L.some(l => l.id === 'tr'), 'elegibles sin trampa');
 
 // Semanas
 const S = D.semanas(); eq(S[0], '2026-12-14'); ok(S.at(-1) <= '2027-04-30' && S.length >= 20, 'semanas dic-abr'); ok(S.every(s => new Date(s + 'T00:00:00Z').getUTCDay() === 1), 'todas lunes');

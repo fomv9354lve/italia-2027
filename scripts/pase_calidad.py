@@ -94,14 +94,15 @@ def main():
             return ctx, pg, errs
 
         def pestana(pg, t):
-            pg.evaluate(f"document.querySelector('#tabs [data-t={t}]').click()"); pg.wait_for_timeout(350)
+            # ola 3: la cuenta no es pestaña; se abre desde el avatar de la cabecera
+            pg.evaluate("document.querySelector('#yo').click()" if t == 'cuenta' else f"document.querySelector('#tabs [data-t={t}]').click()"); pg.wait_for_timeout(350)
 
         # P1, P2, P4: cinco pestañas, dos personas, dos idiomas
         errores, tapados, chicos = [], set(), set()
         for yo in ('osv', 'lau'):
             for idioma in ('en', 'es'):
                 ctx, pg, errs = abrir(yo, idioma)
-                for t in ('dia', 'falta', 'comer', 'gastos', 'mas'):
+                for t in ('dia', 'falta', 'comer', 'gastos', 'mas', 'cuenta'):
                     pestana(pg, t)
                     for pos in ('arriba', 'fondo'):
                         pg.evaluate('scrollTo(0,0)' if pos == 'arriba' else 'scrollTo(0,document.documentElement.scrollHeight)'); pg.wait_for_timeout(150)
@@ -147,14 +148,16 @@ def main():
         foco = pg.evaluate("document.activeElement?.id || document.activeElement?.tagName")
         compuerta('P7', 'Al cerrar un diálogo el foco vuelve al botón que lo abrió', foco == 'nuevo-item', f'foco en {foco}')
         pg.context.grant_permissions(['geolocation']); pg.context.set_geolocation({'latitude': 41.9, 'longitude': 12.48})
+        # compartir ubicación solo existe el día en curso: se fija el reloj en el primer día y se repinta
+        pg.clock.set_fixed_time('2032-05-03T07:00:00Z'); pg.evaluate("document.querySelector('#dias [data-d=\"3\"]')?.click()"); pg.wait_for_timeout(300)
         pg.evaluate("document.querySelector('#gps')?.click()"); pg.wait_for_timeout(500)
         geo = pg.evaluate('window.__geo')
         compuerta('P12', 'Con «Mi ubicación» apagado, «Compartir mi ubicación» no lee el GPS sin pedir prenderlo', geo == 0, f'getCurrentPosition llamado {geo} vez/veces')
         if pg.evaluate("document.querySelector('#dlg').open"): pg.evaluate("document.querySelector('#dlg').close('x')")
-        pestana(pg, 'mas')
+        pestana(pg, 'cuenta')
         pg.context.set_offline(True); pg.wait_for_timeout(200)
-        pg.evaluate("document.querySelector('#t-mas [data-con=ubicacion]')?.click()"); pg.wait_for_timeout(400)
-        falla = pg.evaluate("document.querySelector('#dlg').open"); marcado = pg.evaluate("document.querySelector('#t-mas [data-con=ubicacion]')?.checked")
+        pg.evaluate("document.querySelector('#t-cuenta [data-con=ubicacion]')?.click()"); pg.wait_for_timeout(400)
+        falla = pg.evaluate("document.querySelector('#dlg').open"); marcado = pg.evaluate("document.querySelector('#t-cuenta [data-con=ubicacion]')?.checked")
         en_cola = pg.evaluate("(()=>{const b=document.querySelector('#pendientes');return !!b && !b.hidden && /^(Pending|Pendiente) \\(\\d+\\)$/.test(b.textContent.trim())})()")
         # contrato nuevo: el interruptor entra a la cola sin señal (queda prendido y la pastilla dice «Pending (N)»); nunca queda «On» con una alerta de «no se guardó»
         compuerta('P13', 'Sin señal, el interruptor entra a la cola (prendido y con «Pending (N)») o regresa a su estado; nunca queda «On» con la alerta de que no se guardó', not (falla and marcado) and (not marcado or en_cola),
@@ -162,7 +165,7 @@ def main():
         # R1: la alerta de «no se guardó» (ya no sale con el interruptor: ese va a la cola; sale al compartir la ubicación sin señal, que no se encola
         # por ser privada) se cierra con «Listo» y no vuelve a abrirse (regresión de C1)
         pg.context.set_offline(False); pg.wait_for_timeout(600)
-        if not pg.evaluate("document.querySelector('#t-mas [data-con=ubicacion]')?.checked"): pg.evaluate("document.querySelector('#t-mas [data-con=ubicacion]')?.click()"); pg.wait_for_timeout(500)
+        if not pg.evaluate("document.querySelector('#t-cuenta [data-con=ubicacion]')?.checked"): pg.evaluate("document.querySelector('#t-cuenta [data-con=ubicacion]')?.click()"); pg.wait_for_timeout(500)
         pestana(pg, 'dia'); pg.context.grant_permissions(['geolocation']); pg.context.set_geolocation({'latitude': 41.9, 'longitude': 12.48})
         pg.context.set_offline(True); pg.wait_for_timeout(200)
         pg.evaluate("document.querySelector('#gps')?.click()"); pg.wait_for_timeout(900)
@@ -173,7 +176,7 @@ def main():
         compuerta('R1', 'Regresión C1: la alerta se cierra con «Listo» y no se vuelve a abrir', alerta and not pg.evaluate("document.querySelector('#dlg').open"), '' if alerta else 'no apareció la alerta que se iba a probar')
         if pg.evaluate("document.querySelector('#dlg').open"): pg.evaluate("document.querySelector('#dlg').close('x')")
         pg.context.set_offline(False)
-        rotos = pg.evaluate("[...document.querySelectorAll('#t-mas input[readonly]')].filter(i=>/[?&]t=$/.test(i.value)).length")
+        rotos = pg.evaluate("[...document.querySelectorAll('#t-cuenta input[readonly]')].filter(i=>/[?&]t=$/.test(i.value)).length")
         compuerta('P15', 'Más: no se muestran links de conexión sin token (quedan rotos)', rotos == 0, f'{rotos} link(s) terminan en «?t=»')
         ctx.close()
 

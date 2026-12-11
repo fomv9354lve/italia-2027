@@ -1,0 +1,305 @@
+{
+ "nota": "60 frases escritas por el constructor de s_vuelta5c sin mirar la regla: 30 de «solo consulta» (v=1, deben bloquear) y 30 altas con una restricción sobre otra cosa (v=0, sede alta, deben conservarse).",
+ "frases": [
+  {
+   "t": "Nada más pregunto: ¿a qué hora abre el Borghese?",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Quiero saber el horario, no lo cambies",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Es una consulta, no cambies el itinerario",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Únicamente dime qué sigue, déjalo como está",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "No hagas modificaciones, es una duda",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "¿Cuánto cuesta el tren? No agendes nada",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "No pongas nada en el plan, solo respóndeme",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Consulta rápida: no guardes nada",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Solo para saber, sin tocar el viaje",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Dime el clima del día 5 y no alteres nada",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "No registres nada, solo explícame",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "No me hagas ningún cambio, solo dime la hora",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Dejemos el plan tal cual, solo cuéntame",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Mantén todo igual y dime qué hay el 8",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Solo es curiosidad, no modifiques el itinerario",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Por ahora no cambies nada, solo informa",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Sólo dime cuántas actividades hay el día 3 sin modificar nada",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "No toques nada, respóndeme una cosa",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Just curious, please keep my plan unchanged",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Only asking: when does the train leave? Do not change anything",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "No edits please, what is on day 7?",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Do not add or remove anything, just answer",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Keep my itinerary exactly as it is and tell me the weather",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Answer only, no modifications",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "I just want information, leave everything alone",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Please refrain from changing the plan, I am only asking",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Do not save anything; I only need the opening hours",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Don't schedule anything, just tell me what is nearby",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Tell me only; do not touch the bookings",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Nothing should change, I only want to know the price",
+   "v": 1,
+   "sede": null
+  },
+  {
+   "t": "Anota una visita a las Termas el 9 y no toques la cena",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Añade un picnic el día 4; deja el resto como está",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Incluye un paseo en barca el 12 sin mover nada más",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Quisiera agregar un concierto el 10, no cambies el hotel",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Me gustaría sumar una clase de cocina el 8 y que no muevas la cena",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Necesito una tarea para sacar el boleto del tren; no borres las demás",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Agrega gelato el 3, pero sin tocar los traslados",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Pon un café el 5 a las 10. No modifiques la comida",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Reserva una mesa para el 7 y no cambies el hotel",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Mete una caminata el día 6, no quites el museo",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Agenda masaje el 11 y no alteres la visita al Foro",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Programa una excursión el 13; no muevas el vuelo",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Crea una tarea para pagar el seguro, sin cambiar las otras",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Quiero un tour de vinos el 9, no toques lo demás",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Quiero otra cena el 12, sin mover el almuerzo",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Add a picnic on day 4, leave the rest as it is",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Include a boat ride on day 12 without moving anything else",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "I would like a concert on day 10, do not change the hotel",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Please put a cooking class on day 8 and keep the dinner untouched",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Schedule a massage on day 11 and do not alter the Forum visit",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Create a task to buy insurance, but do not edit the other tasks",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Throw in a gelato stop on day 3, no changes to transfers please",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "We want a wine tasting on day 9 and nothing else should move",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Can you add a market stop on day 4? Don't touch dinner",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Book a table for day 7, don't change the hotel",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Put a walk on day 6 and don't remove the museum",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "I need a task to renew insurance; don't delete the old ones",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Squeeze in a coffee on day 5, but leave my lunch alone",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Add a spa visit on day 11, no changes to anything already planned",
+   "v": 0,
+   "sede": "alta"
+  },
+  {
+   "t": "Add a taxi to the airport on day 18 and keep everything else the same",
+   "v": 0,
+   "sede": "alta"
+  }
+ ]
+}

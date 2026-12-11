@@ -1,0 +1,8 @@
+/* Road to 9.0 · w_todo_trip: To do (puede impedir el viaje, ya cubiertas, venta) y Reservas (detectado por la sede). Solo lo que no resuelven los estilos existentes. */
+.impide-viaje { border-left: 3px solid var(--rojo, #c0392b); padding-left: 8px; margin-bottom: 12px; }
+.tarea-cubierta { opacity: .85; }
+.tarea-cubierta small { display: block; }
+.venta-falta, .detectada-falta { display: block; }
+.res-detectada { font-style: italic; }
+.nota-calidad .x small { display: block; }
+.lugares-sin-fuente { margin: 4px 0 8px; overflow-wrap: anywhere; }

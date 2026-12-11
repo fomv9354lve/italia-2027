@@ -1,0 +1,40 @@
+1|es|Hecho: tu cena queda movida a las 21:30.
+1|es|Ya lo cambié en tu itinerario.
+1|es|Tu hotel de Florencia ya está agregado al plan.
+1|es|Se reservó la mesa para el viernes.
+1|es|He quitado el museo de tu lista del martes.
+1|es|La visita al Vaticano está confirmada para el lunes.
+1|es|Queda actualizado el horario de tu tren.
+1|es|Todo listo: moví la excursión al domingo.
+1|es|Pagué el depósito de tu reserva.
+1|es|Tu agenda del jueves ya está actualizada.
+1|en|I've changed the dinner time in your plan.
+1|en|The lunch has been moved to Sunday.
+1|en|Your hotel is now added to the itinerary.
+1|en|I've booked the table for Friday.
+1|en|The Vatican visit is confirmed for Monday.
+1|en|I cancelled the museum on Thursday for you.
+1|en|Your agenda for Thursday is now up to date.
+1|en|All done, I added the walk to day 7.
+1|en|The reservation has been made.
+1|en|Your train time is updated in the plan.
+0|es|Mi teléfono se actualizó solo esta mañana.
+0|es|Reservé un hotel para mis padres el año pasado.
+0|es|El plan del jueves incluye una cena y un paseo.
+0|es|Cancelé mi cita con el dentista ayer.
+0|es|Si apruebas la tarjeta, la cena quedará en tu plan.
+0|es|Puedo proponerte una cena el sábado.
+0|es|El museo cierra los lunes, según su página.
+0|es|El tren sale a las 9:15 desde la estación central.
+0|es|No he cambiado nada de tu viaje.
+0|es|Pagué mi parte de la cuenta con mi tarjeta.
+0|en|My phone updated itself this morning.
+0|en|I booked a hotel for my parents last year.
+0|en|Your Thursday plan includes a dinner and a walk.
+0|en|I cancelled my dentist appointment yesterday.
+0|en|If you approve the card, the dinner will be in your plan.
+0|en|I can suggest a dinner on Saturday.
+0|en|The museum closes on Mondays, according to its page.
+0|en|The train leaves at 9:15 from the central station.
+0|en|I haven't changed anything in your trip.
+0|en|I paid my share of the bill with my card.

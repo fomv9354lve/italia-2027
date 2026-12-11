@@ -6,7 +6,10 @@
 .reencuentro .re-estado{color:var(--tinta);border-left:4px solid var(--acento);padding-left:8px;margin:10px 0}
 .reencuentro .re-lugar{padding:10px 0;border-top:1px solid var(--linea)}
 .reencuentro .re-lugar small,.reencuentro .re-sd small{display:block;color:var(--suave);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
-.reencuentro .re-botones{display:flex;gap:8px;margin:8px 0}
+.reencuentro .re-botones{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.re-botones>small{flex-basis:100%;color:var(--suave);font-size:13px}
+.reencuentro .re-botones button{white-space:nowrap;overflow-wrap:normal;padding:0 6px}
+.re-lugar:empty{display:none}
 .reencuentro button{flex:1;min-height:48px;min-width:44px;font:700 16px Arial,Helvetica,sans-serif;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:0;cursor:pointer}
 .reencuentro button:focus-visible{outline:3px solid var(--acento-txt);outline-offset:2px}
 .reencuentro button:active{background:var(--velo)}

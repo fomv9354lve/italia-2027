@@ -1,0 +1,41 @@
+/* Ola 1 · paquete 4 · Gastos y asistente. Archivo nuevo: no toca estilo.css ni marca.css. */
+.saldo .gt-def{display:block;margin-top:10px;font-size:12px;line-height:1.35}
+.gt-tipos{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;font-size:13px}
+.gt-tipos span{white-space:nowrap}
+.gt-tipos b{font-variant-numeric:tabular-nums}
+.gt-presu{margin:10px 0 4px;border:2px solid var(--linea,#ccc);padding:0 12px}
+.gt-presu summary{min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;font-weight:700}
+.gt-presu summary small{font-weight:400}
+.gt-presu h3{margin:14px 0 4px;font-size:15px}
+.gt-presu p{margin:4px 0}
+.gt-sub{margin-top:8px!important}
+.gt-lin{list-style:none;margin:2px 0 8px;padding:0}
+.gt-lin li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--linea,#ddd);font-size:14px}
+.gt-lin li span:first-child{min-width:0;overflow-wrap:anywhere}
+.gt-lin b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt-dup{display:flex;flex-direction:column;gap:4px;margin:-4px 0 10px;padding:10px 12px;background:var(--velo,#f4efe6);border-left:4px solid var(--rojo,#b5174f);font-size:14px}
+.gt-dup-bs{display:flex;flex-wrap:wrap;gap:4px 16px}
+.gt-dup button,.gt-presu summary{min-height:44px}
+.gt-banco{margin-top:-4px}
+.gt-borrador{margin:0 0 10px;padding:10px 12px;background:var(--velo,#f4efe6);border-left:4px solid var(--rojo,#b5174f);font-size:14px}
+.gt-duda{display:block;margin-top:4px;color:var(--rojo,#b5174f);font-weight:700}
+.gt-ayuda{display:block;margin:2px 0 8px 2px}
+/* Asistente */
+.as-hist{margin:0 0 10px;max-height:34vh;overflow:auto;border-top:1px solid var(--linea,#ddd)}
+.as-hist p{margin:6px 0;font-size:14px;overflow-wrap:anywhere}
+.as-hist .as-q{font-weight:700}
+.as-hist .as-a{color:var(--suave,#555)}
+.as-hist-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.as-hist-cab button{min-height:44px}
+.as-prefs{margin:8px 0}
+.as-prefs summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.as-cambios .hall small b{font-weight:700}
+.as-falta{color:var(--rojo,#b5174f);font-weight:700}
+/* A04: la foto del recibo no depende del asistente: con el asistente apagado se sigue viendo (estilo.css la ocultaba) */
+body.sin-asistente #ticket-l{display:inline-flex!important}
+/* LED-098 (decisión del dueño): la bolita flotante desaparece; el asistente tiene UN acceso permanente, el botón de la cabecera, en todas las pestañas. */
+#fab{display:none!important}
+body:not(.sin-asistente) .h-as{display:inline-flex;align-items:center;gap:4px}
+.as-cambios label.as-falta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.as-cambios input[type=time],.as-cambios select{min-height:44px}
+.gt-pend{display:block;margin-top:6px}

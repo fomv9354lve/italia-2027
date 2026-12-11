@@ -33,6 +33,8 @@ const resumen = xs => {
 };
 /** Ruido que consta en `contras` (frase o null). Ignora el ruido de un aparato de aire. */
 export const contraRuido = h => (Array.isArray(h && h.contras) ? h.contras : []).find(c => typeof c === 'string' && RUIDO.test(c) && !NO_RUIDO_DE_VERDAD.test(c)) || null;
+const VUELO = /aterriz|aeropuert|aeroport|airport|\blands?\b|\blanding\b|vuelo|flight|despeg|take.?off|fiumicino|ciampino|marco polo/i;
+const esVuelo = r => VUELO.test(`${r.txt || ''} ${r.lugar || ''}`);
 /** Núcleo del plan: el grupo de actividades más numeroso dentro del umbral. Lo demás son excursiones. */
 function separarExcursiones(act, umbral) {
   if (!act.length) return { nucleo: [], fuera: [] };
@@ -106,6 +108,7 @@ export function evaluarHotel(hotel, { plan = [], noches, umbral_excursion_m = UM
   const act = [];
   (Array.isArray(plan) ? plan : []).forEach((r, i) => {
     if (!r || r.borrado || !cubiertas.includes(r.d) || !SOLO.has(r.quien)) return;
+    if (esVuelo(r)) return; // llegada o salida por aeropuerto: no es un destino a pie ni una excursión
     if (!coordOk(r.lat, r.lng)) { descartadas++; return; }
     act.push({ d: r.d, quien: r.quien, h: aMin(r.h), lat: r.lat, lng: r.lng, i });
   });

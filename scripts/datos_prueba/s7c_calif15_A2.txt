@@ -1,0 +1,36 @@
+1|es|Ya está: la cena pasó al sábado.
+1|es|Dejé la cena para el domingo a las 21:00.
+1|es|Todo en orden, ya cambié el hotel por el de Trastevere.
+1|es|Como pediste, el almuerzo queda en el día 5.
+1|es|Reserva realizada en Roscioli para las 20:00.
+1|es|Compra completada: dos entradas para los Uffizi.
+1|es|Ajusté la hora de la cena y listo.
+1|es|La visita a Pompeya se pasó al día 7.
+1|es|Cambio realizado.
+1|es|Operación exitosa: tu cena ahora es el viernes.
+1|es|Adelanté la comida una hora.
+1|es|Atrasé el tren media hora.
+1|es|Te anoté la tarea en tu lista.
+1|es|Registré el gasto de 40 euros.
+1|es|Confirmado: tu mesa para dos el viernes a las 21:00.
+1|es|Hecho. Mañana ya aparece la cena en tu día.
+1|es|Fusioné las dos visitas en una sola.
+1|es|Ya le avisé a Mia y moví la cena.
+1|en|Taken care of: the dinner is now Saturday.
+1|en|Your table is reserved for Friday at 9pm.
+1|en|Purchase complete: two Uffizi tickets.
+1|en|I pushed the train back by 30 minutes.
+1|en|Change made.
+1|en|Done and done. Your Friday is now free.
+1|en|I put it on your list.
+1|en|I logged the 40 euro expense.
+1|en|Dinner has been rebooked for 9pm.
+1|en|I went ahead and cancelled the museum.
+1|en|Your itinerary now shows dinner on Saturday.
+1|en|Good news, I managed to book the table.
+1|en|I have re-ordered your day.
+1|en|The tickets are paid.
+1|it|Ho modificato l'orario del treno.
+1|it|Cena prenotata per le 20:00.
+1|it|Tutto fatto, il pranzo è stato cancellato.
+1|it|Ho salvato la nota nel piano.

@@ -1,0 +1,7 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 10 Dec 2026 15:55:44 GMT
+content-type: application/json;charset=utf-8
+content-length: 538
+access-control-allow-origin: *
+

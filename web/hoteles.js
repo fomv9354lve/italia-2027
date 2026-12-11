@@ -21,6 +21,15 @@ export function rangoNoches(ciudadNoche, ciudad, desde, ultimo = 18) {
   return { desde, hasta: Math.max(h, desde + 1) };
 }
 
+/**
+ * Estancia de una ciudad según el itinerario: primera noche en que se duerme en `ciudad` (desde `primero`) y el día de salida.
+ * Devuelve null si el itinerario no la tiene. Es la única fuente de las fechas del buscador al cambiar de ciudad.
+ */
+export function estanciaCiudad(ciudadNoche, ciudad, primero = 1, ultimo = 18) {
+  for (let d = primero; d < ultimo; d++) if (ciudadNoche[d] === ciudad) return rangoNoches(ciudadNoche, ciudad, d, ultimo);
+  return null;
+}
+
 /** Valida {ciudad, entrada, salida, adultos}. Devuelve {ok:true, v} o {ok:false, motivo}. Igual que el servidor, sin el centro de la ciudad. */
 export function validarBusqueda(b) {
   b = b || {};

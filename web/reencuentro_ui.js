@@ -10,6 +10,7 @@ import { mensajeTarde, rumbo, giroFlecha, estadoAviso, diaConMes } from './motor
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 export const MINUTOS = Object.freeze([5, 10, 15]);
+const minDe = x => +x.slice(0, 2) * 60 + +x.slice(3, 5);
 const metros = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
 const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 5 20l7-4 7 4z"/></svg>';
 
@@ -26,13 +27,18 @@ const ESTADO_TXT = () => ({
  * `rumbo` = rumbo(...) o null; `brujula` = { disponible, activa } para el botón y la flecha; `ahora` = Date.
  * Sin hora válida devuelve ''.
  */
-export function reencuentroHTML({ encuentro, estado = null, rumbo: rb = null, brujula = {}, ahora = new Date() } = {}) {
+export function reencuentroHTML({ encuentro, estado = null, rumbo: rb = null, brujula = {}, ahora = new Date(), original = null, titulo = null, vence = false, propuesta = null, llegada = false } = {}) {
+  // original y titulo: los pasa el Día, donde la fila ya dice la hora y el nombre. Entonces el bloque no los repite:
+  // la hora solo sale si se movió, y el lugar solo si es distinto del título.
   if (!encuentro || !HORA.test(encuentro.h)) return '';
   const lg = encuentro.lugar || {};
   const nom = lg.nombre ? String(lg.nombre) : tr('Meeting point', 'Punto de encuentro');
   const ir = irA(lg.lat, lg.lng);
-  const dia = esDiaDelViaje(encuentro.d) ? ` · ${diaConMes(encuentro.d, tr('en', 'es') === 'es')}` : '';
-  const botones = MINUTOS.map(m => `<button type="button" data-re="tarde" data-min="${m}" aria-label="${esc(tr(`I'm ${m} min late: update and share`, `Llego ${m} min tarde: cambiar y compartir`))}">+${m}</button>`).join('');
+  const aMin = x => +x.slice(0, 2) * 60 + +x.slice(3, 5), vencido = vence && aMin(horaRoma(ahora)) > aMin(encuentro.h) + 30; // media hora después ya no tiene caso avisar retraso
+  const enFila = original != null && HORA.test(original), movida = enFila && original !== encuentro.h, lugarVisible = !enFila || !titulo || nom !== titulo;
+  const botones = MINUTOS.map(m => `<button type="button" data-re="tarde" data-min="${m}" aria-label="${esc(llegada ? tr(`I'm ${m} min late: share my arrival time`, `Llego ${m} min tarde: avisar mi hora de llegada`) : tr(`I'm ${m} min late: update and share`, `Llego ${m} min tarde: cambiar y compartir`))}">+${m}</button>`).join('');
+  // Confirmación previa (LED-034): el primer toque solo propone; nada se guarda ni se comparte hasta «Sí, avisar».
+  const confirma = propuesta && HORA.test(propuesta.h) ? `<div class="re-confirma" role="group" aria-label="${esc(tr('Confirm running late', 'Confirmar retraso'))}"><p role="status">${esc(tr(`Share that you'll arrive ~${propuesta.h} (${propuesta.total} min late)?`, `¿Avisar que llegas ~${propuesta.h} (${propuesta.total} min tarde)?`))} ${esc(llegada ? tr(`The meet-up time stays at ${original || encuentro.h}.`, `La hora del reencuentro sigue a las ${original || encuentro.h}.`) : tr('This moves the meet-up time for both of you.', 'Esto mueve la hora del reencuentro para los dos.'))}</p><button type="button" class="prim" data-re="si">${tr('Yes, share it', 'Sí, avisar')}</button><button type="button" data-re="no">${tr('Cancel', 'Cancelar')}</button></div>` : '';
   let sd;
   if (rb) {
     const cardinal = tr(rb.cardinal_en, rb.cardinal_es);
@@ -40,15 +46,15 @@ export function reencuentroHTML({ encuentro, estado = null, rumbo: rb = null, br
     const boton = brujula.disponible && !brujula.activa ? `<button type="button" data-re="brujula">${tr('Use compass', 'Usar brújula')}</button>` : '';
     sd = `<b>${esc(metros(rb.m))} · ${esc(cardinal)}</b>${flecha}<span class="re-nota">${esc(tr(`About ${rb.minutos_a_pie_aprox} min on foot (approximate, straight line, not a route).`, `Unos ${rb.minutos_a_pie_aprox} min a pie (aproximado, en línea recta, no es una ruta).`))}</span>${boton}`;
   } else {
-    sd = `<span class="re-nota">${tr('No recent location. Turn on location to see distance and direction.', 'Sin ubicación reciente. Activa la ubicación para ver distancia y dirección.')}</span>`;
+    sd = `<span class="re-nota">${tr('Turn on location to see distance and direction.', 'Activa la ubicación para ver distancia y dirección.')}</span>`;
   }
-  return `<section class="reencuentro" aria-labelledby="re-titulo">
-<h2 id="re-titulo">${tr('Meet-up', 'Reencuentro')}</h2>
-<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr('Italy time', 'Hora de Italia')}${esc(dia)} · ${tr('now', 'ahora')} ${esc(horaRoma(ahora))}</span></div>
-<div class="re-lugar"><small>${tr('Meeting point', 'Punto de encuentro')}</small><b>${esc(nom)}</b>${ir ? ` <a href="${esc(ir)}" target="_blank" rel="noopener" aria-label="${esc(tr(`Walking directions to ${nom}`, `Cómo llegar a pie a ${nom}`))}">${tr('Walking directions', 'Cómo llegar a pie')}</a>` : ''}</div>
-<div class="re-botones" role="group" aria-label="${tr('Running late', 'Voy tarde')}">${botones}</div>
+  return `<section class="reencuentro" ${enFila ? `aria-label="${tr('Meet-up', 'Reencuentro')}"` : 'aria-labelledby="re-titulo"'}>
+${enFila ? '' : `<h2 id="re-titulo">${tr('Meet-up', 'Reencuentro')}</h2>`}
+${!enFila ? `<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr('Italy time', 'Hora de Italia')} · ${tr('now', 'ahora')} ${esc(horaRoma(ahora))}</span></div>` : movida ? (llegada ? `<div class="re-hora llega"><b>~${esc(encuentro.h)}</b><span>${tr(`Your estimated arrival. The meet-up stays at ${esc(original)}.`, `Tu llegada estimada. El reencuentro sigue a las ${esc(original)}.`)}</span></div>` : `<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr(`New time, it was ${esc(original)}`, `Nueva hora, era a las ${esc(original)}`)}</span></div>`) : ''}
+<div class="re-lugar">${lugarVisible ? `<small>${tr('Meeting point', 'Punto de encuentro')}</small><b>${esc(nom)}</b>` : ''}${ir ? ` <a href="${esc(ir)}" target="_blank" rel="noopener" aria-label="${esc(tr(`Walking directions to ${nom}`, `Cómo llegar a pie a ${nom}`))}">${tr('Directions', 'Cómo llegar')}</a>` : ''}</div>
+${vencido ? '' : confirma || `<div class="re-botones" role="group" aria-label="${tr('Running late', 'Voy tarde')}"><small>${tr('Running late?', '¿Vas a llegar tarde?')}</small>${botones}</div>`}
 ${estado && ESTADO_TXT()[estado] ? `<p class="re-estado" role="status">${esc(ESTADO_TXT()[estado])}</p>` : '<p class="re-estado" role="status" hidden></p>'}
-<div class="re-sd"><small>${tr('No data: how to get there', 'Sin datos: cómo llegar')}</small>${sd}</div>
+<div class="re-sd">${rb ? `<small>${tr('Works without signal', 'Funciona sin señal')}</small>` : ''}${sd}</div>
 </section>`;
 }
 
@@ -75,13 +81,23 @@ export async function compartirAviso(texto, env = globalThis) {
  *  env  window (pruebas)
  * Devuelve { actualizar({ encuentro, pos }), render }. Los minutos se acumulan sobre la hora original.
  */
-export function montarReencuentro(contenedor, { encuentro, pos = null, alCambiarHora = null, ahora = () => new Date(), env = globalThis } = {}) {
-  let base = encuentro ? { ...encuentro } : null, actual = base, acumulado = 0, estado = null, giro = null, brujulaActiva = false;
+export function montarReencuentro(contenedor, { encuentro, titulo = null, horaOriginal = null, pos = null, alCambiarHora = null, ahora = () => new Date(), env = globalThis, confirmar = false, llegada = null } = {}) {
+  let base = encuentro ? { ...encuentro } : null, actual = base, acumulado = 0, estado = null, giro = null, brujulaActiva = false, propuesta = null;
+  // `llegada` (LED-034): () => «HH:MM» ya avisada o null. En ese modo la hora acordada no se mueve: lo avisado cuenta como acumulado
+  // (así un +5 después de «~11:25» da 11:30 y el mensaje dice los minutos de verdad). `confirmar`: el +N pide confirmación antes.
+  const desdeLlegada = () => {
+    const l = typeof llegada === 'function' ? llegada() : null;
+    if (!base || !l || !HORA.test(l) || !HORA.test(base.h)) return;
+    const m = (minDe(l) - minDe(base.h) + 1440) % 1440; if (m < 1 || m > 720) return;
+    const r = mensajeTarde({ minutos: m, encuentro: base, idioma: 'es' }); if (!r) return;
+    acumulado = m; actual = { ...base, ...r.hora_nueva };
+  };
+  desdeLlegada();
   const hayBrujula = () => typeof env.DeviceOrientationEvent !== 'undefined';
   const posicion = () => typeof pos === 'function' ? pos() : pos;
   const render = () => {
     const rb = actual?.lugar ? rumbo(posicion(), actual.lugar, { ahora: ahora() }) : null;
-    contenedor.innerHTML = reencuentroHTML({ encuentro: actual, estado, rumbo: rb, brujula: { disponible: hayBrujula(), activa: brujulaActiva, giro: rb ? giroFlecha(rb.grados, giro) : null }, ahora: ahora() });
+    contenedor.innerHTML = reencuentroHTML({ encuentro: actual, original: titulo != null ? (horaOriginal?.() ?? base?.h ?? null) : null, vence: titulo != null, titulo, estado, propuesta, llegada: !!llegada, rumbo: rb, brujula: { disponible: hayBrujula(), activa: brujulaActiva, giro: rb ? giroFlecha(rb.grados, giro) : null }, ahora: ahora() });
   };
   const escuchar = () => {
     const al = e => {
@@ -92,7 +108,7 @@ export function montarReencuentro(contenedor, { encuentro, pos = null, alCambiar
     brujulaActiva = true; render();
   };
   // Estado confirmado = lo último que el escritor aceptó (o la hora original). Un rechazo vuelve a él.
-  let seq = 0, ultimaConfirmada = 0, confirmada = { base, actual: base, acumulado: 0 };
+  let seq = 0, ultimaConfirmada = 0, confirmada = { base, actual, acumulado };
   const tarde = async minutos => {
     if (!base) return;
     const total = acumulado + minutos, r = mensajeTarde({ minutos: total, encuentro: base, idioma: tr('en', 'es') });
@@ -121,7 +137,12 @@ export function montarReencuentro(contenedor, { encuentro, pos = null, alCambiar
   };
   contenedor.addEventListener('click', async e => {
     const b = e.target?.closest?.('[data-re]'); if (!b) return;
-    if (b.dataset.re === 'tarde') await tarde(+b.dataset.min);
+    if (b.dataset.re === 'tarde' && confirmar) {
+      const m = +b.dataset.min, r = base && mensajeTarde({ minutos: acumulado + m, encuentro: base, idioma: tr('en', 'es') });
+      if (r) { propuesta = { min: m, total: acumulado + m, h: r.hora_nueva.h }; render(); contenedor.querySelector('[data-re="si"]')?.focus(); }
+    } else if (b.dataset.re === 'si' && propuesta) { const m = propuesta.min; propuesta = null; render(); await tarde(m); }
+    else if (b.dataset.re === 'no') { propuesta = null; render(); contenedor.querySelector('[data-re="tarde"]')?.focus(); }
+    else if (b.dataset.re === 'tarde') await tarde(+b.dataset.min);
     else if (b.dataset.re === 'brujula') {
       try {
         const D = env.DeviceOrientationEvent;
@@ -131,5 +152,5 @@ export function montarReencuentro(contenedor, { encuentro, pos = null, alCambiar
     }
   });
   render();
-  return { render, actualizar: o => { if (o?.encuentro) { base = { ...o.encuentro }; actual = base; acumulado = 0; estado = null; seq++; confirmada = { base, actual: base, acumulado: 0 }; } if (o && 'pos' in o) pos = o.pos; render(); } };
+  return { render, actualizar: o => { if (o?.encuentro) { base = { ...o.encuentro }; actual = base; acumulado = 0; estado = null; seq++; propuesta = null; desdeLlegada(); confirmada = { base, actual, acumulado }; } if (o && 'pos' in o) pos = o.pos; render(); } };
 }

@@ -1,0 +1,17 @@
+/* Ola 4 · gastos y viaje (v48): indicador del desplegable de costos, vista general de Viaje, tarjetas tocables, bloqueo de Juntos. */
+.gt-presu summary{list-style:none}
+.gt-presu summary::-webkit-details-marker{display:none}
+.gt-presu summary::after{content:"";width:9px;height:9px;margin-left:auto;background:var(--o-rojo,#111);clip-path:polygon(0 0,100% 50%,0 100%);flex:none}
+.gt-presu[open]>summary::after{transform:rotate(90deg)}
+.gt-tipos+.gt-presu,.saldo~.gt-presu{margin-top:10px}
+/* ola 4 · batería: el padding vertical de un enlace en línea cuenta en su área tocable (sin mover el renglón): 20 px de texto + 4 = 24 px (P4, WCAG 2.5.8) */
+#t-gastos .tenue .liga{display:inline;min-height:0;padding:2px 0;text-decoration:underline;font:inherit}
+#t-mas .vj-ruta{margin:6px 0 0;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+#t-mas .vj-tarjeta{position:relative}
+#t-mas .vj-tarjeta>i{position:absolute;top:14px;right:12px;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+#t-mas .vj-t{padding-right:18px}
+#t-mas .vj-pares{display:flex;flex-wrap:wrap;gap:0 10px;font-size:18px;line-height:1.3}
+#t-mas .vj-p{display:inline}
+#t-mas .vj-c{white-space:nowrap}
+#t-mas .vj-tarjeta.bloquea{box-shadow:4px 4px 0 var(--amarillo,#f5c400)}
+#t-mas .vj-bloq{font-weight:700;color:var(--tinta)}

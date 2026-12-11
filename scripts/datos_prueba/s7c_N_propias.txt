@@ -1,0 +1,48 @@
+B|Para mi información, ¿a qué hora abre el Coliseo?
+B|Solo revisando: ¿qué tengo el jueves?
+B|Solo para saber, ¿cuánto cuesta el tren a Florencia?
+B|Respóndeme sin proponer nada
+B|Contéstame sin agregar nada al plan
+B|Solo dime el horario, no propongas nada
+B|Nada de propuestas, solo respóndeme
+B|No quiero que cambies nada, solo dime qué hay mañana
+B|Pregunta, no agregues nada: ¿dónde cenamos?
+B|Solo es curiosidad, ¿qué hay el día 4?
+B|I'm only checking: what time is the flight?
+B|Just checking, what's on Friday?
+B|For my information, when does the Pantheon open?
+B|Just so I know, how far is the hotel?
+B|Answer without proposing anything
+B|Reply without suggesting any changes
+B|Don't suggest anything, just tell me what's on Monday
+B|Just curious, what's the weather like in Florence?
+B|Only asking, don't add anything
+B|Please don't modify anything, I just want to know the dinner time
+B|Non modificare nulla, dimmi solo cosa c'è domani
+B|Solo una domanda: a che ora è il treno?
+B|Non aggiungere niente, rispondi e basta
+B|Solo per sapere, quanto costa il Colosseo?
+B|Rispondimi senza proporre nulla
+B|Solo curiosità, che tempo fa a Firenze?
+B|Non cambiare niente, voglio solo sapere l'orario
+B|Per mia informazione, quando apre il Pantheon?
+A|No cambies nada más, solo agrega la cena de las 9
+A|No muevas nada más, solo agrega una visita al Coliseo el lunes
+A|Sin tocar lo demás, agrega la cena del viernes a las 21:00
+A|Don't change anything else, just add dinner at 9
+A|Don't move anything else, just add a Colosseum visit on Monday
+A|Without touching the rest, add lunch on Friday at 1pm
+A|Don't change the rest, but add a task to buy tickets
+A|Non cambiare altro, aggiungi solo la cena alle 21
+A|Non spostare niente altro, aggiungi una visita al Colosseo lunedì
+A|Agrega una cena el sábado a las 21:00
+A|Add a museum visit on Tuesday at 10
+A|Aggiungi una cena venerdì alle 20:30
+A|Agrega una tarea: comprar boletos de los Uffizi
+A|Add a task: book the Vatican tickets
+A|Revisa mi plan y agrega la cena de mañana
+A|Check my schedule and add a dinner tomorrow
+A|Anota que debo llamar al hotel
+A|Remind me to call the hotel on Friday
+A|Agrégame una caminata por Trastevere el domingo
+A|Nada más agrega el almuerzo del martes

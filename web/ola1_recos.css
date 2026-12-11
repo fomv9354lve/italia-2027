@@ -1,0 +1,24 @@
+/* Ola 1 · paquete 2 (recomendaciones, buscador y Comer). Se carga después de estilo.css y marca.css. */
+/* LED-099: la ciudad va completa en la tira de días; el botón se ensancha en vez de recortar el nombre */
+body .dias button{width:auto;min-width:52px;padding-left:8px;padding-right:8px}
+body .dias button small:last-of-type{max-width:92px;text-align:center;line-height:1.15;overflow-wrap:normal;word-break:keep-all}
+/* LED-189, 190, 197: orden explicado, distancia en línea recta y aviso de otra ciudad en las recomendaciones */
+.recos-orden{font-size:13px;margin:0 0 10px}
+.reco .reco-puntos{font-weight:700;color:var(--tinta)}
+body.noche .reco .reco-puntos{color:#f2f2f2}
+.reco .reco-donde{display:block;font-size:13px;line-height:1.35}
+.reco .otra-ciudad{border-left:4px solid var(--ambar,#b36b00);padding-left:8px;color:var(--tinta)}
+body.noche .reco .otra-ciudad{color:#f2f2f2}
+/* LED-066: resultados de la búsqueda que vienen del viaje, y salida a mano */
+.hj-res .de-tu-viaje{display:inline-block;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin:2px 6px 0 0;color:var(--tinta)}
+.hj-res button[data-manual]{min-height:52px;border-top:1px dashed var(--linea,#999)}
+/* LED-195, 061, 060: avisos de Comer */
+.aviso-choque{font-size:14px;line-height:1.4;margin:6px 0;padding:8px 10px;border:2px solid var(--ambar,#b36b00);background:transparent}
+.nota-elegir{font-size:13px;margin:4px 0 8px}
+.chip.sin-dato-pecera,.chip.aviso-pecera{border:2px solid var(--ambar,#b36b00);background:transparent;color:var(--tinta)}
+body.noche .chip.sin-dato-pecera,body.noche .chip.aviso-pecera,body.noche .aviso-choque{color:#f2f2f2}
+.precio-ref{font-size:13px}
+/* E01: bloque «qué se verificó», igual en recomendaciones de comida, candidatos y directorio */
+.verif{list-style:none;margin:6px 0;padding:0;font-size:13px;line-height:1.4}
+.verif li+li{margin-top:2px}
+.verif li::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;margin-right:8px;vertical-align:middle}

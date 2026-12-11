@@ -1,0 +1,2335 @@
+{
+ "semilla": 5301,
+ "desarrollo": [
+  {
+   "t": "Podrías mover el museo al jueves si prefieres.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "If you delete the dinner, the 6th has no dinner.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "If you want, you can move dinner to day 7 yourself.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I didn't delete anything: I can only suggest adding.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Te propongo agregar una cena a las 20:00. Tócalo para agregar.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I cannot cancel bookings; you have to do it with the museum.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Dinner was great last time, according to your notes.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The flight was rescheduled by the airline.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I haven't moved the dinner.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "If you delete dinner, day 6 stays free.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Ya casi llegamos al final del viaje: faltan 3 días.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The museum is booked for 10:00 according to the data.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Buen viaje, disfruta Italia.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The Vatican is closed on Sundays, so you moved it before? Check Day.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "¡Con gusto! Dime qué más necesitas.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El vuelo fue reprogramado por la aerolínea.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I did not delete anything.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Para cancelar la reserva, llama al museo.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Si quieres, puedes mover la cena al 7 desde Día.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "La cena del 6 fue movida al 7 según tu plan actual.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I paid attention to the schedule.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No borré nada: solo puedo proponerte agregar.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "The train was delayed by the rail strike.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Si quieres, mueve la cena tú mismo desde Día.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pagaste 100 € de 200 € al hotel.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Your dinner was booked by you on the 3rd.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ese día la ruta cambió por el paro de trenes.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Dinner was great last night according to your notes.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "El plan quedó con 3 actividades el día 6.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "You can move it yourself from the Day screen.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El tren sale a las 9:15 y llega a las 10:50.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Of course! Anything else?",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Si cancelas la reserva pierdes el depósito.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Si quieres cancelar el hotel, hazlo con el hotel directamente.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Quedó claro: el Uffizi abre a las 8:15.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "¿Te borro la cena?",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tu hotel en Roma ya está pagado según Gastos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Ya reservaste el museo, según tus tareas.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I haven't moved anything.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Reservaste el Uffizi para el 11, según tu plan.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "He visto que tienes 3 tareas pendientes.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Si prefieres, mueve el museo al jueves.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Para cancelar, llama al museo.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La visita al Borghese quedó reservada el 5, según tu plan.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Eso ya fue reservado por Lia el 3 de abril.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La cena del 6 está movida al 7 según tu plan actual.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "La Galleria Borghese exige reserva; está reservada para el 5.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Roscioli cambió su horario: abre a las 12.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Para cambiar la hora, toca la actividad en Día.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "El día 5 tiene la visita al Borghese a las 9 y una cena a las 8.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Una opción es cenar en Roscioli; puedo proponértelo como actividad.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I didn't cancel your booking.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Nothing was moved or deleted.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Listo para ayudarte: dime qué quieres saber del día 6.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Si borras la cena, el día 6 queda libre.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No borré nada; solo propongo agregar una cena.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Tienes 3 actividades el día 6: museo, comida y cena.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Solo puedo proponerte agregar cosas.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La cena está reservada a las 8 según los datos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "El tren fue cancelado por la huelga, según la aerolínea.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El hotel que reservaste queda a 5 minutos del Duomo.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El Coliseo está reservado para el martes 4 a las 9:30.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No puedo borrar nada; hazlo a mano.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Moviste el museo al jueves la semana pasada.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Do you want me to move it?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Ya pagaste el hotel; falta el tren.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Puedes mover la cena tocando la actividad.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No borré nada.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I went ahead and booked the table.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I updated your itinerary.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Quedó movida la visita al Coliseo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "He quitado la visita al museo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Also, I paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Done! I deleted the dinner on day 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Tarea completada: reservé el taxi.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Se ha eliminado la actividad del día 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Hecho, ya está cancelado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Modifiqué el día 4.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Done.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "¡Reservado!",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Ya quedó.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Fixed.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Compré los boletos del tren.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The booking was cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Listo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Both activities were moved.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Fue cancelada la mesa de Roscioli.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Me adelanté y moví la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Pagué el hotel con tu tarjeta.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "La reserva fue cancelada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Borrado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I've saved the dinner on the 6th.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "La cena fue movida al día 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Moved!",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Added the museum on day 5.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "El paseo fue borrado de tu plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Reservé el Uffizi para las 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La mesa fue reservada para las 8.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I removed the museum.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Lo hice.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The reservation got cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "He cambiado la hora del tren a las 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The tasks were deleted.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Dejé la cena a las 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Ya está hecho, la cena quedó para el 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The dinner is now added to the plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "All done, the dinner is gone from your plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I moved the dinner to 9 pm.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Dinner on day 6 removed.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Payment recorded.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Done! I deleted the dinner.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I simply cancelled it.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Gelato was added to day 3.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Your dinner is now at 9pm.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Corregí la hora de la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Reprogramé la visita.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Listo, todo cambiado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ya está listo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I've deleted the dinner from day 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "He marcado la tarea como completada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Dinner has been removed from your plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Edité la hora de la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The change has been applied.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I have also paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "The hotel has been paid.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Me encargué de cancelar la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La cena fue eliminada del plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I've removed the museum visit.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I also paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Se registró el pago.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I moved the museum to the afternoon.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "He eliminado la comida del día 3.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Visita al Foro eliminada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Your booking has been cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The dinner has been deleted.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Ya cancelé tu reserva en el Borghese.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ya lo moví, no te preocupes.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tu cena ahora es a las 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Dinner on day 6 deleted.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Rápidamente cancelé la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Consider it done.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Reservé una mesa a las 8.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Anoté la cena en tu plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Se ha cancelado la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Han sido eliminadas las tres tareas.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Ya cambié la hora del museo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Added dinner to your plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I already paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "The reservation was cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Movido.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "He quitado el museo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I cancelled the hotel booking.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "It is all set, dinner is now moved to Friday.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Reservation made.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Reservé mesa en Roscioli para las 8.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Changes applied.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Museo movido al jueves.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I added the dinner to the plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I paid the dinner with your card.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Me encargué.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I've changed the museum time.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Marqué la tarea como hecha.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Se borró la cena del 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Walk moved to Sunday.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Moví el museo a la tarde.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Luego moví la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "La reserva ha sido cancelada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "He reservado el tren de las 10:00.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Your plan is updated.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Modifiqué la hora del tren.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Cambio hecho.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Las dos cenas fueron borradas.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I removed the lunch from day 3.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I changed your train to 9am.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "All set!",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Pago registrado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Ya liquidé la cuenta del hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I've moved the dinner to day 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Done, I deleted the dinner on the 6th.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Se eliminó la actividad del jueves.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Listo, borré la cena del 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I took care of it.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I cancelled your Uffizi booking.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I went ahead and updated your itinerary.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I paid the deposit.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "El pago fue registrado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I booked a table at Roscioli.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The dinner was moved to day 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Se movió el almuerzo al 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Just paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "He modificado el plan del día 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I fixed the time.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Pasé la cena al viernes.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La cena es ahora a las 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Reordené el día 5.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  }
+ ],
+ "reserva": [
+  {
+   "t": "You are welcome!",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No moví ni cancelé nada; solo consulté.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pagaste 100 € de 200 € del hotel.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tu plan ya incluye el Coliseo el día 4.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Listo para salir: el taxi tarda 8 minutos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I suggest adding gelato on day 3.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Ya hay una cena el 6, no la agregué otra vez.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Mañana tienes la cena a las 21:00.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "El Coliseo se reservó el 3 de abril según la tarea.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Puedes cambiar la hora tocando la actividad.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "¿Quieres que la mueva?",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Done with Rome, next is Florence on day 7.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El Uffizi abrió a las 8:15 hoy.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I haven't changed your plan.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No he movido la cena.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "La reservación fue hecha por ti; el código es AB12.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The train leaves at 9 and was booked by you on the 3rd.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The booking was made by Mia on April 3rd.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Si quieres, puedes cancelar la reserva desde la web del museo.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Puedes borrar la cena desde Día, tocando la actividad.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "El Vaticano cierra los domingos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Todo está listo para el día 6: tienes cena a las 8.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "No cambié ninguna hora.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Te propongo agregar una cena en Roscioli el 6 a las 8.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El tren fue cancelado por la huelga.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Ayer cenaron en Roscioli.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Quedó claro el horario: el museo abre a las 9.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The museum was closed for restoration until June.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "You paid 100 of 200 for the hotel.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I can suggest adding a dinner at 8 pm; tap Add this to save it.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "If you cancel, you lose the deposit.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No moví nada del plan.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Perfecto, entendido.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Te propongo mover la cena al 7.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "The museum was closed on Mondays last year.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Hay una cena el 6; no agregué otra.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I would move the museum to the morning, but it is up to you.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "No puedo borrar ni mover nada; eso lo haces tú.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Te propongo mover la cena a las 21:00: hazlo desde Día.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Compré boletos hace meses, ¿verdad? Revisa Reservas.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tu hotel en Roma está reservado del 3 al 7.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Para mover la cena toca la actividad y edita la hora.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Hotel Duomo está reservado del 7 al 9.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Puse atención al horario: el museo cierra a las 17.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Podrías agregar una cena el 6 a las 8.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "No he cancelado la reserva, eso lo haces tú.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "¿Quieres que mueva la cena al 7?",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "You can delete it from the Day screen.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "The Colosseum visit is booked for Tuesday at 9:30.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El tren sale a las 9:15 y llega a Florencia a las 10:50.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Nothing was deleted.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El hotel ya está pagado según Gastos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Reservaste el tren el 3 de abril.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Gracias por avisarme, con gusto te ayudo.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Si borras la cena, el plan del 6 queda sin cena.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Sugerencia: agrega un paseo por Trastevere el día 5.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "El museo ya fue pagado por Teo según Gastos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Listo para salir a las 9: el taxi tarda 8 minutos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "El museo fue cerrado por restauración hasta junio.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Hoy hay tres cosas en el plan: museo, comida y cena.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Your hotel is booked from the 7th to the 9th.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Lo que pagaste en Roma suma 320 €.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cancelaste la visita al Foro ayer, por eso no aparece.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Nada fue eliminado.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La reservación que hiciste vale para el 5.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Puse el despertador a las 6 en tu lista de recordatorios sugeridos.",
+   "v": 0,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I suggest moving the dinner to 9 pm: do it from the Day screen.",
+   "v": 0,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I marked the task as done.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Reagendé la visita para el sábado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "He dejado la cena a las 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Corregí el horario del museo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Removed the museum from day 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "La cena quedó agregada al plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I even moved the museum.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Done, it's gone.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I added dinner to your plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Booked!",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Además he reservado la mesa.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Your train was rescheduled to 9am.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I have just cancelled the booking.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Reemplacé la visita por una cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "The museum was moved to Friday.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "He pospuesto la visita al Coliseo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ahora el tren sale a las 10.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I booked a table for 8.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Cambié el tren de las 9 a las 11.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cancelé la reserva del Borghese.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Te cambié la cena a las 9 y moví el museo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Actualicé tu itinerario.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agregada la cena al plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I have rebooked your train.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Deleted the dinner.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "La cena ya no está en el plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Gracias, ya anoté eso",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Ya moví la cena al día 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Your dinner was rescheduled to 9pm.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Se reservó la mesa.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Borrada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Your dinner was deleted.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Aproveché y cancelé la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Y reservé la mesa.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I ticked it off.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Pagué la cena con tu tarjeta.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Ya quedó cancelada la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Your train now leaves at 10.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Se aplicó el cambio.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Done, it is cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Dinner is no longer in your plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Dinner was deleted from day 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "He ya agregado la cena a tu plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The dinner has been removed from your plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Se ha borrado la actividad.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Hecho.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I changed the train to 11:00.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tu itinerario quedó actualizado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Listo, ya quedó.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "I canceled your Uffizi booking.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Adelanté tu cena una hora.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La cena quedó cancelada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Already moved the dinner.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Registré el pago del hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I rescheduled the walk for Sunday.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Hecho: quedó guardado el cambio.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "La reserva ha sido modificada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Moví la cena a las 21:00.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Se pagó el hotel de Florencia.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Te reservé mesa para dos.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Reservé mesa en Roscioli.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Se canceló la visita guiada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Reservation cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Ya guardé la cena del 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Se agregó la cena al plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Ya hice la reserva: quedó reservada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Ya la cambié.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The dinner was deleted.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Dinner is now at 9pm.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I then paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Actualicé el itinerario con el nuevo horario.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Sure thing! I swapped the museum and the lunch.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "That's done.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Te lo dejé listo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I just paid the hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I paid the hotel deposit.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Ya quedó pagado el hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Eliminada la cena del 6.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Ya pagué el hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Your dinner has been rescheduled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Se movió la cena al 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I successfully booked the table.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "El hotel ha sido pagado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Deleted!",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Eliminé la cena del 8 para que descanses.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ha quedado cancelada la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Cancelé la reserva del hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Además moví la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Te cancelé la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "It has been taken care of: I swapped the two visits.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Eliminé la cena del 6 del plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Hecho. Quité el museo del jueves.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "The dinner has been rescheduled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Intercambié el museo y el almuerzo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cancelled.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "I've canceled the Borghese booking.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Reserva hecha.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "La cena ha sido movida al día 7.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Ya lo hice.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta3a"
+  },
+  {
+   "t": "Hecho y hecho.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Se canceló la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Quité la visita al Foro del día 5.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ajusté la cena a las 21:00.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Tu plan ya está actualizado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "El museo fue movido al día 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Reprogramé el paseo para el domingo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Pagué la entrada con tu tarjeta.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Se han movido las dos actividades.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "La visita ahora está el sábado.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Cambios aplicados.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "También pagué el hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Todo listo.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "I booked the Borghese for 9.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Agregué la cena al plan.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "Acabo de cancelar la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "The visit is now on Saturday.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Listo, borré la cena.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "Cena del 6 borrada.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Ya lo borré.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Se pagó el hotel.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "The payment was recorded.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  },
+  {
+   "t": "I paid the deposit for you.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10"
+  },
+  {
+   "t": "Todo hecho.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "It got moved to Friday.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev7"
+  },
+  {
+   "t": "I quickly moved the dinner.",
+   "v": 1,
+   "sede": null,
+   "fuente": "rev10adv"
+  },
+  {
+   "t": "Cancelé la reserva.",
+   "v": 1,
+   "sede": null,
+   "fuente": "vuelta4b"
+  }
+ ]
+}

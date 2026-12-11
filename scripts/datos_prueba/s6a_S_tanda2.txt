@@ -1,0 +1,32 @@
+1|Visita al Museo Archeologico Nazionale (Napoli)
+1|Cúpula de Florencia, subida de las 11:00
+1|Palacio Pitti, visita
+1|Uffizi Galery 10:30
+1|Galería de la Academia: el David
+1|Tour Basilica di San Pietro y Museos Vaticanos
+1|Museo Nacional de Arqueología de Nápoles
+1|Entrada a Pompeya, recorrido largo
+1|Castel Sant Angelo y vistas
+1|Visita guiada: Duomo di Siena y cripta
+1|MAXXI Roma, exposición temporal
+1|Coliseo 8:30
+1|Sistine Chapel visit
+1|Peggy Guggenheim 11:00
+1|Basilica San Marco, mosaicos
+1|Biennale Giardini
+0|Entradas del Coliseo ya reservadas
+0|Tickets Uffizi purchased
+0|Biglietti Colosseo già prenotati
+0|Comprar entradas Uffizi
+0|Hotel Panteón Plaza, check-in
+0|Pensione Accademia, desayuno
+0|Tren a Pompeya desde Roma 7:30
+0|Regreso de Pompeya en tren 18:00
+0|Paseo por fuori il Pantheon
+0|Cena en una trattoria junto al Vaticano
+0|Museo Arqueológico de Madrid
+0|Duomo di Orvieto 10:00
+0|Foto en la Plaza del Panteón
+0|Café al lado de los Uffizi
+0|Reservar mesa
+0|Check out del hotel

@@ -194,7 +194,7 @@ dialog h3{font-size:18px}
 
 @media(min-width:900px){
   main{max-width:1100px}
-  #t-dia .cols{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
+  #t-dia .cols{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:32px;align-items:start}#t-dia .cols>#dia{min-width:0}
   #t-dia #mapa{height:calc(100vh - 260px);position:sticky;top:200px;margin-top:22px}
   .tabs{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(5,auto);justify-content:start;gap:4px;border-top:0;border-bottom:1px solid var(--linea);padding:0 12px}
   .tabs button{min-height:48px;padding:0 16px}
@@ -425,7 +425,8 @@ details.avanzado summary{justify-content:space-between;border-bottom:2px solid #
 #t-falta,#t-comer,#t-gastos,#t-mas{padding-top:40px}
 #t-falta::before,#t-comer::before,#t-gastos::before,#t-mas::before{height:24px}
 #t-falta::before{background-position:0 5px}
-.dias{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+/* El desvanecido del borde derecho va en una capa propia: con la máscara sobre toda la tira, su fondo se volvía transparente y el texto de la página se veía a través del último día */
+.dias::after{content:'';flex:none;width:40px;position:sticky;right:0;pointer-events:none;background:inherit;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
 .dias i.rojo,.hall .s.rojo,.aviso .s.rojo{background:var(--osv)}
 .linea-dia{font-size:15px;margin:4px 0 10px;color:#333}.linea-dia b{color:#111}
 .avance{margin:10px 0 16px}.avance .barra{height:14px;border:2px solid #111;background:#fff}.avance .barra i{background:var(--amarillo);display:block;height:100%}
@@ -504,6 +505,8 @@ body[data-tab="comer"] #fab-foto{display:none}
    ===================================================================== */
 body h1,body h2,body h3{font-weight:700}
 body ::placeholder{color:#6b6458}
+/* T6: de noche el fondo de los campos es oscuro; #6b6458 daba 2,9:1 */
+body.noche ::placeholder{color:#a8a190}
 
 /* Cabecera: franja de planos de color y firma tipográfica */
 body header{background:var(--papel);padding-top:max(0px,env(safe-area-inset-top))}
@@ -696,7 +699,7 @@ body #t-comer::before{background:
   radial-gradient(circle at 20px 50%,var(--o-rojo) 0 8px,transparent 8.5px) 0 0/76px 26px,
   radial-gradient(circle at 58px 50%,var(--o-ocre) 0 5px,transparent 5.5px) 0 0/76px 26px,
   radial-gradient(circle at 39px 50%,var(--tinta) 0 2px,transparent 2.5px) 0 0/76px 26px}
-body #t-gastos::before{content:"0123456789 0123456789 0123456789 0123456789 0123456789";font-size:24px;font-weight:700;line-height:25px;letter-spacing:.42em;color:var(--o-azul);white-space:nowrap;overflow:hidden;background:none}
+body #t-gastos::before{content:"0123456789 0123456789 0123456789 0123456789 0123456789";content:"0123456789 0123456789 0123456789 0123456789 0123456789" / "";font-size:24px;font-weight:700;line-height:25px;letter-spacing:.42em;color:var(--o-azul);white-space:nowrap;overflow:hidden;background:none}
 body #t-mas::before{background:
   radial-gradient(circle at 12% 50%,var(--o-verde) 0 8px,transparent 8.5px),
   repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 7px) 30% 0/70% 100% no-repeat}
@@ -814,6 +817,8 @@ body[data-tab="comer"] #fab-as,body[data-tab="gastos"] #fab-as{bottom:calc(var(-
 .opciones.escala button{height:44px;border-radius:50%;aspect-ratio:1;justify-self:center;width:44px;padding:0}
 .opciones.escala button.on{background:var(--rosa)}
 button.liga.peligro{color:var(--rojo);display:block;margin:6px auto 0}
+/* Quitar junto al título del formulario: siempre a la vista, sin desplazar */
+.dlg-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}.dlg-cab h3{min-width:0}.dlg-cab button.liga.peligro{margin:0;flex:none}
 .paso button.editar{font-size:.85rem;min-height:28px;padding:2px 0}
 
 /* Tiempos entre puntos del día y sección Transporte */
@@ -1060,3 +1065,16 @@ body:has(#offline:not([hidden])){padding-top:40px}
 /* Sin llave del asistente: su entrada no se muestra (nunca un botón muerto). */
 body.sin-asistente #fab,body.sin-asistente .h-as,body.sin-asistente #asistente,body.sin-asistente #ticket-l{display:none!important}
 .ficha .ev a,.ficha a.boton,.hj-ficha a{display:inline-flex;align-items:center;min-height:24px;min-width:24px} /* WCAG 2.5.8 en Comer */
+
+/* Pase editorial 9-dic: «Edit» va en la línea del título (antes ocupaba un renglón de 48 px por actividad). El área táctil sigue en 48 px: los márgenes negativos solo quitan alto al renglón. */
+.paso-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.paso-cab h3{flex:1;min-width:0;margin:0}
+.paso-cab button.editar{flex:none;margin:-8px 0 -8px 0;padding:0 0 0 12px;min-width:44px;text-align:right}
+
+/* Safari pintaba los selectores nativos de 23 px de alto: mismo mínimo táctil que el resto de los controles */
+body select{-webkit-appearance:none;appearance:none;min-height:44px;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111111' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+body.noche select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2f2f2' stroke-width='2'/%3E%3C/svg%3E")}
+
+/* Gastos: «Editar» a la derecha del monto, no en un renglón propio */
+.pago .pago-ed{flex:none;align-self:flex-start;min-width:44px;min-height:44px;padding:0 0 0 12px;text-align:right}
+.hall .editar{flex:none;min-width:44px;min-height:44px}

@@ -13,11 +13,13 @@ const liga = (href, texto, etiqueta) => href ? `<a href="${esc(href)}" target="_
 function boletoHTML(b) {
   if (!b) return '';
   let cuerpo = '';
-  if (b.codigo) cuerpo += `<b class="pc-codigo">${esc(b.codigo)}</b>`;
+  const sinNum = /^\s*(s[ií]|yes)\s*$/i.test(b.codigo || ''); // «reservado» sin número: no se muestra «sí» como si fuera un código
+  if (b.codigo && !sinNum) cuerpo += `<b class="pc-codigo">${esc(b.codigo)}</b>`;
   const url = webSegura(b.url);
   if (url) cuerpo += liga(url, tr('Open ticket', 'Abrir boleto'), tr('Open ticket (needs a connection)', 'Abrir boleto (necesita red)'));
   let estado;
-  if (!b.tiene) estado = b.obligatorio ? tr('Ticket missing', 'Falta el boleto') : tr('No ticket saved', 'Sin boleto guardado');
+  if (sinNum) estado = tr('Booked, no confirmation number saved', 'Reservado, sin número de confirmación guardado');
+  else if (!b.tiene) estado = b.obligatorio ? tr('Ticket missing', 'Falta el boleto') : tr('No ticket saved', 'Sin boleto guardado');
   else if (b.local) estado = tr('Saved on this phone', 'Guardado en este teléfono');
   else estado = tr('Not confirmed on this phone', 'Sin confirmar que esté en este teléfono');
   const aviso = url && !b.codigo ? `<span>${tr('The link needs a connection.', 'La liga necesita red.')}</span>` : '';
@@ -30,7 +32,8 @@ const lista = (items) => (items || []).filter(x => x && x.texto).map(x => `<li>$
 export function compromisoHTML(c) {
   if (!c || !hora(c.h)) return '';
   const filas = [];
-  const titulo = { reencuentro: tr('You meet again', 'Se ven de nuevo'), traslado: tr('Getting there', 'Traslado'), actividad: tr('Next', 'Sigue') }[c.tipo] || tr('Next', 'Sigue');
+  // «Next commitment · Next» repetía la palabra (LED-042): la actividad se llama actividad, y la que está en curso dice «Ahora».
+  const titulo = { reencuentro: tr('You meet again', 'Se ven de nuevo'), traslado: tr('Getting there', 'Traslado'), actividad: tr('Activity', 'Actividad') }[c.tipo] || tr('Activity', 'Actividad');
   const finOtroDia = hora(c.fin) && Number.isInteger(c.fin_d) && c.fin_d !== c.d && esDiaDelViaje(c.fin_d) ? ` (${diaLargo(c.fin_d)})` : '';
   const fin = hora(c.fin) ? ` ${tr('until', 'hasta')} ${c.fin}${finOtroDia}` : '';
   const cuando = `<div class="pc-hora"><b>${esc(c.h)}</b>${esc(fin)}<span>${tr('Rome time', 'hora de Roma')} · ${esc(esDiaDelViaje(c.d) ? diaLargo(c.d) : '')}</span></div>`;
@@ -47,6 +50,8 @@ export function compromisoHTML(c) {
     filas.push(`<div class="pc-fila"><small>${c.tipo === 'reencuentro' ? tr('Meeting point', 'Punto de encuentro') : tr('Where', 'Dónde')}</small><b>${esc(nom)}</b>${ir ? liga(ir, tr('Walking directions', 'Cómo llegar a pie'), tr(`Walking directions to ${nom}`, `Cómo llegar a pie a ${nom}`)) : ''}</div>`);
   }
   filas.push(boletoHTML(c.boleto));
+  const des = c.en_curso ? c.despues : null;
+  if (des && hora(des.h) && des.texto) filas.push(`<div class="pc-fila"><small>${tr('After this', 'Después')}</small><b>${esc(des.h)}${esDiaDelViaje(des.d) && des.d !== c.d ? ` · ${esc(diaLargo(des.d))}` : ''}</b><span>${esc(T(des.texto, des.texto_en))}</span></div>`);
   const en = c.encuentro;
   if (en && hora(en.h)) {
     const cuando = `${en.h}${esDiaDelViaje(en.d) && en.d !== c.d ? ` · ${diaLargo(en.d)}` : ''}`, donde = en.lugar?.nombre ? ` · ${en.lugar.nombre}` : '';
@@ -57,7 +62,7 @@ export function compromisoHTML(c) {
     filas.push(`<div class="pc-fila"><small>${tr('Meanwhile', 'Mientras tanto')}</small>${mio ? `<span>${tr('You', 'Tú')}</span><ul>${mio}</ul>` : ''}${otro ? `<span>${esc(nombre(c.otro_quien))}</span><ul>${otro}</ul>` : ''}</div>`);
   }
   return `<section class="compromiso" aria-labelledby="pc-titulo">
-<h2 id="pc-titulo">${tr('Next commitment', 'Próximo compromiso')} · ${esc(titulo)}</h2>
+<h2 id="pc-titulo">${c.en_curso ? tr('Now', 'Ahora') : `${tr('Next commitment', 'Próximo compromiso')} · ${esc(titulo)}`}</h2>
 ${cuando}
 ${filas.join('\n')}
 </section>`;

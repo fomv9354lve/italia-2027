@@ -1,0 +1,9 @@
+/* Ola 2 · paquete C: asesor de hoteles con salida a «este es mi hotel» y fila agrupada de Pendientes. */
+.he-lane{display:inline-block;white-space:nowrap}
+.he-sep{white-space:pre}
+.he-mio-caja{margin:8px 0 6px}
+.he a.he-btn,.he button.he-btn{min-height:44px;padding:0 14px;border:1px solid var(--tinta);font:inherit;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center}
+.he button.he-mio{background:var(--tinta);color:var(--papel);width:100%;justify-content:center}
+.hotel-grupo>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+details.hotel-grupo{display:block}
+.hotel-grupo .acc-hotel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}

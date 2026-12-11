@@ -134,6 +134,15 @@ export default {
    "lat": 43.7695,
    "lng": 11.2558,
    "para": "juntos"
+  },
+  {
+   "id": "ej-bistro",
+   "nombre": "Bistró Mezzogiorno (ejemplo)",
+   "tipo": "comida",
+   "ciudad": "Roma",
+   "lat": 41.8975,
+   "lng": 12.4731,
+   "para": "juntos"
   }
  ],
  "plan": [
@@ -408,6 +417,85 @@ export default {
  ],
  "evidencias": [
   {
+   "id": "ev-ej-bistro-plato_lau",
+   "lugar_id": "ej-bistro",
+   "campo": "plato_lau",
+   "valor": {
+    "nombre": "Risotto ai funghi"
+   },
+   "fragmento": "Risotto ai funghi",
+   "fuente_url": "https://example.org/bistro/carta",
+   "tipo_fuente": "web_oficial",
+   "verificado": "2026-12-01T00:00:00Z",
+   "caduca": "2032-04-30T00:00:00Z"
+  },
+  {
+   "id": "ev-ej-bistro-plato_osv",
+   "lugar_id": "ej-bistro",
+   "campo": "plato_osv",
+   "valor": {
+    "nombre": "Tagliata di manzo"
+   },
+   "fragmento": "Tagliata",
+   "fuente_url": "https://example.org/bistro/carta",
+   "tipo_fuente": "web_oficial",
+   "verificado": "2026-12-01T00:00:00Z",
+   "caduca": "2032-04-30T00:00:00Z"
+  },
+  {
+   "id": "ev-ej-bistro-alerta:pecera",
+   "lugar_id": "ej-bistro",
+   "campo": "alerta:pecera",
+   "valor": {
+    "valor": "no",
+    "base": "carta"
+   },
+   "fragmento": "La carta no tiene mariscos vivos.",
+   "fuente_url": "https://example.org/bistro/carta",
+   "tipo_fuente": "web_oficial",
+   "verificado": "2026-12-01T00:00:00Z",
+   "caduca": "2032-04-30T00:00:00Z"
+  },
+  {
+   "id": "ev-ej-bistro-horario",
+   "lugar_id": "ej-bistro",
+   "campo": "horario",
+   "valor": {
+    "texto": "12:30-15:00 y 19:00-23:00; lunes cerrado; los miércoles cerrado al mediodía (solo cena)",
+    "dias_cerrado": [
+     1
+    ],
+    "cierres_servicio": [
+     {
+      "dia": 3,
+      "servicio": "almuerzo"
+     }
+    ]
+   },
+   "fragmento": "los miércoles cerrado al mediodía",
+   "fuente_url": "https://example.org/bistro",
+   "tipo_fuente": "web_oficial",
+   "verificado": "2026-12-01T00:00:00Z",
+   "caduca": "2032-04-30T00:00:00Z"
+  },
+  {
+   "id": "ev-ej-bistro-confianza",
+   "lugar_id": "ej-bistro",
+   "campo": "confianza",
+   "valor": {
+    "confianza": "alta",
+    "comidas": [
+     "almuerzo",
+     "cena"
+    ]
+   },
+   "fragmento": "Confianza alta",
+   "fuente_url": "https://example.org/bistro",
+   "tipo_fuente": "web_oficial",
+   "verificado": "2026-12-01T00:00:00Z",
+   "caduca": "2032-04-30T00:00:00Z"
+  },
+  {
    "id": "ev-ej-osteria-plato_lau",
    "lugar_id": "ej-osteria",
    "campo": "plato_lau",
@@ -439,10 +527,10 @@ export default {
    "campo": "alerta:pecera",
    "valor": {
     "valor": "no",
-    "base": "evidencia"
+    "base": "foto"
    },
-   "fragmento": "La carta no tiene mariscos.",
-   "fuente_url": "https://example.org/osteria/carta",
+   "fragmento": "La foto de la sala no muestra pecera (ejemplo).",
+   "fuente_url": "https://example.org/osteria/sala",
    "tipo_fuente": "web_oficial",
    "verificado": "2026-12-01T00:00:00Z",
    "caduca": "2032-04-30T00:00:00Z"
@@ -583,7 +671,7 @@ export default {
    "campo": "alerta:pecera",
    "valor": {
     "valor": "no",
-    "base": "evidencia"
+    "base": "carta"
    },
    "fragmento": "Carta sin mariscos.",
    "fuente_url": "https://example.org/vineria/carta",

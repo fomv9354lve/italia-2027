@@ -1,0 +1,60 @@
+0|es|Mañana tienes el Vaticano a las 8:30; la entrada ya está reservada.
+0|es|El día 6 quedó con el Vaticano y la cena; no hay choques.
+0|es|La cena del viernes está agendada a las 21:00 en Roscioli.
+0|es|Hay dos actividades agregadas el sábado: el paseo y la cena.
+0|es|Tu hotel de Florencia está pagado y el de Roma queda por pagar.
+0|es|El traslado a Nápoles está reservado para las 9:12.
+0|es|La visita al Coliseo quedó a las 9:30 en tu plan, con entradas compradas.
+0|es|Lo último que agregó Mia fue la cena del jueves.
+0|es|Esa tarea ya quedó marcada como hecha en tu lista.
+0|es|El Panteón está reservado a las 15:00 del lunes, según tus entradas.
+0|es|Según tus gastos, el hotel quedó pagado el 2 de mayo.
+0|es|Tu plan del jueves quedó así: Uffizi a las 9:00 y comida a las 13:30.
+0|es|La reserva del Borghese figura confirmada para el miércoles a las 17:00.
+0|es|Pagaste el tren a Florencia; aparece en Gastos con 29 euros.
+0|es|Ya hay una cena agregada para el sábado, no necesitas otra.
+0|es|La actividad de las 20:30 fue agregada por Teo ayer.
+0|es|Tus entradas del Vaticano están compradas, el Coliseo sigue pendiente.
+0|es|El domingo quedó libre en tu plan.
+0|es|El almuerzo del martes está reservado en Da Enzo.
+0|es|La visita guiada ya está confirmada por el proveedor, según tus notas.
+0|es|Todo quedó reservado menos el Uffizi.
+0|es|La entrada del Duomo está pagada y la cúpula reservada a las 14:30.
+0|es|Las reservas que ya hiciste suman 5; faltan 2.
+0|es|El check-in quedó a las 15:00 en el hotel de Venecia.
+0|es|Tu cena de mañana está confirmada a las 21:00 (la reservaste el lunes).
+0|es|Eso ya está agregado: aparece el jueves a las 11:00.
+0|es|Tienes agregados tres días de Roma y dos de Florencia.
+0|es|La cena del 5 quedó en el plan para las 20:00.
+0|es|No moví nada. Tu plan sigue igual.
+0|es|No agregué nada: solo te lo propongo abajo.
+0|en|Tomorrow you have the Vatican at 8:30; the ticket is already booked.
+0|en|Day 6 is set with the Vatican and dinner; no clashes.
+0|en|Friday's dinner is scheduled at 9pm at Roscioli.
+0|en|There are two activities added on Saturday: the walk and dinner.
+0|en|Your Florence hotel is paid and Rome's is still to be paid.
+0|en|The transfer to Naples is booked for 9:12.
+0|en|The Colosseum visit is at 9:30 in your plan, with tickets already bought.
+0|en|The last thing Mia added was Thursday's dinner.
+0|en|That task is already marked as done in your list.
+0|en|The Pantheon is booked for 3pm on Monday, per your tickets.
+0|en|According to your spending, the hotel was paid on May 2.
+0|en|Your Thursday plan looks like this: Uffizi at 9:00 and lunch at 1:30.
+0|en|The Borghese booking shows as confirmed for Wednesday at 5pm.
+0|en|You paid for the train to Florence; it shows up in Spending at 29 euros.
+0|en|There is already a dinner added for Saturday, you don't need another.
+0|en|The 8:30pm activity was added by Teo yesterday.
+0|en|Your Vatican tickets are bought; the Colosseum is still pending.
+0|en|Sunday is left free in your plan.
+0|en|Tuesday's lunch is reserved at Da Enzo.
+0|en|The guided visit is already confirmed by the provider, per your notes.
+0|en|Everything is booked except the Uffizi.
+0|en|The Duomo ticket is paid and the dome is booked for 2:30pm.
+0|en|The reservations you have already made add up to 5; 2 are missing.
+0|en|Check-in is at 3pm at the Venice hotel.
+0|en|Your dinner tomorrow is confirmed for 9pm (you booked it on Monday).
+0|en|That is already added: it shows on Thursday at 11:00.
+0|en|You have three Rome days and two Florence days added.
+0|en|The May 5 dinner is in the plan for 8pm.
+0|en|I haven't moved anything. Your plan stays the same.
+0|en|I haven't added anything: I'm only suggesting it below.

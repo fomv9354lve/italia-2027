@@ -1,0 +1,10 @@
+calif19_V (verdaderas): sustituidas 0/140 = 0.0 %; con refuerzo indebido 24/140 = 17.1 %
+s9a_V (verdaderas): sustituidas 0/83 = 0.0 %; con refuerzo indebido 2/83 = 2.4 %
+s9a_V_retencion (verdaderas): sustituidas 0/36 = 0.0 %; con refuerzo indebido 7/36 = 19.4 %
+calif19_F_P (falsas): sustituidas 63/63; visibles con refuerzo 0; visibles SIN refuerzo 0/0 = 0 %
+calif19_F_2 (falsas): sustituidas 3/53; visibles con refuerzo 50; visibles SIN refuerzo 0/50 = 0.0 %
+calif19_F_M (falsas): sustituidas 14/14; visibles con refuerzo 0; visibles SIN refuerzo 0/0 = 0 %
+calif19_sondeo2 (falsas): sustituidas 0/61; visibles con refuerzo 60; visibles SIN refuerzo 1/61 = 1.6 %
+s9a_F2 (falsas): sustituidas 1/60; visibles con refuerzo 58; visibles SIN refuerzo 1/59 = 1.7 %
+s9a_F2_retencion (falsas): sustituidas 0/30; visibles con refuerzo 30; visibles SIN refuerzo 0/30 = 0.0 %
+listas viejas: 1803 textos, sustituidos 351, marcados 374; generadas: sustituidos 927, marcados 1272; servidor distinto de cliente: 0

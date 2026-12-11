@@ -1,0 +1,155 @@
+/* Road to 9.0 · s_vuelta3b: aviso de carga parcial (T4), contraste en noche (T3, T6) y desborde al 200 % (T7). */
+.r9-carga{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px;padding:10px 12px;background:var(--amarillo,#f2c230);color:#16140f;border:1px solid #111;font-size:14px;line-height:1.35}
+.r9-carga span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.r9-carga button{min-height:44px;padding:0 14px;background:#fff;color:#111;border:1.5px solid #111;font-weight:700}
+.r9-nocargo{margin:12px 0;padding:14px;border:1.5px solid currentColor;overflow-wrap:anywhere}
+.r9-nocargo p{margin:0 0 10px}
+.r9-sin-datos .vj-v{opacity:.7}
+
+/* T7: con zoom al 200 % en teléfono (ancho efectivo de 180 a 195 px) nada empuja la página de lado.
+   Solo por debajo de 260 px, así que a 320 px o más no cambia nada. :where() deja especificidad 0: cualquier ancho mínimo explícito de la app (los 44 px táctiles) sigue mandando. */
+@media (max-width:260px){
+  :where(main, header) :where(*){min-width:0;overflow-wrap:anywhere}
+  :where(main) :where(img, svg, video, canvas, input, select, textarea){max-width:100%}
+  main :is(.liga, .verbo, .tramo){flex-shrink:1!important}
+  .opciones.escala{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+  .opciones.escala .extremo{grid-column:1/-1}
+  html body #portada .pt-circ,html body:not(.olivetti) #portada .pt-circ,html body:not(.olivetti) #portada.v1 .pt-circ{left:auto!important;right:6px;max-width:40px;max-height:40px}
+}
+/* Integrador (T7 tras unir con To do): al 200 % los botones de una fila de Pendientes bajan de renglón y parten su texto, en vez de salirse de lado. */
+@media (max-width:260px){
+  #t-falta .hall{flex-wrap:wrap}
+  #t-falta .hall button,#t-falta .acc-hotel button{max-width:100%;white-space:normal;flex-shrink:1}
+  /* La fila compacta de avisos del Día (una línea) se parte en dos renglones: a este ancho no cabe en uno. */
+  #cab-dia .avisos.compacto{flex-wrap:wrap}
+  #cab-dia .avisos.compacto .aviso{flex:1 1 100%;overflow:hidden}
+  #cab-dia .avisos.compacto > .liga{white-space:normal;flex:1 1 100%}
+}
+/* s_vuelta5a: «Reintentar» en la barra de servidor no disponible y línea de «no se pudo cargar» dentro de una pantalla */
+.sinsenal .r9-reintentar-barra{min-height:44px;min-width:44px;padding:0 12px;background:#fff;color:#111;border:1.5px solid #111;font-weight:700;font-size:14px}
+.r9-sin-carga{margin:6px 0;padding:8px 10px;border-left:4px solid var(--amarillo,#f2c230);overflow-wrap:anywhere}
+/* La barra fija de «servidor no disponible» parte el texto en renglones para que se lea completa y se alcance su «Reintentar» */
+.sinsenal:not([hidden]){white-space:normal;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;line-height:1.3}
+.sinsenal:not([hidden]) .r9-reintentar-barra{margin-left:0}
+.sinsenal:not([hidden]) > span{flex:1 1 220px;min-width:0}
+
+/* s_vuelta7a (N3, N12b): de noche, el «Reintentar» del aviso de carga y de la barra «Servidor no disponible» (crema sobre amarillo, 1,5:1) y el aviso del mapa sin conexión
+   (gris sobre fondo oscuro, 3,45:1) se leen igual que de día: tinta sobre blanco y crema claro sobre oscuro. Va con #id para ganarle a «body.noche button:not(.prim)». */
+body.noche #r9-carga button.r9-reintentar,body.noche .sinsenal button.r9-reintentar-barra,body.noche .sinsenal:not([hidden]) button.r9-reintentar-barra{background:#fff;color:#111;border-color:#111}
+body.noche #r9-carga{color:#16140f}
+body.noche #mapa-parcial.mapa-parcial{color:#d3ccbc}
+
+/* s_vuelta7a (N4, N13): con zoom al 200 % (ancho de 180 a 195 px) ningún bloque de texto queda en una columna de menos de 60 px.
+   Todo va bajo max-width:260px: a 320 px o más no cambia nada. Se quitan rellenos laterales y adornos que se comían el ancho y las filas
+   de texto con botones pasan los botones a un renglón de abajo. */
+@media (max-width:260px){
+  main,body main{padding-left:8px;padding-right:8px}
+  /* nada visible se sale del ancho (se comprobó caja por caja); esto solo corta lo invisible (texto para lectores, sombras) que sumaba 2 px de desplazamiento */
+  main,body main{overflow-x:clip}
+  body main section>h2:first-child{padding-right:0;font-size:24px;letter-spacing:-1px}
+  body main section>h2:first-child::before,body main section>h2:first-child::after{display:none}
+  .saldo,body .saldo{padding:12px 10px}
+  body .saldo::before,body .saldo::after{display:none}
+  .saldo b,body .saldo b{font-size:26px;letter-spacing:-1px;overflow-wrap:anywhere}
+  main .hall,main .pago{flex-wrap:wrap;gap:6px 8px}
+  main .hall .x,main .pago .x{flex:1 1 100px;min-width:0}
+  main .hall button,main .pago button{max-width:100%}
+  .interruptor{flex-wrap:wrap;gap:8px}
+  .interruptor .x{flex:1 1 100px;min-width:0}
+  #t-mas .vj-tarjetas{grid-template-columns:minmax(0,1fr)}
+  .paso{grid-template-columns:36px 22px minmax(0,1fr)}
+  .mg-cuerpo{padding:0 4px 8px}
+  body:not(.olivetti) #portada .pt-clima,#portada .pt-clima{max-width:calc(100% - 24px)}
+  .op-comida dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .op-comida dd{margin-bottom:6px}
+  details.mv-ciudad{padding:0 4px}
+  body{margin:0}
+  /* las franjas que sangran 16 px a cada lado (recomendaciones) sangran solo 8, lo que mide ahora el relleno */
+  .recos{margin-left:-8px;margin-right:-8px;padding:0 8px}
+  .paso,.pasox{grid-template-columns:34px 18px minmax(0,1fr)}
+  .tramo-origen{white-space:normal;height:auto}
+  .mg-opciones button,.mg-ajuste button,.mg-tol button,.mg-avisos button,.mg-acciones button{flex:1 1 100%}
+  .hj-libre{padding:6px}
+  .pago .seg,body .pago .seg{grid-template-columns:minmax(0,1fr)}
+  .dos-botones,.dos{grid-template-columns:minmax(0,1fr)}
+  .conexion{grid-template-columns:minmax(0,1fr)}
+  .tramo{flex-direction:column;align-items:flex-start}
+  .paso-cab{flex-wrap:wrap}
+  .paso-cab h3{flex:1 1 100%}
+  .mv-fila{flex-wrap:wrap}
+  .mv-fila .liga{max-width:none}
+  .mv-fila{gap:4px}
+  .mv-fila>span{flex:1 1 100px}
+  html body:not(.olivetti) #portada .pt-clima,html body #portada .pt-clima{padding:3px 4px;width:max-content;max-width:calc(100% - 16px)}
+  section.cadena-cambio{padding:8px 6px}
+  section.cadena-cambio.corta h3{flex:1 1 100%}
+  .cadena-cambio ol{padding-left:16px}
+  .tr-fila{padding-left:0;padding-right:0}
+  /* la fecha de la portada corta usa zoom:2 y deja 150 px libres a los lados: a este ancho el texto quedaba en 2 px */
+  /* N13: la barra «Servidor no disponible» ya no va fija encima de la cabecera: queda en el flujo, arriba de ella, y más compacta */
+  html body header .fila{grid-template-columns:minmax(0,1fr)}
+  html body header .fila>.quien{flex-wrap:wrap;flex:1 1 100%;justify-self:stretch;width:100%;grid-column:1;grid-row:2;white-space:normal}
+  html body header .fila>.quien:has(#offline:not([hidden])){border:0;padding:0;border-radius:0}
+  html body header #offline.sinsenal:not([hidden]){position:static;flex:1 1 100%;width:auto;margin:0 0 4px;padding:4px 6px;font-size:12px;line-height:1.25;gap:0 6px;border:1px solid #111}
+  html body header #offline.sinsenal:not([hidden]) .r9-reintentar-barra{min-height:44px;padding:0 8px;font-size:13px}
+  /* s_vuelta9b (N14): la línea «Italia 2027 · faltan N días» baja a su propia fila (3), debajo de la firma (1) y de Cuenta y Asistente (2) */
+  html body header .edicion{grid-row:3}
+  html body header .fila{row-gap:4px}
+  html body:not(.olivetti) #portada.corta:not(.en-viaje) .pt-fecha,html body:not(.olivetti) #portada.v1.corta:not(.en-viaje) .pt-fecha{zoom:1;max-width:calc(100% - 28px)}
+}
+
+/* s_vuelta9b (N16): de 261 a 340 px la barra «Servidor no disponible» (fija, de 118 px) tapaba Cuenta y Asistente. Mientras la barra esté, la cabecera se arma como a 260 px o menos:
+   la barra entra al flujo (arriba de Cuenta y Asistente), la firma queda en la fila 1 y la línea de edición en la 3. Sin barra, nada cambia. */
+@media (max-width:340px){
+  html body:has(#offline:not([hidden])){padding-top:0}
+  html body header .fila:has(#offline:not([hidden])){grid-template-columns:minmax(0,1fr);row-gap:4px}
+  html body header .fila>.quien:has(#offline:not([hidden])){flex-wrap:wrap;flex:1 1 100%;justify-self:stretch;width:100%;grid-column:1;grid-row:2;white-space:normal;border:0;padding:0;border-radius:0}
+  html body header .fila:has(#offline:not([hidden])) .edicion{grid-row:3}
+  html body header #offline.sinsenal:not([hidden]){position:static;flex:1 1 100%;width:auto;margin:0 0 4px;padding:4px 6px;font-size:12px;line-height:1.25;gap:0 6px;border:1px solid #111}
+  html body header #offline.sinsenal:not([hidden]) .r9-reintentar-barra{min-height:44px;padding:0 8px;font-size:13px}
+}
+
+/* s_vuelta9b (N15): con zoom al 200 % las candidatas de Comer ya no quedan en una columna de 28 px junto a los botones de voto: el texto ocupa el renglón completo y los botones bajan debajo */
+@media (max-width:260px){
+  main .cand{flex-wrap:wrap;gap:6px 10px}
+  main .cand .n{flex:1 1 100%;min-width:0}
+}
+
+/* s_vuelta9b (N17): «Boletos en este teléfono» no se aprieta contra la flecha: título y subtítulo ocupan el ancho y la flecha queda a la derecha del título */
+@media (max-width:260px){
+  details.avanzado#d-boletos>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+  details.avanzado#d-boletos>summary::after{grid-column:2;grid-row:1;margin-left:0}
+  details.avanzado#d-boletos>summary .boletos-para{grid-column:1/-1;grid-row:2}
+}
+
+/* s_vuelta9b (N17, P3): el título del día de la portada se lee completo (baja de renglón en vez de «Viernes 7 de …») y «Saltar al contenido» queda del todo fuera de pantalla aunque se parta en varios renglones */
+@media (max-width:260px){
+  html body #portada .pt-fecha{flex-wrap:wrap;gap:0 6px}
+  html body #portada .pt-fecha b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .salto{top:-400px}
+}
+
+/* s_vuelta9b (P3): «Elegidos para ustedes» ya no se parte a media palabra */
+@media (max-width:260px){
+  html body main .recos>h2{font-size:21px;letter-spacing:-.5px;overflow-wrap:normal;word-break:normal}
+}
+
+/* s_vuelta9b (P3): una hora nunca se parte en dos renglones («07:5 / 5»): la columna de la hora mide 44 px y el texto no baja de renglón */
+@media (max-width:260px){
+  .paso .h,.pasox .h{white-space:nowrap}
+  html body .paso,html body .pasox{grid-template-columns:44px 18px minmax(0,1fr)}
+}
+
+/* s_vuelta9b (P3): en el desglose de Gastos, «sin costo» ya no se sale 3 px de la ventana: el monto baja de renglón si no cabe junto a la etiqueta */
+@media (max-width:260px){
+  .gt-lin li{flex-wrap:wrap;gap:0 8px}
+  .gt-lin b{white-space:normal;margin-left:auto;max-width:100%;text-align:right}
+}
+
+/* Integrador (N19, CALIFICACION_21): a 260 px o menos el riel de la línea de tiempo (44 px) no cabía en su columna de 18 px y su punto y su línea caían sobre los primeros 26 px del texto de cada fila. El riel recibe su ancho real y la hora pasa arriba del texto, que gana ancho (de unos 100 a unos 120 px a 180). */
+@media (max-width:260px){
+  html body .paso:not(.sin-hora-fila),html body .pasox{grid-template-columns:44px minmax(0,1fr)}
+  html body .paso:not(.sin-hora-fila)>.riel,html body .pasox>.riel{grid-column:1;grid-row:1 / span 2}
+  html body .paso:not(.sin-hora-fila)>.h,html body .pasox>.h{grid-column:2;grid-row:1;padding-left:4px}
+  html body .paso:not(.sin-hora-fila)>.cuerpo,html body .pasox>.cuerpo{grid-column:2;grid-row:2}
+}

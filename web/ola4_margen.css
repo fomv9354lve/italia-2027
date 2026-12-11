@@ -1,0 +1,31 @@
+/* Ola 4 · «Margen»: sección plegada del detalle de una actividad individual. Solo colores y tipografía ya existentes. */
+.hj-margen { margin: 12px 0; }
+.mg { border: 1px solid var(--linea); border-radius: 8px; background: var(--velo); }
+.mg > summary { cursor: pointer; padding: 12px; min-height: 48px; display: flex; align-items: center; font-weight: 600; color: var(--tinta); }
+.mg > summary:focus-visible, .mg button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.mg-cuerpo { padding: 0 12px 12px; display: grid; gap: 8px; }
+.mg-nota { margin: 0; color: var(--gris); font-size: .92rem; }
+.mg-aviso { margin: 0; padding: 8px; border: 1px solid var(--acento-txt); border-radius: 6px; color: var(--tinta); }
+.mg-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mg-grupo > b { flex: 0 0 100%; }
+.mg button { min-height: 44px; min-width: 44px; padding: 8px 12px; border: 2px solid var(--tinta); border-radius: 8px; background: var(--papel); color: var(--tinta); font: inherit; cursor: pointer; }
+.mg button[aria-pressed="true"] { background: var(--amarillo); color: var(--sobre-oro); font-weight: 600; }
+.mg button[disabled] { opacity: 1; border-color: var(--suave); color: var(--gris); cursor: default; }
+.mg-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-salida { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.mg-salida p { margin: 0; }
+.mg-salida .mg-compromiso { font-weight: 600; margin-top: 6px; }
+.mg-salida .mg-procedencia, .mg-salida .mg-individual { color: var(--gris); font-size: .92rem; }
+/* v2: el cajón vive en el hilo; el disparador es un enlace discreto */
+.mg-sitio { margin: 6px 0 0; }
+.mg { border: 0; background: transparent; }
+.mg > summary.mg-enlace { display: inline-flex; min-height: 44px; padding: 0; font-weight: 400; text-decoration: underline; color: var(--tinta); }
+.mg[open] { border: 1px solid var(--linea); background: var(--velo); border-radius: 8px; }
+.mg[open] > summary.mg-enlace { padding: 0 12px; }
+.mg-opciones, .mg-ajuste, .mg-tol, .mg-avisos { display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-otro, .mg-sup, .mg-puente { display: grid; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--linea); }
+.mg-avisos button.sug { background: var(--amarillo); color: var(--sobre-oro); font-weight: 600; }
+.mg-veredicto { font-weight: 600; }
+.mg-efecto, .mg-supuesto { color: var(--tinta); }
+.mg-ruta a { color: var(--tinta); }
+.mg-pregunta { font-weight: 600; }

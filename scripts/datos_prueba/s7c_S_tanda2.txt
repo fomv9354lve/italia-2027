@@ -1,0 +1,47 @@
+1|Entrada a la Galería de los Uffizi, 14:00
+1|Tour del Coliseo con acceso a la arena
+1|Boletos para subir a la cúpula de Brunelleschi
+1|Visita a la Cappella Sansevero y su Cristo Velado
+1|Museo Archeologico Nazionale di Napoli, ingresso 9:30
+1|Naples Archaeological Museum, mummies section
+1|Vatican Museums, early entry
+1|Visita al Museo Novecento de Florencia
+1|Galleria Borghese turno de las 9
+1|Colosseum and Roman Forum combined visit
+1|Duomo di Siena e Libreria Piccolomini
+1|Palacio Ducal de Venecia, ruta de los secretos
+1|Basilica di San Marco, mosaics
+1|Collezione Peggy Guggenheim, Venezia
+1|Punta della Dogana, visita
+1|Bienal de Venecia, Giardini
+1|Guía en el Foro Romano y Palatino
+1|Castel Sant'Angelo, terraza y museo
+1|Scavi di Pompei con audioguida
+1|Giardini di Boboli e Palazzo Pitti
+1|Galería de la Academia para ver el David
+1|MAXXI, visita 17:00
+1|Pantheon, entrada con audioguía
+1|Visita a Pompeya saliendo desde Nápoles
+1|Cupola di Brunelleschi, salita
+0|Pasear alrededor del Foro sin entrar
+0|Foto con la Fontana di Trevi
+0|Cena en un restaurante frente al Panteón
+0|Vista del Duomo desde la azotea del hotel
+0|Hotel Uffizi Suites, check-in
+0|Comprar los boletos de los Uffizi en el sitio oficial
+0|Revisar horarios del Vaticano
+0|Walk by the Colosseum on the way to dinner
+0|Meeting at the Academy of Sciences
+0|Palazzo Ducale di Gubbio
+0|Museo Archeologico di Bologna
+0|Duomo di Pisa, torre inclinada
+0|Panteón de París
+0|Café junto a la Basílica de San Pedro
+0|Tren a Venecia a las 8:15
+0|Passeggiata esterna a Castel Sant'Angelo
+0|Pasar por la Piazza Navona
+0|Lavandería
+0|Desayuno cerca del Duomo
+0|Mirare la cupola dal ristorante
+0|Reunión en la Academia de Bellas Artes
+0|Look at the Pantheon from the piazza café

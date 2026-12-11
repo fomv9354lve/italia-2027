@@ -21,7 +21,9 @@
 .reco h3{font-size:20px;line-height:1.1;margin:0}
 .reco p{font-size:15px;line-height:1.4;margin:0}
 .reco small{font-size:13px;color:#555}
-.reco-acc{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.reco-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.reco-acc .prim,.reco-acc .boton{flex:1 1 auto;white-space:nowrap;padding-left:14px;padding-right:14px;text-align:center;justify-content:center}
+.recos-tira:has(.reco:only-child){grid-auto-columns:100%}
 .reco-acc .prim,.reco-acc .boton{min-height:44px}
 body.noche .reco{background:#0d0d0f;border-color:#f2f2f2;box-shadow:5px 5px 0 #f2f2f2}
 body.noche .reco small{color:#bdbdbd}
@@ -51,3 +53,9 @@ body.noche .reco small{color:#bdbdbd}
 body.noche .ficha summary{border-color:#f2f2f2}
 body.noche .ficha .barra{background:#333;border-color:#f2f2f2}
 body.noche .ficha-cerrado{color:#ff8a8a}
+/* Horario y estado de los datos: lo no confirmado se distingue de un hecho */
+.ficha-horario{font-size:14px;line-height:1.35;margin:0}
+.ficha-horario.por-confirmar{border-left:4px solid #b36b00;padding-left:8px}
+.ficha-total small{display:block;font-weight:400;color:#555}
+body.noche .ficha-total small{color:#bdbdbd}
+body.noche .ficha-horario.por-confirmar{border-color:#f2c14e}

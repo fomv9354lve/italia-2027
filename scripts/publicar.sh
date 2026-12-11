@@ -30,7 +30,20 @@ for base, dirs, files in os.walk(os.path.join(raiz, 'web')):
 shutil.copy2(os.path.join(raiz, 'datos', 'transporte_oficial.json'), os.path.join(dest, 'datos', 'transporte_oficial.json'))
 print(f'Copiados {n} archivos de web/ + datos/transporte_oficial.json')
 PY
-printf '<!DOCTYPE html><meta http-equiv="refresh" content="0;url=web/"><title>Insieme</title>' > "$D/index.html"
+printf '<!DOCTYPE html><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=web/"><title>Insieme</title>' > "$D/index.html"
+# Que los buscadores no indexen ni la pantalla de entrada (auditoría del 10-dic): cabecera noindex para todo el sitio.
+# Sin «Disallow» en robots.txt a propósito: si se les prohíbe entrar, no leen el noindex y la dirección puede quedar listada.
+# B04.4: además van las cabeceras de seguridad de scripts/despliegue/_headers (CSP, frame-ancestors, nosniff, Referrer-Policy,
+# Permissions-Policy), con el noindex dentro del mismo bloque «/*» (Cloudflare no combina dos bloques iguales).
+python3 - "$RAIZ/scripts/despliegue/_headers" "$D/_headers" <<'PY'
+import sys
+t = open(sys.argv[1], encoding='utf-8').read().split('\n'); out = []; puesto = False
+for l in t:
+    out.append(l)
+    if l.strip() == '/*' and not puesto: out.append('  X-Robots-Tag: noindex, nofollow'); puesto = True
+if not puesto: out = ['/*', '  X-Robots-Tag: noindex, nofollow'] + out
+open(sys.argv[2], 'w', encoding='utf-8').write('\n'.join(out))
+PY
 
 # 2. Revisión de contenido de TODO lo copiado.
 set +e

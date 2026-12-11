@@ -1,0 +1,45 @@
+/* D-N1: fila compacta de avisos del día (una línea) cuando no cabe la primera actividad sobre la barra de pestañas. */
+#cab-dia .avisos.compacto { display: flex; gap: 6px; margin: 0; align-items: stretch; }
+#cab-dia .avisos.compacto .aviso { flex: 1 1 auto; min-width: 0; min-height: 44px; padding-top: 0; padding-bottom: 0; }
+/* Integrador (cuarta calificación de Day): el aviso compacto se lee entero. Hasta tres renglones cortos en vez de uno cortado con puntos; sin la flecha, y con el
+   contador corto («4 más»), el texto gana ancho. Solo si ni así cabe se corta, al final del tercer renglón. */
+#cab-dia .avisos.compacto .aviso { gap: 6px; padding-left: 8px; padding-right: 8px; align-items: center; }
+#cab-dia .avisos.compacto .aviso > i { display: none; }
+#cab-dia .avisos.compacto .aviso > span:nth-child(2) { min-width: 0; overflow: hidden; white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+#cab-dia .avisos.compacto > .liga { flex: none; min-height: 44px; padding: 0 8px; white-space: nowrap; }
+
+/* D-R1: cabecera del día compacta cuando la primera fila del hilo no cabe sobre la barra (app.js, encajarCabecera). */
+body:not(.olivetti) #portada.corta:not(.en-viaje) { zoom: .5; height: 190px; }
+body:not(.olivetti) #portada.corta:not(.en-viaje) .pt-clima { zoom: 1.7; }
+body:not(.olivetti) #portada.corta:not(.en-viaje) .pt-fecha, body:not(.olivetti) #portada.v1.corta:not(.en-viaje) .pt-fecha { zoom: 2; left: 50%; right: auto; top: 28%; bottom: auto; transform: translate(-50%, -50%); max-width: calc(100% - 150px); padding: 2px 9px; }
+.cadena-cambio.corta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 4px 10px; margin-bottom: 8px; }
+.cadena-cambio.corta h3 { margin: 0; flex: 1 1 0; min-width: 0; font-size: .95rem; }
+.cadena-cambio.corta .cc-mas { flex: none; min-height: 44px; padding: 0 8px; background: none; border: 0; text-decoration: underline; font: inherit; font-size: .9rem; color: inherit; }
+.cadena-cambio.corta > ol, .cadena-cambio.corta > .cc-libre, .cadena-cambio.corta > .cc-nc { flex: 0 0 100%; max-height: 0; margin: 0; padding: 0; overflow: hidden; }
+.cadena-cambio.corta > .cc-mal { flex: 0 0 100%; margin: 0 0 6px; }
+
+/* vuelta7b (D-N3): pasos 4 y 5 de encajarCabecera, solo cuando la portada corta no bastó (320×568). Mismas medidas que el modo «en viaje» para la tarjeta del día. */
+#cab-dia.apretada .siguiente { margin: 6px 0 8px; padding-top: 6px; padding-bottom: 6px; }
+#cab-dia.apretada .siguiente .x { flex: 1 1 0; min-width: 0; }
+#cab-dia.apretada .siguiente { gap: 6px; }
+#cab-dia.apretada .siguiente :is(.boton, button) { min-height: 44px; padding: 0 10px; font-size: 14px; }
+#cab-dia.apretada .siguiente .x b { font-size: 16px; line-height: 1.2; }
+#cab-dia.sin-linea .linea-dia { display: none; }
+#dia .cadena-cambio.corta.apretada { padding-top: 0; padding-bottom: 0; margin-bottom: 4px; }
+body:not(.olivetti) #portada.corta.apretada:not(.en-viaje) { height: 160px; }
+
+/* vuelta7b (D-N2): el rótulo del clima nunca pierde el número ni el «°»: en una línea, y si no cabe se acorta la descripción («Parcialmente nub…, 24°»). En la portada corta la fecha sube
+   para no taparlo. */
+#portada .pt-clima .pt-l1 { display: block; min-width: 0; white-space: nowrap; }
+#portada .pt-clima .pt-desc { display: inline-block; max-width: 9em; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+#portada .pt-clima .pt-gr { white-space: nowrap; }
+
+/* vuelta7b: el pendiente al que lleva «N avisos más» del Día se resalta un momento. Contorno, no color solo; sin animación si se pidió menos movimiento. */
+.resalta-dia { outline: 3px solid var(--tinta, #111); outline-offset: 2px; background-color: color-mix(in srgb, var(--amarillo, #f2c230) 35%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .resalta-dia { transition: outline-color .4s, background-color .4s; } }
+
+/* vuelta10a (D-N5): el aviso compacto de encime con aire vertical (antes los tres renglones llenaban la caja y quedaba pegada a la tarjeta de arriba). Alto de 48 px, tanto con dos como con tres
+   renglones (tres renglones de 13 px con interlineado 1.12 más 2 px arriba y abajo). Los nombres largos se acortan en app.js (ajustarAvisos), con el nombre completo en aria-label. */
+#cab-dia .avisos.compacto .aviso { min-height: 48px; padding-top: 2px; padding-bottom: 2px; }
+#cab-dia .avisos.compacto .aviso > span:nth-child(2) { line-height: 1.12; }
+#cab-dia .avisos.compacto > .liga { min-height: 48px; }

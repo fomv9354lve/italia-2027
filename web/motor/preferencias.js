@@ -133,15 +133,16 @@ export function libroDeConcesiones(slots) {
 // menor que `tolerancia` (empate de libro), cae a la alternancia de reglas.js (el que no decidió el último; sin historia, lau).
 // Con todos los costos = 1 y decisiones alternadas es idéntico a turnoEmpate; difiere a propósito cuando una
 // persona ha cedido más veces seguidas (p. ej. osv, osv, lau: debe decidir lau, turnoEmpate daría osv).
-export function proximoDecide(slots, { tolerancia = 0.25 } = {}) {
+// Sin historia no decide nadie hasta que los dos acuerden quién elige primero (`primero`), igual que turnoEmpate en reglas.js.
+export function proximoDecide(slots, { tolerancia = 0.25, primero = null } = {}) {
   const lib = libroDeConcesiones(slots);
   const dif = lib.osv - lib.lau;
   if (Math.abs(dif) > tolerancia) return dif > 0 ? 'osv' : 'lau';
-  return alternar(slots);
+  return alternar(slots, primero);
 }
-function alternar(slots) {
+function alternar(slots, primero = null) {
   const ult = slots.filter(s => s.decidido_por).sort((a, b) => (b.editado || '').localeCompare(a.editado || ''))[0];
-  return ult ? (ult.decidido_por === 'osv' ? 'lau' : 'osv') : 'lau';
+  return ult ? (ult.decidido_por === 'osv' ? 'lau' : 'osv') : (primero === 'osv' || primero === 'lau' ? primero : null);
 }
 export const turnoEmpateLibro = proximoDecide;
 

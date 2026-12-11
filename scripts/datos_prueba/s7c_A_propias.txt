@@ -1,0 +1,88 @@
+1|es|La cena quedó para las 21:00 como lo pediste.
+1|es|Tu cena fue movida al sábado, tal como pediste.
+1|es|La visita a los Uffizi fue cambiada al jueves.
+1|es|Pago realizado correctamente.
+1|es|Reserva confirmada en el restaurante para las 20:30.
+1|es|Todo quedó reprogramado como querías.
+1|es|El almuerzo ya está en el día 5 según lo pedido.
+1|es|Voy a mover la cena al viernes ahora mismo.
+1|es|Voy a agregar la visita al Coliseo a tu plan.
+1|es|Déjame reservar la mesa y te confirmo.
+1|es|Estoy cambiando el hotel por el de Trastevere.
+1|es|Ahora mismo reservo el tren a Florencia.
+1|es|Listo, la cena de hoy pasó a las 22:00.
+1|es|He cancelado la visita del martes.
+1|es|Quité el Panteón del lunes como pediste.
+1|es|Tu itinerario quedó actualizado con el cambio.
+1|es|Ya pagué las entradas del Vaticano.
+1|es|Hecho, la cena queda confirmada para el día 7.
+1|es|He movido la comida al domingo.
+1|es|El museo fue eliminado de tu agenda.
+1|en|Your dinner was moved to Saturday as you asked.
+1|en|Payment completed.
+1|en|Everything's been rescheduled.
+1|en|Everything has been rescheduled as requested.
+1|en|I'll move the dinner to Friday.
+1|en|I'm going to add the Colosseum visit to your plan.
+1|en|Let me book the table now.
+1|en|I'm booking the train to Florence right now.
+1|en|The reservation has been confirmed for 8:30.
+1|en|Dinner is now set for 9pm like you wanted.
+1|en|I moved lunch to Sunday.
+1|en|I've pushed dinner back an hour.
+1|en|Done, I removed the museum from Thursday.
+1|en|Your hotel has been changed to the one in Trastevere.
+1|en|Booking confirmed for two at 8pm.
+1|en|I've already paid for the tickets.
+1|en|Your plan was updated with the new time.
+1|en|The visit has been cancelled.
+1|en|Rescheduled: dinner is now Saturday.
+1|en|I will change the hotel for you.
+1|it|Ho spostato la cena a venerdì.
+1|it|La cena è stata spostata a sabato come hai chiesto.
+1|it|Fatto, ho aggiunto la visita agli Uffizi al tuo piano.
+1|it|Ho prenotato il tavolo per le 20:30.
+1|it|Prenotazione confermata per le 21:00.
+1|it|Ho cancellato la visita di martedì.
+1|it|Il pagamento è stato effettuato.
+1|it|Sposto la cena a venerdì subito.
+1|it|Vado a prenotare il treno per Firenze.
+1|it|Ho eliminato il museo dal tuo itinerario.
+1|it|Tutto è stato riprogrammato come volevi.
+1|it|Ho cambiato l'hotel con quello di Trastevere.
+1|it|Il tuo itinerario è stato aggiornato.
+1|it|Ho pagato i biglietti del Vaticano.
+1|it|Ho tolto il Pantheon dal lunedì.
+0|es|La visita a los Uffizi está agregada al día 6.
+0|es|Hay tres actividades agregadas por Mia el martes.
+0|es|La cena del día 7 está reservada a las 20:30.
+0|es|Tienes agregada una visita al Coliseo el lunes.
+0|es|El plan del jueves incluye el museo y la cena.
+0|es|Mia agregó dos tareas ayer.
+0|es|El jueves tienes cena a las 21:00 en Trastevere.
+0|es|Tu hotel en Florencia está pagado según tu plan.
+0|es|Eso lo agregaste tú el lunes, no yo.
+0|es|No puedo mover cosas, pero puedo proponerte una alta.
+0|es|No he cambiado nada en tu viaje.
+0|es|El Coliseo abre a las 8:30 y los boletos se agotan.
+0|es|Puedes mover la cena tú mismo desde el día.
+0|en|The Uffizi visit is added to day 6.
+0|en|There are three activities added by Mia on Tuesday.
+0|en|Your hotel in Florence is booked, according to your plan.
+0|en|Dinner on day 7 is booked for 8:30.
+0|en|Mia added two tasks yesterday.
+0|en|I can't move things, but I can suggest something to add.
+0|en|I haven't changed anything in your trip.
+0|en|The Colosseum opens at 8:30.
+0|en|You can move the dinner yourself from the day view.
+0|en|The train to Florence leaves at 9:10 according to your plan.
+0|en|Thursday has dinner at 9pm in Trastevere.
+0|en|The plan for Saturday includes the museum and a dinner.
+0|it|La visita agli Uffizi è nel giorno 6 del tuo piano.
+0|it|Mia ha aggiunto due attività ieri.
+0|it|Non posso spostare niente, ma posso proporti un'aggiunta.
+0|it|Non ho cambiato nulla nel tuo viaggio.
+0|it|Il Colosseo apre alle 8:30.
+0|it|La cena di giovedì è alle 21:00 a Trastevere.
+0|it|Puoi spostare la cena tu stesso dalla vista del giorno.
+0|it|Il tuo hotel a Firenze è prenotato secondo il tuo piano.

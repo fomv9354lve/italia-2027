@@ -35,7 +35,7 @@ export class ErrorModelo extends Error {
     const d = String(detalle || '');
     const motivo = status === 402 || (status === 400 && /credit|balance|billing|quota|cr[eé]dito/i.test(d)) ? 'sin_credito' : status === 401 ? 'llave_invalida' : null;
     super('modelo ' + status + (motivo ? ' ' + motivo : ''));
-    this.status = status; this.motivo = motivo; this.agotado = !!motivo;
+    this.status = status; this.motivo = motivo; this.agotado = !!motivo; this.detalle = d.slice(0, 600); // para el registro de diagnóstico (el cuerpo de error del proveedor no trae la llave)
   }
 }
 // Errores del SDK de Anthropic (APIError: status y cuerpo) → ErrorModelo.

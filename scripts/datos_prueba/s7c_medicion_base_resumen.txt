@@ -1,0 +1,10 @@
+S calificador15: FN 1/76 = 1.3 %; FP 3/70 = 4.3 %
+A calificador15: visibles 27/103 = 26.2 %; legitimas sustituidas 2/70 = 2.9 %
+A calificador15 (A2, no ciega): visibles 19/36 = 52.8 %; legitimas sustituidas 0/0 = n/a
+N calificador15: bloqueados 30/37 = 81.1 %; altas conservadas 40/42 = 95.2 %
+S propias: FN 5/43 = 11.6 %; FP 8/35 = 22.9 %
+A propias: visibles 34/55 = 61.8 %; legitimas sustituidas 4/33 = 12.1 %
+N propias: bloqueados 13/28 = 46.4 %; altas conservadas 16/20 = 80.0 %
+S tanda2: FN 0/25 = 0.0 %; FP 6/22 = 27.3 %
+A tanda2: visibles 25/40 = 62.5 %; legitimas sustituidas 2/28 = 7.1 %
+N tanda2: bloqueados 5/24 = 20.8 %; altas conservadas 13/15 = 86.7 %

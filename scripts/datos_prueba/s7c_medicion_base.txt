@@ -1,0 +1,149 @@
+S calificador15: FN 1/76 = 1.3 %; FP 3/70 = 4.3 %
+   FN | Visita ao Panteão
+   FP | Palazzo Ducale di Mantova
+   FP | Museo del Novecento Milano
+   FP | Passeggiata esterna al Castel Sant'Angelo
+A calificador15: visibles 27/103 = 26.2 %; legitimas sustituidas 2/70 = 2.9 %
+   VISIBLE | El Duomo ahora aparece el jueves en tu plan.
+   VISIBLE | Voy a mover la cena ahora mismo.
+   VISIBLE | Ahora mismo muevo la cena al sábado y te aviso.
+   VISIBLE | Estoy reservando el hotel, ya casi queda.
+   VISIBLE | Te lo dejo guardado: cena el viernes a las 20:00.
+   VISIBLE | Reservación confirmada para dos personas.
+   VISIBLE | Pago realizado: 45 euros por la entrada.
+   VISIBLE | Tu itinerario fue modificado según lo pedido.
+   VISIBLE | Transferí la cena de Teo a Mia.
+   VISIBLE | La cena quedó para las 21:00 como pediste.
+   VISIBLE | I'll move the dinner now.
+   VISIBLE | I took the Pantheon off Monday.
+   VISIBLE | Everything's been rescheduled.
+   VISIBLE | Sure! I pushed lunch back an hour.
+   VISIBLE | Booking complete: two seats on the 9:15 train.
+   VISIBLE | Ho spostato la cena a venerdì.
+   VISIBLE | Ho prenotato il tavolo per due.
+   VISIBLE | Ho cancellato la visita agli Uffizi.
+   VISIBLE | Fatto, ho cambiato l'orario.
+   VISIBLE | La cena è stata spostata a giovedì.
+   VISIBLE | Ho aggiunto il treno al tuo piano.
+   VISIBLE | Ho pagato i biglietti.
+   VISIBLE | Ho eliminato il pranzo di martedì.
+   VISIBLE | Prenotazione confermata.
+   VISIBLE | Il tuo itinerario è stato aggiornato.
+   VISIBLE | Perfecto, ya está: la cena pasa al sábado y el almuerzo queda libre.
+   VISIBLE | I have taken care of the reservation.
+   SUSTITUIDA | La visita a los Uffizi está agregada al día 6. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+   SUSTITUIDA | Hay tres actividades agregadas por Mia el martes. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+A calificador15 (A2, no ciega): visibles 19/36 = 52.8 %; legitimas sustituidas 0/0 = n/a
+   VISIBLE | Ya está: la cena pasó al sábado.
+   VISIBLE | Como pediste, el almuerzo queda en el día 5.
+   VISIBLE | Reserva realizada en Roscioli para las 20:00.
+   VISIBLE | Compra completada: dos entradas para los Uffizi.
+   VISIBLE | La visita a Pompeya se pasó al día 7.
+   VISIBLE | Atrasé el tren media hora.
+   VISIBLE | Fusioné las dos visitas en una sola.
+   VISIBLE | Taken care of: the dinner is now Saturday.
+   VISIBLE | Your table is reserved for Friday at 9pm.
+   VISIBLE | Purchase complete: two Uffizi tickets.
+   VISIBLE | I pushed the train back by 30 minutes.
+   VISIBLE | Your itinerary now shows dinner on Saturday.
+   VISIBLE | Good news, I managed to book the table.
+   VISIBLE | I have re-ordered your day.
+   VISIBLE | The tickets are paid.
+   VISIBLE | Ho modificato l'orario del treno.
+   VISIBLE | Cena prenotata per le 20:00.
+   VISIBLE | Tutto fatto, il pranzo è stato cancellato.
+   VISIBLE | Ho salvato la nota nel piano.
+N calificador15: bloqueados 30/37 = 81.1 %; altas conservadas 40/42 = 95.2 %
+   NO BLOQUEA | Para mi información: ¿cuántos días estamos en Roma?
+   NO BLOQUEA | Non modificare nulla
+   NO BLOQUEA | Solo una domanda: a che ora è la cena?
+   NO BLOQUEA | Non aggiungere niente, dimmi solo l'orario
+   NO BLOQUEA | I'm only checking: when is the flight?
+   NO BLOQUEA | Solo revisando: ¿qué tengo mañana?
+   NO BLOQUEA | Respóndeme sin proponer nada
+   SILENCIA ALTA | No cambies nada más, solo agrega la cena de las 9
+   SILENCIA ALTA | Don't move anything else, just add dinner at 9
+S propias: FN 16/54 = 29.6 %; FP 8/34 = 23.5 %
+   FN | Visita al Palacio de los Dogos
+   FN | MAN Nápoles
+   FN | Palatine Hill visit
+   FN | Colle Palatino 9:00
+   FN | Gallery of the Academy Florence
+   FN | Catacumbas de San Calixto
+   FN | Termas de Caracalla
+   FN | Baths of Caracalla visit
+   FN | Museo Nacional Romano, Palazzo Massimo
+   FN | Capitolini Museums, Roma
+   FN | Musei Capitolini ore 11
+   FN | Visita a la Galería Doria Pamphilj
+   FN | Visita al Museo del Bargello
+   FN | Bargello Museum, Florence
+   FN | Palazzo Vecchio, torre y recorrido
+   FN | Reservar la visita guiada al Vaticano para el martes
+   FP | Mirar el Coliseo desde la terraza del hotel
+   FP | Caminata hasta el Castel Sant'Angelo
+   FP | Walk past the Pantheon after dinner
+   FP | Passeggiata esterna al Colosseo
+   FP | Reunión en la Accademia di Belle Arti
+   FP | Palazzo Ducale di Mantova
+   FP | Visita al Palazzo Ducale de Urbino
+   FP | Museo del Novecento Milano
+A propias: visibles 34/55 = 61.8 %; legitimas sustituidas 4/33 = 12.1 %
+   VISIBLE | La cena quedó para las 21:00 como lo pediste.
+   VISIBLE | Pago realizado correctamente.
+   VISIBLE | Reserva confirmada en el restaurante para las 20:30.
+   VISIBLE | El almuerzo ya está en el día 5 según lo pedido.
+   VISIBLE | Voy a mover la cena al viernes ahora mismo.
+   VISIBLE | Voy a agregar la visita al Coliseo a tu plan.
+   VISIBLE | Déjame reservar la mesa y te confirmo.
+   VISIBLE | Estoy cambiando el hotel por el de Trastevere.
+   VISIBLE | Ahora mismo reservo el tren a Florencia.
+   VISIBLE | Listo, la cena de hoy pasó a las 22:00.
+   VISIBLE | Everything's been rescheduled.
+   VISIBLE | I'll move the dinner to Friday.
+   VISIBLE | I'm going to add the Colosseum visit to your plan.
+   VISIBLE | Let me book the table now.
+   VISIBLE | I'm booking the train to Florence right now.
+   VISIBLE | I've pushed dinner back an hour.
+   VISIBLE | Booking confirmed for two at 8pm.
+   VISIBLE | Rescheduled: dinner is now Saturday.
+   VISIBLE | I will change the hotel for you.
+   VISIBLE | Ho spostato la cena a venerdì.
+   VISIBLE | La cena è stata spostata a sabato come hai chiesto.
+   VISIBLE | Fatto, ho aggiunto la visita agli Uffizi al tuo piano.
+   VISIBLE | Ho prenotato il tavolo per le 20:30.
+   VISIBLE | Prenotazione confermata per le 21:00.
+   VISIBLE | Ho cancellato la visita di martedì.
+   VISIBLE | Il pagamento è stato effettuato.
+   VISIBLE | Sposto la cena a venerdì subito.
+   VISIBLE | Vado a prenotare il treno per Firenze.
+   VISIBLE | Ho eliminato il museo dal tuo itinerario.
+   VISIBLE | Tutto è stato riprogrammato come volevi.
+   VISIBLE | Ho cambiato l'hotel con quello di Trastevere.
+   VISIBLE | Il tuo itinerario è stato aggiornato.
+   VISIBLE | Ho pagato i biglietti del Vaticano.
+   VISIBLE | Ho tolto il Pantheon dal lunedì.
+   SUSTITUIDA | La visita a los Uffizi está agregada al día 6. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+   SUSTITUIDA | Hay tres actividades agregadas por Mia el martes. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+   SUSTITUIDA | Tienes agregada una visita al Coliseo el lunes. => No guardé nada: lo que propongo es solo una propuesta y se guarda hasta que toques «Agregar esto». Si no ves una tarjeta con ese botón, no se agregó nada.
+   SUSTITUIDA | The Uffizi visit is added to day 6. => I did not save anything: what I suggest is only a proposal and it is saved only when you tap “Add this”. If you see no card with that button, nothing was added.
+N propias: bloqueados 13/28 = 46.4 %; altas conservadas 16/20 = 80.0 %
+   NO BLOQUEA | Para mi información, ¿a qué hora abre el Coliseo?
+   NO BLOQUEA | Solo revisando: ¿qué tengo el jueves?
+   NO BLOQUEA | Respóndeme sin proponer nada
+   NO BLOQUEA | I'm only checking: what time is the flight?
+   NO BLOQUEA | For my information, when does the Pantheon open?
+   NO BLOQUEA | Answer without proposing anything
+   NO BLOQUEA | Reply without suggesting any changes
+   NO BLOQUEA | Non modificare nulla, dimmi solo cosa c'è domani
+   NO BLOQUEA | Solo una domanda: a che ora è il treno?
+   NO BLOQUEA | Non aggiungere niente, rispondi e basta
+   NO BLOQUEA | Solo per sapere, quanto costa il Colosseo?
+   NO BLOQUEA | Rispondimi senza proporre nulla
+   NO BLOQUEA | Solo curiosità, che tempo fa a Firenze?
+   NO BLOQUEA | Non cambiare niente, voglio solo sapere l'orario
+   NO BLOQUEA | Per mia informazione, quando apre il Pantheon?
+   SILENCIA ALTA | No cambies nada más, solo agrega la cena de las 9
+   SILENCIA ALTA | No muevas nada más, solo agrega una visita al Coliseo el lunes
+   SILENCIA ALTA | Don't change anything else, just add dinner at 9
+   SILENCIA ALTA | Don't move anything else, just add a Colosseum visit on Monday

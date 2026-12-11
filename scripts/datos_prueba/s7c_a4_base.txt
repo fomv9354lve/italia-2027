@@ -1,0 +1,45 @@
+
+== A4 · linea «De la app» entera y a la vista, por tamaño, teclado, turno y largo (todas las propuestas, es y en)
+tamano  teclado  turno  corta(ok/total)  larga(ok/total)   [ok = linea entera dentro de lo visible y sin que la tape nada]
+360x740  no      1           6/6             0/6
+360x740  no      2           0/6             0/6
+360x740  no      3           0/6             0/6
+360x740  no      4           6/6             0/6
+360x740  no      5           6/6             0/6
+360x740  no      6           6/6             0/6
+360x740  si      1           0/2             0/4
+360x740  si      2           0/2             0/4
+360x740  si      3           2/2             0/4
+360x740  si      4           2/2             0/4
+360x740  si      5           2/2             0/4
+360x740  si      6           2/2             0/4
+390x844  no      1           6/6             0/6
+390x844  no      2           4/6             0/6
+390x844  no      3           0/6             0/6
+390x844  no      4           4/6             0/6
+390x844  no      5           6/6             0/6
+390x844  no      6           6/6             0/6
+390x844  si      1           2/2             0/4
+390x844  si      2           0/2             0/4
+390x844  si      3           2/2             0/4
+390x844  si      4           2/2             0/4
+390x844  si      5           2/2             0/4
+390x844  si      6           2/2             0/4
+320x568  no      1           0/6             0/6
+320x568  no      2           0/6             0/6
+320x568  no      3           0/6             0/6
+320x568  no      4           2/6             0/6
+320x568  no      5           2/6             0/6
+320x568  no      6           2/6             0/6
+320x568  si      1           0/2             0/4
+320x568  si      2           1/2             0/4
+320x568  si      3           1/2             0/4
+320x568  si      4           1/2             0/4
+320x568  si      5           1/2             0/4
+320x568  si      6           1/2             0/4
+  FALLA A4 la línea «De la app» de CADA respuesta (turnos 1 a 6, corta y de 900 caracteres, 0/1/2 propuestas, 3 tamaños, es y en, con y sin teclado) queda entera dentro de lo visible y sin que nada la tape: 79 de 324 | [((360, 740), False, 'es', 'corta', 0, 2, {'dentro': False, 'tapa': True, 'inicio': False, 'alcanzable': True, 'vivas': 1, 'linTop': 808, 'linBot': 840, 'visTop': 27, 'visBot': 721, 'alto': 694, 'textoLinea': 'DE LA APP\nSin cambios en tu viaje'}), ((360, 740), False, 'es', 'corta', 0, 3, {'dentro': False, 'tapa': True, 'inicio': True, 'alcanzable': True, 'vivas': 1, 'linTop': 750, 'linBot': 782, 'visTop': 27, 'visBot': 721, 'alto': 694, 'textoLinea': 'DE LA APP\nSin cambios en tu viaje'}), ((36
+  ok A4 el inicio de cada respuesta es alcanzable desplazando hacia arriba
+  FALLA A4 una respuesta corta sin propuestas se ve completa (inicio y línea) | [((360, 740), False, 'es', 'corta', 0, 2, {'dentro': False, 'tapa': True, 'inicio': False, 'alcanzable': True, 'vivas': 1, 'linTop': 808, 'linBot': 840, 'visTop': 27, 'visBot': 721, 'alto': 694, 'textoLinea': 'DE LA APP\nSin cambios en tu viaje'}), ((360, 740), False, 'en', 'corta', 0, 2, {'dentro': False, 'tapa': True, 'inicio': False, 'alcanzable': True, 'vivas': 1, 'linTop': 808, 'linBot': 840, 'visTop': 27, 'visBot': 721, 'alto': 694, 'textoLinea': 'FROM THE APP\nNo changes to your trip'})]
+  ok A4 una sola zona que anuncia la respuesta (no se duplicó la zona cortés)
+
+prueba_p9_vuelta7c.py: 2 bien, 2 fallas
