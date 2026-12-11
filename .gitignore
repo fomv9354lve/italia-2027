@@ -24,3 +24,4 @@ supabase/.branches/
 **/*_privado*
 **/*.respaldo*
 **/backup*/
+**/.temp/
