@@ -265,7 +265,8 @@ export function opcionHTML(f, { nombres = {}, origen = null, extra = null, revis
 /** HTML de la sección. `hoy`: si es el día de hoy (muestra «Ahora»). Muestra 3 por comida; el resto en un plegable.
  *  Ola 4: una ficha que ya salió completa en esta pantalla sale plegada (la misma referencia) cada vez que se repite; los bares y cafés van al
  *  final en «Para tomar algo» (plegado); el aviso de revisión sale una vez, arriba, y en la ficha solo si su fecha es otra. */
-export function comerHTML(r, { nombres = {}, hoy = false, n = 3, extra = null, sinUbicacion = false } = {}) {
+// v51 (B1): `fuera` = { almuerzo, cena }: texto si quien mira ya no alcanza esa comida ese día (su salida o su llegada); ese bloque no ofrece lugares.
+export function comerHTML(r, { nombres = {}, hoy = false, n = 3, extra = null, sinUbicacion = false, fuera = {} } = {}) {
   const sinEv = !!r.sinEvidencias;
   const enCena = new Map(r.cena.slice(0, n).filter(f => f.tambien).map(f => [f.id, f.tambien]));
   const todas = [...(r.ahora || []), ...r.almuerzo, ...r.cena, ...(r.tomar || [])];
@@ -279,7 +280,7 @@ export function comerHTML(r, { nombres = {}, hoy = false, n = 3, extra = null, s
     pintadas.set(f.id, id);
     return opcionHTML(id === 'almuerzo' && enCena.has(f.id) ? { ...f, tambienCena: enCena.get(f.id) } : f, { nombres, origen: r.origen, extra, revisionGeneral });
   };
-  const bloque = (titulo, xs, id) => `<section class="comer-bloque" aria-labelledby="cb-${id}"><h3 id="cb-${id}">${titulo}</h3>${xs.length
+  const bloque = (titulo, xs, id) => `<section class="comer-bloque" aria-labelledby="cb-${id}"><h3 id="cb-${id}">${titulo}</h3>${fuera?.[id] ? `<p class="vacio comida-fuera" role="note">${esc(fuera[id])}</p>` : xs.length
     ? xs.slice(0, n).map(f => ficha(f, id)).join('') + (xs.length > n ? `<details class="mas-filas"><summary>${tr(`See ${xs.length - n} more`, `Ver ${xs.length - n} más`)}</summary>${xs.slice(n).map(f => ficha(f, id)).join('')}</details>` : '')
     : sinEv ? `<p class="vacio">${esc(textoVerificacionNoCargo())}</p>` : `<p class="vacio">${tr('Nothing verified is open for this meal. Pending: ask the assistant or add a place.', 'No hay nada verificado abierto para esta comida. Pendiente: pregúntale al asistente o agrega un lugar.')}</p>`}</section>`;
   const tomar = (r.tomar || []).length ? `<section class="comer-bloque para-tomar" aria-labelledby="cb-tomar"><h3 id="cb-tomar">${tr('Something to drink', 'Para tomar algo')}</h3><details class="mas-filas"><summary>${tr(`Bars and cafés (${r.tomar.length}): not options for lunch or dinner`, `Bares y cafés (${r.tomar.length}): no son opción de almuerzo ni de cena`)}</summary>${r.tomar.map(f => ficha(f, 'tomar')).join('')}</details></section>` : '';

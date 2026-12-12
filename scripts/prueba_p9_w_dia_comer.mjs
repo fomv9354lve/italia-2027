@@ -58,7 +58,7 @@ idioma('es');
   const sin = M.contextoDesdePlan({ ...base_, p: PLAN[0] }), vs = V(sin, { osv: 30 }), ts = todo(vs);
   chk('C4', 'sin punto en el mapa: dice en palabras que no puede calcularlo, qué falta y de qué actividad, sin hora inventada', vs.est === 'DD' && /No puedo calcularlo: falta el punto en el mapa de «Llegada al aeropuerto»/.test(ts) && !/\d{2}:\d{2}.*(llegas|llegarías)/.test(ts), ts);
   const ult = M.contextoDesdePlan({ ...base_, p: PLAN[2] }), vu = V(ult), tu = todo(vu);
-  chk('C4', 'último bloque del día: una sola frase «no hay nada después que dependa de esto», sin motivos técnicos', vu.est === 'sin_ancla' && /No hay nada después que dependa de esto/.test(tu) && !/encuentro acordado ni una reserva posterior/.test(tu) && vu.lineas.length === 1, tu);
+  chk('C4', 'último bloque del día: una sola frase «no hay nada después que dependa de esto», sin motivos técnicos', vu.est === 'sin_ancla' && /Sin choques registrados/.test(tu) && /Impacto de traslado desconocido/.test(tu) /* v51 (N2): antes «No hay nada después que dependa de esto» */ && !/encuentro acordado ni una reserva posterior/.test(tu) && vu.lineas.length === 1, tu);
   const sinDur = M.contextoDesdePlan({ ...base_, p: { ...PLAN[0], lat: 41.9, lng: 12.4, dur_min: undefined } }), tsd = todo(V(sinDur));
   chk('C4', 'sin duración: no muestra el id interno de la persona («osv») sino su nombre', !/\bosv\b/.test(tsd) && /Teo/.test(tsd), tsd);
 }

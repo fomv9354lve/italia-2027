@@ -58,7 +58,8 @@ with sync_playwright() as p:
                 pg.locator(sel + ' summary').scroll_into_view_if_needed(); pg.click(sel + ' summary'); pg.wait_for_timeout(200)
             t_aer = pg.inner_text('.mg-sitio[data-mg-id="x-aer"] .mg-cuerpo'); t_bar = pg.inner_text('.mg-sitio[data-mg-id="x-bar"] .mg-cuerpo')
             ok(L + 'C4 bloque sin coordenadas: dice que no puede calcularlo y de qué actividad falta el punto, sin error', re.search(r"(can't work it out|No puedo calcularlo)", t_aer) and 'Llegada al aeropuerto' in t_aer and not pg.errs, t_aer)
-            ok(L + 'C4 último bloque del día: «no hay nada después que dependa de esto» y sin botones de minutos', re.search(r'(Nothing after this one depends on it|No hay nada después que dependa de esto)', t_bar) and not re.search(r'\+10 min', t_bar), t_bar)
+            # v51 (N2): antes pedía «no hay nada después que dependa de esto»; ahora «sin choques registrados» e «impacto de traslado desconocido»
+            ok(L + 'C4 último bloque del día: «no hay nada después que dependa de esto» y sin botones de minutos', re.search(r'(No recorded clashes|Sin choques registrados)', t_bar) and re.search(r'(Travel impact unknown|Impacto de traslado desconocido)', t_bar) and not re.search(r'\+10 min', t_bar), t_bar)
             # B4: dos actividades a más de 2 km (taxi en la agenda) y el simulador con el mismo modo y origen
             it(pg, """I.E.plan.push({ id: 'x-mi', d: 6, h: '17:40', quien: 'osv', txt: 'Actividad mia', dur_min: 20, lat: 41.9000, lng: 12.4700 },
                       { id: 'x-juntos', d: 6, h: '19:30', quien: 'ambos', txt: 'Encuentro lejos', lat: 41.9400, lng: 12.5200 }); I.pintar();""")

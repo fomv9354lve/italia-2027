@@ -98,7 +98,7 @@ t('S04.4/T24 sin encuentro posterior: la causa se dice (solo un compromiso propi
   const sin = ctxM(plan4.slice(0, 2)); assert.equal(sin.causa.codigo, 'solo_propio'); assert.equal(sin.causa.h, '12:00');
   const v = veredicto(evaluar(sin, {}), sin, {}); assert.equal(v.est, 'sin_ancla'); assert.match(v.lineas[0].texto, /Comida reservada.*12:00.*solo tuyo/);
   const nada = ctxM(plan4.slice(0, 1)); assert.equal(nada.causa.codigo, 'sin_encuentro');
-  assert.match(veredicto(evaluar(nada, {}), nada, {}).lineas[0].texto, /no hay nada después que dependa de esto: ni un encuentro con Mia ni una reserva tuya/i);
+  assert.match(veredicto(evaluar(nada, {}), nada, {}).lineas[0].texto, /sin choques registrados: después de esto no hay un encuentro con Mia ni una reserva tuya hoy\. Impacto de traslado desconocido/i); // v51 (N2): antes «no hay nada después que dependa de esto»
   const sh = ctxM([{ ...plan4[0], h: null }, plan4[2]]); assert.equal(sh.causa.codigo, 'sin_hora'); assert.equal(sh.encuentro, null);
 });
 t('S04.4 un traslado propio con hora también cuenta como compromiso siguiente', () => {

@@ -309,7 +309,9 @@ export function reevaluar(sesion, ctxVigente, demoras = {}) {
  * por omisión (SUPUESTOS) salvo que la fila traiga `tolerancia_min`. La llegada de la otra persona se supone la hora del plan
  * (o su aviso `llega_h`), y se dice. Solo para actividades MÍAS: «me quedo un rato más» no tiene sentido sobre la actividad del otro.
  */
-export function contextoDesdePlan({ p, plan = [], traslados = [], yo, otro, nombre = x => x, coords, traslado, ciudad, esSlot = () => false, esComida = () => false, titulo = x => x?.txt, ahora = null, rutaUrl = null, reservaDe = null } = {}) {
+// v51 (A4): con `esAterrizaje` (lo inyecta app.js desde reglas.js), un aterrizaje sin duración anotada termina al aterrizar + margenAterrizaje.min
+// (migración y equipaje), y si la otra persona aterriza ese día antes del encuentro sin ese margen, su llegada supuesta es aterrizar + 75 a 90 min, no la del plan.
+export function contextoDesdePlan({ p, plan = [], traslados = [], yo, otro, nombre = x => x, coords, traslado, ciudad, esSlot = () => false, esComida = () => false, titulo = x => x?.txt, ahora = null, rutaUrl = null, reservaDe = null, esAterrizaje = null, margenAterrizaje = { min: 75, max: 90 } } = {}) {
   if (!p || p.quien !== yo || esSlot(p) || (otro !== 'osv' && otro !== 'lau') || otro === yo) return null;
   const min = h => { const m = HORA.exec(h ?? ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
   const mp = min(p.h), dia = p.d, hh = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -323,10 +325,12 @@ export function contextoDesdePlan({ p, plan = [], traslados = [], yo, otro, nomb
   const dur = Number.isFinite(+p.dur_min) && +p.dur_min > 0 ? +p.dur_min : null;
   const yoA = { id: yo, nombre: nombre(yo), modo: 'continuo' }, otroA = { id: otro, nombre: nombre(otro), modo: 'continuo' };
   if (mp !== null && dur !== null) yoA.listo = { d: dia, h: hh(mp + dur) };
+  const aterrizo = typeof esAterrizaje === 'function' && mp !== null && dur === null && esAterrizaje(p);
+  if (aterrizo) yoA.listo = { d: dia, h: hh(mp + margenAterrizaje.min) };
   if (!sig) {
     ctx.actores = [yoA, { ...otroA }];
     // Causa dicha en palabras: sin hora, solo un compromiso propio (que esta simulación aún no mide) o ningún encuentro después.
-    ctx.causa = mp === null ? { codigo: 'sin_hora' } : propios[0] ? { codigo: 'solo_propio', nombre: propios[0].nombre, h: hh(propios[0].m) } : { codigo: 'sin_encuentro' };
+    ctx.causa = mp === null ? { codigo: 'sin_hora' } : propios[0] ? { codigo: 'solo_propio', nombre: propios[0].nombre, h: hh(propios[0].m) } : { codigo: 'sin_encuentro', sin_punto: typeof coords === 'function' ? !coords(p) : null }; // v51 (N2)
     return ctx;
   }
   const cp = coords(p), cs = coords(sig);
@@ -334,6 +338,15 @@ export function contextoDesdePlan({ p, plan = [], traslados = [], yo, otro, nomb
   yoA.tramo = cp && cs ? (() => { const t = traslado(cp, cs, ciudad); return t ? { ...t } : { min: 0, fuente: 'dado' }; })() : { fuente: 'desconocido' };
   const aviso = sig.llega_quien === otro && /^\d{2}:\d{2}$/.test(sig.llega_h || '') ? sig.llega_h : null;
   otroA.llegada = { d: dia, h: aviso ?? sig.h }; otroA.fuente = aviso ? 'aviso' : 'plan'; otroA.supuesto = aviso ? { fuente: 'aviso', min: Math.max(0, min(aviso) - min(sig.h)) } : { fuente: 'plan' };
+  if (!aviso && typeof esAterrizaje === 'function') {
+    // Su aterrizaje de ese día antes del encuentro, sin otra actividad de los dos en medio.
+    const at = mismo.filter(x => x.quien === otro && esAterrizaje(x) && min(x.h) <= min(sig.h) && !mismo.some(y => y.quien === 'ambos' && y.id !== sig.id && min(y.h) > min(x.h) && min(y.h) < min(sig.h))).sort((a, b) => min(b.h) - min(a.h))[0];
+    const la = at ? min(at.h) : null;
+    if (la !== null && la + margenAterrizaje.min > min(sig.h)) {
+      otroA.llegada = { min: { d: dia, h: hh(la + margenAterrizaje.min) }, max: { d: dia, h: hh(la + margenAterrizaje.max) } };
+      otroA.supuesto = { fuente: 'aterrizaje', h: hh(la), min: margenAterrizaje.min, max: margenAterrizaje.max };
+    }
+  }
   ctx.actores = [yoA, otroA];
   const t = tipoDeAncla(sig, { esSlot: esSlot(sig), esComida: esComida(sig) });
   ctx.encuentro = { id: sig.id, h: { d: dia, h: sig.h }, nombre: titulo(sig), tipo: t.tipo, tipo_incierto: t.incierto, tolerancia: t.tolerancia, tolerancia_fuente: t.tolerancia_fuente, anticipacion: t.anticipacion };
@@ -347,5 +360,6 @@ export function contextoDesdePlan({ p, plan = [], traslados = [], yo, otro, nomb
   if (entre.length) ctx.advertencias.push({ codigo: 'tramo_acotado', textos: entre.map(x => titulo(x)) });
   const antes = propios.filter(c => c.m < min(sig.h));
   if (antes.length) ctx.advertencias.push({ codigo: 'compromiso_propio_antes', textos: antes.map(c => `${c.nombre} (${hh(c.m)})`) });
+  if (aterrizo) ctx.advertencias.push({ codigo: 'margen_aterrizaje', min: margenAterrizaje.min, max: margenAterrizaje.max });
   return ctx;
 }

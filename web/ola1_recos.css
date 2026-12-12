@@ -22,3 +22,7 @@ body.noche .chip.sin-dato-pecera,body.noche .chip.aviso-pecera,body.noche .aviso
 .verif{list-style:none;margin:6px 0;padding:0;font-size:13px;line-height:1.4}
 .verif li+li{margin-top:2px}
 .verif li::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;margin-right:8px;vertical-align:middle}
+/* v51 (N1): el encaje con el día va aparte de la afinidad (n/3) */
+.reco .reco-encaje{display:block;font-size:13px;line-height:1.35;margin:4px 0 0}
+.reco .reco-encaje ul{margin:2px 0 0;padding-left:18px}
+.reco .reco-encaje li{margin:1px 0}

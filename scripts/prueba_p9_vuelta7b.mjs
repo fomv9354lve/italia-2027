@@ -6,7 +6,8 @@ const app = readFileSync(raiz + 'web/app.js', 'utf8'), css = readFileSync(raiz +
 let bien = 0, fallas = 0;
 const ok = (n, c) => { if (c) bien++; else { fallas++; console.log('FALLA', n); } };
 ok('D-S1 el aviso de firmas tiene modo «suelta» sin botón para firmar', /function avisoVolverAVotar\(s, modo = 'callejon'\)/.test(app) && /modo === 'suelta' \? ''/.test(app));
-ok('D-S1 se pinta en slot abierto sin callejón cuando hay firma pendiente', /hayFirma && abierto && !callejon \? avisoVolverAVotar\(s, 'suelta'\)/.test(app));
+// v51 (V2, decisión de los dueños): en una ronda sin resultado el aviso ya no es «suelta» (sin botón) sino el de «Volver a votar» con botón; la «suelta» queda para el resto.
+ok('D-S1 se pinta en slot abierto sin callejón cuando hay firma pendiente (salvo ronda sin resultado, v51 V2)', /hayFirma && abierto && !callejon && !sinResultado \? avisoVolverAVotar\(s, 'suelta'\)/.test(app));
 ok('D-S1 el botón «Volver a votar» existe una sola vez (en el callejón); no se añadió en otros casos', (app.match(/tr\('Vote again', 'Volver a votar'\)/g) || []).length === 1);
 ok('D-S2 elegido y reservado reutilizan avisoVolverAVotar (modo reabrir) y el pie solo pide reabrir sin firmas', /avisoVolverAVotar\(s, 'reabrir'\)/.test(app) && /!hayFirma \? `<button data-slot="\$\{esc\(s\.id\)\}" data-acc="desbloquear">/.test(app));
 ok('D-S3 formCandidata usa abre() y marca «Cerrado ese día» en las opciones', /function formCandidata\(slot\)[\s\S]{0,900}abre\(l, sl\.d, sl\.h \|\| MOMENTO_H\[sl\.momento\]\) === false[\s\S]{0,600}Closed that day/.test(app));

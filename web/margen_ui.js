@@ -112,7 +112,9 @@ function causaSinAncla(causa, otro) {
   const o = otro || tr('the other person', 'la otra persona');
   if (causa?.codigo === 'sin_hora') return tr('This activity has no time, so there is no margin to measure.', 'Esta actividad no tiene hora, así que no hay margen que medir.');
   if (causa?.codigo === 'solo_propio') return tr(`After this one, the next thing with a fixed time is «${causa.nombre}» at ${causa.h}, only yours. This simulation measures meet-ups with ${o}, so there is none to move.`, `Después de esta, lo siguiente con hora fija es «${causa.nombre}» a las ${causa.h}, solo tuyo. Esta simulación mide encuentros con ${o}, así que no hay uno que mover.`);
-  return tr(`Nothing after this one depends on it: no meet-up with ${o} and no booking of yours today.`, `No hay nada después que dependa de esto: ni un encuentro con ${o} ni una reserva tuya hoy.`);
+  // v51 (N2): «sin choques registrados» no es «sin consecuencias»: el trayecto de regreso al alojamiento (o a lo siguiente) no se mide aquí, y sin punto en el mapa ni siquiera se puede estimar.
+  return tr(`No recorded clashes: after this there is no meet-up with ${o} and no booking of yours today. Travel impact unknown: ${causa?.sin_punto ? 'this activity has no map point, so the way back to where you are staying or to what comes next can\'t be estimated' : 'the way back to where you are staying or to what comes next is not measured here'}.`,
+    `Sin choques registrados: después de esto no hay un encuentro con ${o} ni una reserva tuya hoy. Impacto de traslado desconocido: ${causa?.sin_punto ? 'esta actividad no tiene punto en el mapa, así que no se puede estimar el regreso al alojamiento ni el camino a lo siguiente' : 'aquí no se mide el regreso al alojamiento ni el camino a lo siguiente'}.`);
 }
 // Una sola regla de veredicto, sacada SOLO del rango de llegada de quien simula y de la hora límite que se muestra:
 // margen (el extremo tardío cae antes del límite), justo (el límite cae dentro del rango), fuera (hasta el extremo temprano pasa).
@@ -148,6 +150,14 @@ function veredictoEncuentro(res, ctx, { demoras = {} } = {}) {
   if (!c) { out.est = 'sin_ancla'; put('veredicto', causaSinAncla(ctx?.causa, ot?.nombre ?? ot?.id)); if (!ctx?.causa) res.faltan.forEach(f => put('motivo', nom(FALTA(f)).replace(/^./, x => x.toUpperCase()) + '.')); return out; }
   const ancla = c.nombre ? `«${c.nombre}»` : tr('the meet-up', 'el encuentro'), H = hm(c.hora), nOtro = ot.nombre ?? ot.id;
   const otroLinea = () => {
+    // v51 (A4): si la otra persona aterriza ese día sin el margen de migración y equipaje, su llegada supuesta es un rango y se dice de dónde sale.
+    if (ot.supuesto?.fuente === 'aterrizaje') {
+      const S = ot.supuesto, lo = instante(ot.llegada.min), hi = instante(ot.llegada.max), dO2 = demoras[ot.id] || 0;
+      const tarde = hi != null ? hi + dO2 - c.hora - (c.tolerancia || 0) : 0;
+      if (tarde > 0) put('otro', tr(`By that assumption ${nOtro} would be up to ${tarde} min late; that does not depend on you.`, `Con ese supuesto ${nOtro} llegaría hasta ${tarde} min tarde; eso no depende de ti.`));
+      put('otro', tr(`Assuming ${nOtro} arrives between ${hm(lo + dO2)} and ${hm(hi + dO2)}: ${nOtro} lands at ${S.h} and needs ${S.min} to ${S.max} min for passport control and baggage, so not at ${H} as the plan says.`, `Suponiendo que ${nOtro} llega entre las ${hm(lo + dO2)} y las ${hm(hi + dO2)}: aterriza a las ${S.h} y necesita de ${S.min} a ${S.max} min para migración y equipaje, así que no a las ${H} como dice el plan.`));
+      return;
+    }
     const dO = demoras[ot.id] || 0, b0 = c.por_actor?.[ot.id]?.llegada.lo ?? (instante(ot.llegada) !== null ? instante(ot.llegada) + dO : null); if (b0 === null) return;
     const ll = hm(b0), av = ot.supuesto?.fuente === 'aviso' ? ot.supuesto.min : null;
     const fuente = av != null ? tr(`according to their notice of +${av}`, `según su aviso de +${av}`) : tr('according to the plan', 'según el plan');
@@ -159,7 +169,7 @@ function veredictoEncuentro(res, ctx, { demoras = {} } = {}) {
     const sinPunto = (c.faltan || res.faltan).some(f => f.motivo === 'desconocido');
     if (sinPunto) { out.est = 'DD'; const sp = (ctx.sin_punto || []).map(x => `«${x}»`).join(tr(' and ', ' y '));
     put('veredicto', sp ? tr(`I can't work it out: the map point of ${sp} is missing. Add it on the activity.`, `No puedo calcularlo: falta el punto en el mapa de ${sp}. Agrégalo en la actividad.`) : tr("I can't work it out: the map point is missing.", 'No puedo calcularlo: falta el punto en el mapa.')); otroLinea(); return out; }
-    else { out.est = 'faltan'; put('veredicto', tr(`I can't tell whether you make ${ancla} (${H}).`, `No puedo decir si llegas a ${ancla} (${H}).`)); (c.faltan?.length ? c.faltan : res.faltan).forEach(f => put('motivo', nom(FALTA(f)).replace(/^./, x => x.toUpperCase()) + '.')); }
+    else { out.est = 'faltan'; put('veredicto', tr(`I can't tell whether you make ${ancla} (${H}).`, `No puedo decir si llegas a ${ancla} (${H}).`)); (c.faltan?.length ? c.faltan : res.faltan).forEach(f => put('motivo', nom(FALTA(f)).replace(/^./, x => x.toUpperCase()) + '.')); otroLinea(); }
     return out;
   }
   const yP = c.por_actor[yo.id], lleg = yP.llegada, Hn = c.hora - c.anticipacion, retraso = Math.max(1, lleg.hi - c.hora);
@@ -235,6 +245,7 @@ function pintar(cont, id, getCtx, op, sel) {
   const demoras = {}; if (typeof st.opt === 'number') demoras[yo.id] = st.opt; if (st.otro) demoras[ot.id] = st.otro;
   const res = evaluar(ctx, demoras, { salirAhora: st.opt === 'ahora' ? yo.id : null, tolerancia: st.tol });
   const v = ctx.encuentro || ctx.causa ? veredicto(res, ctx, { demoras }) : { est: 'legado', lineas: textoMargen(res), puente: null, tolerancia: null };
+  (ctx.advertencias || []).filter(x => x.codigo === 'margen_aterrizaje' && v.est !== 'legado').forEach(x => v.lineas.push({ k: 'supuesto', texto: tr(`After landing I count ${x.min} min for passport control and baggage (the app recommends ${x.min} to ${x.max}): you are ready from ${hm(instante(yo.listo))}.`, `Después de aterrizar cuento ${x.min} min de migración y equipaje (la app recomienda de ${x.min} a ${x.max}): quedas libre desde las ${hm(instante(yo.listo))}.`) }));
   (res.avisos || []).filter(x => x.codigo === 'compromiso_propio_antes' && v.est !== 'legado').forEach(x => v.lineas.push({ k: 'supuesto', texto: tr(`Before the meet-up you also have: ${x.textos.join(', ')}. They are not counted here.`, `Antes del encuentro también tienes: ${x.textos.join(', ')}. Aquí no se cuentan.`) }));
   const li = lineas => lineas.map(l => l.url ? `<p class="mg-${esc(l.k)}"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texto)}</a></p>` : `<p class="mg-${esc(l.k)}">${esc(l.texto)}</p>`).join('');
   const aOtro = v.lineas.filter(l => l.k === 'otro'), aSup = v.lineas.filter(l => l.k === 'supuesto'), aMain = v.lineas.filter(l => l.k !== 'otro' && l.k !== 'supuesto');

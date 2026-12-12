@@ -444,6 +444,209 @@ export function partirHuecoAterrizaje(hueco) {
   const h = Math.max(0, Math.round(Number(hueco) || 0)), margen = Math.min(h, MARGEN_ATERRIZAJE.max);
   return { margen, libre: h - margen, justo: h < MARGEN_ATERRIZAJE.min };
 }
+
+// ---- v51 · Disponibilidad por persona (A1, A3, A4, B1): una sola regla de cuándo está libre cada quien un día ----
+// Compromisos: lo del plan con hora (suyo o de los dos), las comidas ya elegidas y los traslados registrados.
+// Llegada: el primer aterrizaje del viaje de esa persona la deja libre a partir de aterrizar + 75 min (migración y equipaje).
+// Salida: el último día del viaje (o el día de su vuelo si después no tiene nada en el plan) ya no está desde lo primero de la salida
+// (ir al aeropuerto, el vuelo o el traslado de ese día). Un traslado sin hora de llegada ocupa el resto del día: no se sabe cuándo llega.
+const HORA_V = /^\d{1,2}:\d{2}$/;
+const horaV = h => HORA_V.test(String(h ?? '').trim()) ? min(String(h).trim()) : null;
+const textoV = p => (IDIOMA === 'en' && p?.txt_en) || p?.txt || '';
+const ES_SALIDA = /\bvuelos?\b|\bflights?\b|aeropuerto|airport|despeg|\btakes? ?off\b|\bdepart|\bflying home\b|\bregreso a casa\b/i;
+export const esSalidaPlan = p => !!p && ES_SALIDA.test(`${p.txt || ''} ${p.txt_en || ''}`) && !esAterrizaje(p);
+const ES_TRASLADO = /\b(traslados?|transfers?)\b|→|\b(tren|train|treno|frecciarossa|italo|regionale|autob[uú]s|bus|ferry|traghetto|aliscafo|hydrofoil|coche|car|drive)\b[^.;]{0,30}?\b(a|al|hacia|to)\b/i;
+export const esTrasladoPlan = p => !!p && ES_TRASLADO.test(`${p.txt || ''} ${p.txt_en || ''}`) && !esAterrizaje(p) && !esSalidaPlan(p);
+/** Duración escrita en el texto de una actividad: «(unas 4 h)», «2 h 30», «1h15», «3.5 horas», «90 min». Entre 5 min y 14 h; «a las 21 h» no cuenta. */
+export function durDeTexto(t) {
+  const s = ` ${String(t || '')} `, rh = /(^|[^\d:.,])(?:(las|at|@)\s*)?(\d{1,2})(?:[.,](\d))?\s*(?:hrs?|horas?|hours?|h)(?:\s*(?:y\s*)?(\d{1,2})\s*(?:minutos|minutes|mins?|m)?)?(?![a-záéíóúñ])/gi;
+  for (const m of s.matchAll(rh)) {
+    if (m[2]) continue;
+    const x = Math.round((+m[3] + (m[4] ? +m[4] / 10 : 0)) * 60) + (m[5] ? +m[5] : 0);
+    if (x >= 5 && x <= 14 * 60) return x;
+  }
+  const m = /(^|[^\d:.,])(\d{1,3})\s*(?:minutos|minutes|mins?)\b/i.exec(s);
+  return m && +m[2] >= 5 && +m[2] <= 14 * 60 ? +m[2] : null;
+}
+/** Duración de una actividad del plan: la anotada; la de su recomendación; la de un traslado registrado que sale a esa hora con llegada;
+ *  la escrita en su texto («unas 4 h»); o 60 min estimados. `desconocida`: es un traslado y no se sabe cuándo llega (no se declara libre lo que sigue). */
+export function duracionPlan(p, { traslados = [], recoDur = null } = {}) {
+  if (Number(p?.dur_min) > 0) return { min: +p.dur_min, fuente: 'anotada', aprox: false, desconocida: false };
+  if (Number(recoDur) > 0) return { min: +recoDur, fuente: 'reco', aprox: false, desconocida: false };
+  const tras = esTrasladoPlan(p), a = horaV(p?.h);
+  if (tras && a !== null) {
+    const t = vivos(traslados).find(x => x.d === p.d && horaV(x.sale) === a && horaV(x.llega) !== null);
+    if (t) { const l = horaV(t.llega); return { min: l > a ? l - a : l < a ? l + 1440 - a : 1440 - a, fuente: 'traslado', aprox: false, desconocida: false }; }
+  }
+  const dt = durDeTexto(`${p?.txt || ''} ${p?.txt_en || ''}`);
+  if (dt) return { min: dt, fuente: 'texto', aprox: true, desconocida: false };
+  return { min: 60, fuente: 'estimada', aprox: true, desconocida: tras };
+}
+/** Disponibilidad de `quien` ('osv', 'lau' o 'ambos') el día d. Pura. comidas: [{h, dur_min?, txt, id?, d?}] (las elegidas, de los dos);
+ *  recoDur(p): minutos de la recomendación del mismo nombre o null. → { ocupados: [{a, fin, h, txt, tipo, quien, clave}], desde, porDesde, hasta, porHasta, cambios }
+ *  desde/hasta: minutos (null = sin límite ese día). tipo: 'plan' | 'traslado' | 'traslado_sin_llegada' | 'aterrizaje' | 'comida'. */
+export function disponibilidadDia({ d, quien = 'ambos', plan = [], traslados = [], comidas = [], ultimoDia = null, recoDur = null } = {}) {
+  if (quien !== 'osv' && quien !== 'lau') {
+    const arg = { d, plan, traslados, comidas, ultimoDia, recoDur }, o = disponibilidadDia({ ...arg, quien: 'osv' }), l = disponibilidadDia({ ...arg, quien: 'lau' });
+    const vistos = new Set(), ocupados = [];
+    for (const x of [...o.ocupados, ...l.ocupados]) if (!vistos.has(x.clave)) { vistos.add(x.clave); ocupados.push(x); }
+    const desde = o.desde === null ? l.desde : l.desde === null ? o.desde : Math.max(o.desde, l.desde);
+    const hasta = o.hasta === null ? l.hasta : l.hasta === null ? o.hasta : Math.min(o.hasta, l.hasta);
+    return { d, quien: 'ambos', ocupados: ocupados.sort((x, y) => x.a - y.a), desde, porDesde: desde === null ? null : o.desde === desde ? o.porDesde : l.porDesde, hasta, porHasta: hasta === null ? null : o.hasta === hasta ? o.porHasta : l.porHasta, cambios: o.cambios };
+  }
+  const suyo = q => q === quien || q === 'ambos' || q == null;
+  const P = vivos(plan).filter(p => !p.cancelada && (p.quien === quien || p.quien === 'ambos'));
+  const dia = P.filter(p => p.d === d && horaV(p.h) !== null).sort((x, y) => horaV(x.h) - horaV(y.h));
+  const T = vivos(traslados).filter(t => t.d === d && suyo(t.quien) && horaV(t.sale) !== null);
+  const ocupados = []; let desde = null, porDesde = null, hasta = null, porHasta = null;
+  // Llegada: el primer aterrizaje del viaje de esta persona (antes de ese día todavía no está).
+  const aterr = P.filter(p => esAterrizaje(p) && horaV(p.h) !== null).sort((x, y) => x.d - y.d || horaV(x.h) - horaV(y.h))[0];
+  if (aterr && aterr.d === d) { const a = horaV(aterr.h); desde = a + MARGEN_ATERRIZAJE.min; porDesde = { tipo: 'aterrizaje', h: hh(a), txt: textoV(aterr), quien, de: aterr.quien }; }
+  else if (aterr && d < aterr.d) { desde = 1440; porDesde = { tipo: 'antes_de_llegar', h: null, txt: textoV(aterr), quien, de: aterr.quien, d: aterr.d }; }
+  // Salida: el último día, o el día de su vuelo si después ya no tiene nada en el plan.
+  const despues = P.some(p => p.d > d), ultimo = d === ultimoDia;
+  const sal = [...dia.filter(p => esSalidaPlan(p) && (ultimo || !despues)).map(p => ({ a: horaV(p.h), h: hh(horaV(p.h)), tipo: /aeropuerto|airport/i.test(`${p.txt || ''} ${p.txt_en || ''}`) ? 'aeropuerto' : 'vuelo', txt: textoV(p), de: p.quien })),
+    ...(ultimo ? T.map(t => ({ a: horaV(t.sale), h: hh(horaV(t.sale)), tipo: 'traslado', txt: `${ciu(t.de)} → ${ciu(t.a)}`, de: t.quien || 'ambos' })) : [])].sort((x, y) => x.a - y.a);
+  if (sal.length) { hasta = sal[0].a; porHasta = { ...sal[0], quien, vuelo: sal.find(x => x.tipo === 'vuelo' && x.a > sal[0].a)?.h || null }; }
+  for (const p of dia) {
+    const a = horaV(p.h);
+    if (esAterrizaje(p)) { ocupados.push({ a, fin: a + MARGEN_ATERRIZAJE.min, h: hh(a), txt: textoV(p), tipo: 'aterrizaje', quien: p.quien, clave: 'plan:' + p.id }); continue; }
+    const du = duracionPlan(p, { traslados, recoDur: typeof recoDur === 'function' ? recoDur(p) : null });
+    ocupados.push({ a, fin: du.desconocida ? 1440 : a + du.min, h: hh(a), txt: textoV(p), tipo: du.desconocida ? 'traslado_sin_llegada' : esTrasladoPlan(p) ? 'traslado' : 'plan', aprox: du.aprox, quien: p.quien, clave: 'plan:' + p.id });
+  }
+  const cambios = [];
+  for (const t of T) {
+    const s = horaV(t.sale), l = horaV(t.llega);
+    ocupados.push({ a: s, fin: l === null ? 1440 : l > s ? l : 1440, h: hh(s), txt: `${ciu(t.de)} → ${ciu(t.a)}`, tipo: l === null ? 'traslado_sin_llegada' : 'traslado', quien: t.quien || 'ambos', clave: 'tras:' + t.id });
+    cambios.push({ de: t.de, a: t.a, sale: s, llega: l === null ? null : l > s ? l : 1440 });
+  }
+  for (const c of comidas || []) { const a = horaV(c?.h); if (a === null || (c.d != null && c.d !== d)) continue; ocupados.push({ a, fin: a + (Number(c.dur_min) > 0 ? +c.dur_min : 90), h: hh(a), txt: c.txt || '', tipo: 'comida', quien: 'ambos', clave: 'comida:' + (c.id ?? c.h) }); }
+  return { d, quien, ocupados: ocupados.sort((x, y) => x.a - y.a), desde, porDesde, hasta, porHasta, cambios };
+}
+/** Una recomendación de otra ciudad del día de cambio: en la ciudad que dejan solo cabe antes de salir; en la de llegada, después de llegar (sin hora de llegada, nada). */
+export function ajustarPorCiudad(disp, ciudad) {
+  if (!disp || !ciudad || !disp.cambios?.length) return disp;
+  const k = c => PLANO(CIU_EN[c] || c).slice(0, 4), x = { ...disp };
+  for (const c of disp.cambios) {
+    if (k(c.a) === k(ciudad)) { const l = c.llega ?? 1440; if (x.desde === null || l > x.desde) { x.desde = l; x.porDesde = { tipo: c.llega === null ? 'llegada_desconocida' : 'llegada_ciudad', h: c.llega === null ? hh(c.sale) : hh(c.llega), txt: `${ciu(c.de)} → ${ciu(c.a)}` }; } }
+    else if (k(c.de) === k(ciudad)) { if (x.hasta === null || c.sale < x.hasta) { x.hasta = c.sale; x.porHasta = { tipo: 'traslado', h: hh(c.sale), txt: `${ciu(c.de)} → ${ciu(c.a)}`, de: 'ambos' }; } }
+  }
+  return x;
+}
+/** Franjas abiertas ([[ini, fin] en minutos]) de un lugar el día d: horario estructurado ({lun: [['10:00','18:00']]}), o el texto de una
+ *  recomendación con horas («10-18», «Diario 9:00-13:30», «10:30-13, 15-19»). null si no se sabe; [] si cierra ese día. */
+export function franjasDe({ lugar = null, texto = '', d = null } = {}) {
+  const H = lugar?.horario;
+  if (d != null && H && typeof H === 'object' && !Array.isArray(H) && dow(d) in H) {
+    const r = H[dow(d)]; if (r === null) return [];
+    if (Array.isArray(r) && r.every(x => Array.isArray(x) && HORA_V.test(String(x[0])) && HORA_V.test(String(x[1])))) return r.map(([a, b]) => { const x = min(a), y = min(b); return [x, y <= x ? y + 1440 : y]; });
+  }
+  const t = String(texto || ''), out = [];
+  for (const m of t.matchAll(/(\d{1,2})(?:[:.](\d{2}))?\s*(?:-|–|—|\ba\b|\bto\b)\s*(\d{1,2})(?:[:.](\d{2}))?(?!\s*(?:eur|€|%|\d))/gi)) {
+    const a = +m[1] * 60 + +(m[2] || 0), b = +m[3] * 60 + +(m[4] || 0);
+    if (+m[1] < 24 && +m[3] <= 24 && a < b) out.push([a, b]);
+  }
+  if (out.length) return out;
+  const u = /\b(?:abre|desde|opens?|from)\s*(?:a las\s*|at\s*)?~?\s*(\d{1,2})[:.](\d{2})/i.exec(t);
+  return u ? [[+u[1] * 60 + +u[2], 1440]] : null;
+}
+/** Primer hueco de `dur` minutos dentro de la disponibilidad (y de las franjas del lugar si se conocen), entre `desde` y `hasta`.
+ *  → { cabe: true, ini, fin } | { cabe: false, motivo: 'salida' | 'llegada' | 'horario' | 'traslado_sin_llegada' | 'ocupado' | 'dia', … } */
+export function huecoDisponible({ disp = null, dur = 60, franjas = null, desde = 600, hasta = 1320 } = {}) {
+  const D = disp || { ocupados: [], desde: null, hasta: null }, bus = D.ocupados || [];
+  const lo = Math.max(desde, D.desde ?? 0), hi = Math.min(hasta, D.hasta ?? 1440);
+  const fr = Array.isArray(franjas) ? franjas.filter(f => Array.isArray(f) && Number.isFinite(f[0]) && Number.isFinite(f[1]) && f[1] > f[0]) : null;
+  const cands = [...new Set([lo, ...bus.map(o => o.fin), ...(fr || []).map(f => f[0])].map(t => Math.ceil(t / 5) * 5).filter(t => t >= lo))].sort((a, b) => a - b);
+  for (const t of cands) {
+    if (t + dur > hi) break;
+    if (fr && !fr.some(([a, b]) => t >= a && t + dur <= b)) continue;
+    if (bus.some(o => t < o.fin && t + dur > o.a)) continue;
+    return { cabe: true, ini: t, fin: t + dur };
+  }
+  const res = { cabe: false, dur, lo, hi, desde: D.desde, porDesde: D.porDesde, hasta: D.hasta, porHasta: D.porHasta, abre: fr && fr.length ? Math.min(...fr.map(f => f[0])) : null, franjas: fr };
+  const limSal = D.hasta !== null && D.hasta < hasta, limLleg = D.desde !== null && D.desde > desde;
+  if (fr && !fr.length) res.motivo = 'cerrado';
+  else if (hi - lo < dur) res.motivo = limSal ? 'salida' : limLleg ? 'llegada' : 'dia';
+  else if (fr && !fr.some(([a, b]) => Math.min(b, hi) - Math.max(a, lo) >= dur)) res.motivo = limSal && fr.some(([a, b]) => Math.min(b, hasta) - Math.max(a, lo) >= dur) ? 'salida' : limLleg && fr.some(([a, b]) => Math.min(b, hi) - Math.max(a, desde) >= dur) ? 'llegada' : 'horario';
+  else { const sl = bus.find(o => o.tipo === 'traslado_sin_llegada' && o.a < hi); res.motivo = sl ? 'traslado_sin_llegada' : 'ocupado'; if (sl) res.traslado = sl; }
+  // Libre antes de la salida (o después de la llegada) dentro del horario: para decir cuánto queda.
+  const ventana = fr ? fr.map(([a, b]) => [Math.max(a, lo), Math.min(b, hi)]).filter(([a, b]) => b > a) : (hi > lo ? [[lo, hi]] : []);
+  res.libre = ventana.reduce((m, [a, b]) => Math.max(m, b - a), 0);
+  res.choques = bus.filter(o => o.a < hi && o.fin > lo);
+  return res;
+}
+// v51 (N4): duraciones en horas y minutos («1 h 20 min»), nunca en decimales («1.3 h»).
+export const durHM = m => { m = Math.round(Number(m) || 0); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
+const durTxt = durHM;
+/** Por qué no cabe (para el aviso de «Agregar al día»): una o dos frases, en el idioma de la interfaz, terminadas en punto. */
+export function textoNoCabe(res, { nombre: n = '', d = null, quien = 'ambos', yo = null } = {}) {
+  if (!res || res.cabe) return '';
+  const dia = d != null ? diaMes(d) : '', cab = tr(`${n} doesn't fit on ${dia}`, `${n} no cabe el ${dia}`), dur = durTxt(res.dur), H = res.porHasta, L = res.porDesde;
+  const abre = res.abre !== null && res.abre > res.lo && res.abre < (res.hi ?? 1440) ? tr(`it opens at ${hh(res.abre)}, so `, `el lugar abre a las ${hh(res.abre)}, así que `) : '';
+  const libre = res.libre > 0 ? tr(`${abre}there are only ${res.libre} min free before leaving, and the visit takes about ${dur}`, `${abre}antes de salir solo quedan ${res.libre} min libres, y la visita dura unas ${dur}`) : tr(`${abre}there is no free time before leaving`, `${abre}antes de salir no queda tiempo libre`);
+  if (res.motivo === 'salida' && H) {
+    // Quién sale: una persona (tú o por su nombre) o los dos.
+    const q = quien === 'ambos' && H.de && H.de !== 'ambos' ? H.de : quien !== 'ambos' ? quien : null, tu = !!q && q === yo, suj = q && !tu ? nombre(q) : null;
+    const vuelo = H.vuelo ? tr(` (flight at ${H.vuelo})`, ` (vuelo a las ${H.vuelo})`) : '';
+    const que = H.tipo === 'aeropuerto' ? tr(`${suj ? suj + ' leaves' : 'you leave'} for the airport at ${H.h}${vuelo}`, `${suj ? suj + ' sale' : tu ? 'sales' : 'salen'} al aeropuerto a las ${H.h}${vuelo}`)
+      : H.tipo === 'vuelo' ? tr(`${suj ? suj + "'s" : 'your'} flight leaves at ${H.h}`, `${suj ? 'el vuelo de ' + suj : tu ? 'tu vuelo' : 'su vuelo'} sale a las ${H.h}`)
+        : tr(`${suj ? suj + ' leaves' : 'you leave'} on the ${H.txt} transfer at ${H.h}`, `${suj ? suj + ' sale' : tu ? 'sales' : 'salen'} en el traslado ${H.txt} a las ${H.h}`);
+    return `${cab}: ${tr('that day', 'ese día')} ${que}; ${libre}.`;
+  }
+  if (res.motivo === 'llegada' && L) {
+    if (L.tipo === 'antes_de_llegar') return `${cab}: ${tr('you have not arrived in Italy yet that day', 'ese día todavía no llegan a Italia')}.`;
+    if (L.tipo === 'llegada_ciudad' || L.tipo === 'llegada_desconocida') return `${cab}: ${L.tipo === 'llegada_ciudad' ? tr(`the ${L.txt} transfer arrives at ${L.h}`, `el traslado ${L.txt} llega a las ${L.h}`) : tr(`the ${L.txt} transfer leaves at ${L.h} and has no arrival time yet`, `el traslado ${L.txt} sale a las ${L.h} y todavía no tiene hora de llegada`)}; ${tr(`after that there is no free gap of ${dur}`, `después no queda un hueco libre de ${dur}`)}.`;
+    const q = L.de && L.de !== 'ambos' ? nombre(L.de) : null;
+    return `${cab}: ${q ? tr(`${q} lands at ${L.h}`, `${q} aterriza a las ${L.h}`) : tr(`you land at ${L.h}`, `aterrizan a las ${L.h}`)} ${tr(`and needs ${MARGEN_ATERRIZAJE.min} to ${MARGEN_ATERRIZAJE.max} min for passport control and baggage; after that there is no free gap of ${dur}`, `y hacen falta de ${MARGEN_ATERRIZAJE.min} a ${MARGEN_ATERRIZAJE.max} min para migración y equipaje; después no queda un hueco libre de ${dur}`)}${res.franjas && res.franjas.length ? tr(` while it is open (${res.franjas.map(([a, b]) => `${hh(a)} to ${hh(b)}`).join(' and ')})`, ` dentro de su horario (${res.franjas.map(([a, b]) => `${hh(a)} a ${hh(b)}`).join(' y de ')})`) : ''}.`;
+  }
+  if (res.motivo === 'cerrado') return `${cab}: ${tr('it is closed that day', 'ese día cierra')}.`;
+  if (res.motivo === 'horario') return `${cab}: ${tr(`it is open ${res.franjas.map(([a, b]) => `${hh(a)} to ${hh(b)}`).join(' and ')}, and in those hours there is no free gap of ${dur}`, `abre de ${res.franjas.map(([a, b]) => `${hh(a)} a ${hh(b)}`).join(' y de ')}, y en ese horario no queda un hueco libre de ${dur}`)}.`;
+  if (res.motivo === 'traslado_sin_llegada' && res.traslado) return `${cab}: ${tr(`${res.traslado.txt} leaves at ${res.traslado.h} and has no arrival time, so the rest of the day can't be counted as free. Add the arrival time to look for a gap`, `${res.traslado.txt} sale a las ${res.traslado.h} y no tiene hora de llegada, así que el resto del día no se puede contar como libre. Anota la llegada para buscar un hueco`)}.`;
+  const ch = (res.choques || []).slice(0, 3).map(o => `${o.txt} (${o.h})`).join(', ');
+  return `${cab}: ${tr(`there is no free gap of ${dur} between ${hh(res.lo)} and ${hh(res.hi)}`, `no queda un hueco libre de ${dur} entre las ${hh(res.lo)} y las ${hh(res.hi)}`)}${ch ? tr(`; the day has ${ch}`, `; el día tiene ${ch}`) : ''}.`;
+}
+/** v51 (B1): una comida (momento) que esta persona ya no alcanza ese día por su llegada o su salida: no cabe `dur` min dentro de la ventana
+ *  del momento (VENTANA_COMIDA) entre su `desde` y su `hasta`. → null (sí alcanza) | { motivo: 'salida' | 'llegada', por, ventana } */
+export function comidaFuera({ disp = null, momento, dur = 90 } = {}) {
+  const ven = VENTANA_COMIDA[momento]; if (!disp || !ven) return null;
+  const lo = Math.max(ven[0], disp.desde ?? 0), hi = Math.min(ven[1], disp.hasta ?? 1440);
+  if (hi - lo >= dur) return null;
+  const sal = disp.hasta !== null && disp.hasta < ven[1];
+  return { motivo: sal ? 'salida' : 'llegada', por: sal ? disp.porHasta : disp.porDesde, ventana: ven };
+}
+/** Texto de comidaFuera para quien mira (`yo`) sobre la persona `quien`. Termina en punto. */
+export function textoComidaFuera(f, { quien, yo, momento } = {}) {
+  if (!f) return '';
+  const tu = quien === yo, n = nombre(quien), P = f.por || {}, m = MOMENTO_EN[momento] || momento, art = ({ desayuno: 'el desayuno', comida: 'la comida', aperitivo: 'el aperitivo', cena: 'la cena' })[momento] || momento;
+  const vuelo = P.vuelo ? tr(` (flight at ${P.vuelo})`, ` (vuelo a las ${P.vuelo})`) : '';
+  if (f.motivo === 'salida') {
+    const que = P.tipo === 'aeropuerto' ? tr(`${tu ? 'you leave' : n + ' leaves'} for the airport at ${P.h}${vuelo}`, `${tu ? 'sales' : n + ' sale'} al aeropuerto a las ${P.h}${vuelo}`)
+      : P.tipo === 'vuelo' ? tr(`${tu ? 'your' : n + "'s"} flight leaves at ${P.h}`, `${tu ? 'tu vuelo' : 'el vuelo de ' + n} sale a las ${P.h}`)
+        : tr(`${tu ? 'you leave' : n + ' leaves'} on the ${P.txt || ''} transfer at ${P.h}`, `${tu ? 'sales' : n + ' sale'} en el traslado ${P.txt || ''} a las ${P.h}`);
+    return tu ? tr(`No ${m} here that day: ${que}, before ${m} time. No places are suggested for it.`, `Ese día ${art} queda después de tu salida: ${que}. No se proponen lugares para esa comida.`)
+      : tr(`${n} won't be here for ${m}: ${que}. It would be just you.`, `${n} ya no está para ${art}: ${que}. Sería solo para ti.`);
+  }
+  if (P.tipo === 'antes_de_llegar') return tu ? tr('You have not arrived yet that day.', 'Ese día todavía no llegas.') : tr(`${n} has not arrived yet that day.`, `Ese día ${n} todavía no llega.`);
+  const ll = tr(`${tu ? 'you land' : n + ' lands'} at ${P.h} and need${tu ? '' : 's'} ${MARGEN_ATERRIZAJE.min} to ${MARGEN_ATERRIZAJE.max} min for passport control and baggage`, `${tu ? 'aterrizas' : n + ' aterriza'} a las ${P.h} y hacen falta de ${MARGEN_ATERRIZAJE.min} a ${MARGEN_ATERRIZAJE.max} min de migración y equipaje`);
+  return tu ? tr(`No ${m} here that day: ${ll}. No places are suggested for it.`, `Ese día no alcanzas ${art}: ${ll}. No se proponen lugares para esa comida.`) : tr(`${n} won't make it to ${m}: ${ll}. It would be just you.`, `${n} no alcanza ${art}: ${ll}. Sería solo para ti.`);
+}
+/** v51 (A4): encuentros de los dos (o lo siguiente compartido) a los que alguien no alcanza a llegar tras aterrizar con el margen recomendado.
+ *  → [{ quien, aterriza, id, h, resta, lo, hi }]: aterriza y h en «HH:MM»; lo-hi = llegada probable (aterrizar + 75 a 90 min). */
+export function llegadasTrasAterrizaje({ d, plan = [] } = {}) {
+  const dia = vivos(plan).filter(p => p.d === d && !p.cancelada && horaV(p.h) !== null).sort((x, y) => horaV(x.h) - horaV(y.h)), out = [];
+  for (const s of dia.filter(esAterrizaje)) {
+    if (s.quien !== 'osv' && s.quien !== 'lau') continue;
+    const a = horaV(s.h), j = dia.find(p => p !== s && p.quien === 'ambos' && !esAterrizaje(p) && horaV(p.h) >= a);
+    if (!j || horaV(j.h) - a >= MARGEN_ATERRIZAJE.min) continue;
+    out.push({ quien: s.quien, aterriza: hh(a), id: j.id, h: hh(horaV(j.h)), resta: horaV(j.h) - a, lo: hh(a + MARGEN_ATERRIZAJE.min), hi: hh(a + MARGEN_ATERRIZAJE.max) });
+  }
+  return out;
+}
+export const textoLlegadaTrasAterrizaje = (x, yo = null) => x.quien === yo
+  ? tr(`You land at ${x.aterriza}: with ${MARGEN_ATERRIZAJE.min} to ${MARGEN_ATERRIZAJE.max} min for passport control and baggage you would get here around ${x.lo}–${x.hi}, not at ${x.h} (only ${x.resta} min).`,
+    `Aterrizas a las ${x.aterriza}: con ${MARGEN_ATERRIZAJE.min} a ${MARGEN_ATERRIZAJE.max} min de migración y equipaje llegarías hacia las ${x.lo}–${x.hi}, no a las ${x.h} (quedan ${x.resta} min).`)
+  : tr(`${nombre(x.quien)} lands at ${x.aterriza}: with ${MARGEN_ATERRIZAJE.min} to ${MARGEN_ATERRIZAJE.max} min for passport control and baggage, ${nombre(x.quien)} would get here around ${x.lo}–${x.hi}, not at ${x.h} (only ${x.resta} min).`,
+    `${nombre(x.quien)} aterriza a las ${x.aterriza}: con ${MARGEN_ATERRIZAJE.min} a ${MARGEN_ATERRIZAJE.max} min de migración y equipaje llegaría hacia las ${x.lo}–${x.hi}, no a las ${x.h} (quedan ${x.resta} min).`);
 export function revisar(E, hoy = new Date()) {
   const out = [];
   const add = (regla, sev, d, txt, evidencia, accion) => { const h = { regla, sev, d, txt, evidencia, accion }; out.push(h); return h; };
@@ -542,7 +745,8 @@ export function revisar(E, hoy = new Date()) {
   // 7. Carril del rol lau vacío muchas horas
   for (const d of DIAS) {
     // Huecos reales: cada entrada ocupa [inicio, inicio + duración] (60 min si no se sabe), no solo su hora de inicio.
-    const bloques = plan.filter(p => p.d === d && (p.quien === 'lau' || p.quien === 'ambos') && p.h).map(p => [min(p.h), min(p.h) + (Number(p.dur_min) || 60)]).sort((a, b) => a[0] - b[0]);
+    // v51 (A3): con la misma duración que el Día (duracionPlan): un traslado «(unas 4 h)» ocupa 4 h y uno sin hora de llegada, el resto del día.
+    const bloques = plan.filter(p => p.d === d && (p.quien === 'lau' || p.quien === 'ambos') && p.h).map(p => { const du = duracionPlan(p, { traslados: tras }); return [min(p.h), du.desconocida ? 24 * 60 : min(p.h) + du.min]; }).sort((a, b) => a[0] - b[0]);
     let cursor = 9 * 60;
     // Ola 2 (B3): el último día el hueco libre termina a la hora del vuelo o traslado de salida, si existe en los datos (no a las 21:00).
     let tope = 21 * 60;

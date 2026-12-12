@@ -79,15 +79,16 @@ def eat(b):
             c, pg = abrir(b, idioma, yo, ancho)
             # D-S1: firma suelta en un slot abierto sin callejón (empate sin primer turno, los dos votos enviados): se ve en las dos pantallas, se puede retirar la propia y NO hay botón para firmar
             sembrar(pg, votos=DOS('l1', 'l2'), turno=None)
-            ok(f'{P} · D-S1 sin firmas: no hay aviso de firmas ni botón de reabrir', not firma_visible(pg) and not hay(pg, 'desbloquear') and not hay(pg, 'retirar_reabrir'), texto(pg)[:300])
+            # v51 (V2, decisión de los dueños): una ronda sin resultado con los dos votos enviados ahora SÍ ofrece «Volver a votar» (antes no había botón para firmar).
+            ok(f'{P} · D-S1 sin firmas: no hay firmas que mostrar y se ofrece «{T["vota"]}» (v51 V2)', T['mia'].format(o=nomo) not in texto(pg) and T['suya'].format(o=nomo) not in texto(pg) and hay(pg, 'desbloquear') and not hay(pg, 'retirar_reabrir'), texto(pg)[:300])
             firmas(pg, {otro: True}); t = texto(pg)
             ok(f'{P} · D-S1 firma del otro en una ronda sin resultado: se ve «{T["suya"].format(o=nomo)}»', T['suya'].format(o=nomo) in t, t[:500])
-            ok(f'{P} · D-S1 …y no se ofrece «{T["vota"]}» ni otro botón para firmar (decisión de los dueños)', not hay(pg, 'desbloquear') and T['vota'] not in t and not hay(pg, 'retirar_reabrir'))
+            ok(f'{P} · D-S1 …y se ofrece «{T["vota"]}» para firmar (v51 V2; antes no había botón)', hay(pg, 'desbloquear') and not hay(pg, 'retirar_reabrir'), t[:500])
             firmas(pg, {yo: True}); t = texto(pg)
             ok(f'{P} · D-S1 mi firma suelta: «{T["mia"].format(o=nomo)}» y puedo retirarla', T['mia'].format(o=nomo) in t and hay(pg, 'retirar_reabrir') and not hay(pg, 'desbloquear'), t[:500])
             ok(f'{P} · D-S1 el aviso cabe en la pantalla', sin_desborde(pg))
             pg.click('#t-comer .slot [data-acc="retirar_reabrir"]'); pg.wait_for_timeout(1500); st = slot(pg)
-            ok(f'{P} · D-S1 retirar mi firma la quita y el aviso desaparece ({st})', st[2].get(yo) is False and st[0] == 'abierto' and not firma_visible(pg), (st, texto(pg)[:300]))
+            ok(f'{P} · D-S1 retirar mi firma la quita: ya no dice que firmé y vuelve a ofrecer «{T["vota"]}» (v51 V2) ({st})', st[2].get(yo) is False and st[0] == 'abierto' and T['mia'].format(o=nomo) not in texto(pg) and hay(pg, 'desbloquear'), (st, texto(pg)[:300]))
             # lo mismo con un resultado decidible (coincidencia en abierto): la firma suelta también se ve, sin botón de firmar
             sembrar(pg, votos=DOS('l1')); firmas(pg, {otro: True})
             ok(f'{P} · D-S1 coincidencia abierta con firma suelta: se ve y no hay botón de firmar', T['suya'].format(o=nomo) in texto(pg) and not hay(pg, 'desbloquear'), texto(pg)[:300])
