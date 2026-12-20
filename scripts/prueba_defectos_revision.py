@@ -63,7 +63,10 @@ def demo(b):
     return c, pg, errs
 def abrir(c, esperar=1800):
     pg = c.new_page(); pg.goto(f'{BASE}/web/'); pg.wait_for_timeout(esperar); return pg
-def tab(pg, t): pg.click(f'#tabs [data-t={t}]'); pg.wait_for_timeout(300)
+def tab(pg, t):
+    pg.click(f'#tabs [data-t={t}]'); pg.wait_for_timeout(300)
+    # v53 (PEND-05, ENTREGA_V53_MOTOR): «Lo primero» es la cabeza de la lista ordenada (en la demo, ETIAS), así que los hoteles quedan en el grupo plegado «Hotels: N cities»: se abre el grupo como lo haría la persona (un toque) y los botones se exigen igual de visibles
+    if t == 'falta': pg.evaluate("document.querySelectorAll('#t-falta details.hotel-grupo').forEach(d => d.open = true)"); pg.wait_for_timeout(150)
 def toast(pg): return pg.inner_text('#toast') if pg.locator('#toast').is_visible() else ''
 
 with sync_playwright() as p:

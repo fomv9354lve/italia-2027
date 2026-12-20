@@ -18,7 +18,7 @@ const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: 
 // LiteAPI (docs.nuitee.com, errores del flujo de reserva): «no availability found» es el código 2001 (HTTP 200, o 404 en algunos endpoints). Cualquier otro
 // error —también el que llega dentro de un 200— es un fallo del proveedor (502), no «sin disponibilidad».
 async function lite(ruta: string, init: RequestInit = {}) {
-  const r = await fetch(LITEAPI.base + ruta, { ...init, headers: { 'content-type': 'application/json', accept: 'application/json', 'X-API-Key': LLAVE } });
+  const r = await fetch(LITEAPI.base + ruta, { signal: AbortSignal.timeout(10000), ...init, headers: { 'content-type': 'application/json', accept: 'application/json', 'X-API-Key': LLAVE } });
   let cuerpo: any = null; try { cuerpo = await r.json(); } catch { /* sin JSON */ }
   const v = veredictoProveedor(r.status, cuerpo);
   if (v === 'vacio') return { data: [] };

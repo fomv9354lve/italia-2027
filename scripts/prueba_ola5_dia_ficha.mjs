@@ -31,4 +31,4 @@ assert.equal(rep('Piazza del Duomo', 'Duomo'), true, 'solo repite parte del nomb
 assert.equal(rep('Ponte Vecchio', 'Ponte Vecchio, 50125 Firenze'), false, 'agrega CP y ciudad: sí es dirección');
 assert.equal(rep('Pantheon', 'Piazza della Rotonda, 00186 Roma'), false);
 assert.equal(rep('Pantheon', ''), false); assert.equal(rep('Pantheon', null), false);
-console.log('prueba_ola5_dia_ficha.mjs: direcciones bien');
+console.log('ok: prueba_ola5_dia_ficha.mjs, direcciones bien');

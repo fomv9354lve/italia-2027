@@ -105,14 +105,16 @@ def eat(b):
                 firmas(pg, {otro: True}); pg.click('#t-comer .slot [data-acc="desbloquear"]'); pg.wait_for_timeout(1800); st = slot(pg)
                 ok(f'{P} · D-S2 {est}: con las dos firmas se reabre en la ronda 2 ({st})', st[0] == 'abierto' and st[1] == 2 and st[2] == {}, st)
             # D-S3: «Sugerir otro lugar» marca los cerrados y no deja proponerlos; sin horario («no se sabe») no es cerrado
-            sembrar(pg, votos=[], env=(), cerrados=('l1',))
+            # (v53 R5-4) l2 ya es opción de esa comida: se dice y no se repite. l1 (cerrado) y l3 (libre) no están en la lista.
+            sembrar(pg, votos=[], cand=(('l2', 'lau'),), env=(), cerrados=('l1',))
             # la lista de «Sugerir» solo trae lugares de la ciudad de ese día: los tres de prueba se ponen en la misma ciudad que el del ejemplo
             pg.evaluate("() => { const E = __it27.E, c = E.lugares.find(l => l.id == 'ej-vineria')?.ciudad || 'Napoles'; ['l1', 'l2', 'l3'].forEach(id => { E.lugares.find(l => l.id == id).ciudad = c; }); }")
             pg.click('#t-comer .slot [data-acc="proponer"]'); pg.wait_for_timeout(500)
             ops = pg.evaluate("[...document.querySelectorAll('#dlg select[name=lugar_id] option')].filter(o => /Lugar (Uno|Dos|Tres)/.test(o.textContent)).map(o => [o.value, o.disabled, o.textContent])")
             d = {o[0]: o for o in ops}
             ok(f'{P} · D-S3 el lugar cerrado sale marcado «{T["cerr"]}» y no se puede elegir', 'l1' in d and d['l1'][1] and T['cerr'] in d['l1'][2], ops)
-            ok(f'{P} · D-S3 los lugares abiertos o sin horario siguen disponibles y sin marca', all(k in d and not d[k][1] and T['cerr'] not in d[k][2] for k in ('l2', 'l3')), ops)
+            ok(f'{P} · D-S3 un lugar abierto o sin horario que no está en la lista sigue disponible y sin marca', 'l3' in d and not d['l3'][1] and d['l3'][2].strip() == 'Lugar Tres', ops)
+            ok(f'{P} · R5-4 el que ya está en la lista lo dice, no se puede repetir y no se toma por cerrado', 'l2' in d and d['l2'][1] and re.search('Ya está en la lista|Already on the list', d['l2'][2]) and T['cerr'] not in d['l2'][2], ops)
             n0 = pg.evaluate("__it27.E.candidatas.filter(c => c.slot_id == 'x9').length")
             pg.evaluate("(() => { const s = document.querySelector('#dlg select[name=lugar_id]'); s.value = 'l1'; })()")
             pg.click('#dlg-f .dos .prim'); pg.wait_for_timeout(700)

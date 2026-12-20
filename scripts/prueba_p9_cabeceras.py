@@ -13,7 +13,8 @@ D = os.path.join(tempfile.mkdtemp(prefix='insieme_pkg_'), 'paquete')
 r = subprocess.run(['bash', os.path.join(RAIZ, 'scripts/publicar.sh'), '--armar', D], capture_output=True, text=True, cwd=RAIZ)
 ok('el paquete se arma sin publicar y con revisión limpia', r.returncode == 0 and 'Revisión limpia' in r.stdout, r.stdout[-200:] + r.stderr[-200:])
 H = open(os.path.join(D, '_headers'), encoding='utf-8').read()
-ok('B04.4 _headers del paquete lleva la política de contenido', 'Content-Security-Policy-Report-Only' in H and "frame-ancestors 'none'" in H)
+# v53 (SEG-03): la CSP completa ya se APLICA (antes iba en modo informe); frame-ancestors va dentro de ella.
+ok('B04.4 _headers del paquete lleva la política de contenido, aplicada', re.search(r"(?m)^\s*Content-Security-Policy: .*frame-ancestors 'none'", H) is not None and 'Report-Only' not in H)
 ok('B04.4 _headers lleva nosniff, Referrer-Policy y Permissions-Policy', all(x in H for x in ('X-Content-Type-Options: nosniff', 'Referrer-Policy:', 'Permissions-Policy:')))
 ok('B04.4 _headers conserva el noindex en el mismo bloque «/*»', 'X-Robots-Tag: noindex, nofollow' in H and H.count('\n/*') + H.startswith('/*') == 1, H[:80])
 # reglas del archivo: bloques «ruta» y líneas con sangría «Nombre: valor»

@@ -39,6 +39,17 @@ typeset -A HECHO=(
   codex_sql "to_regprocedure('public.ingresar_pago_verificado(text,jsonb)') is not null and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'slots' and column_name = 'decidido_en')"
   viaje "to_regclass('public.viaje') is not null"
   viaje_fila "to_regclass('public.viaje') is not null and (xpath('/row/n/text()', query_to_xml('select count(*) as n from public.viaje', false, true, '')))[1]::text::int > 0")
+# ARQ-11 (v53): orden COMPLETO de las migraciones (el de scripts/auditoria/base_local.sh, que arma la base de las pruebas pgTAP), después de schema.sql.
+# Este guion solo sabe APLICAR los cinco PASOS de arriba (con su marca de «ya está»); el resto ya está en la base de producción y se aplicó a mano.
+# Aquí solo se LISTA y se VERIFICA: si falta un archivo de la lista, o hay en supabase/migraciones/ uno que no está en la lista, el guion se detiene
+# con un mensaje claro (así una migración nueva no queda fuera del orden sin que nadie lo note: añádela a esta lista y a base_local.sh).
+# 2026-12-09_aplicar_pendiente.sql no entra: son bloques que ya trae schema.sql (quedó como parche de la base real del 9-dic).
+ORDEN=(2026-12-09_endurecer 2026-12-09_funciones_codex 2026-12-09_codex_sql 2026-12-09_viaje 2026-12-09_lugares_hotel 2026-12-09_vigia_sin_fecha
+       2026-12-09_lugares_reco 2026-12-09_ola1_dia 2026-12-09_ola1_gastos 2026-12-09_ola1_integridad 2026-12-09_ola1_pendientes
+       2026-12-10_ola3_reabrir_ronda 2026-12-10_plan_reservado_d 2026-12-10_r9_i_reservas_docs 2026-12-10_r9_m_seguridad_cuenta
+       2026-12-10_r9_k_acuerdos_comer 2026-12-10_r9_u_votos 2026-12-10_r9_s_vuelta2b 2026-12-10_r9_w_todo_trip 2026-12-10_registro_solo_admitidos
+       2026-12-12_v53_dinero 2026-12-12_v53_dinero_2 2026-12-12_v53_ingest 2026-12-12_v53_recos 2026-12-12_v53_obs 2026-12-12_v53_acuerdos_texto_en)
+EXCLUIDAS=(2026-12-09_aplicar_pendiente)
 TABLAS=(plan tareas lugares evidencias slots candidatas)
 typeset -A ESPERADO=(plan 62 tareas 11 lugares 134 evidencias 377 slots 41 candidatas 255)
 VIEJAS=('public.mi_token()' 'public.ingresar_pago(text,jsonb)' 'public.reemplazar_evidencias(text,text[],jsonb)'
@@ -60,6 +71,11 @@ done
 
 falla() { echo "ERROR: $*"; exit 1; }
 for p in $PASOS; do [[ -f ${ARCHIVO[$p]} ]] || falla "falta ${ARCHIVO[$p]}"; done
+# ARQ-11: la lista ORDEN y la carpeta tienen que coincidir.
+for m in $ORDEN; do [[ -f $MIG/$m.sql ]] || falla "ORDEN lista $m.sql y no existe en supabase/migraciones/"; done
+for f in $MIG/*.sql(N); do n=${f:t:r}; [[ ${ORDEN[(Ie)$n]} -gt 0 || ${EXCLUIDAS[(Ie)$n]} -gt 0 ]] || falla "supabase/migraciones/$n.sql no está en ORDEN ni en EXCLUIDAS: añádelo en el lugar que le toca (y a scripts/auditoria/base_local.sh)"; done
+echo "Migraciones (orden completo; este guion aplica solo las marcadas *):"
+i=0; for m in $ORDEN; do i=$((i+1)); s=" "; for p in $PASOS; do [[ ${ARCHIVO[$p]:t:r} == $m ]] && s="*"; done; printf "  %2d %s %s\n" $i $s $m; done
 grep -qiE '^insert into public\.viaje' $FILA || falla "$FILA no es la fila de public.viaje"
 
 # ---- Acceso a la base destino ----

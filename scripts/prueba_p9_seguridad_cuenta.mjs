@@ -113,7 +113,7 @@ await prueba('B04.7 «Mis datos» exporta lo propio y lo compartido, sin el perf
   assert.match(paqueteDatos(E, {}, 'osv', true).aviso, /not the other person/);
 });
 await prueba('B04.6 el texto de cierre dice qué pasa con lo pendiente', () => {
-  assert.match(textoCierre(0, false), /nada pendiente/); assert.match(textoCierre(2, false), /2 cambios sin enviar quedan en este teléfono.*otra cuenta/); assert.match(textoCierre(1, true), /1 change is not sent yet/);
+  assert.match(textoCierre(0, false), /nada pendiente/); assert.match(textoCierre(2, false), /2 cambios sin enviar se quedan en este teléfono.*nunca con otra.*boletos.*se quedan/); assert.match(textoCierre(1, true), /1 change is not sent yet\. It stays on this phone/); assert.doesNotMatch(textoCierre(2, false) + textoCierre(2, true), /borrar|delete|remove/i); // decisión del dueño, 16-dic-2026
 });
 await prueba('B04.10 bytes legibles', () => { assert.equal(textoBytes(500), '500 B'); assert.equal(textoBytes(2048), '2.0 KB'); assert.equal(textoBytes(null), 'no se sabe'); });
 console.log(`\n${n} pruebas pasaron`); if (process.exitCode) console.log('HAY FALLAS');

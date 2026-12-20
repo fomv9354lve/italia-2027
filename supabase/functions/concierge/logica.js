@@ -1,17 +1,16 @@
 // Lógica pura de la función `concierge` (sin Deno ni red). Se prueba con scripts/prueba_concierge.mjs y scripts/prueba_cierre_codex.mjs.
-// [ronda 5] Regla: el concierge NO deriva hechos de texto libre (solo efectivo, tanque de mariscos, horario, vegetariano, antelación de reserva).
+// [ronda 5] Regla: el concierge NO deriva hechos de texto libre (solo efectivo, horario, vegetariano, antelación de reserva).
 // De la web y las reseñas guarda y muestra SOLO la cita textual, con su URL y fecha, marcada «cita, no verificado»; el modelo solo elige qué citas
 // tocan cada tema. Las únicas AFIRMACIONES son datos estructurados del proveedor (Google Places: paymentOptions, servesVegetarianFood).
 // Las evidencias solo se AGREGAN (RPC agregar_evidencias): nunca se borra ni reemplaza nada por una lectura nueva; lo viejo vence solo (caduca).
 
 // Temas de cita: encabezados NEUTROS («lo que dice la fuente sobre…»), no afirmaciones. Los horarios no están: solo los da Places en vivo.
-export const CAMPOS = ['cita:reservas', 'cita:platos', 'cita:pago', 'cita:mariscos_vivos', 'cita:vegetariano'];
+export const CAMPOS = ['cita:reservas', 'cita:platos', 'cita:pago', 'cita:vegetariano'];
 export const campoPermitido = c => CAMPOS.includes(c);
 export const TEMAS = {
   'cita:reservas': { en: 'What the source says about booking', es: 'Lo que dice la fuente sobre reservar' },
   'cita:platos': { en: 'What the source says about dishes', es: 'Lo que dice la fuente sobre los platos' },
   'cita:pago': { en: 'What the source says about payment', es: 'Lo que dice la fuente sobre formas de pago' },
-  'cita:mariscos_vivos': { en: 'What the source says about live seafood or tanks', es: 'Lo que dice la fuente sobre mariscos vivos o peceras' },
   'cita:vegetariano': { en: 'What the source says about vegetarian food', es: 'Lo que dice la fuente sobre comida vegetariana' },
 };
 export const MARCA_CITA = { en: 'quote, not verified', es: 'cita, no verificado' };
@@ -105,9 +104,11 @@ export const HORARIO = /\b(?:[01]?\d|2[0-3])\s*[:.h]\s*[0-5]\d\b|\b\d{1,2}\s*(?:
 
 // M2: al modelo solo viajan las preferencias alimentarias (lista explícita), nunca el JSON completo del perfil.
 export const PREFERENCIAS_ALIMENTARIAS = ['op_comida', 'op_evito'];
+// v52: la respuesta de «evito» que la app retiró (la de v51 y antes) no viaja al modelo; la app la muestra como «Nothing in particular».
+const RETIRADA = { op_evito: /tank/i };
 export function preferenciasParaIa(perfiles) {
   const out = (Array.isArray(perfiles) ? perfiles : []).filter(p => p && (p.rol === 'osv' || p.rol === 'lau')).map(p => ({
-    rol: p.rol, ...Object.fromEntries(PREFERENCIAS_ALIMENTARIAS.filter(k => typeof p.respuestas?.[k] === 'string' && p.respuestas[k].trim()).map(k => [k.replace(/^op_/, ''), p.respuestas[k].trim().slice(0, 300)])),
+    rol: p.rol, ...Object.fromEntries(PREFERENCIAS_ALIMENTARIAS.filter(k => typeof p.respuestas?.[k] === 'string' && p.respuestas[k].trim() && !RETIRADA[k]?.test(p.respuestas[k])).map(k => [k.replace(/^op_/, ''), p.respuestas[k].trim().slice(0, 300)])),
   }));
   return JSON.stringify(out);
 }

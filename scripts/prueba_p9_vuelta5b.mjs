@@ -125,7 +125,7 @@ let hayBase = !process.env.SIN_BASE;
 if (hayBase) { try { execFileSync('docker', ['exec', DB, 'psql', '-U', 'postgres', '-At', '-c', 'select 1'], { stdio: 'pipe', timeout: 20000 }); } catch { hayBase = false; } }
 if (!hayBase) console.log('  (parte 2 NO corrida: no hay base local)');
 else for (const turno of [null, 'osv', 'lau']) {
-  const salida = execFileSync('sh', ['-c', `docker exec -i -e PGOPTIONS='-c client_min_messages=warning' ${DB} psql -U postgres -d postgres -X -At 2>&1`],
+  const salida = execFileSync('sh', ['-c', `docker exec -i -e PGOPTIONS='-c client_min_messages=warning' ${DB} sh -c "psql -U postgres -d postgres -X -At 2>&1"`],
     { input: sqlServidor(turno), encoding: 'utf8', timeout: 180000 }).split('\n');
   ok(`P2-4 la corrida en la base no se abortó (primer turno ${turno ?? 'sin acordar'})`, () => assert.ok(!salida.some(l => /transaction is aborted|does not exist|permission denied/.test(l)), salida.filter(l => /ERROR/.test(l)).slice(0, 3).join(' / ')));
   const celdas = {}; let actual = null;

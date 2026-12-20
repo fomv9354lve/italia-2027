@@ -50,7 +50,7 @@ ok('Ola 4: se muestran los seis criterios, también Photo y May 2027, para que l
 });
 ok('misma suma, notas distintas: la nota sale de pesos, es reproducible y se explica', () => {
   assert.equal(R.notaTotal(C1), 2.8); assert.equal(R.notaTotal(C2), 2.9);
-  assert.ok(R.fichaHTML(reco({ criterios: C1 }), 1).includes('Compatibility 2.8/3') && R.fichaHTML(reco({ criterios: C1 }), 1).includes('weighs most'));
+  assert.ok(R.fichaHTML(reco({ criterios: C1 }), 1).includes('Card score 2.8/3') && R.fichaHTML(reco({ criterios: C1 }), 1).includes('Taste'));
   assert.equal(R.notaTotal({ ...C1 }), R.notaTotal({ ...C1, total: 1 }), 'dos lugares con los mismos criterios dan la misma nota');
 });
 ok('la nota calculada coincide con la guardada en todos los lugares de datos/recomendaciones.json', () => {

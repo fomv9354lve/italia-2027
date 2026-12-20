@@ -14,9 +14,10 @@ ok('sin señal: app.js importa el módulo de Supabase y la cola desde archivos p
   assert.doesNotMatch(app, /esm\.sh|unpkg\.com|jsdelivr|cdnjs/);
 });
 ok('sin señal: index.html carga MapLibre de web/vendor con versión fija (sin CDN) y los archivos existen', () => {
-  assert.doesNotMatch(html, /esm\.sh|unpkg\.com|jsdelivr|cdnjs/); assert.match(html, /vendor\/maplibre-gl-4\.7\.1\.js/); assert.match(html, /vendor\/maplibre-gl-4\.7\.1\.css/);
+  // v53 (UX-05): MapLibre ya no va en index.html (se baja al llegar al mapa); lo pide app.js, también de web/vendor con versión fija.
+  assert.doesNotMatch(html, /esm\.sh|unpkg\.com|jsdelivr|cdnjs/); assert.doesNotMatch(app, /esm\.sh|unpkg\.com|jsdelivr|cdnjs/); assert.match(app, /'vendor\/maplibre-gl-4\.7\.1\.js'/); assert.match(app, /'vendor\/maplibre-gl-4\.7\.1\.css'/);
   for (const f of ['maplibre-gl-4.7.1.js', 'maplibre-gl-4.7.1.css', 'supabase-js.mjs']) assert.ok(existsSync(resolve(raiz, 'web/vendor', f)) && readFileSync(resolve(raiz, 'web/vendor', f)).length > 5000, f);
-  assert.match(app, /if \(!window\.maplibregl\) return;/); // el mapa es opcional si no cargó
+  assert.match(app, /if \(!window\.maplibregl\) return vigilarMapa\(\);/); // el mapa es opcional si no cargó (v53: y se pide cuando está por verse)
 });
 ok('sin señal: el módulo local de Supabase exporta createClient', async () => {});
 { const m = await import(pathToFileURL(resolve(raiz, 'web/vendor/supabase-js.mjs')).href); assert.equal(typeof m.createClient, 'function'); n++; }

@@ -3,7 +3,9 @@
 # Las pega el organizador en esta ventana: no se ven al pegarlas, no quedan en disco, en el historial ni en el repo,
 # y la sesión de Claude no las ve (AGENTS.md, regla 3). Se puede volver a correr para cambiar una llave.
 # 9-dic: Anthropic primero (crédito promocional de 200 USD/mes del plan Ultra, auto-recarga apagada: sin cargos);
-# Gemini nivel gratis como respaldo (solo preguntas y datos públicos, nunca correos ni nombres).
+# Gemini nivel gratis como respaldo. OJO: en el nivel gratis el proveedor puede usar lo que recibe, y al chat del asistente sale la pregunta Y el itinerario que lee
+# (actividades con hora y lugar, traslados, hoteles con su dirección, tareas, pagos, saldo, presupuesto y lugares guardados), no solo la pregunta; nunca salen correos,
+# imágenes ni los nombres, correos e ids de las personas (solo el rol osv/lau). Decisión del dueño pendiente: si el asistente debe usar el nivel gratis (USOS_GRATIS en modelo.js).
 # LiteAPI (hoteles) es opcional y va solo con la llave de pruebas («sandbox»). Google (Places y Routes) se descartó el 9-dic:
 # su licencia no permite usarlo con el mapa de la app; la app sigue con OpenStreetMap y tiempos estimados.
 REF=iocoxsgjfnqkmfogwadz
@@ -45,7 +47,7 @@ case "$CUAL" in
   1) poner ANTHROPIC_API_KEY "sk-ant-" "platform.claude.com → API keys → «Create key» (solo se muestra al crearla)" ;;
   2) poner GEMINI_API_KEY "" "aistudio.google.com → API keys → el ícono de copiar junto a la llave" ;;
   3) poner LITEAPI_KEY "sand_" "connect.nuitee.com → API & Developer → API Keys → pestaña «Sandbox» → botón de copiar (solo la de pruebas: empieza con sand_; la de producción no se acepta)" ;;
-  *) echo "No entendí «$CUAL». Cierra esta ventana y vuelve a abrir el archivo."; exit 1 ;;
+  *) echo "No entendí «${CUAL}». Cierra esta ventana y vuelve a abrir el archivo."; exit 1 ;;
 esac
 
 # Qué proveedor usa el asistente (no es secreto): Anthropic si está; Gemini gratis de respaldo.

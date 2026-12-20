@@ -70,7 +70,7 @@ with sync_playwright() as pw:
         ok('T15 · impaga', ('sin pagar' if es else 'not paid yet') in T('rd-cole'), T('rd-cole'))
         ok('T15 · pagada en parte', ('pagado en parte' if es else 'partly paid') in T('rd-uff'), T('rd-uff'))
         ok('T15 · pagada y reservada sin código', (re.search(r'Pago\W+pagado', T('rd-mar')) if es else re.search(r'Payment\W+paid', T('rd-mar'))) and ('sin código' in T('rd-mar') or 'no code' in T('rd-mar')), T('rd-mar'))
-        ok('T15 · cancelada: se lee aparte y sigue pendiente', ('cancelada' if es else 'cancelled') in T('rd-can').lower() and por['rd-can']['ya'], T('rd-can'))
+        ok('T15 · cancelada: se lee aparte y sigue pendiente', re.search(r'Cancelada\s+sí' if es else r'Cancelled\s+yes', T('rd-can')) and re.search(r'Cancelada\s+no' if es else r'Cancelled\s+no', T('rd-cole')) and por['rd-can']['ya'], T('rd-can'))
         ok('C01.1 · confirmación, pago y cancelación en tres renglones distintos', pg.evaluate("[...document.querySelectorAll('.res-fila')].every(f => f.querySelectorAll('.res-estados li').length === 3)"))
         ok('P02.2 · «posible repetido» solo en las dos filas del MANN', pg.evaluate("[...document.querySelectorAll('.res-repetido')].map(e => e.closest('.res-fila').dataset.res).sort().join()") == 'rd-mann1,rd-mann2')
         ok('S01.2 · el denominador sale del plan: 10 (los marcados, los reservados y lo detectado por la sede)', re.search(r'(\d+) (de|of) 10', pg.inner_text('.res-cuenta')) is not None, pg.inner_text('.res-cuenta'))
@@ -85,7 +85,8 @@ with sync_playwright() as pw:
         ok('T15 · el formulario ofrece «La reserva se canceló»', pg.locator('#dlg-f [name=reserva_cancelada]').count() == 1)
         pg.check('#dlg-f [name=reserva_cancelada]'); pg.click('#dlg-f button.prim'); pg.wait_for_timeout(700)
         ok('T15 · al cancelar se escribe cancelada y el pago registrado no desaparece', pg.evaluate("window.__it27.E.plan.find(p => p.id === 'rd-uff').cancelada") is True and (('pagado en parte' if es else 'partly paid') in pg.inner_text('[data-res=\"rd-uff\"]')))
-        # Documentos
+        # Documentos (el hotel de la muestra trae número de confirmación desde la v53: se le quita para que exista un renglón sin código ni archivo)
+        pg.evaluate("window.__it27.E.hoteles.forEach(h => { h.confirmacion = null; })")
         sub(pg, 'docs')
         d = pg.evaluate("[...document.querySelectorAll('#docs-indice .bol-item')].map(i => ({ id: i.dataset.reserva, t: i.innerText }))")
         ids = [x['id'] for x in d]
@@ -97,7 +98,7 @@ with sync_playwright() as pw:
         pg.set_input_files('input[data-bol-archivo="rd-uff"]', ARCH); pg.wait_for_timeout(900)
         ok('C02.2 · guardar desde el índice marca «guardado en este teléfono» y ofrece abrir', pg.locator('.bol-item[data-reserva="rd-uff"] .bol-ok').count() == 1 and pg.locator('.bol-item[data-reserva="rd-uff"] [data-bol-abrir]').count() == 1)
         # huérfano: archivo de una reserva que ya no existe
-        pg.evaluate("async () => { const B = await import('./offline/boletos.js'); await B.abrirBoletos('demo-osv'); const a = Uint8Array.from(atob('iVBORw0KGgo='), c => c.charCodeAt(0)); await B.guardarBoleto({ reserva_id: 'fantasma', d: 4, titulo: 'Reserva vieja', archivo: new Blob([a], { type: 'image/png' }), tipo: 'image/png' }); }")
+        pg.evaluate("async () => { const B = await import('./offline/boletos.js'); await B.abrirBoletos('demo-osv'); const a = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGNQSFiAFTEMLQkAAmxIAbLcbYIAAAAASUVORK5CYII='), c => c.charCodeAt(0)); await B.guardarBoleto({ reserva_id: 'fantasma', d: 4, titulo: 'Reserva vieja', archivo: new Blob([a], { type: 'image/png' }), tipo: 'image/png' }); }")
         sub(pg, 'docs')
         ok('S05.5 · el archivo de una reserva que ya no existe se señala como huérfano, no desaparece', pg.locator('.bol-item[data-reserva="fantasma"] .bol-huerfano').count() == 1 and pg.locator('.bol-item[data-reserva="fantasma"] [data-bol-borrar]').count() == 1)
         ok('S05.5 · una reserva con archivo que sigue viva no se marca huérfana', pg.locator('.bol-item[data-reserva="rd-uff"] .bol-huerfano').count() == 0)

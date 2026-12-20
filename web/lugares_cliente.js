@@ -6,7 +6,7 @@
 export const PHOTON = 'https://photon.komoot.io/api/';
 const ITALIA = [6.6, 35.4, 18.6, 47.1];                       // oeste, sur, este, norte
 const TIPO = { N: 'node', W: 'way', R: 'relation' };
-const plano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const plano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`´']/g, ' ').replace(/\s+/g, ' ').trim(); // v53 (COMER-15): el apóstrofo (recto o curvo) cuenta como espacio: «Sant’Eustachio» = «Sant Eustachio»
 // Orden de los resultados: primero los que llevan el texto buscado tal cual en el nombre («Centrale Montemartini» antes que el quiosco «Monte Martini»);
 // dentro de eso, lo que se visita (museos, monumentos) antes que servicios, tiendas y, al final, calles, cerros o edificios sin uso. A igualdad, el orden de Photon.
 const NIVEL = { tourism: 0, historic: 0, amenity: 1, leisure: 1, railway: 1, aeroway: 1, shop: 2 };
@@ -52,8 +52,9 @@ export function dePhoton(geo, texto = '') {
     if (lng < ITALIA[0] || lng > ITALIA[2] || lat < ITALIA[1] || lat > ITALIA[3]) continue;
     const calle = [txt(p.street), txt(p.housenumber)].filter(Boolean).join(' ');
     const secundario = [calle, txt(p.district) || txt(p.locality), txt(p.city) || txt(p.county)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-    const clave = (nombre + '|' + secundario).toLowerCase(), place_id = `osm-${tipo}-${id}`;
-    if (vistos.has(place_id) || vistos.has(clave)) continue; vistos.add(place_id); vistos.add(clave);
+    const place_id = `osm-${tipo}-${id}`;
+    // v53 (COMER-06): solo el mismo id es repetido aquí; el mismo nombre en la misma ciudad lo agrupa agruparYOrdenar únicamente si está a menos de MISMO_SITIO_M (otra sucursal es otro lugar).
+    if (vistos.has(place_id)) continue; vistos.add(place_id);
     out.push({ place_id, nombre, secundario, fuente: 'osm', lat, lng, direccion: [calle, txt(p.postcode), txt(p.city)].filter(Boolean).join(', ') || null, clase: txt(p.osm_key) });
   }
   const q = plano(texto), lleva = x => (q.length >= 2 && plano(x.nombre).includes(q) ? 0 : 1), nivel = x => NIVEL[x.clase] ?? 3;
@@ -104,8 +105,9 @@ export function fichaPhoton(x, { hoy = null } = {}) {
 }
 
 // Busca primero alrededor del día; si ahí no hay nada, en toda Italia añadiendo la ciudad al texto. Lanza si Photon no responde.
-export async function buscarPhoton({ texto, centro = null, ciudad = '', idioma = 'en', pedir = (u, i) => fetch(u, i), plazoMs = 6000 }) {
-  const una = async url => { const r = await pedir(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(plazoMs) }); if (!r.ok) throw new Error('Photon ' + r.status); return dePhoton(await r.json(), texto); };
+export async function buscarPhoton({ texto, centro = null, ciudad = '', idioma = 'en', pedir = (u, i) => fetch(u, i), plazoMs = 6000, signal = null }) {
+  // v53 (COMER-09): `signal` cancela la petición anterior cuando llega otra búsqueda; el plazo sigue corriendo aparte.
+  const una = async url => { const r = await pedir(url, { headers: { accept: 'application/json' }, signal: signal && AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(plazoMs)]) : (signal || AbortSignal.timeout(plazoMs)) }); if (!r.ok) throw new Error('Photon ' + r.status); return dePhoton(await r.json(), texto); };
   const cerca = await una(urlPhoton({ texto, centro, idioma }));
   if (cerca.length || !enItalia(centro)) return cerca;
   return una(urlPhoton({ texto: [texto, ciudad].filter(Boolean).join(' '), centro: null, idioma }));

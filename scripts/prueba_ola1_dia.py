@@ -58,6 +58,7 @@ with sync_playwright() as pw:
     editar(pg, pid)
     campos = pg.evaluate("[...document.querySelectorAll('#dlg-f [name]')].map(e => e.name)")
     ok('el formulario trae Día, Notas, Costo estimado y Enlace oficial', all(k in campos for k in ['d', 'nota', 'costo_eur', 'enlace']), campos)
+    pg.evaluate("document.querySelector('#dlg-f details.fp-mas').open = true")  # v53: lo opcional va plegado en «Más detalles»
     pg.fill('#dlg-f [name=enlace]', 'http://revendedor.example/boletos')
     ok('un enlace que no es https no pasa la validación', pg.evaluate("!document.querySelector('#dlg-f [name=enlace]').checkValidity()"))
     pg.fill('#dlg-f [name=enlace]', 'https://boletos.example/oficial'); pg.fill('#dlg-f [name=costo_eur]', '25'); pg.fill('#dlg-f [name=nota]', 'Plan B: museo de prueba si llueve'); guardar(pg)
@@ -171,6 +172,7 @@ with sync_playwright() as pw:
         ok('la ficha de una actividad de la guía enseña su foto con autor y licencia', fo[0] == r['foto'] and r['foto_autor'] in (fo[1] or ''), fo)
         pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     else: ok('la demo trae una recomendación con foto', False)
+    pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()")  # v53 (UX-05): MapLibre se baja al llegar al mapa
     pg.wait_for_function("document.querySelectorAll('#mapa .pin').length > 0", timeout=15000)
     z = pg.evaluate("[...document.querySelectorAll('#mapa .maplibregl-ctrl-zoom-in, #mapa .maplibregl-ctrl-zoom-out')].map(e => [e.getAttribute('aria-label') || e.title, Math.round(e.getBoundingClientRect().height)])")
     ok('el mapa tiene botones de acercar y alejar (sin gestos), de 44 px', len(z) == 2 and all(h >= 44 for _, h in z), z)
@@ -186,6 +188,7 @@ with sync_playwright() as pw:
     ok('los pines se alcanzan con teclado y tienen nombre', pines and all(p[0] == 'button' and p[1] == 0 and p[2] and p[2].startswith('Pin ') for p in pines), pines[:2])
     ok('sin errores', not errs, errs[:3]); c.close()
     c, pg, errs = abrir(b, movil=True); dia(pg, 3)
+    pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()")  # v53 (UX-05): MapLibre se baja al llegar al mapa
     pg.wait_for_function("!!document.querySelector('#mapa .maplibregl-desktop-message')", timeout=15000)
     msg = pg.evaluate("[document.querySelector('#mapa .maplibregl-desktop-message')?.textContent, document.querySelector('#mapa .maplibregl-mobile-message')?.textContent]")
     ok('en un teléfono la pista del mapa nunca habla de ⌘ ni de la rueda', msg[0] and '⌘' not in msg[0] and 'scroll' not in msg[0] and 'two fingers' in msg[1], msg)
@@ -211,6 +214,7 @@ with sync_playwright() as pw:
 
     print('MAPA · pines del día correcto, encuadre, sin coordenadas y ubicación denegada')
     c, pg, errs = abrir(b); dia(pg, 3)
+    pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()")  # v53 (UX-05): MapLibre se baja al llegar al mapa
     pg.wait_for_function("document.querySelectorAll('#mapa .pin').length > 0", timeout=15000)
     p3 = pg.evaluate("[...document.querySelectorAll('#mapa .pin:not(.me)')].map(e => e.getAttribute('aria-label'))")
     dia(pg, 6); pg.wait_for_timeout(500)

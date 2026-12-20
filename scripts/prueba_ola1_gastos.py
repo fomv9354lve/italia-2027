@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     ok('historial con nombre propio «Split payments»', 'Split payments' in t and 'History' not in t, t[-200:])
 
     print('LED-013 · el botón dice que es de tickets')
-    ok('«Photo of a receipt» en Gastos y «Scan receipt» en el flotante', 'Photo of a receipt' in pg.inner_text('#ticket-l') and 'Scan receipt' in pg.evaluate("document.querySelector('#fab-foto').textContent"), pg.inner_text('#ticket-l'))
+    ok('«Photo of a receipt» en Gastos (v53: ya no hay flotante)', 'Photo of a receipt' in pg.inner_text('#ticket-l') and not pg.evaluate("!!document.querySelector('#fab-foto')"), pg.inner_text('#ticket-l'))
 
     print('LED-008 · saldo en pantalla con varios casos (la lógica fina está en prueba_ola1_gastos.mjs)')
     pon(pg, 'pagos', [P(id='a', monto=0.1, reparto='mitad'), P(id='b', monto=0.2, reparto='mitad')])
@@ -177,8 +177,8 @@ with sync_playwright() as pw:
     pg.click('#as-ok'); pg.wait_for_timeout(400)
     ok('A02: no deja agregar mientras falte la hora o el participante, y no guarda nada', pg.evaluate("document.querySelector('#as-err').hidden") is False and pg.evaluate("window.__it27.E.plan.filter(p => p.origen === 'asistente').length") == 0, pg.inner_text('#as-r')[-200:])
     # A03: simular que el segundo cambio falla en el envío (la cola lo marca fallido)
-    # s_vuelta8a (A10): dos propuestas del mismo turno que se enciman ya no se guardan las dos (la segunda se bloquea con su razón); la cena va de 20:30 a 22:00, así que el paseo se pone a las 22:30 para seguir midiendo aquí SOLO el fallo de envío y su reintento
-    pg.fill('#as-r [data-cf=h]', '22:30'); pg.select_option('#as-r [data-cf=quien]', 'ambos')
+    # s_vuelta8a (A10): dos propuestas del mismo turno que se enciman ya no se guardan las dos (la segunda se bloquea con su razón); la cena va de 20:30 a 22:00, así que el paseo se pone a las 18:00 (hueco libre del día 3 entre «Panteón, Navona y Trevi» y la cena) para seguir midiendo aquí SOLO el fallo de envío y su reintento; a las 22:30 chocaría con «Drink Kong» y el asistente lo bloquea a propósito (ASI-01, sin cambio): eso mediría «no cabe», no «falló al guardar»
+    pg.fill('#as-r [data-cf=h]', '18:00'); pg.select_option('#as-r [data-cf=quien]', 'ambos')
     pg.evaluate("""() => { const ob = window.__it27.outbox(), enc = ob.encolar.bind(ob), fa = ob.fallidos.bind(ob); window.__fallar = 1; let cid = null;
       ob.encolar = async (t, f, ...r) => { const x = await enc(t, f, ...r); if (window.__fallar && f.txt === 'Paseo de ejemplo') cid = x.cid; return x; };
       ob.fallidos = async () => { const l = await fa(); return window.__fallar && cid ? [...l, { cid }] : l; }; }""")
@@ -189,6 +189,8 @@ with sync_playwright() as pw:
     ok('A03: si uno falla, el panel sigue abierto, dice cuál no se guardó y ofrece reintentar SOLO ese', pg.evaluate("document.querySelector('#dlg').open") and "These weren't saved" in t and 'Paseo de ejemplo' in t and 'Cena en una trattoria' not in pg.inner_text('#as-r .as-cambios') and 'Retry the 1 that failed' in t, t[:400])
     ok('A03: el que sí se guardó quedó con lo que se aprobó (20:30) y el otro con la hora y participante que se eligieron, sin 12:00', any(x[0].startswith('Cena') and x[1] == '20:30' for x in g) and not any(x[1] == '12:00' for x in g), g)
     foto(pg, 'asistente_reintento')
+    # un fallo de envío de verdad deja la fila FUERA del plan (la cola la descarta y la tabla se recarga con lo que dice el servidor); la demo la había guardado, así que se quita para que el reintento no choque con su propia copia (ASI-01 sí mira lo guardado)
+    pg.evaluate("(() => { const P = window.__it27.E.plan; for (let i = P.length - 1; i >= 0; i--) if (P[i].txt === 'Paseo de ejemplo') P.splice(i, 1); })()")
     pg.evaluate("window.__fallar = 0"); pg.click('#as-ok'); pg.wait_for_timeout(1500)
     ok('A03: al reintentar se guarda solo el fallido (no se duplica el otro)', not pg.evaluate("document.querySelector('#dlg').open") and len([1 for p in pg.evaluate("window.__it27.E.plan.filter(p => p.origen === 'asistente').map(p => p.txt)") if p.startswith('Cena')]) == 1, pg.evaluate("window.__it27.E.plan.filter(p => p.origen === 'asistente').map(p => p.txt)"))
     pg.click('#h-as'); pg.wait_for_timeout(400)

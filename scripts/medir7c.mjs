@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 const raizArg = (process.argv.find(a => a.startsWith('--raiz=')) || '').slice(7);
-const raiz = raizArg ? resolve(raizArg) + '/' : new URL('../', import.meta.url).pathname;
+const raiz = raizArg ? resolve(raizArg) + '/' : decodeURIComponent(new URL('../', import.meta.url).pathname);
 const imp = p => import(pathToFileURL(raiz + p).href);
 const R = await imp('web/reglas.js'), L = await imp('web/reservas_logica.js'), G = await imp('supabase/functions/agente/logica.js');
 const rd = f => readFileSync(new URL('./datos_prueba/' + f, import.meta.url), 'utf8').trim().split('\n');

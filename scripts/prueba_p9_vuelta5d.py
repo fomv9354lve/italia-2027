@@ -51,7 +51,12 @@ def correr():
                             if m['hora'] is not None: ok(f'{nom} D-R1 hora de la primera actividad 12 px sobre la barra', m['hora'] <= m['barra'] - 12, m)
                             if m['tr']:
                                 ok(f'{nom} D-R1 traslado: fila completa sobre la barra', m['fila'] <= m['barra'] - 12, m)
-                                ok(f'{nom} D-R1 traslado: con hora, ruta y estado del boleto', re.search(r'\d\d:\d\d', m['txt']) and '→' in m['txt'] and re.search(r'boleto|ticket', m['txt'], re.I), m['txt'])
+                                # v52: desde v51 (V3 del dueño) la falta de boleto se dice solo en Pendientes; en el Día el traslado lleva hora y ruta, y «boleto listo» solo si lo hay
+                                hs = re.search(r'\d\d:\d\d', m['txt'])
+                                bol = pg.evaluate("([d, h]) => { const t = (window.__it27.E.traslados || []).filter(x => x.d === d && !x.borrado && (!h || x.sale === h)); return t.length ? !!t[0].boleto : null; }", [d, hs.group(0) if hs else None])
+                                ok(f'{nom} D-R1 traslado: con hora y ruta', hs and '→' in m['txt'], m['txt'])
+                                if bol: ok(f'{nom} D-R1 traslado con boleto: dice «boleto listo / ticket ready»', re.search(r'boleto listo|ticket ready', m['txt']), m['txt'])
+                                else: ok(f'{nom} D-R1 traslado sin boleto: el Día no dice «falta el boleto / ticket missing» (eso va en Pendientes)', not re.search(r'falta el boleto|ticket (is )?missing|sin boleto|no ticket', m['txt'], re.I), m['txt'])
                         ok(f'[{rl}d {idioma} {w}x{h} {yo or "osv"}] D-R1 0 errores de página', not errs, errs)
                         c.close()
         print(f'casos medidos: {n}')

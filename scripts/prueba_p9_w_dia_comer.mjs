@@ -1,4 +1,4 @@
-// Road to 9.0 · paquete w_dia_comer (Day y Eat): B1, C4, B4, B3/C3, A7/C5, C6 (ancla) y C5 (pecera). Lógica pura.
+// Road to 9.0 · paquete w_dia_comer (Day y Eat): B1, C4, B4, B3/C3, A7/C5, C6 (ancla) y C5 (v52: sin pecera). Lógica pura.
 // Correr: nice -n 15 node scripts/prueba_p9_w_dia_comer.mjs        (otra copia: R9_WEB=/ruta/web)
 // Cada comprobación lleva el ID del plan; las que dependen de algo nuevo fallan contra la base v50 y pasan con este paquete.
 import { readFileSync } from 'node:fs';
@@ -111,7 +111,7 @@ idioma('es');
   chk('C6', 'sin hospedaje ni nada de día, nada se inventa: queda el único punto que hay', RC.elegirAncla(41.8906, 12.4706, [P[1]], null, null)?.nombre === 'Bar', '');
 }
 
-// ---------- C5 · pecera: comprobado en carta, inferido o sin dato ----------
+// ---------- C5 · v52: la evidencia retirada (pecera) no cambia nada ----------
 {
   const ev = (lugar_id, campo, valor) => ({ lugar_id, campo, valor, fragmento: 'x', fuente_url: 'https://e.it/' + lugar_id, verificado: '2026-12-01T00:00:00Z' });
   const LUG = ['a', 'b', 'c'].map(id => ({ id, nombre: 'Lugar ' + id, tipo: 'comida', ciudad: 'Roma', lat: 41.9, lng: 12.47 }));
@@ -120,15 +120,11 @@ idioma('es');
     ev('c', 'plato_lau', { nombre: 'Gnocchi' }), ev('c', 'plato_osv', { nombre: 'Bistecca' })];
   const html = i => { R.setIdioma(i); const r = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' }); return C.comerHTML({ ...r, almuerzo: [...r.almuerzo], cena: [...r.cena] }, { nombres: { osv: 'Teo', lau: 'Mia' }, hoy: false }); };
   const es = html('es'), en = html('en'); R.setIdioma('es');
-  chk('C5', 'un «no» solo inferido dice que nadie lo comprobó (carta ni local), en español', /Sin pecera: solo inferido \(nadie lo comprobó en la carta ni en el local\)/.test(es), es.slice(0, 200));
-  chk('C5', 'lo mismo en inglés', /No seafood tank: only inferred \(nobody checked it in the menu or at the venue\)/.test(en), '');
-  chk('C5', 'lo comprobado en carta se dice como carta y no como comprobado en el local', /Pecera: sin confirmar \(la carta no lista mariscos vivos\)/.test(es) && /Seafood tank: not confirmed \(the menu lists no live seafood\)/.test(en), '');
-  chk('C5', 'sin dato dice «Sin dato» y no se cuenta como compatible', /Sin dato\. No se cuenta como compatible/.test(es), '');
-  // Conteo del dato (solo lectura): carta, inferido y sin dato.
-  const cnt = { carta: 0, inferido: 0, formato: 0, sin_dato: 0, otros: 0 };
-  for (const f of ['norte', 'sur']) for (const x of JSON.parse(readFileSync(join(WEB, '..', 'datos', `comida_verificada_${f}.json`), 'utf8'))) { const p = x.pecera; if (!p || p.valor === 'desconocido') cnt.sin_dato++; else if (p.base === 'carta') cnt.carta++; else if (p.base === 'inferido') cnt.inferido++; else if (p.base === 'formato') cnt.formato++; else cnt.otros++; }
-  console.log('  · pecera en datos/comida_verificada_{norte,sur}.json:', JSON.stringify(cnt));
-  chk('C5', 'ningún «no» del dato se presenta como comprobado en el local (ninguno trae foto, reseña o llamada)', cnt.otros === 0, JSON.stringify(cnt));
+  // v52: la pecera era una anécdota, no una regla: la evidencia `alerta:pecera` (carta, inferida o ausente) no cambia lo que se dice ni a quién le sirve.
+  const PROHIBIDO = /pecera|tanque|seafood tank|live seafood|mariscos vivos/i;
+  chk('C5', 'v52: ni en español ni en inglés se menciona la pecera', !PROHIBIDO.test(es) && !PROHIBIDO.test(en), (es.match(PROHIBIDO) || en.match(PROHIBIDO) || [])[0]);
+  chk('C5', 'v52: los tres lugares (carta, inferido, sin dato) «sirven para los dos»: tienen plato con fuente para cada quien', (es.match(/chip ok">Sirve para los dos</g) || []).length === 3 && (en.match(/chip ok">Works for both of you</g) || []).length === 3, '');
+  chk('C5', 'v52: ya no queda la frase «No se cuenta como compatible»', !/No se cuenta como compatible|Not counted as compatible/.test(es + en), '');
 }
 
 console.log(`\n${bien} bien, ${fallas} fallas`);

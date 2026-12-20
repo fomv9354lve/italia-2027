@@ -22,6 +22,7 @@ export default {
    "desde": 3,
    "hasta": 7,
    "checkin": "14:00",
+   "confirmacion": "DEMO-1",
    "ciudad_en": "Rome"
   }
  ],
@@ -94,8 +95,7 @@ export default {
    "lat": 41.8921,
    "lng": 12.4896,
    "google": 4.4,
-   "veredicto": "DUDOSO",
-   "tanque": true
+   "veredicto": "DUDOSO"
   },
   {
    "id": "pan",
@@ -443,20 +443,6 @@ export default {
    "caduca": "2032-04-30T00:00:00Z"
   },
   {
-   "id": "ev-ej-bistro-alerta:pecera",
-   "lugar_id": "ej-bistro",
-   "campo": "alerta:pecera",
-   "valor": {
-    "valor": "no",
-    "base": "carta"
-   },
-   "fragmento": "La carta no tiene mariscos vivos.",
-   "fuente_url": "https://example.org/bistro/carta",
-   "tipo_fuente": "web_oficial",
-   "verificado": "2026-12-01T00:00:00Z",
-   "caduca": "2032-04-30T00:00:00Z"
-  },
-  {
    "id": "ev-ej-bistro-horario",
    "lugar_id": "ej-bistro",
    "campo": "horario",
@@ -517,20 +503,6 @@ export default {
    },
    "fragmento": "Abbacchio",
    "fuente_url": "https://example.org/osteria/carta",
-   "tipo_fuente": "web_oficial",
-   "verificado": "2026-12-01T00:00:00Z",
-   "caduca": "2032-04-30T00:00:00Z"
-  },
-  {
-   "id": "ev-ej-osteria-alerta:pecera",
-   "lugar_id": "ej-osteria",
-   "campo": "alerta:pecera",
-   "valor": {
-    "valor": "no",
-    "base": "foto"
-   },
-   "fragmento": "La foto de la sala no muestra pecera (ejemplo).",
-   "fuente_url": "https://example.org/osteria/sala",
    "tipo_fuente": "web_oficial",
    "verificado": "2026-12-01T00:00:00Z",
    "caduca": "2032-04-30T00:00:00Z"
@@ -610,20 +582,6 @@ export default {
    "caduca": "2032-04-30T00:00:00Z"
   },
   {
-   "id": "ev-ej-trattoria-alerta:pecera",
-   "lugar_id": "ej-trattoria",
-   "campo": "alerta:pecera",
-   "valor": {
-    "valor": "no",
-    "base": "inferido"
-   },
-   "fragmento": "Inferido: trattoria de carnes; no hay foto de sala.",
-   "fuente_url": "https://example.org/trattoria",
-   "tipo_fuente": "web_oficial",
-   "verificado": "2026-12-01T00:00:00Z",
-   "caduca": "2032-04-30T00:00:00Z"
-  },
-  {
    "id": "ev-ej-trattoria-confianza",
    "lugar_id": "ej-trattoria",
    "campo": "confianza",
@@ -660,20 +618,6 @@ export default {
     "nombre": "Bistecca alla fiorentina"
    },
    "fragmento": "Bistecca",
-   "fuente_url": "https://example.org/vineria/carta",
-   "tipo_fuente": "web_oficial",
-   "verificado": "2026-12-01T00:00:00Z",
-   "caduca": "2032-04-30T00:00:00Z"
-  },
-  {
-   "id": "ev-ej-vineria-alerta:pecera",
-   "lugar_id": "ej-vineria",
-   "campo": "alerta:pecera",
-   "valor": {
-    "valor": "no",
-    "base": "carta"
-   },
-   "fragmento": "Carta sin mariscos.",
    "fuente_url": "https://example.org/vineria/carta",
    "tipo_fuente": "web_oficial",
    "verificado": "2026-12-01T00:00:00Z",

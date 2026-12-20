@@ -18,3 +18,10 @@
 .bol-visor .bol-cerrar{min-height:52px;width:100%;font-size:17px;flex:none}
 .bol-cuerpo{flex:1;width:100%;min-height:0;border:0;background:#fff;object-fit:contain}
 body.bol-abierto{overflow:hidden}
+.bol-reemplazar{border-width:1px;font-weight:400}
+.mv-emergencia{display:flex;align-items:center;gap:12px;border-left:4px solid currentColor;padding:0 0 0 10px;margin:0 0 6px;font-size:14px;line-height:1.35}
+.mv-emergencia p{margin:0;min-width:0}
+.mv-emergencia a[href^="tel:"]{flex:none;display:grid;place-items:center;min-width:60px;min-height:48px;font-size:28px;font-weight:700}
+#t-mas .mv-emergencia p a.liga{display:flex;width:max-content}
+/* A 320 px un aviso con una palabra o liga larga se salía de su tarjeta. */
+.tr-avisos li{overflow-wrap:anywhere;min-width:0}

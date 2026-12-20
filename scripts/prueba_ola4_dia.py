@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     c, pg = abrir(b)
     it(pg, "I.E.plan.push({ id: 'x-bar', d: 6, h: '22:30', quien: 'osv', txt: 'Bar tardío de prueba', lat: 41.97, lng: 12.60 }); I.pintar();")
     dia(pg, 6)
-    acts = it(pg, "return I.E.plan.filter(p => p.d === 6 && p.lat && !p.borrado).map(p => ({ n: p.txt, h: p.h, lat: p.lat, lng: p.lng }))")
+    acts = it(pg, "return I.E.plan.filter(p => p.d === 6 && p.lat && !p.borrado).map(p => ({ n: p.txt_en || p.txt, h: p.h, lat: p.lat, lng: p.lng }))")  # la prueba corre en inglés: la tarjeta nombra la actividad en el idioma activo (txt_en), no en español
     tarjetas = it(pg, "return [...document.querySelectorAll('#dia .reco')].map(e => { const r = I.E.recomendaciones.find(x => x.nombre === e.querySelector('h3').textContent); return { nombre: e.querySelector('h3').textContent, lat: r && +r.lat, lng: r && +r.lng, donde: e.querySelector('.reco-donde')?.textContent || '' }; })")
     ok('hay tarjetas de recomendación en el día de prueba', len(tarjetas) >= 1, len(tarjetas))
     malas = []; con_hora = 0; bar = 0

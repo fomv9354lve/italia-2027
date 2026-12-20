@@ -23,7 +23,7 @@ const osm = clienteOsm(); // una cola por instancia: nunca más de 1 consulta po
 const SIN_LLAVE = { disponible: false, motivo: 'sin_llave' };
 
 async function google(ruta: string, init: RequestInit & { mascara?: string } = {}) {
-  const r = await fetch(API + ruta, { ...init, headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': LLAVE, ...(init.mascara ? { 'X-Goog-FieldMask': init.mascara } : {}) } });
+  const r = await fetch(API + ruta, { signal: AbortSignal.timeout(8000), ...init, headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': LLAVE, ...(init.mascara ? { 'X-Goog-FieldMask': init.mascara } : {}) } });
   if (!r.ok) throw new Error('Google Places ' + r.status);
   return r.json();
 }
@@ -33,7 +33,7 @@ async function expandir(url: string): Promise<string | null> {
   let actual = url;
   for (let i = 0; i < 5; i++) {
     const u = urlDeMaps(actual); if (!u) return null;
-    const r = await fetch(u.href, { redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0' } });
+    const r = await fetch(u.href, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'user-agent': 'Mozilla/5.0' } });
     const loc = r.headers.get('location');
     if (r.status >= 300 && r.status < 400 && loc) { actual = new URL(loc, u.href).href; continue; }
     return u.href;

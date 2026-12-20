@@ -98,9 +98,30 @@ export function fusionar(base, mio, actual) {
 }
 const filaDe = e => `${e.tabla}|${e.fila?.id}`;
 
-export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigator?.onLine !== false, reloj = { set: (f, ms) => setTimeout(f, ms), clear: id => clearTimeout(id) }, azar = Math.random, base = 2000, tope = 60000, alEnviar: alEnviarBase = null, dueno = null } = {}) {
+// v53 (OFF-04): navigator.onLine ya no bloquea el envío: en iOS/Android puede quedarse en «sin red» con internet bueno. Siempre se intenta;
+// sin red de verdad el intento falla al instante y se reintenta con la espera de siempre. (`enLinea` se acepta y se ignora, por compatibilidad.)
+// v53 (OFF-03): cada petición tiene un tope (`tiempoMax`): una que nunca contesta cuenta como error de red y no detiene la cola para siempre.
+// `motivo()` dice por qué se detuvo el último envío: 'tiempo' (el servidor no contestó a tiempo), 'sesion' (401/JWT), 'servidor' (5xx, 429) o 'red'.
+export const TIEMPO_MAX_MS = 15000;
+export function motivoDe(err) {
+  if (!err) return null;
+  const st = err.status ?? err.statusCode, t = `${err.code || ''} ${err.message || ''}`;
+  if (err.tiempo || err.name === 'TimeoutError' || /tiempo de espera|timed? ?out/i.test(t)) return 'tiempo';
+  if (st === 401 || /jwt expired|PGRST30[123]/i.test(t)) return 'sesion';
+  if (st === 408) return 'tiempo';
+  if (st === 429 || st >= 500) return 'servidor';
+  return 'red';
+}
+export function crearOutbox({ almacen = null, reloj = { set: (f, ms) => setTimeout(f, ms), clear: id => clearTimeout(id) }, azar = Math.random, base = 2000, tope = 60000, alEnviar: alEnviarBase = null, dueno = null, tiempoMax = TIEMPO_MAX_MS } = {}) {
   const alm = almacen || almacenIDB();
-  const oyentes = new Set(); let sbActual = null, temporizador = null, intento = 0, vaciando = null, detenida = false, quitarOyentes = null;
+  const oyentes = new Set(); let sbActual = null, temporizador = null, intento = 0, vaciando = null, detenida = false, quitarOyentes = null, motivo = null;
+  // Una consulta con tope: se le pasa la señal de corte (supabase-js la respeta) y, por si el cliente no la soporta, también gana el reloj.
+  const conTope = q => {
+    if (!(tiempoMax > 0)) return q;
+    let corte = null, t = null; try { corte = new AbortController(); if (typeof q?.abortSignal === 'function') q = q.abortSignal(corte.signal); } catch { }
+    const plazo = new Promise((_, mal) => { t = setTimeout(() => { try { corte?.abort(); } catch { } mal({ name: 'AbortError', tiempo: true, message: 'Sin respuesta del servidor (tiempo de espera)' }); }, tiempoMax); });
+    return Promise.race([Promise.resolve(q), plazo]).finally(() => clearTimeout(t));
+  };
   const DUENO = dueno == null ? null : String(dueno);
   const mia = e => (e.dueno ?? null) === DUENO; // sin dueño (null) solo ve lo que tampoco lo tiene: nunca lo de otra cuenta
   const todas = async () => (await alm.todos()).filter(mia);
@@ -161,7 +182,7 @@ export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigat
     vaciando = (async () => {
       const r = { enviados: 0, fallidos: 0, pendientes: 0, detenido: false, conflictos: 0 };
       const bloqueadas = new Set(); // filas con un choque sin decidir: lo que sigue de esa fila no se manda antes
-      if (!sbActual || !enLinea()) { r.pendientes = await pendientes(); r.detenido = true; if ((await lista()).length) programar(); return r; }
+      if (!sbActual) { r.pendientes = await pendientes(); r.detenido = true; if ((await lista()).length) programar(); return r; }
       // Varias vueltas: lo que se encoló mientras se enviaba entra en la siguiente (así «Guardar» no deja nada atrás).
       for (let vuelta = 0; vuelta < 20 && !r.detenido; vuelta++) {
         if (detenida) { r.detenido = true; break; }
@@ -171,7 +192,7 @@ export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigat
         for (const e of lote) {
           if (e.conflicto || (e.modo === 'update' && bloqueadas.has(filaDe(e)))) { if (e.modo === 'update') bloqueadas.add(filaDe(e)); continue; } // la misma fila espera a que se decida su choque
           let error = null, datos = null, fusion = null;
-          try { const res = await consulta(sbActual, e); error = res.error; datos = res.data; if (error && error.status === undefined && res.status !== undefined) error = { ...error, message: error.message, status: res.status }; } catch (x) { error = x; }
+          try { const res = await conTope(consulta(sbActual, e)); error = res.error; datos = res.data; if (error && error.status === undefined && res.status !== undefined) error = { ...error, message: error.message, status: res.status }; } catch (x) { error = x; }
           if (error && yaHecho(e, error)) error = null;
           // El servidor rechazó la revisión vieja (PT409): es el mismo caso que «nadie coincidió»: se relee y se fusiona o se pregunta.
           if (error && e.modo === 'update' && e.base && (String(error.code) === 'PT409' || /mientras lo editabas/.test(String(error.message || '')))) { error = null; datos = []; }
@@ -181,11 +202,12 @@ export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigat
             if (ch.error) error = ch.error; else { datos = ch.data; fusion = ch.fusion; }
           }
           if (!error) { await alm.quitar(e.seq); r.enviados++; intento = 0; try { alEnviar?.(e, Array.isArray(datos) ? datos : null, fusion); } catch { } continue; }
-          if (esErrorDeRed(error) || detenida || error?.reintentar) { e.intentos++; await alm.guardar(e); r.detenido = true; break; }
+          if (esErrorDeRed(error) || detenida || error?.reintentar) { e.intentos++; await alm.guardar(e); r.detenido = true; r.motivo = motivoDe(error); break; }
           await alm.guardar({ ...e, fallo: String(error.message || error), intentos: e.intentos + 1 }); r.fallidos++;
         }
       }
       r.pendientes = await pendientes();
+      motivo = r.detenido ? (r.motivo || motivo) : null;
       if (r.detenido && !detenida) { programar(); } else { intento = 0; }
       await avisar();
       return r;
@@ -197,10 +219,10 @@ export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigat
   async function resolverChoque(sb, e) {
     const { id, ...mio } = e.fila;
     for (let i = 0; i < 3; i++) {
-      let lec; try { lec = await sb.from(e.tabla).select('*').eq('id', id).maybeSingle(); } catch (x) { return { error: x }; }
+      let lec; try { lec = await conTope(sb.from(e.tabla).select('*').eq('id', id).maybeSingle()); } catch (x) { return { error: x }; }
       if (lec.error) return { error: lec.error };
       const actual = lec.data;
-      if (!actual) return { conflicto: { tipo: 'no_existe', servidor: null, enviar: {}, choques: [] } };
+      if (!actual) return { conflicto: { tipo: 'no_existe', servidor: null, enviar: mio, choques: [] } }; // v53 (OFF-01): lo que no se aplicó, para poder decirlo
       const f = fusionar(e.base, mio, actual);
       if (f.borradoPorOtro) { const b = e.base?.campos || {}; return { conflicto: { tipo: 'borrado', servidor: actual, enviar: Object.fromEntries(Object.entries(mio).filter(([k, v]) => !(k in b) || !igualValor(v, b[k]))), choques: [] } }; } // todo lo que yo cambié, para enseñarlo y poder restaurarlo
       if (f.choques.length) return { conflicto: { tipo: 'campos', servidor: actual, enviar: f.enviar, choques: f.choques } };
@@ -208,7 +230,7 @@ export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigat
       let u = sb.from(e.tabla).update('base_editado' in actual && actual.editado != null ? { ...f.enviar, base_editado: actual.editado } : f.enviar).eq('id', id);
       if (actual.editado != null) u = u.eq('editado', actual.editado);
       if ('borrado' in actual && !('borrado' in f.enviar)) u = u.is('borrado', null);
-      let w; try { w = await u.select(); } catch (x) { return { error: x }; }
+      let w; try { w = await conTope(u.select()); } catch (x) { return { error: x }; }
       if (w.error) return { error: w.error };
       if (Array.isArray(w.data) && w.data.length) return { data: w.data, fusion: { servidor: actual, enviados: Object.keys(f.enviar) } };
       // alguien escribió entre la lectura y la escritura: otra vuelta
@@ -257,5 +279,5 @@ export function crearOutbox({ almacen = null, enLinea = () => globalThis.navigat
   async function descartarHuerfanos() { for (const e of await huerfanos()) await alm.quitar(e.seq); await avisar(); }
   const suscribir = f => { oyentes.add(f); pendientes().then(f, () => { }); return () => oyentes.delete(f); };
 
-  return { encolar, vaciar, iniciar, detener, pendientes, lista, fallidos, conflictos, resolverConflicto, descartarFallidos, descartarTodo, huerfanos, adoptarHuerfanos, descartarHuerfanos, suscribir, dueno: DUENO, texto: textoPendientes };
+  return { encolar, vaciar, iniciar, detener, motivo: () => motivo, pendientes, lista, fallidos, conflictos, resolverConflicto, descartarFallidos, descartarTodo, huerfanos, adoptarHuerfanos, descartarHuerfanos, suscribir, dueno: DUENO, texto: textoPendientes };
 }

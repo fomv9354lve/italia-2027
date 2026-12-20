@@ -125,7 +125,7 @@ with sync_playwright() as pw:
 
     print('LED-251 / LED-252 · total del viaje: cada cosa una vez, pagado y estimado a la vista')
     c, pg, errs = abrir(b); ir(pg); tab(pg, 'gastos')
-    pon(pg, 'pagos', [P(id='a', monto=450, reparto='mitad', comercio='Aurora', previo=True), P(id='b', monto=20, reparto='mitad')])
+    pon(pg, 'pagos', [P(id='a', monto=450, reparto='mitad', comercio='Aurora', previo=True, bruto={'hotel_id': 'h1'}), P(id='b', monto=20, reparto='mitad')])
     pon(pg, 'hoteles', [{'id': 'h1', 'ciudad': 'Roma', 'nombre': 'Hotel Aurora', 'desde': 3, 'hasta': 6, 'costo_eur': 450}, {'id': 'h2', 'ciudad': 'Siena', 'nombre': 'Hotel Dos', 'desde': 7, 'hasta': 10, 'costo_eur': 100}])
     pon(pg, 'traslados', [])
     pg.evaluate("document.querySelector('#gt-presu').open = true"); pg.wait_for_timeout(200); t = pg.inner_text('#gt-presu').replace('\n', ' | ')

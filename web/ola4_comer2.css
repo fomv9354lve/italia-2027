@@ -4,3 +4,6 @@
 .cambiar-comida[open] > summary { margin-bottom: 8px; }
 .aviso-revision { margin: 4px 0 12px; }
 .para-tomar .mas-filas > summary { min-height: 44px; }
+/* v53 (UX-03): reglas del orden plegadas; el aviso de «sin verificar» sale una vez por sección. */
+.comer-evidencia details.orden-por-que{margin:8px 0}
+.comer-evidencia details.orden-por-que>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px}

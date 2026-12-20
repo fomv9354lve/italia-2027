@@ -74,7 +74,7 @@ prueba('ítems con fragmento literal se guardan como cita no verificada, con fue
   assert.equal(filas[2].tipo_fuente, 'resena'); assert.equal(filas[2].caduca, '2027-01-08T12:00:00.000Z');
 });
 prueba('ALUCINACIÓN simulada: el fragmento inventado se descarta, el real se queda', () => {
-  const items = [...buenos, { campo: 'cita:mariscos_vivos', fuente_id: 'resena1', fragmento: 'They keep live lobsters in a tank by the door' }, { campo: 'cita:platos', fuente_id: 'web1', fragmento: 'Bistecca alla fiorentina da 1 kg' }];
+  const items = [...buenos, { campo: 'cita:vegetariano', fuente_id: 'resena1', fragmento: 'The whole menu is vegan and gluten free' }, { campo: 'cita:platos', fuente_id: 'web1', fragmento: 'Bistecca alla fiorentina da 1 kg' }];
   const { filas, descartados } = construirFilas({ items, fuentes, lugar_id: 'g:ChIJx', ahora: AHORA });
   assert.equal(filas.length, 3); assert.deepEqual(descartados.map(d => d.motivo), ['fragmento', 'fragmento']);
 });
@@ -93,6 +93,10 @@ prueba('se descartan: fuente inexistente, fragmento vacío o corto, campo no per
 });
 prueba('horarios y hechos derivados: ni el esquema del LLM ni la lista de temas los admiten', () => {
   assert.ok(!CAMPOS.some(c => /hor|abre|cierra|precio|rating|alerta|solo_efectivo|sin_vegetariano|ventana/i.test(c)));
+  // v52: el tema de mariscos vivos se retiró (era una anécdota, no una regla): ni el esquema ni el prompt lo ofrecen, y una cita con ese tema se descarta.
+  assert.ok(!CAMPOS.includes('cita:mariscos_vivos') && !CL.TEMAS['cita:mariscos_vivos']);
+  assert.deepEqual(construirFilas({ items: [{ campo: 'cita:mariscos_vivos', fuente_id: 'web1', fragmento: 'Cacio e pepe' }], fuentes, lugar_id: 'g:x', ahora: AHORA }).descartados.map(d => d.motivo), ['campo']);
+  assert.doesNotMatch(readFileSync(new URL('../supabase/functions/concierge/index.ts', import.meta.url), 'utf8'), /mariscos_vivos|seafood|tank/i);
   assert.equal(campoPermitido('horario'), false); assert.equal(campoPermitido('alerta:solo_efectivo'), false);
   assert.ok(!JSON.stringify(ESQUEMA).match(/horario|dias_antes|texto/i), 'el modelo solo devuelve tema, fuente y cita');
   assert.equal(CL.diasAntesDe, undefined); assert.equal(CL.ETIQUETAS, undefined); assert.equal(CL.planReemplazo, undefined);
@@ -155,14 +159,14 @@ prueba('enlace al menú: mismo dominio, no PDF ni imagen', () => {
 import * as CL from '../supabase/functions/concierge/logica.js';
 import * as TR from '../supabase/functions/concierge/transporte.js';
 const fRes = [
-  { id: 'resena1', tipo: 'resena', url: 'https://m/1', texto: 'We accept cash and cards. Many vegetarian options. No live tank here.' },
+  { id: 'resena1', tipo: 'resena', url: 'https://m/1', texto: 'We accept cash and cards. Many vegetarian options. No meat-free desserts.' },
   { id: 'web1', tipo: 'web_oficial', url: 'https://w/1', texto: 'Free cancellation up to 3 days before arrival. Booking is required. Cancellation policy: 3 days.' },
   { id: 'resena2', tipo: 'resena', url: 'https://m/2', texto: 'Solo contanti, niente carte. Vegetarian options are limited. Bookings open 30 days ahead.' },
 ];
 const un = (campo, fuente_id, fragmento) => CL.construirFilas({ items: [{ campo, fuente_id, fragmento }], fuentes: fRes, lugar_id: 'g:x', ahora: AHORA });
 prueba('A10 [ronda 5]: una cita negada, afirmativa o de cancelación se guarda IGUAL: como cita no verificada, sin hecho derivado', () => {
   for (const [campo, fuente, frag] of [['cita:pago', 'resena1', 'We accept cash and cards'], ['cita:pago', 'resena2', 'Solo contanti, niente carte'], ['cita:vegetariano', 'resena1', 'Many vegetarian options.'],
-    ['cita:mariscos_vivos', 'resena1', 'No live tank here.'], ['cita:reservas', 'web1', 'Free cancellation up to 3 days before arrival.'], ['cita:reservas', 'resena2', 'Bookings open 30 days ahead.']]) {
+    ['cita:vegetariano', 'resena1', 'No meat-free desserts.'], ['cita:reservas', 'web1', 'Free cancellation up to 3 days before arrival.'], ['cita:reservas', 'resena2', 'Bookings open 30 days ahead.']]) {
     const r = un(campo, fuente, frag); assert.equal(r.filas.length, 1, frag);
     assert.deepEqual([r.filas[0].valor.tipo, r.filas[0].valor.verificado, r.filas[0].fragmento], ['cita', false, frag]);
     assert.equal(Object.keys(r.filas[0].valor).sort().join(), 'fecha_fuente,marca,tema,tipo,verificado');
@@ -170,10 +174,13 @@ prueba('A10 [ronda 5]: una cita negada, afirmativa o de cancelación se guarda I
 });
 prueba('M2: al modelo solo viajan las preferencias alimentarias, no el JSON completo del perfil', () => {
   const perfiles = [{ rol: 'osv', respuestas: { op_comida: 'Carne', op_evito: 'Nada', conecta: { pagos: true, ubicacion: true }, mascota: 'Firulais', campo_futuro: 'SECRETO', op_moneda: 'MXN' } },
-    { rol: 'lau', respuestas: { op_comida: 'Vegetariana', op_evito: 'Mariscos vivos', idioma: 'es', email: 'x@y.z' } }];
+    { rol: 'lau', respuestas: { op_comida: 'Vegetariana', op_evito: 'Nada de mariscos', idioma: 'es', email: 'x@y.z' } }];
   const t = CL.preferenciasParaIa(perfiles);
   for (const malo of ['conecta', 'pagos', 'Firulais', 'SECRETO', 'MXN', 'x@y.z', 'idioma']) assert.ok(!t.includes(malo), malo);
-  for (const bueno of ['osv', 'Carne', 'Vegetariana', 'Mariscos vivos']) assert.ok(t.includes(bueno), bueno);
+  for (const bueno of ['osv', 'Carne', 'Vegetariana', 'Nada de mariscos']) assert.ok(t.includes(bueno), bueno);
+  // v52: la respuesta retirada de «evito» (la de v51 y antes) no viaja al modelo; lo demás del perfil sí.
+  const viejo = JSON.parse(CL.preferenciasParaIa([{ rol: 'lau', respuestas: { op_comida: 'Vegetariana', op_evito: 'No live seafood tanks' } }]));
+  assert.deepEqual(viejo, [{ rol: 'lau', comida: 'Vegetariana' }]);
   assert.equal(CL.preferenciasParaIa(null), '[]');
   assert.doesNotMatch(readFileSync(new URL('../supabase/functions/concierge/index.ts', import.meta.url), 'utf8'), /JSON\.stringify\(perfiles/);
 });

@@ -43,9 +43,13 @@ const ETQ_CAMPO = {
   lat: ['latitude', 'latitud'], lng: ['longitude', 'longitud'], telefono: ['phone', 'teléfono'], cancela_hasta: ['free cancellation until', 'cancelación gratis hasta'], pagado: ['paid', 'pagado'], estacion_sale: ['leaves from', 'sale de la estación'], estacion_llega: ['arrives at', 'llega a la estación'], numero_servicio: ['service number', 'número de servicio'],
   total_eur: ['total (EUR)', 'total (EUR)'], boleto_obligatorio: ['ticket required', 'boleto obligatorio'], alerta: ['alert', 'alerta'], reserva: ['booking', 'reserva'], tipo: ['type', 'tipo'],
 };
-const verV = (v, en) => v === null || v === undefined || v === '' ? (en ? '(empty)' : '(vacío)') : typeof v === 'boolean' ? (v ? (en ? 'yes' : 'sí') : 'no') : typeof v === 'object' ? JSON.stringify(v) : String(v);
+// R6-2: una persona se dice por su nombre y un reparto por partes se lee, no sale como código.
+const REPARTO_T = { mitad: ['half each', 'mitad y mitad'], ambos: ['both', 'los dos'] };
+const verV = (v, en, roles = null) => typeof v === 'string' && roles?.[v] ? roles[v] : typeof v === 'string' && Object.hasOwn(REPARTO_T, v) ? REPARTO_T[v][en ? 0 : 1]
+  : v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length && Object.values(v).every(n => ['number', 'string', 'boolean'].includes(typeof n)) ? Object.entries(v).map(([k, n]) => `${roles?.[k] || k}: ${n}`).join(', ')
+  : v === null || v === undefined || v === '' ? (en ? '(empty)' : '(vacío)') : typeof v === 'boolean' ? (v ? (en ? 'yes' : 'sí') : 'no') : typeof v === 'object' ? JSON.stringify(v) : String(v);
 // Qué cambió: [{ campo, antes, despues }] de un UPDATE (nada en INSERT/DELETE ni en perfil). Valores largos se recortan en la vista, no aquí.
-export function detalleCambio(x, en = false) {
+export function detalleCambio(x, en = false, roles = null) {
   const a = String(x?.accion || '').toUpperCase();
   if (x?.tabla === 'perfil' || x?.tabla === 'votos' || !['UPDATE', 'INSERT', 'DELETE'].includes(a)) return [];
   const ant = a === 'INSERT' ? {} : x.antes || {}, des = a === 'DELETE' ? {} : x.despues || {}, i = en ? 0 : 1, r = [];
@@ -54,7 +58,7 @@ export function detalleCambio(x, en = false) {
     const v0 = ant[k], v1 = des[k];
     if (OCULTOS.has(k) || JSON.stringify(v0 ?? null) === JSON.stringify(v1 ?? null)) continue;
     if (a !== 'UPDATE' && (!ETQ_CAMPO[k] || (a === 'INSERT' ? v1 : v0) === null || (a === 'INSERT' ? v1 : v0) === '')) continue;
-    r.push({ campo: (ETQ_CAMPO[k] || ['another detail', 'otro dato'])[i], antes: verV(v0, en), despues: verV(v1, en) });
+    r.push({ campo: (ETQ_CAMPO[k] || ['another detail', 'otro dato'])[i], antes: verV(v0, en, roles), despues: verV(v1, en, roles), ...(a === 'INSERT' ? { solo: 'despues' } : a === 'DELETE' ? { solo: 'antes' } : {}) });
   }
   return r;
 }
@@ -66,14 +70,19 @@ export function histFila(x, roles, en) {
   const perfil = x?.tabla === 'perfil', tb = perfil ? ['', ''] : TABLAS[x?.tabla]; if (!tb) return null;
   const nom = roles?.[x.quien]; if (!nom) return null; // postgres, funciones y cargas: no son de ninguno de los dos
   const i = en ? 0 : 1, a = String(x.accion || '').toUpperCase(), ant = x.antes || {}, des = x.despues || {};
-  if (perfil) return a === 'DELETE' ? null : { t: x.t, quien: x.quien, texto: en ? `${nom} updated their travel preferences` : `${nom} actualizó sus preferencias de viaje` };
+  // R5-1: toda fila lleva la misma forma (fila, tabla, completo, detalle); las dos salidas cortas no la traían y el historial entero dejaba de pintarse.
+  const ficha = (texto, completo = '', detalle = []) => ({ t: x.t, quien: x.quien, texto, fila: x.fila ?? null, tabla: x.tabla, completo, detalle });
+  if (perfil) return a === 'DELETE' ? null : ficha(en ? `${nom} updated their travel preferences` : `${nom} actualizó sus preferencias de viaje`);
   if (x.tabla === 'plan' && a === 'UPDATE' && !des.borrado && !ant.borrado && des.h && ant.h && des.h !== ant.h && tituloFila('plan', des, roles))
-    return { t: x.t, quien: x.quien, texto: en ? `${nom} moved “${tituloFila('plan', des, roles)}” to ${des.h}` : `${nom} movió «${tituloFila('plan', des, roles)}» a las ${des.h}` };
+  {
+    const corto = tituloFila('plan', des, roles, en), largo = tituloCompleto('plan', des, roles, en);
+    return ficha(en ? `${nom} moved “${corto}” to ${des.h}` : `${nom} movió «${corto}» a las ${des.h}`, largo.length > corto.length ? largo : '', detalleCambio(x, en, roles));
+  }
   const v = a === 'INSERT' ? VERBOS.add : a === 'DELETE' ? VERBOS.del
     : des.borrado && !ant.borrado ? VERBOS.del : ant.borrado && !des.borrado ? VERBOS.back : VERBOS.mod;
   const base = a === 'DELETE' ? ant : des, tit = tituloFila(x.tabla, base, roles, en), comp = tituloCompleto(x.tabla, base, roles, en);
   const texto = `${nom} ${v[i]} ${tb[i]}${tit ? (en ? ': “' : ': «') + tit + (en ? '”' : '»') : ''}`;
-  return { t: x.t, quien: x.quien, texto, fila: x.fila ?? null, tabla: x.tabla, completo: comp.length > tit.length ? comp : '', detalle: detalleCambio(x, en) };
+  return ficha(texto, comp.length > tit.length ? comp : '', detalleCambio(x, en, roles));
 }
 
 // Lista final: sin operaciones internas, sin repetidos seguidos, a lo más n.

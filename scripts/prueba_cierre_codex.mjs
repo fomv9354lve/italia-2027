@@ -37,7 +37,8 @@ function sbReservas(decidir = it => it.descartar ? { guardada: false, motivo: it
     : n === 'ingresar_reservas_verificado' ? (lotes.push(a), { data: a.p_secreto === SECRETO ? { resultado: a.p_items.map(decidir) } : { error: 'credencial_invalida' }, error: null }) : { data: null, error: { message: n } } });
   return { sb, lotes, items: () => lotes.flatMap(l => l.p_items) };
 }
-const sqlReserva = () => { const i = sql.indexOf('create or replace function private.ingresar_reserva'); return sql.slice(i, sql.indexOf('end $$;', i)).replace(/--.*$/gm, ''); };
+const sqlIngest = leer('../supabase/migraciones/2026-12-12_v53_ingest.sql'); // [v53 r3a] la definición vigente de private.ingresar_reserva
+const sqlReserva = () => { const i = sqlIngest.indexOf('create or replace function private.ingresar_reserva'); return sqlIngest.slice(i, sqlIngest.indexOf('end $$;', i)).replace(/--.*$/gm, ''); };
 const sql = leer('../supabase/migraciones/2026-12-09_funciones_codex.sql');
 const ENV = { SUPABASE_URL: 'https://p.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'llave-servicio', GOOGLE_PLACES_KEY: 'g', LITEAPI_KEY: 'l', ANTHROPIC_API_KEY: 'k' }; // las rutas CON llave; el modo sin llaves está en prueba_sin_llaves.mjs
 // Sin red real: cada prueba instala su fetch falso y, al terminar, se vuelve a ESTE guardián (no al fetch de Node). Una llamada que se escape falla a la vista.
@@ -294,8 +295,8 @@ serie('regresión lotes: el servidor numera con `desde` (misma clave que la rese
   const it = i => ({ tipo: 'entrada', nombre: 'Museo ' + i, fecha_inicio: '2029-09-05', hora: '10:00' });
   const r = await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify({ id: 'gmail-z9', desde: 20, reservas: [it(20), it(21)] }) });
   assert.equal(r.status, 200); assert.equal(c.lotes.length, 1, 'un lote = una llamada');
-  assert.equal(c.items()[0].fila.ingesta_clave, filaDeReservaV(it(20), 'osv', { mensajeId: 'gmail-z9', indice: 20 }).fila.ingesta_clave);
-  assert.equal(c.items()[1].fila.ingesta_clave, filaDeReservaV(it(21), 'osv', { mensajeId: 'gmail-z9', indice: 21 }).fila.ingesta_clave);
+  assert.equal(c.items()[0].propuesta.fila.ingesta_clave, filaDeReservaV(it(20), 'osv', { mensajeId: 'gmail-z9', indice: 20 }).fila.ingesta_clave);
+  assert.equal(c.items()[1].propuesta.fila.ingesta_clave, filaDeReservaV(it(21), 'osv', { mensajeId: 'gmail-z9', indice: 21 }).fila.ingesta_clave);
   const x = await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify({ id: 'a', reservas: Array.from({ length: 21 }, (_, i) => it(i)) }) }); assert.equal(x.status, 422);
   const y = await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify({ id: 'a', desde: -3, reservas: [it(1)] }) }); assert.equal(y.status, 422);
   assert.equal(c.lotes.length, 1, 'los rechazados no llegan a la base');
@@ -315,12 +316,14 @@ prueba('M5: el mismo boleto, día y trayecto a otra hora o con otro proveedor NO
   assert.equal(p.clave, undefined, '[ronda 5] sin código no hay identidad de negocio'); assert.deepEqual(p.parecido, { d: 4, h: '20:30', txt: 'Da Enzo' });
 });
 serie('M5: el tren de otra hora o proveedor lleva otra identidad; «duplicate» de la base (también 23505) se cuenta como repetida; agente/correo va a «por confirmar»', async () => {
-  const c = sbReservas(it => it.clave?.sale === '09:10' ? { guardada: false, motivo: 'duplicate' } : { guardada: true, tabla: it.tabla });
+  // [v53 r3a] lo del correo va a «por confirmar» PERO con la identidad de negocio (`clave`) en el ítem: la base cuenta como repetida la que ya está viva.
+  const c = sbReservas(it => it.descartar ? { guardada: false, motivo: it.descartar } : it.clave?.sale === '09:10' ? { guardada: false, motivo: 'duplicate' } : { guardada: false, por_confirmar: true, motivo: it.motivo });
   const { llamar } = await cargarFuncion('ingest', { env: ENV, sb: c.sb });
   const viaje = (hora, medio) => ({ id: 'gmail-t' + hora, reservas: [{ tipo: 'traslado', fecha_inicio: '2029-09-08', origen: 'Roma', destino: 'Napoli', hora, medio, confirmacion: 'ABC123' }] });
-  const nuevo = await (await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify(viaje('11:10', 'Italo 8905')) })).json(); assert.equal(nuevo.guardadas, 1);
-  const igual = await (await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify(viaje('09:10', 'Trenitalia 9523')) })).json(); assert.equal(igual.repetidas, 1);
-  assert.deepEqual(c.items().map(i => [i.clave.sale, i.clave.medio]), [['11:10', 'Italo 8905'], ['09:10', 'Trenitalia 9523']]);
+  const nuevo = await (await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify(viaje('11:10', 'Italo 8905')) })).json(); assert.equal(nuevo.por_confirmar, 1); assert.equal(nuevo.guardadas, 0);
+  const igual = await (await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify(viaje('09:10', 'Trenitalia 9523')) })).json(); assert.equal(igual.repetidas, 1); assert.equal(igual.por_confirmar, 0);
+  assert.deepEqual(c.items().map(i => [i.por_confirmar, i.clave.sale, i.clave.medio]), [[true, '11:10', 'Italo 8905'], [true, '09:10', 'Trenitalia 9523']], 'el ítem por confirmar lleva la identidad de negocio: sale y medio la distinguen');
+  assert.notEqual(c.items()[0].huella, c.items()[1].huella);
   assert.match(sqlReserva(), /when unique_violation then\s+return jsonb_build_object\('guardada', false, 'motivo', 'duplicate'\)/, 'el 23505 de la identidad con código es repetida');
   const a = sbReservas();
   const ag = await cargarFuncion('agente', { env: ENV, sb: a.sb, anthropic: async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ tipo: 'traslado', nombre: null, ciudad: null, direccion: null, fecha_inicio: '2029-09-08', fecha_fin: null, hora: '09:10', hora_llegada: null, origen: 'Roma', destino: 'Napoli', medio: 'Trenitalia 9523', confirmacion: 'ABC123', personas: null, costo: null, moneda: null }) }] }) });
@@ -645,23 +648,24 @@ function mesa(inicial = {}) { // base en memoria con lo que guardarReserva usa: 
     return api; } };
 }
 prueba('R5/reservas · dos entradas SIN código al mismo nombre y hora con direcciones distintas: van como dos ítems sin identidad; la base guarda las DOS y marca «posible duplicado»', () => {
-  const r = (dir, i) => LI.itemReserva(filaDeReservaV({ tipo: 'restaurante', nombre: 'Da Enzo', fecha_inicio: '2029-09-04', hora: '20:30', direccion: dir }, 'osv', { mensajeId: 'gmail-m' + i, indice: 0 }));
+  const r = (dir, i) => LI.itemReserva(filaDeReservaV({ tipo: 'restaurante', nombre: 'Da Enzo', fecha_inicio: '2029-09-04', hora: '20:30', direccion: dir }, 'osv', { mensajeId: 'gmail-m' + i, indice: 0 })); // lo que llega a la base
   const a = r('Via A 1', 1), b = r('Via B 2', 2);
-  assert.equal(a.clave, undefined); assert.deepEqual(a.parecido, { d: 4, h: '20:30', txt: 'Da Enzo' }); assert.notEqual(a.fila.ingesta_clave, b.fila.ingesta_clave);
-  const f = sqlReserva(); assert.ok(f.indexOf('private.insertar_reserva(') < f.indexOf("'posible_duplicado'"), 'primero se guarda, luego se pregunta'); assert.doesNotMatch(f, /\bdelete\b/i);
+  assert.equal(a.por_confirmar, true); assert.equal(a.clave, undefined); assert.deepEqual(a.parecido, { d: 4, h: '20:30', txt: 'Da Enzo' }); assert.notEqual(a.propuesta.fila.ingesta_clave, b.propuesta.fila.ingesta_clave);
+  const f = sqlReserva(); assert.ok(f.indexOf('private.insertar_reserva(') < f.lastIndexOf("'posible_duplicado'"), 'primero se guarda, luego se pregunta (ruta de tabla); en la ruta por confirmar el parecido solo marca la propuesta'); assert.doesNotMatch(f, /\bdelete\b/i);
 });
 prueba('R5/reservas · el mismo correo reenviado tras un borrado lógico no es «repetida» muda ni revive sola: la base deja «reingreso» por confirmar (con y sin código)', () => {
   const f = sqlReserva();
   assert.match(f, /if v_id is not null then v_borrada := v_id; end if;/); assert.match(f, /'reingreso', p_rol, 'reingreso:'/);
   assert.doesNotMatch(f, /set borrado|update public/i, 'no revive la borrada por su cuenta');
-  for (const extra of [{}, { confirmacion: 'ABC9' }]) { const it = LI.itemReserva(filaDeReservaV({ tipo: 'hotel', nombre: 'Hotel Sole', fecha_inicio: '2029-09-03', fecha_fin: '2029-09-06', ...extra }, 'osv', { mensajeId: 'gmail-h', indice: 0 })); assert.equal(it.tabla, 'hoteles'); assert.ok(it.fila.ingesta_clave); }
+  for (const extra of [{}, { confirmacion: 'ABC9' }]) { const it = LI.itemReserva(filaDeReservaV({ tipo: 'hotel', nombre: 'Hotel Sole', fecha_inicio: '2029-09-03', fecha_fin: '2029-09-06', ...extra }, 'osv', { mensajeId: 'gmail-h', indice: 0 })); assert.equal(it.por_confirmar, true); assert.equal(it.propuesta.tabla, 'hoteles'); assert.ok(it.propuesta.fila.ingesta_clave); assert.ok(it.huella);
+    if (extra.confirmacion) { assert.deepEqual(it.clave, { confirmacion: 'ABC9', desde: 3, nombre: 'Hotel Sole' }); assert.equal(it.parecido, undefined); } else { assert.equal(it.clave, undefined); assert.deepEqual(it.parecido, { nombre: 'Hotel Sole', desde: 3 }); } }
 });
 prueba('R5/reservas · lo que viene del modelo, incompleto o cancelado nunca va como fila de tabla: viaja como ítem «por confirmar» con su huella', () => {
   for (const r of [{ tipo: 'hotel', nombre: 'X', fecha_inicio: '2029-09-03', fecha_fin: '2029-09-04', fuente: 'llm' }, { tipo: 'hotel', nombre: 'X' }, { tipo: 'cancelada', nombre: 'X', fecha_inicio: '2029-09-03' }, { tipo: 'hotel', nombre: 'X', fecha_inicio: '2029-10-03', fuente: 'llm' }]) {
     const it = LI.itemReserva(filaDeReservaV(r, 'osv', { mensajeId: 'gmail-q' + JSON.stringify(r).length, indice: 0 }));
     assert.equal(it.por_confirmar, true, JSON.stringify(r)); assert.equal(it.tabla, undefined); assert.ok(it.huella); assert.ok(it.motivo);
   }
-  assert.match(sqlReserva(), /if \(p_item->>'por_confirmar'\) = 'true' then[\s\S]*insert into public\.por_confirmar[\s\S]*return/);
+  assert.match(sqlReserva(), /if v_pc then[\s\S]*insert into public\.por_confirmar[\s\S]*return/);
 });
 function hiloGs(mensajes, responder) { // un hilo de Gmail con etiquetas que persisten entre ciclos
   const almacen = { RESERVAS: 'https://x.test/ingest/reserva', SECRETO_RESERVAS: SECRETO }, etiquetas = [], envios = [];
@@ -740,14 +744,15 @@ prueba('R5/A6 · SQL: la consulta (comentada) de imágenes históricas de bitác
 });
 
 // ---- Familia 5 · Evidencias (A10, M7, R2) ----
-const CONTRA_A10 = [ // contraejemplos r3 y r4: frases negadas, antiguas, parciales o que desmienten
-  ['cita:mariscos_vivos', "Non c'è, e non c'è mai stata in questa trattoria, alcuna vasca con aragoste vive"], ['cita:pago', 'Cash only was our policy until 2019; now we take cards'], ['cita:pago', 'Cash only for tips, cards for the bill'],
-  ['cita:mariscos_vivos', 'No hay una pecera con langostas vivas en el comedor'], ['cita:reservas', 'It is wrong to say that reservations open 45 days before'], ['cita:pago', 'We are not cash only, cards welcome too'],
+const CONTRA_A10 = [ // contraejemplos r3 y r4: frases negadas, antiguas, parciales o que desmienten (v52: el tema mariscos vivos se retiró; esas frases van como cita de platos)
+  ['cita:platos', "Non c'è, e non c'è mai stata in questa trattoria, alcuna vasca con aragoste vive"], ['cita:pago', 'Cash only was our policy until 2019; now we take cards'], ['cita:pago', 'Cash only for tips, cards for the bill'],
+  ['cita:platos', 'No hay langostas vivas en el comedor'], ['cita:reservas', 'It is wrong to say that reservations open 45 days before'], ['cita:pago', 'We are not cash only, cards welcome too'],
   ['cita:vegetariano', 'Our menu has no vegan dishes, but plenty of vegetarian pasta'], ['cita:reservas', 'Booking does not open 3 days before arrival'], ['cita:pago', 'We accept cash and cards'], ['cita:vegetariano', 'Many vegetarian options'],
-  ['cita:mariscos_vivos', 'Try the lobster ravioli, handmade daily'], ['cita:reservas', 'Free cancellation up to 3 days before arrival']];
+  ['cita:platos', 'Try the lobster ravioli, handmade daily'], ['cita:reservas', 'Free cancellation up to 3 days before arrival']];
 pruebaPesada('R5/evidencias · propiedad: toda fila del concierge es una CITA literal no verificada; ninguna afirma solo efectivo, tanque, horario, vegetariano ni días', () => {
   for (const [campo, texto] of CONTRA_A10) {
     const frags = [texto, texto.slice(texto.indexOf(' ') + 1), texto.slice(0, Math.max(12, Math.floor(texto.length / 2)))];
+    let guardadas = 0;
     for (const fragmento of frags) {
       const { filas } = CL.construirFilas({ items: [{ campo, fuente_id: 's', fragmento, texto: 'Solo efectivo', dias_antes: 45, alerta: true }], fuentes: [{ id: 's', tipo: 'resena', url: 'https://m/1', texto }], lugar_id: 'g:x', ahora: AH });
       for (const f of filas) {
@@ -755,7 +760,9 @@ pruebaPesada('R5/evidencias · propiedad: toda fila del concierge es una CITA li
         assert.deepEqual([f.valor.tipo, f.valor.verificado, f.valor.marca.es], ['cita', false, 'cita, no verificado']); assert.ok(texto.includes(f.fragmento));
         assert.doesNotMatch(JSON.stringify(f.valor), /Solo efectivo|Cash only|45|tanque|tank|dias_antes|true/);
       }
+      guardadas += filas.length;
     }
+    assert.ok(guardadas > 0, `${campo}: ${texto} (la propiedad se comprueba sobre filas reales, no sobre una lista vacía)`);
   }
   assert.deepEqual(CL.CAMPOS.filter(c => !c.startsWith('cita:')), [], 'el modelo solo elige el TEMA de una cita');
 });

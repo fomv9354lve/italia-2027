@@ -118,7 +118,7 @@ function sqlServidor(turno) {
 }
 function servidorConErrores(turno) {
   // psql manda los ERROR a stderr; se juntan con 2>&1 para leerlos en orden.
-  return execFileSync('sh', ['-c', `docker exec -i -e PGOPTIONS='-c client_min_messages=warning' ${DB} psql -U postgres -d postgres -X -At 2>&1`],
+  return execFileSync('sh', ['-c', `docker exec -i -e PGOPTIONS='-c client_min_messages=warning' ${DB} sh -c "psql -U postgres -d postgres -X -At 2>&1"`],
     { input: sqlServidor(turno), encoding: 'utf8', timeout: 180000 });
 }
 let hayBase = !process.env.SIN_BASE;

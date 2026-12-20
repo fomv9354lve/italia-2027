@@ -35,6 +35,7 @@ with sync_playwright() as pw:
         c, pg = abrir(b, ancho, alto, mapa=True); malos = []; total = 0
         for d in range(3, 19):
             pg.evaluate(f"document.querySelector('#dias [data-d=\"{d}\"]').click()"); pg.wait_for_timeout(600)
+            pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()"); pg.wait_for_timeout(500)  # v53 (UX-05): MapLibre se baja al llegar al mapa
             r = pg.evaluate("""() => { const el = document.querySelector('#mapa'); if (!el || !el.querySelector('canvas')) return null; const m = el.getBoundingClientRect();
               const ps = [...el.querySelectorAll('.pin:not(.me)')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, fuera: r.left < m.left - 1 || r.right > m.right + 1 || r.top < m.top - 1 || r.bottom > m.bottom + 1 }; });
               let enc = 0; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) if (Math.hypot(ps[i].x - ps[j].x, ps[i].y - ps[j].y) < 20) enc++;

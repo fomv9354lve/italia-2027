@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     ok('lejos del viaje la tira no marca todo como urgente', cuenta['rojo'] <= max(2, cuenta['total'] // 4), cuenta)
     ok('cada botón con marca dice su estado una sola vez (texto) y el punto va oculto a lectores (aria-hidden, con title solo para el ratón)', cuenta['dobles'] == 0 and cuenta['ocultos'] == 0, cuenta)
     ley = pg.evaluate("document.querySelector('#dias-ley')?.textContent || ''")
-    ok('la leyenda habla de «pendiente», no de «por revisar»', 'por revisar' not in ley and ('pendiente' in ley or not ley), ley)
+    ok('la leyenda habla de pendientes («días con pendientes» / v52), no de «por revisar»', 'por revisar' not in ley and ('días con pendientes' in ley or 'days with open items' in ley or not ley), ley)
     c.close()
     c, pg = abrir(b, 'en', reloj='2026-12-10T12:00:00')
     sr = pg.evaluate("[...document.querySelectorAll('#dias .sr')].map(x => x.textContent)")

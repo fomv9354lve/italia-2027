@@ -32,6 +32,25 @@ function liberar() { urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); }
 export function cerrarBoletos() { liberar(); usuario = null; } // no borra nada: solo deja de servir
 
 // codigo: el código de reserva vigente al guardar (opcional). Si no se pasa, el registro no lleva la llave y se trata como «no se anotó» (archivos viejos).
+// R5-5: el tipo lo dice el nombre del archivo, no su contenido. Antes de guardar se comprueba que de verdad sea un PDF o una imagen que se puede abrir:
+// un boleto dañado se descubre al guardarlo, no en la puerta. Devuelve null si está bien o el motivo.
+const DANADO = 'El archivo está dañado o no es un PDF ni una imagen. Descárgalo otra vez y vuelve a elegirlo.';
+export async function archivoDanado(datos, tipo) {
+  const b = new Uint8Array(datos), txt = (i, n) => String.fromCharCode(...b.subarray(i, i + n));
+  if (tipo === 'application/pdf') {
+    // R6-3: además de la cabecera, un PDF completo trae su cierre (%%EOF o startxref); uno cortado o relleno de bytes sueltos no.
+    if (!txt(0, Math.min(1024, b.length)).includes('%PDF-')) return DANADO;
+    const todo = new TextDecoder('latin1').decode(b);
+    return todo.includes('%%EOF') || todo.includes('startxref') ? null : DANADO;
+  }
+  const firma = (b[0] === 0x89 && txt(1, 3) === 'PNG') || (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) || (txt(0, 4) === 'RIFF' && txt(8, 4) === 'WEBP');
+  if (!firma) return DANADO;
+  if (typeof createImageBitmap === 'function' && typeof Blob === 'function') {
+    try { (await createImageBitmap(new Blob([datos], { type: tipo }))).close?.(); } catch { return DANADO; }
+  }
+  return null;
+}
+
 export async function guardarBoleto({ reserva_id, d, titulo, archivo, tipo, codigo } = {}) {
   exige(); const yo = dueno();
   if (reserva_id == null || reserva_id === '') throw new Error('Falta reserva_id.');
@@ -43,6 +62,8 @@ export async function guardarBoleto({ reserva_id, d, titulo, archivo, tipo, codi
   const datos = await archivo.arrayBuffer();
   if (dueno() !== yo) throw new CuentaCambio(); // cambiaron de cuenta mientras se leía el archivo
   if (!(datos.byteLength > 0) || datos.byteLength > MAX_BYTES) throw new Error(datos.byteLength ? 'El archivo pesa más de 15 MB.' : 'El archivo está vacío.');
+  const mal = await archivoDanado(datos, t); if (mal) throw new Error(mal);
+  if (dueno() !== yo) throw new CuentaCambio();
   const fila = { usuario_id: yo, reserva_id: String(reserva_id), d: d == null ? null : Number(d), titulo: String(titulo ?? ''), tipo: t, bytes: datos.byteLength, guardado: Date.now(), datos, ...(codigo === undefined ? {} : { codigo: String(codigo ?? '').trim() }) };
   try { await tx('readwrite', s => s.put(fila), yo); }
   catch (e) { if (e instanceof CuentaCambio) throw e; throw new Error(e?.name === 'QuotaExceededError' ? 'No hay espacio en el teléfono para guardar el boleto.' : `No se pudo guardar: ${e?.message || e}`); }

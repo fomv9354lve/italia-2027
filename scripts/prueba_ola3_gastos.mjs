@@ -52,18 +52,19 @@ ok('sin viaje cargado solo se cuestiona lo muy viejo o muy lejano', () => { asse
 
 // ---- LED-251 / LED-252: cada cosa una vez ----
 const H = [{ id: 'h1', nombre: 'Hotel Aurora', ciudad: 'Roma', costo_eur: 450 }, { id: 'h2', nombre: 'Hotel Dos', ciudad: 'Siena' }];
-ok('un hotel ya pagado (mismo nombre) cuenta una vez: lo pagado NO se suma otra vez al estimado', () => {
-  const c = consolidado({ pagos: [P({ monto: 450, comercio: 'Aurora', previo: true })], hoteles: H, traslados: [], presupuesto: { total_eur: 1000 }, tc: TC });
+ok('un hotel ya pagado (ligado por id) cuenta una vez: lo pagado NO se suma otra vez al estimado', () => {
+  const c = consolidado({ pagos: [P({ monto: 450, comercio: 'Aurora', previo: true, bruto: { hotel_id: H[0].id } })], hoteles: H, traslados: [], presupuesto: { total_eur: 1000 }, tc: TC });
   assert.equal(c.pagado.total, 450); assert.equal(c.estimado.hoteles.bruto, 450); assert.equal(c.estimado.total, 0); assert.equal(c.estimado.yaPagado, 450); assert.equal(c.totalViaje, 450); assert.equal(c.restanteEstimado, 550);
   assert.equal(c.estimado.hoteles.lineas[0].pagado, 450); assert.equal(c.estimado.hoteles.lineas[0].porPagar, 0);
 });
-ok('un anticipo parcial descuenta solo lo pagado: faltan 350 de 450', () => { const c = consolidado({ pagos: [P({ monto: 100, comercio: 'Hotel Aurora Roma' })], hoteles: H, traslados: [], tc: TC }); assert.equal(c.estimado.total, 350); assert.equal(c.totalViaje, 450); });
-ok('un traslado pagado (categoría transporte, mismo importe) cuenta una vez; otro importe no se liga', () => {
+ok('un anticipo parcial descuenta solo lo pagado: faltan 350 de 450', () => { const c = consolidado({ pagos: [P({ monto: 100, comercio: 'Hotel Aurora Roma', bruto: { hotel_id: 'h1' } })], hoteles: H, traslados: [], tc: TC }); assert.equal(c.estimado.total, 350); assert.equal(c.totalViaje, 450); });
+ok('un traslado pagado y ligado por traslado_id cuenta una vez; sin liga, aunque el importe coincida, no se adivina [v53, FIN-03]', () => {
   const T = [{ id: 't1', de: 'Roma', a: 'Siena', costo_eur: 35 }];
-  assert.equal(consolidado({ pagos: [P({ monto: 35, categoria: 'transporte', comercio: 'Trenitalia' })], hoteles: [], traslados: T, tc: TC }).totalViaje, 35);
+  assert.equal(consolidado({ pagos: [P({ monto: 35, categoria: 'transporte', comercio: 'Trenitalia', bruto: { traslado_id: 't1' } })], hoteles: [], traslados: T, tc: TC }).totalViaje, 35);
+  assert.equal(consolidado({ pagos: [P({ monto: 35, categoria: 'transporte', comercio: 'Trenitalia' })], hoteles: [], traslados: T, tc: TC }).totalViaje, 70);
   assert.equal(consolidado({ pagos: [P({ monto: 12, categoria: 'transporte' })], hoteles: [], traslados: T, tc: TC }).totalViaje, 47);
 });
-ok('un mismo pago no descuenta dos reservas', () => { const c = consolidado({ pagos: [P({ monto: 450, comercio: 'Aurora' })], hoteles: [H[0], { id: 'h3', nombre: 'Aurora Annex', costo_eur: 450 }], traslados: [], tc: TC }); assert.equal(c.estimado.total, 450); });
+ok('un mismo pago no descuenta dos reservas', () => { const c = consolidado({ pagos: [P({ monto: 450, comercio: 'Aurora', bruto: { hotel_id: 'h1' } })], hoteles: [H[0], { id: 'h3', nombre: 'Aurora Annex', costo_eur: 450 }], traslados: [], tc: TC }); assert.equal(c.estimado.total, 450); });
 ok('sin pagos ligados todo sigue igual que antes (estimado = costos capturados)', () => assert.equal(consolidado({ pagos: [P({ monto: 20 })], hoteles: H, traslados: [], tc: TC }).estimado.total, 450));
 ok('actividades con costo_eur entran al estimado; sin la columna no se dice nada; las gratis no se listan', () => {
   const plan = [{ id: 'a1', txt: 'Museo', costo_eur: 25 }, { id: 'a2', txt: 'Paseo', costo_eur: null }, { id: 'a3', txt: 'Cena', costo_eur: 0 }];

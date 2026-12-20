@@ -2,6 +2,7 @@
 # Modelo siempre simulado (ninguna petición real). Correr: BASE=http://localhost:8863 nice -n 15 python3 scripts/prueba_p9_vuelta9a.py   (SOLO=a14b|a1h|a6c|a12b|a11)
 import os, re, json, sys
 from playwright.sync_api import sync_playwright
+MOVER = re.search(r'^export const PROPONER_MOVER = true,', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'reglas.js'), encoding='utf8').read(), re.M) is not None  # [r4b] interruptor de mover/quitar: con él encendido los textos de alcance cambian a propósito
 BASE = os.environ.get('BASE', 'http://localhost:8863'); SOLO = os.environ.get('SOLO', '')
 ok_n = fallas = 0
 def ok(n, c, extra=''):
@@ -68,7 +69,7 @@ with sync_playwright() as pw:
             RESP.update(respuesta=falsa, cambios=[alta('Cena guardada A1h', d=8)]); preguntar(pg, 'q'); pg.click('#as-ok'); pg.wait_for_timeout(3500)
             pg.keyboard.press('Escape') if pg.evaluate("document.querySelector('#dlg').open") else None; pg.wait_for_timeout(300); abrir(pg)
             lin = linea(pg)
-            ok(f'A1h {idioma} · tras confirmar, la línea lista lo guardado y dice solo lo confirmado: «{lin[:160]}»', ('Agregado al día 8' in lin or 'Added to day 8' in lin) and ('solo se guardó lo que confirmaste' in lin or 'only what you confirmed was saved' in lin) and 'nada se aplicó' not in lin and 'nothing was applied' not in lin, lin)
+            ok(f'A1h {idioma} · tras confirmar, la línea lista lo guardado y dice solo lo confirmado: «{lin[:160]}»', ('Agregado al día 8' in lin or 'Added to day 8' in lin) and (('solo se aplicó lo que confirmaste con su botón' in lin or 'only what you confirmed with its button was applied' in lin) if MOVER else ('solo se guardó lo que confirmaste' in lin or 'only what you confirmed was saved' in lin)) and 'nada se aplicó' not in lin and 'nothing was applied' not in lin, lin)
             c.close()
     # ---- A6c: el aviso general de la cola dice un motivo de persona, sin nombres de tablas ni de políticas
     if SOLO in ('', 'a6c'):

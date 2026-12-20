@@ -41,11 +41,11 @@ export function F02() {
     { id: 'seu', nombre: 'Seu Pizza (ejemplo)', tipo: 'comida', ciudad: 'Roma', lat: 41.89, lng: 12.47, veredicto: 'DUDOSO', fuente: 'https://ejemplo.test/seu', verificado: '2026-12-08' },
     { id: 'dk', nombre: 'Drink Kong (ejemplo)', tipo: 'bar', ciudad: 'Roma', lat: 41.9, lng: 12.476, veredicto: 'QUEDA', fuente: 'https://ejemplo.test/dk', verificado: '2026-12-08', zona: 'Campo Marzio' },
   ];
+  // v52: las evidencias `alerta:pecera` se quedan a propósito (la base real aún las guarda): la app debe ignorarlas sin mostrarlas.
   const evidencias = [
     evOk('arm', 'plato_lau', { nombre: 'cacio e pepe' }), evOk('arm', 'plato_osv', { nombre: 'amatriciana' }), evOk('arm', 'alerta:pecera', { valor: 'no', base: 'carta' }),
-    // Rifugio: platos SIN fuente ni fecha (menú no comprobado) y pecera «no» solo porque OpenStreetMap lo clasifica como vegetariano (base tipo_local): no prueba la condición física del local.
+    // Rifugio: platos SIN fuente ni fecha (menú no comprobado): no sirve para los dos.
     ev('rif', 'plato_lau', { nombre: 'pasta al pomodoro' }), ev('rif', 'plato_osv', { nombre: 'abbacchio' }), ev('rif', 'alerta:pecera', { valor: 'no', base: 'tipo_local' }),
-    // Rifugio B (variante): menú con fuente pero la pecera «no» solo se infiere de que la carta no lista mariscos vivos.
     // Seu Pizza: horario del martes dudoso (fuentes en conflicto).
     evOk('seu', 'plato_lau', { nombre: 'margherita' }), evOk('seu', 'plato_osv', { nombre: 'diavola' }), evOk('seu', 'alerta:pecera', { valor: 'no', base: 'carta' }),
     evOk('seu', 'horario', { texto: 'Martes: una fuente dice abierto y otra cerrado', estado: 'conflicto' }),

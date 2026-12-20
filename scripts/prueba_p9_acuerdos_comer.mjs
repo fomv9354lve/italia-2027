@@ -49,19 +49,20 @@ ok('Q05/C03.1: una cena del plan sale solo en la cena; sin slot explícito no se
   const o2 = C.opcionesComida({ lugares: [arm], evidencias: f.evidencias, d: 3, ciudad: 'Roma' });
   assert.ok(o2.almuerzo.some(x => x.id === 'arm') && o2.cena.some(x => x.id === 'arm'), 'sin dato explícito queda como alternativa en las dos (no se afirma)');
 });
-ok('Q04/T04: sin fuente en los platos o con solo clasificación OSM no es «Sirve para los dos»', () => {
+ok('Q04/T04: sin fuente en los platos no es «Sirve para los dos»', () => {
   const f = F02(), rif = f.lugares.find(l => l.id === 'rif'), fr = C.fichaComida(rif, f.evidencias);
-  assert.equal(C.sirveParaLosDos(fr), false); assert.equal(C.cumpleDos(fr), false); assert.equal(fr.pecera, 'clasificacion');
-  const arm = C.fichaComida(f.lugares.find(l => l.id === 'arm'), f.evidencias);
-  assert.equal(C.sirveParaLosDos(arm), false, 'solo carta: la pecera no está comprobada en el local'); assert.equal(C.cumpleDos(arm), true);
+  assert.equal(C.platosConFuente(fr), false); assert.ok(!('pecera' in fr));
 });
-ok('Q04: con platos con fuente y pecera comprobada en el local sí sirve para los dos', () => {
-  const f = F02(), ev = f.evidencias.map(e => e.lugar_id === 'arm' && e.campo === 'alerta:pecera' ? { ...e, valor: { valor: 'no', base: 'llamada' } } : e);
-  assert.equal(C.sirveParaLosDos(C.fichaComida(f.lugares.find(l => l.id === 'arm'), ev)), true);
+ok('Q04 (v52): con un plato con fuente para cada quien sí sirve para los dos; la evidencia retirada no cambia nada', () => {
+  const f = F02(), arm = f.lugares.find(l => l.id === 'arm');
+  assert.equal(C.platosConFuente(C.fichaComida(arm, f.evidencias)), true);
+  const ev = f.evidencias.map(e => e.lugar_id === 'arm' && e.campo === 'alerta:pecera' ? { ...e, valor: { valor: 'si', base: 'llamada' } } : e);
+  assert.deepEqual(C.fichaComida(arm, ev), C.fichaComida(arm, f.evidencias));
+  assert.ok(C.opcionesComida({ lugares: [{ ...arm, tanque: true }], evidencias: ev, d: 3, ciudad: 'Roma' }).cena.some(x => x.id === 'arm' && x.cumple), 'un lugar con tanque: true no se esconde');
 });
 ok('S01.4: estado de evidencia por campo (verificado, parcial, contradictorio, desconocido, caducado)', () => {
   const f = F02(), seu = C.fichaComida(f.lugares.find(l => l.id === 'seu'), f.evidencias), rif = C.fichaComida(f.lugares.find(l => l.id === 'rif'), f.evidencias);
-  assert.equal(seu.estados.horario, 'contradictorio'); assert.equal(rif.estados.ella, 'desconocido'); assert.equal(rif.estados.pecera, 'parcial');
+  assert.equal(seu.estados.horario, 'contradictorio'); assert.equal(rif.estados.ella, 'desconocido'); assert.deepEqual(Object.keys(rif.estados).sort(), ['el', 'ella', 'horario']);
   const ev = [...f.evidencias, { lugar_id: 'arm', campo: 'horario', valor: { texto: 'a diario' }, fuente_url: 'https://e.test/h', verificado: '2026-01-01T00:00:00Z' }, { lugar_id: 'arm', campo: 'confianza', valor: { verificar_antes: 'abril 2026' }, fuente_url: null, verificado: null }];
   assert.equal(C.fichaComida(f.lugares.find(l => l.id === 'arm'), ev, new Date('2026-12-10T00:00:00Z')).estados.horario, 'caducado');
 });

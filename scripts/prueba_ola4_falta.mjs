@@ -3,16 +3,17 @@ import assert from 'node:assert';
 import { revisar, ordenarFalta, grupoFalta, mismoLugar, contarFalta, configurarFechas, NOMBRES, setIdioma } from '../web/reglas.js';
 configurarFechas({ inicio: '2032-05-03', fin: '2032-05-18' }); Object.assign(NOMBRES, { osv: 'Teo', lau: 'Mia' }); setIdioma('es');
 const hoy = new Date('2032-04-01T12:00:00Z');
-// orden: (a) tarea vencida o a <=30 días, (b) choque, (c) boleto, (d) hospedaje, (e) voto, (f) lo demás; dentro, por fecha
+// orden: (a) tarea vencida o a <=30 días, (b) choque, (c) hospedaje (decisión del dueño, 16-dic-2026), (d) boleto, (e) voto, (f) lo demás; dentro, por fecha
 const items = [
   { regla: 'ancla_sin_decidir', d: 4 }, { regla: 'noche_sin_hotel', d: 5 }, { regla: 'entrada_sin_reserva', d: 9, limite: '2032-04-10' },
   { regla: 'colchon_vuelo', d: 3 }, { tarea: true, fecha: '2032-04-20' }, { regla: 'cerrado', d: 3 }, { tarea: true, fecha: '2032-03-01' },
   { tarea: true, fecha: '2032-09-01' }, { tarea: true }, { tarea: true, importante: true }, { regla: 'entrada_sin_reserva', d: 4, limite: '2032-04-05' },
 ];
 const o = ordenarFalta(items, hoy);
-assert.deepEqual(o.map(h => grupoFalta(h, hoy)), [0, 0, 0, 1, 2, 2, 3, 4, 5, 5, 5], 'grupos en orden');
+assert.deepEqual(o.map(h => grupoFalta(h, hoy)), [0, 0, 0, 1, 2, 3, 3, 4, 5, 5, 5], 'grupos en orden');
+assert.deepEqual(o.slice(4, 7).map(h => h.regla), ['noche_sin_hotel', 'entrada_sin_reserva', 'entrada_sin_reserva'], 'el hospedaje va antes que las entradas');
 assert.equal(o[0].fecha, '2032-03-01'); assert.equal(o[1].fecha, '2032-04-20'); assert.equal(o[2].importante, true);
-assert.equal(o[4].limite, '2032-04-05', 'dentro del grupo, por fecha límite');
+assert.equal(o[5].limite, '2032-04-05', 'dentro del grupo, por fecha límite');
 assert.ok(grupoFalta({ tarea: true, fecha: '2032-05-01' }, hoy) === 0 && grupoFalta({ tarea: true, fecha: '2032-05-02' }, hoy) === 5, '30 días exactos entra, 31 no');
 assert.equal(grupoFalta({ tarea: true }, hoy), 5, 'sin fecha no sube');
 // mismo lugar

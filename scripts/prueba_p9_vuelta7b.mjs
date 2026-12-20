@@ -10,7 +10,14 @@ ok('D-S1 el aviso de firmas tiene modo «suelta» sin botón para firmar', /func
 ok('D-S1 se pinta en slot abierto sin callejón cuando hay firma pendiente (salvo ronda sin resultado, v51 V2)', /hayFirma && abierto && !callejon && !sinResultado \? avisoVolverAVotar\(s, 'suelta'\)/.test(app));
 ok('D-S1 el botón «Volver a votar» existe una sola vez (en el callejón); no se añadió en otros casos', (app.match(/tr\('Vote again', 'Volver a votar'\)/g) || []).length === 1);
 ok('D-S2 elegido y reservado reutilizan avisoVolverAVotar (modo reabrir) y el pie solo pide reabrir sin firmas', /avisoVolverAVotar\(s, 'reabrir'\)/.test(app) && /!hayFirma \? `<button data-slot="\$\{esc\(s\.id\)\}" data-acc="desbloquear">/.test(app));
-ok('D-S3 formCandidata usa abre() y marca «Cerrado ese día» en las opciones', /function formCandidata\(slot\)[\s\S]{0,900}abre\(l, sl\.d, sl\.h \|\| MOMENTO_H\[sl\.momento\]\) === false[\s\S]{0,600}Closed that day/.test(app));
+// v53 (R5-2): la regla pasó a horarioDeLugar() de comer.js: primero abre() a la hora del slot y, sin horario estructurado, el horario verificado de las evidencias. Se prueba lo que responde.
+ok('D-S3 formCandidata usa horarioDeLugar() a la hora del slot y marca «Cerrado ese día» en las opciones', /function formCandidata\(slot\)[\s\S]{0,900}horarioDeLugar\(l, [^\n]*sl\.d, sl\.h \|\| MOMENTO_H\[sl\.momento\][^\n]*\.abre === false[\s\S]{0,900}Closed that day/.test(app));
+{ const { horarioDeLugar } = await import('../web/comer.js'); const { configurarFechas, dow, abre } = await import('../web/reglas.js'); configurarFechas({ inicio: '2032-05-03', fin: '2032-05-18' });
+  const d = 3, k = dow(d), l = { id: 'x', tipo: 'comida', nombre: 'X' };
+  const est = v => ({ ...l, horario: { [k]: v } }), ev = dias => [{ id: 'e', lugar_id: 'x', campo: 'horario', valor: { texto: 't', dias_cerrado: dias }, fragmento: 't', fuente_url: 'https://example.org/h', tipo_fuente: 'web_oficial', verificado: '2026-12-01T00:00:00Z' }];
+  ok('R5-2 con horario estructurado manda abre()', horarioDeLugar(est(null), ev([]), d, '20:00', 'cena').abre === abre(est(null), d, '20:00') && horarioDeLugar(est([['12:00', '23:00']]), ev([0, 1, 2, 3, 4, 5, 6]), d, '20:00', 'cena').abre === true);
+  ok('R5-2 sin él, cierra lo que el horario verificado dice cerrado', horarioDeLugar(l, ev([0, 1, 2, 3, 4, 5, 6]), d, '20:00', 'cena').abre === false);
+  ok('R5-2 sin horario ni evidencia no se sabe', JSON.stringify(horarioDeLugar(l, [], d, '20:00', 'cena')) === JSON.stringify({ abre: null, verificado: false })); }
 ok('D-S3 «no se sabe» no es cerrado (solo === false)', !/formCandidata[\s\S]{0,700}abre\([^)]*\) == false/.test(app));
 ok('D-S4 el estado del empate con todas cerradas dice lo mismo que el cuerpo', /callejon === 'empatados' \? tr\('The places that tied are closed that day', 'Los lugares empatados están cerrados ese día'\)/.test(app));
 // vuelta10a (D-S7): la regla vive ahora en slotReservaCancelada (una sola función para Eat y Día); la expectativa sigue pidiendo estadoReserva y nada más.

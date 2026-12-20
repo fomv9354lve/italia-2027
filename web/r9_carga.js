@@ -17,7 +17,7 @@ const lista = (xs, en) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', 
 // De lo que falló, qué no tiene copia previa (sin copia) y qué sí (con copia). cargadas: Set de tablas con datos reales (servidor o copia).
 // Tablas de apoyo: si no cargan no cambia ninguna cifra ni estado que se muestre, así que no entran en el aviso (siguen en FALLAS para releerse).
 // s_vuelta7a: solo queda `entorno` (avisos del vigía: si falta, solo faltan esos avisos, y ningún texto de la app afirma que no los hay).
-// `evidencias` (menú, platos, pecera, horario de Comer), `posiciones` (distancias de Comer) y `sugerencias` (su conteo en To do) dejaron de ser secundarias
+// `evidencias` (menú, platos, horario de Comer), `posiciones` (distancias de Comer) y `sugerencias` (su conteo en To do) dejaron de ser secundarias
 // porque la pantalla afirmaba algo con ellas; ver DEPENDE_BLOQUE.
 export const SECUNDARIAS = new Set(['entorno']);
 // Una tabla que el servidor no tiene (404, PGRST205, 42P01) no es una carga fallida: no existe todavía en esa base.
@@ -61,17 +61,17 @@ export const textoTarjetaNoCargo = (en = false) => en ? 'Couldn\'t load' : 'No s
 // filtrarHallazgos() donde se generan los avisos (revisar de reglas.js más el de la mascota) y bloqueSinCarga() donde se pinta cada bloque.
 // «viaje» entra en toda regla que usa ciudades o días del itinerario.
 export const DEPENDE_REGLA = {
-  noche_sin_hotel: ['viaje', 'hoteles'], cancelacion_hotel: ['hoteles'],
+  noche_sin_hotel: ['viaje', 'hoteles'], cancelacion_hotel: ['hoteles'], hotel_sin_confirmar: ['hoteles', 'pagos'],
   traslado_falta: ['viaje', 'traslados'], traslado_sin_boleto: ['viaje', 'traslados'], traslado_limite_invalido: ['viaje', 'traslados'],
   entrada_sin_reserva: ['viaje', 'plan'],
   ancla_sin_decidir: ['viaje', 'slots', 'candidatas', 'votos', 'votos_enviados', 'acuerdos', 'lugares'], ancla_sin_reserva: ['viaje', 'slots', 'lugares'],
   cerrado: ['viaje', 'plan', 'slots', 'lugares'], antes_apertura: ['viaje', 'plan', 'lugares'], horario_desconocido: ['viaje', 'plan', 'slots', 'lugares'],
   candidata_cerrada: ['viaje', 'slots', 'candidatas', 'lugares'], doble_comida: ['viaje', 'slots', 'plan', 'lugares'],
   lau_vacio: ['viaje', 'plan', 'traslados'], reencuentro: ['viaje', 'plan'], mismo_lugar: ['viaje', 'plan', 'lugares'], traslado_corto: ['viaje', 'plan', 'lugares'],
-  choque_horario: ['viaje', 'plan', 'traslados'], llega_tarde: ['viaje', 'plan', 'traslados'], colchon_vuelo: ['viaje', 'plan', 'traslados'],
+  choque_horario: ['viaje', 'plan', 'traslados'], choque_posible: ['viaje', 'plan', 'traslados'], llega_tarde: ['viaje', 'plan', 'traslados'], colchon_vuelo: ['viaje', 'plan', 'traslados'],
   cambio_no_cabe: ['viaje', 'plan', 'hoteles', 'traslados'], sin_respiro: ['viaje', 'plan'],
   trampa: ['lugares', 'plan', 'candidatas', 'slots'], ficha_sin_fuente: ['lugares', 'plan', 'candidatas', 'slots'], ficha_vieja: ['lugares', 'plan', 'candidatas', 'slots'],
-  tanque: ['lugares', 'plan', 'candidatas', 'slots', 'votos'], pago_sin_clasificar: ['pagos'], tarea: ['tareas'], mascota: ['perfil', 'tareas'],
+  pago_sin_clasificar: ['pagos'], tarea: ['tareas'], mascota: ['perfil', 'tareas'],
 };
 // Todas las tablas de las que depende algún aviso: un CONTEO de pendientes solo es cierto si ninguna falló sin copia.
 export const TABLAS_DE_AVISOS = [...new Set(Object.values(DEPENDE_REGLA).flat())];

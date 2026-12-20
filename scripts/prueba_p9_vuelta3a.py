@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'r9'
 from playwright.sync_api import sync_playwright
 from chk import chk, fin
 import pw_r9 as P
+MOVER = re.search(r'^export const PROPONER_MOVER = true,', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'reglas.js'), encoding='utf8').read(), re.M) is not None  # [r4b] interruptor de mover/quitar: con él encendido los textos de alcance cambian a propósito
 BASE = os.environ.get('BASE', 'http://localhost:8833')
 PET = []; RESP = {'respuesta': 'OK', 'cambios': []}
 def servidor(route):
@@ -40,13 +41,13 @@ with sync_playwright() as pw:
             pg.click('#h-as'); pg.wait_for_selector('#as-t')
             pg.evaluate("document.querySelectorAll('#dlg details').forEach(d => d.open = true)"); pg.wait_for_timeout(200)
             al = limpio(pg.inner_text('.as-alcance')) if pg.locator('.as-alcance').count() else ''
-            chk('D-A1', f'{T}: el panel «Qué toma en cuenta» dice qué puede y qué no puede hacer', (re.search(r'only suggest adding', al) and re.search(r"can't edit, move, delete, book or pay", al)) if idioma == 'en' else (re.search(r'Solo puede proponerte agregar', al) and re.search(r'No puede editar, mover, borrar, reservar ni pagar', al)), al)
+            chk('D-A1', f'{T}: el panel «Qué toma en cuenta» dice qué puede y qué no puede hacer', ((re.search(r'can suggest adding things to the plan, or moving or removing a plan activity', al) and re.search(r'does not cancel a booking', al) and re.search(r"can't edit other details, book or pay", al)) if idioma == 'en' else (re.search(r'Puede proponerte agregar cosas al plan, o mover o quitar una actividad del plan', al) and re.search(r'no cancela una reserva', al) and re.search(r'No puede editar otros datos, reservar ni pagar', al))) if MOVER else ((re.search(r'only suggest adding', al) and re.search(r"can't edit, move, delete, book or pay", al)) if idioma == 'en' else (re.search(r'Solo puede proponerte agregar', al) and re.search(r'No puede editar, mover, borrar, reservar ni pagar', al))), al)
             d = pg.evaluate("[...new Set(window.__it27.E.plan.map(p => p.d))][0] ?? 3")
             alta = {'tabla': 'plan', 'd': d, 'h': '23:15', 'quien': 'ambos', 'txt': 'PRUEBA UNA', 'lugar': None, 'dur_min': 45, 'fecha': None}
             borre = 'Listo, borré la cena del 6.' if idioma == 'es' else 'Done, I deleted the dinner on the 6th.'
             RESP.update(respuesta=borre, cambios=[]); preg(pg, 'Borra la cena del 6' if idioma == 'es' else 'Delete the dinner on the 6th')
             r = limpio(pg.inner_text('#as-r'))
-            chk('D-A1', f'{T}: «{borre}» no se muestra tal cual; dice que no puede y cómo hacerlo a mano', borre not in r and re.search(r"can't delete anything.*by hand|No puedo borrar nada.*a mano", r) and pg.locator('.as-cambios').count() == 0, r)
+            chk('D-A1', f'{T}: «{borre}» no se muestra tal cual; dice que no puede y cómo hacerlo a mano', borre not in r and re.search(r"I did not remove anything from the plan.*by hand|No quité nada del plan.*a mano" if MOVER else r"can't delete anything.*by hand|No puedo borrar nada.*a mano", r) and pg.locator('.as-cambios').count() == 0, r)
             mov = 'Moví la cena.' if idioma == 'es' else 'I moved the dinner.'
             RESP.update(respuesta=mov, cambios=[{**alta, 'id': 'p1', 'txt': 'EDITADA'}]); preg(pg, 'Mueve la cena a las 8' if idioma == 'es' else 'Move the dinner to 8')
             r = limpio(pg.inner_text('#as-r'))
@@ -119,7 +120,7 @@ with sync_playwright() as pw:
             # ---- Together: TG1
             c, pg = abrir(b, ancho, idioma, ids='F01', extra={'acuerdos': json.loads(__import__('subprocess').run(['node', '-e', "import('./scripts/r9/fixtures.mjs').then(m => console.log(JSON.stringify(m.F06(5, ['osv','lau']))))"], capture_output=True, text=True, check=True).stdout)})
             P.sub(pg, 'juntos'); pt = pg.evaluate("(() => { const e = document.querySelector('#pt-bloque'); return e ? e.innerText.replace(/\\s+/g, ' ') : null })()")
-            chk('TG1', f'{T}: sin la columna primer_turno el bloque «Quién elige primero» no desaparece y dice que llega con la actualización de la base', pt and re.search(r'arrives with the database update' if idioma == 'en' else r'llega con la actualización de la base', pt), pt)
+            chk('TG1', f'{T}: sin la columna primer_turno el bloque «Quién elige primero» no desaparece y dice que todavía no se puede elegir', pt and re.search(r'cannot be chosen here yet' if idioma == 'en' else r'Todavía no se puede elegir aquí', pt), pt)
             chk('TG1', f'{T}: ese aviso no ofrece botones para elegir', pg.locator('[data-pt]').count() == 0, '')
             chk('TG1', f'{T}: sin desborde en Together', not desborde(pg), ''); c.close()
             # ---- Transport: TR1

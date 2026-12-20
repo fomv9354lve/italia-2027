@@ -224,10 +224,12 @@ export function ventaAbre(s, p) {
   const f = new Date(fechaIsoDia(Number(p.d)) + 'T00:00:00Z'); if (isNaN(f)) return null;
   f.setUTCDate(f.getUTCDate() - n); return f.toISOString().slice(0, 10);
 }
+const iso2 = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ''));
 export function enlaceDeSede(s, p = null) {
   const url = httpsUrl(s?.compra_oficial), est = s?.estado === 'oficial' ? 'oficial' : s?.estado === 'parcial' ? 'parcial' : 'no_confirmado';
   const abre = ventaAbre(s, p);
-  return { sede: s?.id || null, nombre: s?.sede || '', url: est === 'no_confirmado' ? '' : url, estado: est, venta_abre: abre };
+  // v53 (PEND-04): `venta_calculada` = la fecha sale de «tantos días antes» (habitual, no confirmada), no de una fecha fija publicada.
+  return { sede: s?.id || null, nombre: s?.sede || '', url: est === 'no_confirmado' ? '' : url, estado: est, venta_abre: abre, venta_calculada: !!abre && !iso2(s?.venta_desde), venta_no_publica: !abre && s?.venta_regla === 'no_publica' };
 }
 // Enlaces oficiales para una actividad: solo de las sedes inequívocas. Vacío si no hay emparejamiento seguro.
 export function enlacesDeActividad(p, emp, sedes) {

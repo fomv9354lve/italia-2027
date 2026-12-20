@@ -43,3 +43,10 @@ body:not(.olivetti) #portada.corta.apretada:not(.en-viaje) { height: 160px; }
 #cab-dia .avisos.compacto .aviso { min-height: 48px; padding-top: 2px; padding-bottom: 2px; }
 #cab-dia .avisos.compacto .aviso > span:nth-child(2) { line-height: 1.12; }
 #cab-dia .avisos.compacto > .liga { min-height: 48px; }
+/* v53 (verificación en pantalla, D1): entre 375 y 400 px y en español los botones de un pago cabían en el renglón y dejaban al dato 27 px, letra por letra.
+   El dato pide 180 px: si no caben junto a los botones, los botones bajan al renglón siguiente. */
+main .pago .x { flex: 1 1 180px; min-width: min(180px, 100%); }
+main .pago .x > .chip { justify-self: start; } /* la etiqueta mide lo que su texto, no todo el renglón */
+/* v53 (verificación en pantalla): el mapa del Día en teléfono medía 180 px, con los pines y la leyenda apretados. Va después del plan, así que más alto no empuja nada. */
+@media (max-width: 899px) { body #t-dia #mapa { height: min(300px, 45vh); } }
+#t-falta .primero-resto { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; font-weight: 400; }

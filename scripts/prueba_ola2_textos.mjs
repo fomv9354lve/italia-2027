@@ -17,8 +17,9 @@ assert.equal(h.length, 0, 'un vuelo a las 11:00 deja solo 2 h libres: no hay hue
 h = libre({ ...base, traslados: [{ id: 't3', d: 18, de: 'Venecia', a: 'Aeropuerto', sale: '13:30', llega: '15:00', medio: 'Vuelo' }] }, 18); assert.equal(h.length, 0, 'salida a las 13:30: solo 4 h 30 libres');
 h = libre({ ...base, traslados: [{ id: 't4', d: 18, de: 'Venecia', a: 'Aeropuerto', sale: '16:30', llega: '18:00', medio: 'Vuelo' }] }, 18);
 assert.ok(h[0].sev === 'info' && h[0].txt === 'Free time for Mia, 09:00 to 16:30', h[0].txt); // tiempo libre: información, no pendiente
-// control: sin vuelo ni traslado de salida el hueco sigue hasta las 21:00, y un día intermedio no cambia
-h = libre(base, 18); assert.ok(h[0].txt.includes('09:00 to 21:00'), h[0].txt);
+// control: un día intermedio no cambia. v53 (DIA-13): el último día SIN vuelo ni traslado de salida ya no se da por libre hasta las 21:00
+// (falta el dato de la salida, no es tiempo libre); antes este control exigía «09:00 to 21:00».
+h = libre(base, 18); assert.equal(h.length, 0, JSON.stringify(h));
 h = libre({ ...base, traslados: [{ id: 't2', d: 7, de: 'Roma', a: 'Nápoles', sale: '10:00', llega: '11:00', medio: 'Tren' }] }, 7); assert.ok(h[0].txt.includes('21:00'));
 // B7 · el verbo no se duplica
 const aterriza = { ...base, plan: [{ id: 'a', d: 4, h: '10:20', quien: 'lau', txt: 'Mia lands at Fiumicino', txt_en: 'Mia lands at Fiumicino' }, { id: 'b', d: 4, h: '11:00', quien: 'ambos', txt: 'Leonardo Express to Termini' }] };

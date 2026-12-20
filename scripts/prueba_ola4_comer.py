@@ -1,4 +1,5 @@
-# Ola 4 · b_comer: en la demo, el miércoles el bistró (cierra al mediodía) sale en la cena y no en el almuerzo; la pecera por tipo de evidencia.
+# Ola 4 · b_comer: en la demo, el miércoles el bistró (cierra al mediodía) sale en la cena y no en el almuerzo.
+# v52: la pecera se retiró (era una anécdota): «Sirve para los dos» = un plato con fuente para cada quien, y ninguna tarjeta la menciona.
 # Correr SOLO: BASE=http://localhost:8782 nice -n 15 python3 scripts/prueba_ola4_comer.py
 import os, re
 from playwright.sync_api import sync_playwright
@@ -29,26 +30,26 @@ with sync_playwright() as pw:
     dia(pg, 6); pg.evaluate("document.querySelectorAll('#t-comer details').forEach(x => x.open = true)"); B = pg.evaluate(BLOQ)
     ok('jueves: el bistró sale en el almuerzo', bis in B['Almuerzo'], B)
     ok('sin errores de consola', not errs, errs[:3]); c.close()
-    print('H2 / H3 · pecera por afirmación y etiquetas con objeto')
+    print('H2 / H3 · v52: «Sirve para los dos» sin pecera y etiquetas con objeto')
+    SIN_PECERA = re.compile(r'pecera|tanque|seafood tank|live seafood|mariscos vivos', re.I)
     c, pg, errs = abrir(b); tab(pg, 'comer'); dia(pg, 6); pg.evaluate("document.querySelectorAll('#t-comer details').forEach(x => x.open = true)")
     T = lambda n: pg.evaluate("(n) => [...document.querySelectorAll('#t-comer .op-comida')].find(a => a.querySelector('h4').textContent === n)?.innerText || ''", n)
     t = T(bis); o = T("Osteria dell'Esempio (ejemplo)")
-    ok('solo carta: «Pecera: sin confirmar (la carta no lista mariscos vivos)»', 'Pecera: sin confirmar (la carta no lista mariscos vivos)' in t, t)
-    ok('solo carta: «Plato para cada uno: sí · pecera sin confirmar» (ya no «Sirve para los dos»)', 'Plato para cada uno: sí · pecera sin confirmar' in t and 'Sirve para los dos' not in t, t)
-    ok('solo carta: no dice «con evidencia» para la pecera', 'Sin pecera: con evidencia' not in t and 'confirmado con evidencia' not in t, t)
-    ok('con foto de sala: «Sin pecera: con evidencia del local (foto)» y «Sirve para los dos» sin matiz', 'Sin pecera: con evidencia del local (foto)' in o and 'pecera sin confirmar' not in o, o)
+    ok('v52: el bistró y la osteria (plato con fuente para cada quien) dicen «Sirve para los dos» y «Plato para cada uno: sí»', all('Sirve para los dos' in x and 'Plato para cada uno: sí' in x for x in (t, o)), (t[:200], o[:200]))
+    ok('v52: ninguna tarjeta de Comer menciona la pecera', not SIN_PECERA.search(pg.inner_text('#t-comer')), SIN_PECERA.findall(pg.inner_text('#t-comer'))[:3])
+    ok('no dice «confirmado con evidencia»', 'confirmado con evidencia' not in t, t)
     ok('etiquetas con objeto: «Menú verificado (fecha)» y ningún «Lugar verificado» genérico', re.search(r'Menú verificado \(\d+ de diciembre de 2026\)', t) and 'Lugar verificado' not in pg.inner_text('#t-comer'), t)
-    ok('con pecera confirmada va antes que la de carta (a igualdad de lo demás)', pg.evaluate(BLOQ)['Cena'].index("Osteria dell'Esempio (ejemplo)") < pg.evaluate(BLOQ)['Cena'].index(bis), pg.evaluate(BLOQ))
+    ok('v52: los dos siguen en la cena (la pecera ya no ordena ni filtra)', "Osteria dell'Esempio (ejemplo)" in pg.evaluate(BLOQ)['Cena'] and bis in pg.evaluate(BLOQ)['Cena'], pg.evaluate(BLOQ))
     ok('sin errores de consola', not errs, errs[:3]); c.close()
-    # ---- remate 1 (v49): «plato para cada uno» y pecera dichos por separado, en ese orden; en es/en, 360 y 390 px, sin desbordes
-    print('R1 · plato para cada uno y pecera, por separado')
+    # ---- remate 1 (v49): «plato para cada uno» en es/en, 360 y 390 px, sin desbordes. v52: la evidencia retirada (alerta:pecera, de foto o de carta) no cambia nada
+    print('R1 · plato para cada uno (v52: sin pecera)')
     ESC3 = """(() => { const E = window.__it27.E; const ev = (l, c, v) => ({ lugar_id: l, campo: c, valor: v, fragmento: 'x', fuente_url: 'https://e.it/' + l, verificado: '2026-12-09T00:00:00Z' });
       const L = id => ({ id, nombre: id.toUpperCase(), tipo: 'comida', ciudad: 'Roma', lat: 41.9 + Math.random() / 1000, lng: 12.47, fuente: 'https://e.it/' + id, verificado: '2026-12-09' });
       const base = (id, b) => [ev(id, 'plato_lau', { nombre: 'Pasta' }), ev(id, 'plato_osv', { nombre: 'Bistecca' }), ev(id, 'alerta:pecera', { valor: 'no', base: b }), ev(id, 'confianza', { confianza: 'alta', comidas: ['almuerzo', 'cena'] })];
       const ids = ['r1local', 'r1carta', 'r1sinella', 'r1sinel']; E.lugares = [...E.lugares.filter(l => l.ciudad !== 'Roma'), ...ids.map(L)];
       E.evidencias = [...base('r1local', 'foto'), ...base('r1carta', 'carta'), ...base('r1sinella', 'foto').filter(e => e.campo !== 'plato_lau'), ...base('r1sinel', 'carta').filter(e => e.campo !== 'plato_osv')]; window.__it27.pintar(); })()"""
-    ETQ = {'es': dict(si='Plato para cada uno: sí', pec_l='Pecera: no hay (prueba del local)', pec_c='Pecera: sin confirmar (solo la carta)', chip_b='Plato para cada uno: sí · pecera sin confirmar', dos='Sirve para los dos', f1='Plato para cada uno: falta el de Mia', f2='Plato para cada uno: falta el de Teo'),
-           'en': dict(si='A dish for each of you: yes', pec_l='Seafood tank: none (venue evidence)', pec_c='Seafood tank: not confirmed (menu only)', chip_b='A dish for each of you: yes · seafood tank not confirmed', dos='Works for both of you', f1="A dish for each of you: missing Mia's", f2="A dish for each of you: missing Teo's")}
+    ETQ = {'es': dict(si='Plato para cada uno: sí', dos='Sirve para los dos', f1='Plato para cada uno: falta el de Mia', f2='Plato para cada uno: falta el de Teo'),
+           'en': dict(si='A dish for each of you: yes', dos='Works for both of you', f1="A dish for each of you: missing Mia's", f2="A dish for each of you: missing Teo's")}
     for idioma in ('es', 'en'):
         for ancho in (360, 390):
             et = f'[{idioma} {ancho}px]'; T = ETQ[idioma]
@@ -59,8 +60,8 @@ with sync_playwright() as pw:
             dia(pg, 3); tab(pg, 'comer'); pg.evaluate(ESC3); pg.wait_for_timeout(400); pg.evaluate("document.querySelectorAll('#t-comer details').forEach(x => x.open = true)")
             TT = lambda n: pg.evaluate("(n) => [...document.querySelectorAll('#t-comer .op-comida:not(.op-ref)')].find(a => a.querySelector('h4').textContent === n)?.innerText || ''", n)
             lo, ca, se, sl = TT('R1LOCAL'), TT('R1CARTA'), TT('R1SINELLA'), TT('R1SINEL')
-            ok(f'R1 {et} pecera confirmada: «{T["si"]}», luego «{T["pec_l"]}», y «{T["dos"]}» a secas', T['si'] in lo and T['pec_l'] in lo and lo.index(T['si']) < lo.index(T['pec_l']) and T['dos'] in lo and T['chip_b'] not in lo, lo[:300])
-            ok(f'R1 {et} pecera de carta: «{T["si"]}» primero, luego «{T["pec_c"]}», sin «{T["dos"]}» a secas', T['si'] in ca and T['pec_c'] in ca and ca.index(T['si']) < ca.index(T['pec_c']) and T['chip_b'] in ca and T['dos'] not in ca.replace(T['chip_b'], ''), ca[:300])
+            ok(f'R1 {et} v52: con evidencia retirada de foto o de carta, las dos dicen «{T["si"]}» y «{T["dos"]}»', all(T['si'] in x and T['dos'] in x for x in (lo, ca)), (lo[:200], ca[:200]))
+            ok(f'R1 {et} v52: ninguna tarjeta menciona la pecera', not SIN_PECERA.search(lo + ca + se + sl), SIN_PECERA.findall(lo + ca + se + sl)[:3])
             ok(f'R1 {et} falta el plato de ella: lo dice con su nombre, sin chip de «sirve»', T['f1'] in se and T['dos'] not in se and T['si'] not in se, se[:300])
             ok(f'R1 {et} falta el plato de él: lo dice con su nombre', T['f2'] in sl and T['dos'] not in sl, sl[:300])
             nombres = pg.evaluate("[...document.querySelectorAll('#t-comer .comer-bloque')].find(s => s.querySelector('h3').id === 'cb-almuerzo')?.querySelectorAll('.op-comida h4').length")

@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     print('LED-268 C45-01 · reglas del viaje visibles aunque el perfil esté vacío')
     srv = Servidor(); c, pg = abrir_real(b, srv); cuenta(pg)
     t = pg.evaluate("document.querySelector('#t-cuenta').innerText")
-    ok('el avance dice 0 of 5 y, junto, las reglas del viaje que ya se aplican (vegetariana, sin peceras, carne o mariscos)', '0 of 5' in t and pg.evaluate("!!document.querySelector('#t-cuenta .perfil-reglas')") and re.search(r'vegetarian.*seafood tanks.*meat or seafood', pg.inner_text('#t-cuenta .perfil-reglas'), re.S), t[:300])
+    ok('el avance dice 0 of 5 y, junto, las reglas del viaje que ya se aplican (vegetariana, carne o mariscos; v52: sin peceras)', '0 of 5' in t and pg.evaluate("!!document.querySelector('#t-cuenta .perfil-reglas')") and all(x in pg.inner_text('#t-cuenta .perfil-reglas') for x in ('vegetarian', 'meat or seafood')) and not re.search(r'tank', pg.inner_text('#t-cuenta .perfil-reglas'), re.I), t[:300])
     c.close()
 
     print('LED-270 · el día elegido sobrevive a recargar')
@@ -127,7 +127,7 @@ with sync_playwright() as pw:
     ok('con un segundo toque (lo confirma) se guarda una sola fila', cuenta_demo(pg, 'traslados') == n0 + 1 and not pg.evaluate("document.querySelector('#dlg').open"), cuenta_demo(pg, 'traslados') - n0)
     c.close()
     c, pg = abrir_demo(b); n0 = cuenta_demo(pg, 'plan'); pg.click('#h-as'); pg.wait_for_timeout(400); pg.fill('#as-t', 'cena'); pg.click('#as-ir'); pg.wait_for_timeout(900)
-    pg.evaluate("document.querySelectorAll('[data-cf]').forEach(e => { e.value = 'ambos'; })"); pg.evaluate("document.querySelectorAll('[data-cambio] input[data-cf]').forEach(e => { e.value = '10:00'; })")
+    pg.evaluate("document.querySelectorAll('[data-cf]').forEach(e => { e.value = 'ambos'; })"); pg.evaluate("document.querySelectorAll('[data-cambio] input[data-cf]').forEach(e => { e.value = '13:00'; })")  # v53 (ASI-01): a las 10:00 ya no cabe (Mia aterriza a las 10:20) y la app la rechaza con razón
     pg.click('#as-ok'); pg.wait_for_timeout(1500)
     ok('«Add these» guarda las dos propuestas una sola vez', cuenta_demo(pg, 'plan') == n0 + 2, cuenta_demo(pg, 'plan') - n0)
     ok('y tras guardar no queda ningún botón «Add» que permita repetir la acción', pg.evaluate("!document.querySelector('#as-ok')"))

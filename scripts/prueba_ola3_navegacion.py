@@ -166,7 +166,7 @@ with sync_playwright() as pw:
     # w_todo_trip (B5): la marca de cada día es solo un punto con título para el ratón (aria-hidden); el estado se dice una sola vez en la leyenda, con los días marcados.
     ok('cada marca del calendario tiene título y el estado se dice una vez en la leyenda con los días', marcas and all(t and not x for _, t, x in marcas) and re.search(r'(days|días) \d', pg.evaluate("document.querySelector('#dias-ley')?.textContent || ''")) is not None, marcas[:3])
     ley = texto(pg, '#dias-ley')
-    ok('hay una leyenda breve de las marcas', ('urgent' in ley) == pg.evaluate("!!document.querySelector('#dias i.rojo')") and ('pending' in ley) == pg.evaluate("!!document.querySelector('#dias i.ambar')"), ley)
+    ok('hay una leyenda breve de las marcas', ('urgent' in ley) == pg.evaluate("!!document.querySelector('#dias i.rojo')") and ('days with open items' in ley or 'días con pendientes' in ley) == pg.evaluate("!!document.querySelector('#dias i.ambar')"), ley)
     hd = None
     for d in range(3, 19):
         dia(pg, d)

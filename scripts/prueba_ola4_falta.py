@@ -48,13 +48,13 @@ with sync_playwright() as pw:
         ok('2 · el choque de horario va antes que hospedaje', orden['colchon'] >= 0 and (orden['hotel'] < 0 or orden['colchon'] < orden['hotel']), orden)
         # 3 conteo
         cab = pg.inner_text('#t-falta .avance-falta').replace('\n', ' ')
-        m = re.search(r'(\d+) .*?(\d+) (?:from the itinerary|del itinerario) · (\d+) (?:tasks?|tareas?)', cab)
+        m = re.search(r'(\d+) .*?(\d+) (?:alerts?|avisos?) · (\d+) (?:tasks?|tareas?)', cab)
         total, it, ta = (int(m.group(i)) for i in (1, 2, 3)) if m else (None,) * 3
         ok('3 · el encabezado es un solo número con su desglose en una línea y sin párrafo', bool(m) and total == it + ta and pg.locator('#t-falta .avance-falta p').count() == 0, cab)
         ok('3 · las tareas abiertas contadas son las del estado', ta == pg.evaluate("window.__it27.E.tareas.filter(t => !t.borrado && !t.hecho).length"), [ta, cab])
         tab(pg, 'mas'); pg.wait_for_timeout(300)
         tj = pg.inner_text('#t-mas .vj-tareas').replace('\n', ' ')
-        mj = re.search(r'^(\d+) .*?(\d+) (?:from the itinerary|del itinerario) · (\d+)', tj)
+        mj = re.search(r'^(\d+) .*?(\d+) (?:alerts?|avisos?) · (\d+)', tj)
         ok('3 · la tarjeta de Viaje da el MISMO número y el mismo desglose que Falta (los tres coinciden)', bool(mj) and (int(mj.group(1)), int(mj.group(2)), int(mj.group(3))) == (total, it, ta), [tj, cab])
         ok('3 · la tarjeta nombra lo que cuenta (no es un número sin unidad)', bool(re.search(r'(items to do|pendientes)', tj)), tj)
         ok('3 · nada se desborda a los lados en Viaje', pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
@@ -92,7 +92,12 @@ with sync_playwright() as pw:
         pg.evaluate("document.querySelector('#dlg').close('no')")
         # rótulos «más»: la ciudad destacada arriba no se vuelve a nombrar como si fuera el grupo completo
         lt = pg.inner_text('#t-falta')
-        ok('rótulo · con una ciudad destacada arriba, el grupo dice «N ciudades más»', not re.search(r'(Hotels|Hoteles): \d', lt) and re.search(r'\d+ (more cities|ciudades más)', lt), lt[:300])
+        # v53 (PEND-05): «Lo primero» sigue el orden de la lista (ordenarFalta); el hotel solo va arriba si es lo más urgente.
+        hotel_arriba = pg.evaluate("!!document.querySelector('#t-falta .siguiente.grande [data-a=hotel]')")
+        if hotel_arriba:
+            ok('rótulo · con una ciudad destacada arriba, el grupo dice «N ciudades más»', not re.search(r'(Hotels|Hoteles): \d', lt) and re.search(r'\d+ (more cities|ciudades más)', lt), lt[:300])
+        else:
+            ok('rótulo · sin hotel arriba, el grupo nombra todas las ciudades («Hoteles: N ciudades»), no «N más»', re.search(r'(Hotels|Hoteles): \d', lt) and not re.search(r'\d+ (more cities|ciudades más)', lt), lt[:300])
         ok('sin errores', not errs, errs[:3]); c.close()
     b.close()
 print(f'\n{ok_n} bien, {fallas} fallas'); sys.exit(1 if fallas else 0)

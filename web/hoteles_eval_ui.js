@@ -6,6 +6,8 @@ import { diaISO, enlacesHotel, enlaceBookingHotel, webOficial } from './hoteles.
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const T = f => f ? tr(f.en, f.es) : '';
+// v53 (SEG-03): el filtro no se envía nunca (antes lo impedía un onsubmit en línea, que la CSP aplicada ya no deja correr).
+if (typeof document !== 'undefined') document.addEventListener('submit', e => { if (e.target?.classList?.contains('he-filtro')) e.preventDefault(); }, true);
 const liga = (href, texto, etiqueta, cls = '') => href ? `<a class="he-liga${cls ? ' ' + cls : ''}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(etiqueta || texto)}">${esc(texto)}</a>` : '';
 const httpsOk = u => { try { const x = new URL(String(u || '')); return x.protocol === 'https:' && !x.username && !x.password ? x.href : null; } catch { return null; } };
 const eur = n => n == null ? '' : `${Math.round(n).toLocaleString(tr('en-US', 'es-MX'))} €`;
@@ -101,7 +103,7 @@ export function hotelesEvalHTML({ hoteles = [], plan = [], ciudad, noches, presu
   return `<section class="he" aria-labelledby="he-titulo">
 <h2 id="he-titulo">${tr('Choose a hotel', 'Elegir hotel')}${ciudad ? ' · ' + esc(ciu(ciudad)) : ''}</h2>
 <p class="he-nota">${tr('Walking times are approximate (straight line × 1.3 at 4.5 km/h, rounded to 5 min). Prices are reference estimates: confirm before booking.', 'Los minutos a pie son aproximados (línea recta × 1.3 a 4.5 km/h, redondeados a 5 min). Los precios son de referencia: confirma antes de reservar.')}</p>
-<form class="he-filtro" onsubmit="return false"><label for="he-pres">${tr('Budget per night (€)', 'Presupuesto por noche (€)')}</label><input id="he-pres" name="presupuesto" type="number" inputmode="numeric" min="1" step="5" value="${pres != null ? esc(pres) : ''}" placeholder="${esc(tr('no limit', 'sin límite'))}">
+<form class="he-filtro"><label for="he-pres">${tr('Budget per night (€)', 'Presupuesto por noche (€)')}</label><input id="he-pres" name="presupuesto" type="number" inputmode="numeric" min="1" step="5" value="${pres != null ? esc(pres) : ''}" placeholder="${esc(tr('no limit', 'sin límite'))}">
 <label class="he-check"><input type="checkbox" name="solo_dentro"${soloDentro ? ' checked' : ''}> ${tr('Only within budget', 'Solo los que caben')}</label></form>
 ${ligas ? `<div class="he-acciones">${ligas}</div>` : ''}
 <div class="he-lista" aria-live="polite">${hotelesEvalListaHTML({ hoteles, plan, ciudad, noches, presupuesto, soloDentro, pesos, hoy, conElegir })}</div>

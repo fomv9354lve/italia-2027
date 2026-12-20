@@ -48,3 +48,7 @@
 #portada.en-viaje .pt-clima{zoom:1.7}
 /* El globo del pin queda por encima de los botones del mapa (antes los botones lo tapaban) (LED-095) */
 #mapa .maplibregl-popup{z-index:3}
+/* v53 (UX-01): «Más detalles» plegado en el formulario de actividad; la barra Cancelar/Guardar queda fija al pie del diálogo. */
+#dlg-f details.fp-mas{border-top:1px solid var(--tinta);margin-top:8px}
+#dlg-f details.fp-mas>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px}
+#dlg-f>.dos:last-child{position:sticky;bottom:-20px;z-index:2;background:var(--papel,#fff);margin:0 0 -20px;padding:10px 0 20px;border-top:1px solid var(--tinta)}

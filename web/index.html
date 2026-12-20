@@ -10,7 +10,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="marca/app-icon-micro.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="marca/app-icon-180.png">
-<link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="recos.css">
 <link rel="stylesheet" href="compromiso.css">
@@ -77,7 +76,7 @@
   <header>
     <div class="fila">
       <div class="marca"><span class="app firma"><img class="firma-color" src="marca/lockup-horizontal-ui-color.svg" alt="Insieme" width="142" height="34"><img class="firma-blanca" src="marca/lockup-horizontal-ui-mono-white.svg" alt="Insieme" width="142" height="34"></span><div class="edicion"><h1>Italia 2027</h1><span id="sub"></span></div></div>
-      <div class="quien"><span id="offline" class="sinsenal" hidden data-en="Offline · last saved data" data-es="Sin conexión · últimos datos guardados">Offline · last saved data</span><button type="button" id="pendientes" class="sinsenal" hidden role="status" aria-live="polite"></button><button type="button" id="yo"></button><button type="button" id="h-as" class="h-as" data-aria-en="Ask the assistant" data-aria-es="Preguntar al asistente" aria-label="Ask the assistant"><span aria-hidden="true">✦</span> <span data-en="Assistant" data-es="Asistente">Assistant</span></button></div>
+      <div class="quien"><span id="offline" class="sinsenal" hidden></span><button type="button" id="pendientes" class="sinsenal" hidden role="status" aria-live="polite"></button><button type="button" id="yo"></button><button type="button" id="h-as" class="h-as" data-aria-en="Ask the assistant" data-aria-es="Preguntar al asistente" aria-label="Ask the assistant"><span aria-hidden="true">✦</span> <span data-en="Assistant" data-es="Asistente">Assistant</span></button></div>
     </div>
   </header>
   <nav id="dias" class="dias" aria-label="Trip days" data-aria-en="Trip days" data-aria-es="Días del viaje"></nav>
@@ -101,17 +100,9 @@
 </div>
 
 <button id="hoy" class="prim" hidden data-en="Today" data-es="Hoy">Today</button>
-<div id="fab" class="fab">
-  <div id="fab-menu" hidden>
-    <button id="fab-as" class="prim" type="button"><span aria-hidden="true">✦</span><span data-en="Assistant" data-es="Asistente">Assistant</span></button>
-    <label id="fab-foto" class="boton prim" data-aria-en="Scan receipt" data-aria-es="Escanear recibo" aria-label="Scan receipt"><span data-en="Scan receipt" data-es="Escanear recibo">Scan receipt</span><input type="file" accept="image/*" capture="environment" id="foto" hidden></label>
-  </div>
-  <button id="fab-btn" class="prim" type="button" aria-expanded="false" aria-controls="fab-menu" data-aria-en="Quick actions: assistant and photo" data-aria-es="Acciones rápidas: asistente y foto" aria-label="Quick actions: assistant and photo"><span aria-hidden="true">✦</span></button>
-</div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="dlg"><form method="dialog" id="dlg-f"></form></dialog>
 
-<script src="vendor/maplibre-gl-4.7.1.js" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="r9_n_interfaz.js"></script>
 </body>

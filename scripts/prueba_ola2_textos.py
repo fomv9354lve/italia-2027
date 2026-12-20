@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     print('Perfil · opción neutra y mensaje veraz')
     c, pg = abrir(b); pg.evaluate("document.querySelector('#yo').click()"); pg.wait_for_timeout(400); abre_todo(pg)
     ops = pg.evaluate("[...document.querySelectorAll('[data-op=evito]')].map(e=>e.textContent.trim())")
-    ok('«What you\'d rather avoid» ofrece «Nothing in particular»', 'Nothing in particular' in ops and len(ops) == 3, ops)
+    ok('«What you\'d rather avoid» ofrece «Nothing in particular» (v52: dos opciones, ninguna de peceras)', 'Nothing in particular' in ops and len(ops) == 2 and not any(re.search(r'tank|pecera', o, re.I) for o in ops), ops)
     pg.evaluate("document.querySelector('[data-op=evito][data-v=\"Nothing in particular\"]').click()"); pg.wait_for_timeout(200)
     pg.evaluate("document.querySelector('#f-perfil .prim').click()"); pg.wait_for_timeout(900)
     t = txt(pg, '#toast'); ok('«Profile saved.» no promete que la otra persona lo verá', 'Profile saved' in t and 'will see' not in t, t)
@@ -105,8 +105,10 @@ with sync_playwright() as pw:
     print('B29 · ayuda del mapa sigue al idioma')
     Q = "[...document.querySelectorAll('#mapa .maplibregl-desktop-message,#mapa .maplibregl-mobile-message,#mapa .maplibregl-ctrl-zoom-in,#mapa .maplibregl-ctrl-zoom-out')].map(e=>e.textContent+'|'+(e.getAttribute('aria-label')||''))"
     c, pg = abrir(b); tab(pg, 'dia'); pg.wait_for_timeout(1500)
+    pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()"); pg.wait_for_function("!!document.querySelector('#mapa .maplibregl-ctrl-zoom-in')", timeout=15000); pg.wait_for_timeout(300)  # v53 (UX-05): MapLibre se baja al llegar al mapa
     en = pg.evaluate(Q); ok('en inglés la ayuda del mapa está en inglés', any('Use' in x and 'zoom' in x for x in en), en)
     pg.evaluate("document.querySelector('#yo').click()"); pg.wait_for_timeout(400); pg.evaluate("document.querySelector('[data-idioma=es]').click()"); pg.wait_for_timeout(1200); tab(pg, 'dia'); pg.wait_for_timeout(800)
+    pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()"); pg.wait_for_function("!!document.querySelector('#mapa .maplibregl-ctrl-zoom-in')", timeout=15000); pg.wait_for_timeout(300)  # v53 (UX-05): MapLibre se baja al llegar al mapa
     es = pg.evaluate(Q); ok('al cambiar a español la ayuda y los botones del mapa cambian', any('Usa' in x for x in es) and not any(re.search(r'Use (Ctrl|⌘|two)', x) for x in es) and any('Acercar' in x for x in es), es); c.close()
     print('Entrada · aviso del correo')
     c, pg = abrir(b); t = pg.evaluate("document.querySelector('#entrar').textContent")

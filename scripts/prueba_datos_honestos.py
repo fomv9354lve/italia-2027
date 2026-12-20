@@ -63,15 +63,15 @@ with sync_playwright() as p:
     print('P11 «N pendientes, M con plan»')
     c, pg, errs = abrir(b, 'osv', hora='2032-03-10T12:00:00Z'); tab(pg, 'falta')
     # ola 4 (h_falta): el resumen «N pending, M with a plan» y su desplegable se reemplazaron por un total («N items to do») con su desglose
-    # («N from the itinerary · M tasks») y cada tarea con su dueño y fecha a la vista; sigue sin haber porcentaje.
+    # («N alerts · M tasks») y cada tarea con su dueño y fecha a la vista; sigue sin haber porcentaje.
     s = pg.locator('.avance-falta').inner_text(); tx = pg.inner_text('#t-falta')
-    ok('el resumen es «N items to do» con «N from the itinerary · M tasks» y no hay porcentaje', re.fullmatch(r'(\d+) items? to do\n(\d+) from the itinerary · (\d+) tasks?', s) is not None and '%' not in tx, s)
-    m = re.fullmatch(r'(\d+) items? to do\n(\d+) from the itinerary · (\d+) tasks?', s)
+    ok('el resumen es «N items to do» con «N alerts · M tasks» y no hay porcentaje', re.fullmatch(r'(\d+) items? to do\n(\d+) alerts? · (\d+) tasks?', s) is not None and '%' not in tx, s)
+    m = re.fullmatch(r'(\d+) items? to do\n(\d+) alerts? · (\d+) tasks?', s)
     ok('el total es la suma del desglose', m is not None and int(m.group(1)) == int(m.group(2)) + int(m.group(3)), s)
     ok('sin desplegar nada dice quién y cuándo (Check ETIAS · both of you · March 15)', 'Check ETIAS' in tx and 'both of you, due March 15' in tx, tx[:600]); c.close()
     c, pg, errs = abrir(b, 'lau', hora='2032-03-10T12:00:00Z', idioma='es'); tab(pg, 'falta')
     es = pg.locator('.avance-falta').inner_text()
-    ok('en español: «N pendientes» con «N del itinerario · M tareas»', re.fullmatch(r'\d+ pendientes?\n\d+ del itinerario · \d+ tareas?', es) is not None, es); c.close()
+    ok('en español: «N pendientes» con «N avisos · M tareas»', re.fullmatch(r'\d+ pendientes?\n\d+ avisos? · \d+ tareas?', es) is not None, es); c.close()
 
     print('P3 en escritorio las pestañas no tapan la tira de días')
     c, pg, errs = abrir(b, 'osv', ancho=1280, alto=800); pg.evaluate('window.scrollTo(0, 600)'); pg.wait_for_timeout(300)

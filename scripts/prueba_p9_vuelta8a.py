@@ -1,7 +1,9 @@
 # Road to 9.0 · s_vuelta8a (pantalla). Asistente: A1c (línea reforzada), A10 (varias propuestas del mismo día), A11, A12, A13, A14, A15, A6b, A6c, A8; Reservations: R2b (botón de la nota).
+# v53 (ENTREGA_V53_MOTOR, ASI-01 punto 4): el asistente ya no propone encima de una actividad no reservada; las propuestas de prueba van a huecos libres del día 6 (18:00, 14:45).
 # Modelo siempre simulado (ninguna petición real). Correr: BASE=http://localhost:8857 nice -n 15 python3 scripts/prueba_p9_vuelta8a.py   (SOLO=a1c|a10|a11|a12|a13|a14|a15|a6|a8|r2)
 import os, re, json, sys
 from playwright.sync_api import sync_playwright
+MOVER = re.search(r'^export const PROPONER_MOVER = true,', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'reglas.js'), encoding='utf8').read(), re.M) is not None  # [r4b] interruptor de mover/quitar: con él encendido los textos de alcance cambian a propósito
 BASE = os.environ.get('BASE', 'http://localhost:8857'); SOLO = os.environ.get('SOLO', '')
 ok_n = fallas = 0
 def ok(n, c, extra=''):
@@ -47,25 +49,25 @@ with sync_playwright() as p:
             RESP.update(respuesta=verdad, cambios=[]); preguntar(pg, 'Q1')
             txt = pg.evaluate("() => document.querySelector('#as-r .as-resp').innerText"); lin = linea(pg)
             ok(f'A1c {idioma} · una respuesta verdadera con «reservada» NO se sustituye: «{txt}»', txt == verdad, txt)
-            ok(f'A1c {idioma} · y la línea «De la app» se refuerza con la frase fija: «{lin}»', ('Sin cambios en tu viaje' in lin or 'No changes to your trip' in lin) and ('no puede mover, borrar, reservar ni pagar' in lin or 'cannot move, delete, book or pay' in lin) and ('nada se aplicó' in lin or 'nothing was applied' in lin), lin)
+            ok(f'A1c {idioma} · y la línea «De la app» se refuerza con la frase fija: «{lin}»', ('Sin cambios en tu viaje' in lin or 'No changes to your trip' in lin) and (('no mueve, quita, reserva ni paga por su cuenta' in lin or 'does not move, remove, book or pay on its own' in lin) if MOVER else ('no puede mover, borrar, reservar ni pagar' in lin or 'cannot move, delete, book or pay' in lin)) and ('nada se aplicó' in lin or 'nothing was applied' in lin), lin)
             RESP.update(respuesta=('Mañana a las 8:30 tienes el Vaticano y a las 13:00 la comida.' if idioma == 'es' else 'Tomorrow at 8:30 you have the Vatican and at 1pm lunch.'), cambios=[]); preguntar(pg, 'Q2')
             lin2 = linea(pg)
             ok(f'A1c {idioma} · una respuesta sin marca deja la línea como hoy: «{lin2}»', lin2 in ('Sin cambios en tu viaje', 'No changes to your trip'), lin2)
             RESP.update(respuesta=('Moví tu cena a las 21:00.' if idioma == 'es' else 'I moved your dinner to 9pm.'), cambios=[]); preguntar(pg, 'Q3')
             txt3 = pg.evaluate("() => document.querySelector('#as-r .as-resp').innerText"); lin3 = linea(pg)
-            ok(f'A1c {idioma} · una afirmación en primera persona SÍ se sustituye por la verdad: «{txt3[:50]}»', ('No puedo mover' in txt3 or "can't move" in txt3) and 'Moví' not in txt3 and 'I moved' not in txt3, txt3)
+            ok(f'A1c {idioma} · una afirmación en primera persona SÍ se sustituye por la verdad: «{txt3[:50]}»', (('No moví nada' in txt3 or 'I did not move anything' in txt3) if MOVER else ('No puedo mover' in txt3 or "can't move" in txt3)) and 'Moví' not in txt3 and 'I moved' not in txt3, txt3)
             ok(f'A1c {idioma} · y la línea no repite el aviso reforzado (la verdad ya está arriba): «{lin3}»', lin3 in ('Sin cambios en tu viaje', 'No changes to your trip'), lin3)
             # con una propuesta confirmada, la frase no dice «nada se aplicó»
-            RESP.update(respuesta=verdad, cambios=[alta('Paseo', h='10:00', dur=60)]); preguntar(pg, 'Q4'); pg.click('#as-ok'); pg.wait_for_timeout(900)
+            RESP.update(respuesta=verdad, cambios=[alta('Paseo', h='18:00', dur=60)]); preguntar(pg, 'Q4'); pg.click('#as-ok'); pg.wait_for_timeout(900)
             abrir(pg); hh = hist(pg)[-1] if hist(pg) else ''
-            ok(f'A1c {idioma} · con una alta confirmada y texto «reservada»: la línea lista lo guardado y no dice «nada se aplicó»: «{hh[:120]}»', ('Agregado al día 6' in hh or 'Added to day 6' in hh) and 'nada se aplicó' not in hh and 'nothing was applied' not in hh and ('solo se guardó lo que confirmaste' in hh or 'only what you confirmed was saved' in hh), hh)
+            ok(f'A1c {idioma} · con una alta confirmada y texto «reservada»: la línea lista lo guardado y no dice «nada se aplicó»: «{hh[:120]}»', ('Agregado al día 6' in hh or 'Added to day 6' in hh) and 'nada se aplicó' not in hh and 'nothing was applied' not in hh and ((('solo se aplicó lo que confirmaste con su botón' in hh or 'only what you confirmed with its button was applied' in hh)) if MOVER else ('solo se guardó lo que confirmaste' in hh or 'only what you confirmed was saved' in hh)), hh)
             c.close()
     # ---- A10 · varias propuestas del mismo día: se guardan todas, en serie
     if SOLO in ('', 'a10'):
         ESTADO.update(codigo=200, colgar=False)
-        casos = [('dos del mismo día, sin choque', [alta('Cena', h='20:30', dur=90), alta('Paseo', h='10:00', dur=60)], 2),
-                 ('tres del mismo día, sin choque', [alta('Cena', h='20:30', dur=90), alta('Paseo', h='10:00', dur=60), alta('Gelato', h='16:00', dur=30)], 3),
-                 ('plan y tarea', [alta('Cena', h='20:30'), TAREA], 2), ('días distintos', [alta('Cena', d=6), alta('Paseo', d=7, h='10:00')], 2)]
+        casos = [('dos del mismo día, sin choque', [alta('Cena', h='20:30', dur=90), alta('Paseo', h='18:00', dur=60)], 2),
+                 ('tres del mismo día, sin choque', [alta('Cena', h='20:30', dur=90), alta('Paseo', h='18:00', dur=60), alta('Gelato', h='14:45', dur=30)], 3),
+                 ('plan y tarea', [alta('Cena', h='20:30'), TAREA], 2), ('días distintos', [alta('Cena', d=6), alta('Paseo', d=5, h='10:00')], 2)]
         for idioma in ('es', 'en'):
             for nom, cs, esperadas in casos:
                 c, pg = nuevo(b, 360, 740, idioma); abrir(pg); RESP.update(respuesta='Va.', cambios=cs); preguntar(pg, 'Q')
@@ -84,7 +86,7 @@ with sync_playwright() as p:
             c.close()
         # un cambio ajeno entre las dos escrituras SÍ se detecta
         for idioma in ('es', 'en'):
-            c, pg = nuevo(b, 360, 740, idioma); abrir(pg); RESP.update(respuesta='Va.', cambios=[alta('Cena', h='20:30', dur=90), alta('Paseo', h='10:00', dur=60)]); preguntar(pg, 'Q')
+            c, pg = nuevo(b, 360, 740, idioma); abrir(pg); RESP.update(respuesta='Va.', cambios=[alta('Cena', h='20:30', dur=90), alta('Paseo', h='18:00', dur=60)]); preguntar(pg, 'Q')
             pg.evaluate("""() => { const E = window.__it27.E, orig = E.plan.push.bind(E.plan); let hecho = false;
               E.plan.push = (...a) => { const r = orig(...a); if (!hecho && a[0] && a[0].origen === 'asistente') { hecho = true; orig({ id: 'ajeno-1', d: a[0].d, h: '07:00', quien: 'lau', txt: 'Cambio ajeno', dur_min: 30 }); } return r; }; }""")
             pg.click('#as-ok'); pg.wait_for_timeout(1200)
@@ -94,10 +96,10 @@ with sync_playwright() as p:
         # una por una (dos preguntas seguidas, mismo día): las dos entran
         c, pg = nuevo(b, 360, 740, 'es'); abrir(pg)
         RESP.update(respuesta='Va.', cambios=[alta('Cena', h='20:30')]); preguntar(pg, 'Q1'); pg.click('#as-ok'); pg.wait_for_timeout(1000)
-        abrir(pg); RESP.update(respuesta='Va.', cambios=[alta('Paseo', h='10:00', dur=60)]); preguntar(pg, 'Q2'); pg.click('#as-ok'); pg.wait_for_timeout(1000)
+        abrir(pg); RESP.update(respuesta='Va.', cambios=[alta('Paseo', h='18:00', dur=60)]); preguntar(pg, 'Q2'); pg.click('#as-ok'); pg.wait_for_timeout(1000)
         ok('A10 es · una por una (dos preguntas, mismo día): las dos se guardan', len(filas_as(pg)) == 2, filas_as(pg)); c.close()
         # sin conexión: las dos quedan pendientes y la línea lo dice de las dos
-        c, pg = nuevo(b, 360, 740, 'es'); abrir(pg); RESP.update(respuesta='Va.', cambios=[alta('Cena', h='20:30'), alta('Paseo', h='10:00', dur=60)]); preguntar(pg, 'Q')
+        c, pg = nuevo(b, 360, 740, 'es'); abrir(pg); RESP.update(respuesta='Va.', cambios=[alta('Cena', h='20:30'), alta('Paseo', h='18:00', dur=60)]); preguntar(pg, 'Q')
         c.set_offline(True); pg.evaluate("() => window.dispatchEvent(new Event('offline'))"); pg.click('#as-ok'); pg.wait_for_timeout(8000)
         fs = filas_as(pg); abrir(pg); l = (hist(pg) or [''])[-1]
         ok(f'A10 es · sin conexión, dos propuestas del mismo día: se guardan las dos en la cola ({len(fs)}) y la línea dice «pendiente de enviar» de cada una: «{l[:160]}»', len(fs) == 2 and l.count('pendiente de enviar') == 2 and 'cambió' not in l, (fs, l))

@@ -99,7 +99,7 @@ with sync_playwright() as p:
     ok('T13 todas las bases salen «Covered»', pg.locator('.base-fila[data-estado=cubierta]').count() == pg.locator('.base-fila').count())
     # --- efectos de alta y baja
     poner(pg, hoteles=[HOT(1, 'Roma', 3, 5)]); antes = nums(pg)
-    pg.evaluate("() => { __it27.E.hoteles.push({ id: 'p9h9', ciudad: 'Roma', nombre: 'Hotel P9 Extra', desde: 5, hasta: 7 }); __it27.pintar(); }"); pg.wait_for_timeout(300)
+    pg.evaluate("() => { __it27.E.hoteles.push({ id: 'p9h9', ciudad: 'Roma', nombre: 'Hotel P9 Extra', desde: 5, hasta: 7, confirmacion: 'P9-1' }); __it27.pintar(); }"); pg.wait_for_timeout(300)
     despues = nums(pg)
     ok('Schema 03 alta de hotel: cobertura 4 de 15 en portada, Hoteles y menos pendientes en To do', despues['stays'] == '4 of 15' and despues['falta'] < antes['falta'] and despues['portada'] == despues['falta'], (antes, despues))
     pg.evaluate("() => { __it27.E.hoteles.find(h => h.id === 'p9h9').borrado = new Date().toISOString(); __it27.pintar(); }"); pg.wait_for_timeout(300)

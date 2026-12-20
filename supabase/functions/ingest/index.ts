@@ -175,7 +175,7 @@ async function manejar(req: Request): Promise<Response> {
     if (entrada) {
       try {
         const r = await fetch(Deno.env.get('SUPABASE_URL') + '/functions/v1/lugares/resolver', { method: 'POST',
-          headers: { 'content-type': 'application/json', authorization: 'Bearer ' + Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'), 'x-ingest-rol': m.rol },
+          headers: { 'content-type': 'application/json', authorization: 'Bearer ' + Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'), 'x-ingest-rol': m.rol }, signal: AbortSignal.timeout(15000),
           body: JSON.stringify({ texto_o_url: entrada, ciudad, idioma: b.idioma || 'es' }) });
         if (r.ok) { resuelto = await r.json(); via = resuelto?.via || 'texto'; }
       } catch { /* sigue como sugerencia cruda */ }

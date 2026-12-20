@@ -36,13 +36,14 @@ const mk = (sbRes, extra = {}) => { const log = []; const sb = { from: tabla => 
   await ob.encolar('gastos', { monto: 1 }); await ob.encolar('gastos', { monto: 2 });
   const r = await ob.vaciar(sb); assert.equal(r.fallidos, 1); assert.equal(r.enviados, 1); assert.equal((await ob.fallidos()).length, 1); assert.equal(await ob.pendientes(), 0); ok();
   await ob.descartarFallidos(); assert.equal((await ob.fallidos()).length, 0); ok(); }
-// 5. sin señal: no llama a sb; iniciar escucha online y visibilitychange
-{ let en = false; const { sb, log, ob } = mk(() => ({ error: null }), { enLinea: () => en });
+// 5. sin señal: v53 (OFF-04) navigator.onLine ya no bloquea: se intenta igual y el fallo de red deja la entrada en cola;
+//    iniciar escucha online y visibilitychange (antes esta prueba exigía «no llama a sb» con onLine=false: era el defecto OFF-04).
+{ let en = false; const { sb, log, ob } = mk(() => en ? { error: null } : { error: { message: 'TypeError: Failed to fetch' } }, { enLinea: () => en });
   const h = {}; const ev = { addEventListener: (k, f) => h[k] = f, removeEventListener: (k) => delete h[k] };
   const doc = { ...ev, visibilityState: 'hidden', addEventListener: (k, f) => h['d' + k] = f, removeEventListener: () => { } };
   await ob.encolar('gastos', { monto: 1 }); const quitar = ob.iniciar(sb, ev, doc); await new Promise(s => setTimeout(s, 5));
-  assert.equal(log.length, 0); ok(); en = true; h.online(); await new Promise(s => setTimeout(s, 5)); assert.equal(log.length, 1); ok();
-  await ob.encolar('gastos', { monto: 2 }); doc.visibilityState = 'visible'; h.dvisibilitychange(); await new Promise(s => setTimeout(s, 5)); assert.equal(log.length, 2); ok(); quitar(); assert.equal(h.online, undefined); ok(); }
+  assert.equal(log.length, 1); assert.equal(await ob.pendientes(), 1); assert.equal(ob.motivo(), 'red'); ok(); en = true; h.online(); await new Promise(s => setTimeout(s, 5)); assert.equal(log.length, 2); assert.equal(await ob.pendientes(), 0); assert.equal(ob.motivo(), null); ok();
+  await ob.encolar('gastos', { monto: 2 }); doc.visibilityState = 'visible'; h.dvisibilitychange(); await new Promise(s => setTimeout(s, 5)); assert.equal(log.length, 3); ok(); quitar(); assert.equal(h.online, undefined); ok(); }
 // 6. suscripción, textos, espera, clasificador
 { const { ob } = mk(() => ({ error: null })); const vistos = []; ob.suscribir(v => vistos.push(v)); await ob.encolar('a', { x: 1 }); await new Promise(s => setTimeout(s, 5));
   assert.equal(vistos.at(-1), 1); ok(); }

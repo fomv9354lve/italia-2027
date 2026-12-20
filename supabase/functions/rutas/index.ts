@@ -42,7 +42,7 @@ async function manejar(req: Request): Promise<Response> {
   try {
     const r = await fetch('https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': LLAVE, 'X-Goog-FieldMask': MASCARA },
+      headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': LLAVE, 'X-Goog-FieldMask': MASCARA }, signal: AbortSignal.timeout(8000),
       body: JSON.stringify({ origins: o, destinations: d, travelMode: modo }),
     });
     if (!r.ok) return json({ error: 'Google Routes ' + r.status }, 502);

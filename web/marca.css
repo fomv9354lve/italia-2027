@@ -157,7 +157,7 @@ body.noche .hj-ahora::after{border-color:var(--acento-txt)}
 main section{padding-bottom:0}
 #t-dia{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 @media(min-width:900px){
-  #fab,#hoy{bottom:calc(24px + env(safe-area-inset-bottom))}
+  #hoy{bottom:calc(24px + env(safe-area-inset-bottom))}
   #t-dia{padding-bottom:24px}
 }
 /* Viajeros: el número del pin usa el color de su recorrido; texto blanco sobre el tono oscuro de día */
@@ -199,7 +199,7 @@ body:not(.olivetti) .saldo{background:var(--mem-blush)}
 body.noche:not(.olivetti) .saldo{background:var(--mem-blush)}
 body:not(.olivetti) .op-comida.cumple{border-width:2px}
 /* Botón flotante: misma sombra que las tarjetas (antes amarillo o nada según el botón) */
-body:not(.olivetti) #fab #fab-btn,body:not(.olivetti) #hoy{box-shadow:var(--mem-off) var(--mem-off) 0 var(--mem-sombra-tinta)}
+body:not(.olivetti) #hoy{box-shadow:var(--mem-off) var(--mem-off) 0 var(--mem-sombra-tinta)}
 /* Foco del núcleo: 2 px con 3 px de separación (manual p. 22) */
 body:not(.olivetti) :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--ins-focus);outline-offset:3px}
 

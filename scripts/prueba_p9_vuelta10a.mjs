@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const RAIZ = process.env.RAIZ || new URL('../', import.meta.url).pathname;
+const RAIZ = process.env.RAIZ || decodeURIComponent(new URL('../', import.meta.url).pathname);
 const leer = p => readFileSync(RAIZ + '/' + p, 'utf8');
 let n = 0, f = 0;
 const ok = (nombre, fn) => { try { fn(); n++; console.log('  ✓', nombre); } catch (e) { f++; console.log('  ✗', nombre, '|', String(e.message).split('\n')[0].slice(0, 300)); } };
@@ -75,7 +75,7 @@ ok('D-N8: bajo 260 px la placa de la fecha va a ancho completo (sin calc(100% - 
 console.log('D-N7 · botón «Hoy»');
 ok('D-N7: acomodarHoy busca un sitio libre (arriba, al otro lado, bajo la barra de días) en vez de quedarse encima de un control', () => {
   const k = A.indexOf('function acomodarHoy()'), fin = A.indexOf('let HOY_T = 0;'), cuerpo = A.slice(k, fin);
-  assert.doesNotMatch(cuerpo, /no hay lugar sano arriba: se queda en su sitio/); assert.match(cuerpo, /\[otro, sano\], \[r\.left, piso\], \[otro, piso\]/); assert.match(cuerpo, /otro = r\.left < innerWidth \/ 2/); assert.match(cuerpo, /main \[role=button\], main \[tabindex="0"\]/); assert.match(cuerpo, /\.dias/); assert.match(cuerpo, /#fab, #fab-foto, #fab-as/);
+  assert.doesNotMatch(cuerpo, /no hay lugar sano arriba: se queda en su sitio/); assert.match(cuerpo, /\[otro, sano\], \[r\.left, piso\], \[otro, piso\]/); assert.match(cuerpo, /otro = r\.left < innerWidth \/ 2/); assert.match(cuerpo, /main \[role=button\], main \[tabindex="0"\]/); assert.match(cuerpo, /\.dias/); assert.doesNotMatch(cuerpo, /#fab/); /* v53: el flotante ya no existe */
 });
 
 console.log(`ok ${n}  fallas ${f}`);

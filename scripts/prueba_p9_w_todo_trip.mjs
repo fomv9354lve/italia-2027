@@ -59,7 +59,7 @@ ok('A1 una tarea hecha no da por cubierta la obligación y el renglón lo dice (
 });
 ok('A1 al revés: si el dato ya cubre la obligación, la tarea ligada sale como ya cubierta y no cuenta', () => {
   sinSedes();
-  const hoteles = [{ id: 'h1', nombre: 'Hotel Roma', ciudad: 'Roma', desde: 3, hasta: 7 }], traslados = [{ id: 'tr1', d: 7, de: 'Roma', a: 'Napoles', boleto: 'TRN-1' }];
+  const hoteles = [{ id: 'h1', nombre: 'Hotel Roma', ciudad: 'Roma', desde: 3, hasta: 7, confirmacion: 'HR-1' }], traslados = [{ id: 'tr1', d: 7, de: 'Roma', a: 'Napoles', boleto: 'TRN-1' }];
   const pl = plan.map(p => p.id === 'bor' ? { ...p, reservado: 'BOR-1' } : p), E = { ...vacio, plan: pl, tareas, hoteles, traslados }, H = agrupa(R.revisar(E, hoy)).filter(h => h.sev !== 'info' && h.regla !== 'tarea');
   const cub = R.tareasYaCubiertas(H, E, tareas); assert.deepEqual(cub.map(x => x.t.id).sort(), ['t1', 't4', 't5']);
   const c = R.contarFalta(H, tareas, { plan: pl, cubiertas: cub.map(x => x.t.id) }), sin = R.contarFalta(H, tareas, { plan: pl });

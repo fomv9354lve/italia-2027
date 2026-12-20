@@ -16,7 +16,10 @@ def abrir(b, yo='osv', idioma='en', ancho=390, alto=844):
     pg.route(re.compile(r'https://(tiles\.openfreemap|api\.open-meteo|api\.frankfurter).*'), lambda r: r.abort())
     pg.goto(f'{BASE}/web/?demo' + ('&yo=lau' if yo == 'lau' else '')); pg.wait_for_timeout(1500)
     return c, pg, errs
-def tab(pg, t): pg.click(f'#tabs [data-t={t}]'); pg.wait_for_timeout(300)
+def tab(pg, t):
+    pg.click(f'#tabs [data-t={t}]'); pg.wait_for_timeout(300)
+    # v53 (PEND-05, ENTREGA_V53_MOTOR): «Lo primero» es la cabeza de la lista ordenada (en la demo, ETIAS), así que los hoteles quedan en el grupo plegado «Hotels: N cities»: se abre el grupo como lo haría la persona (un toque) y los botones se exigen igual de visibles
+    if t == 'falta': pg.evaluate("document.querySelectorAll('#t-falta details.hotel-grupo').forEach(d => d.open = true)"); pg.wait_for_timeout(150)
 with sync_playwright() as p:
     b = p.chromium.launch()
     c, pg, errs = abrir(b); tab(pg, 'falta')

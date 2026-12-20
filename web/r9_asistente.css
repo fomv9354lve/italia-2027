@@ -16,3 +16,8 @@
 #dlg-f #as-t{width:100%;box-sizing:border-box}
 #dlg-f:has(#as-t) h3,#dlg-f:has(#as-t) summary,#dlg-f:has(#as-t) .dos button,#dlg-f:has(#as-t) .as-hist-cab{overflow-wrap:anywhere}
 #dlg-f:has(#as-t) .as-hist-cab{flex-wrap:wrap}
+/* v53 (ASI-06): el diálogo del asistente se ancla arriba (antes iba centrado y, al crecer con la respuesta, el campo brincaba ~67 px). */
+dialog:has(#as-t){margin-top:max(12px,4vh);margin-bottom:auto}
+#as-h .as-hist>:last-child{scroll-margin-bottom:16px}
+/* v53: en pantallas bajas el ancla de arriba no deja que «Preguntar» salga de la pantalla (prueba_p9_vuelta2a A3). */
+@media (max-height:640px){dialog:has(#as-t){margin-top:4px}}

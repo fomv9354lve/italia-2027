@@ -6,8 +6,9 @@
 // Anthropic se queda como está: el SDK que pasa la función (betas, fallbacks y output_config tal cual) o, sin SDK, la API de mensajes por fetch.
 // Los demás van por su endpoint compatible con OpenAI (chat/completions) con fetch, sin SDK. Las funciones arman el cuerpo en formato de
 // Anthropic y reciben la respuesta en ese mismo formato ({stop_reason, content:[{type:'text', text}]}); la traducción vive aquí.
-// PRIVACIDAD: en nivel gratis el proveedor puede usar lo que recibe, así que solo salen las preguntas del asistente y los datos públicos de
-// lugares del concierge. Correos (ingest/reserva, agente/correo), imágenes (compartir, tickets) y noticias del vigía no se mandan.
+// PRIVACIDAD: en nivel gratis el proveedor puede usar lo que recibe. Al nivel gratis salen dos usos: el chat del asistente (la pregunta MÁS el itinerario que lee:
+// actividades con hora y lugar, traslados, hoteles con dirección, tareas, pagos, saldo, presupuesto y lugares guardados) y los datos públicos de lugares del concierge.
+// Correos (ingest/reserva, agente/correo), imágenes (compartir, tickets) y noticias del vigía no se mandan. Si el asistente no debe salir en nivel gratis, se quita de USOS_GRATIS (decisión del dueño).
 // Datos de `miembros` (nombres, correos, ids) no se mandan en ningún nivel: las funciones solo pasan el rol (osv/lau).
 
 export const PROVEEDORES = {
@@ -57,9 +58,9 @@ function crearProveedor(elegido, nivelEnv, { env, Anthropic, pedir }) {
   let llamar;
   if (elegido === 'anthropic') {
     const sdk = Anthropic ? new Anthropic({ apiKey: llave }) : null;
-    llamar = async (cuerpo, plazoMs) => {
-      const c = nombre ? { ...cuerpo, model: nombre } : cuerpo;
-      if (sdk) { try { return await sdk.beta.messages.create(c); } catch (e) { throw errorDeSdk(e); } }
+    llamar = async (cuerpo, plazoMs, reintentos) => {
+      const c = { ...cuerpo, ...(nombre && !cuerpo.alterno ? { model: nombre } : {}) }; delete c.alterno;
+      if (sdk) { try { return await sdk.beta.messages.create(c, { timeout: plazoMs, ...(Number.isInteger(reintentos) ? { maxRetries: reintentos } : {}) }); } catch (e) { throw errorDeSdk(e); } }
       const r = await pedir(p.url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': llave, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(c), signal: AbortSignal.timeout(plazoMs) });
       if (!r.ok) throw await fallo(r);
       return await r.json();
@@ -96,12 +97,15 @@ function envolver(principal, respaldo, registrar) {
   return {
     proveedor: principal.proveedor, nivel: principal.nivel, vision: principal.vision, respaldo: respaldo?.proveedor || null,
     permite: principal.permite,
-    async mensajes(cuerpo, { uso = '', plazoMs = PLAZO_MS } = {}) {
+    // alterno: otro modelo del MISMO proveedor (segundo intento del chat): MODELO_NOMBRE no lo pisa. reintentos: tope de reintentos del SDK.
+    async mensajes(cuerpo, { uso = '', plazoMs = PLAZO_MS, alterno = '', reintentos } = {}) {
       try {
-        const r = await principal.llamar(cuerpo, plazoMs);
-        await anotar({ uso, proveedor: principal.proveedor, respaldo: false, motivo: null });
+        const r = await principal.llamar(alterno && principal.proveedor === 'anthropic' ? { ...cuerpo, model: alterno, alterno: true } : cuerpo, plazoMs, reintentos);
+        await anotar({ uso, proveedor: principal.proveedor, respaldo: false, motivo: alterno ? 'segundo_intento' : null });
         return r;
       } catch (e) {
+        // Antes los fallos no dejaban rastro y no se podía saber cuántas veces no contestó. Solo nombre y estado, nunca el texto.
+        if (!e?.agotado) await anotar({ uso, proveedor: principal.proveedor, respaldo: false, fallo: true, motivo: String(e?.status || e?.name || 'error') });
         if (!e?.agotado || !respaldo || !respaldo.permite(uso)) throw e;
         const r = await respaldo.llamar(cuerpo, plazoMs);
         await anotar({ uso, proveedor: respaldo.proveedor, respaldo: true, motivo: e.motivo });
@@ -113,7 +117,7 @@ function envolver(principal, respaldo, registrar) {
 
 // Anota en la bitácora qué proveedor respondió (sin el contenido): tabla 'modelo', fila = uso, accion 'respuesta' | 'respaldo'.
 export const registroEnBitacora = (sb, origen) => async e => {
-  const { error } = await sb.from('bitacora').insert({ tabla: 'modelo', fila: e.uso || null, accion: e.respaldo ? 'respaldo' : 'respuesta', quien: origen,
+  const { error } = await sb.from('bitacora').insert({ tabla: 'modelo', fila: e.uso || null, accion: e.fallo ? 'fallo' : e.respaldo ? 'respaldo' : 'respuesta', quien: origen,
     despues: { proveedor: e.proveedor, respaldo: e.respaldo, motivo: e.motivo || null } });
   if (error) throw new Error(error.message);
 };
@@ -145,5 +149,8 @@ export function respuestaCompatible(j) {
   const c = j?.choices?.[0]; const msg = c?.message || {};
   if (msg.refusal) return { stop_reason: 'refusal', content: [] };
   const texto = typeof msg.content === 'string' ? msg.content : textoDe(msg.content);
-  return { stop_reason: FIN[c?.finish_reason] || (c ? 'end_turn' : 'refusal'), content: texto ? [{ type: 'text', text: texto }] : [] };
+  const parada = FIN[c?.finish_reason] || (c ? 'end_turn' : 'refusal');
+  // ARQ-12: un 200 sin texto no es una respuesta: se trata como rechazo (las funciones ya lo manejan) y no como un «end_turn» vacío que acaba en TypeError.
+  if (!texto && parada === 'end_turn') return { stop_reason: 'refusal', content: [] };
+  return { stop_reason: parada, content: texto ? [{ type: 'text', text: texto }] : [] };
 }

@@ -79,7 +79,7 @@ const lh = (comercio, nombre, hextra = {}, pextra = {}) => consolidado({ pagos: 
 chk('S9', 'un pago de concepto «Prueba» NO se pega al hotel «Hotel de prueba»', lh('Prueba', 'Hotel de prueba').pagado === 0, JSON.stringify(lh('Prueba', 'Hotel de prueba')));
 chk('S9', 'un concepto genérico («Hotel», «Casa») no liga con «Hotel Casa Verde»', lh('Hotel', 'Hotel Casa Verde').pagado === 0 && lh('Casa', 'Hotel Casa Verde').pagado === 0, '');
 chk('S9', 'el concepto debe contener el nombre distintivo: «Roma» no liga con «Hotel Roma Palace»', lh('Roma', 'Hotel Roma Palace').pagado === 0, '');
-chk('S9', 'un concepto que contiene el nombre distintivo sí liga y se rotula «nombre»', (() => { const l = lh('Pago Hotel Gioia Roma', 'Hotel Gioia'); return l.pagado === 77 && l.ligadoPor === 'nombre'; })(), JSON.stringify(lh('Pago Hotel Gioia Roma', 'Hotel Gioia')));
+chk('S9', '[v53, FIN-03] un concepto que contiene el nombre del hotel YA NO liga solo: sin hotel_id queda sin ligar', (() => { const l = lh('Pago Hotel Gioia Roma', 'Hotel Gioia'); return l.pagado === 0 && l.ligadoPor === null; })(), JSON.stringify(lh('Pago Hotel Gioia Roma', 'Hotel Gioia')));
 chk('S9', 'un nombre distintivo de menos de 4 letras no liga', lh('Hotel Ox Roma', 'Hotel Ox').pagado === 0, '');
 chk('S9', 'el vínculo firme por hotel_id sigue ligando aunque el nombre no coincida', lh('Cualquier cosa', 'Hotel de prueba', {}, { bruto: { hotel_id: 'h9' } }).pagado === 77, '');
 chk('S9', 'un hotel de prueba (origen prueba) nunca liga por nombre con un pago real', lh('Pago Hotel Gioia Roma', 'Hotel Gioia', { origen: 'prueba' }).pagado === 0, '');

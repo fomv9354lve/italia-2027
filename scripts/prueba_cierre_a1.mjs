@@ -53,9 +53,9 @@ serie('A1 · /pago: «credencial_invalida» de la RPC es 401 y no se marca como 
 serie('A1 · /reserva: un lote = UNA RPC ingresar_reservas_verificado({p_secreto, p_alcance:"reservas", p_items}); ninguna consulta suelta a las tablas', async () => {
   const { b, sb } = montar(['reservas']); const { llamar } = await cargarFuncion('ingest', { env: ENV, sb });
   const r = await llamar('https://p/ingest/reserva', { method: 'POST', headers: AUT, body: JSON.stringify(reserva) }); const j = await r.json();
-  assert.equal(r.status, 200, JSON.stringify(j)); assert.equal(j.guardado, true); assert.equal(j.guardadas, 2);
+  assert.equal(r.status, 200, JSON.stringify(j)); assert.equal(j.guardado, true); assert.equal(j.guardadas, 0); assert.equal(j.por_confirmar, 2); // [v53 r2, SEG-04] todo lo del correo va a «por confirmar»
   assert.deepEqual(escribe(sb).map(x => x.nombre), ['ingresar_reservas_verificado']); const a = escribe(sb)[0].args;
-  assert.deepEqual([a.p_secreto, a.p_alcance, a.p_items.length], [S, 'reservas', 2]); assert.equal(a.p_items[0].tabla, 'plan'); assert.ok(a.p_items[0].fila.ingesta_clave);
+  assert.deepEqual([a.p_secreto, a.p_alcance, a.p_items.length], [S, 'reservas', 2]); assert.equal(a.p_items[0].por_confirmar, true); assert.equal(a.p_items[0].propuesta.tabla, 'plan'); assert.ok(a.p_items[0].propuesta.fila.ingesta_clave);
   assert.deepEqual(lecturasDeReserva(sb), [], 'ni lecturas ni escrituras sueltas: la decisión (duplicado, reingreso, posible duplicado) va en la RPC');
 });
 serie('A1 · /reserva: lo que va a «por confirmar» o se descarta con certeza también viaja en la misma RPC (la bandeja se mantiene)', async () => {

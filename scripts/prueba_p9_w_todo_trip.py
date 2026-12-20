@@ -27,8 +27,8 @@ def acuerdos5():
     import json, subprocess
     return json.loads(subprocess.run(['node', '-e', "import('./scripts/r9/fixtures.mjs').then(m => console.log(JSON.stringify(m.F06(5, ['osv', 'lau']))))"], capture_output=True, text=True, check=True, cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).stdout)
 def n_de(txt, pat): return len(re.findall(pat, txt))
-L = {'es': dict(dup='Posible repetido', ent='entradas por reservar', hecha='Tarea marcada como hecha, pero falta la reserva', cub='Ya cubiertas en el itinerario', cerrar='Cerrar tarea', impide='Puede impedir el viaje', sinfecha='sin fecha límite: ponle una', marzo='31 de marzo', venta_ya='Ya está a la venta', venta_ab='La venta abre el 4 de abril', det='Detectado por la sede', det2='detectado por la sede', nob='No requiere boleto', igualar='Igualar a la fecha del plan', mover='Mover la actividad', docs_vale='vale para el jueves 5 de mayo', nocal='Nota de calidad de datos', venc='vencida', gan='Reserva', total=r'(\d+) pendientes?\n(\d+) del itinerario · (\d+) tareas?', res=r'(\d+) de (\d+) reservadas', hub=r'RESERVAS\s*(\d+) de (\d+)'),
-     'en': dict(dup='Possible duplicate', ent='entries to book', hecha='Task marked done, but the booking is missing', cub='Already covered in the itinerary', cerrar='Close task', impide='Could stop the trip', sinfecha='no deadline: add one', marzo='March 31', venta_ya='Tickets are on sale now', venta_ab='Sales open April 4', det='Detected from the official site', det2='detected from the official site', nob='No ticket needed', igualar="Match the plan's date", mover='Move the activity', docs_vale='valid for Thursday, May 5', nocal='Data quality note', venc='overdue', gan='Booking', total=r'(\d+) items? to do\n(\d+) from the itinerary · (\d+) tasks?', res=r'(\d+) of (\d+) booked', hub=r'RESERVATIONS\s*(\d+) of (\d+)')}
+L = {'es': dict(dup='Posible repetido', ent='entradas por reservar', hecha='Tarea marcada como hecha, pero falta la reserva', cub='Ya cubiertas en el itinerario', cerrar='Cerrar tarea', impide='Puede impedir el viaje', sinfecha='sin fecha límite: ponle una', marzo='31 de marzo', venta_ya='el dato dice que la venta abrió el', venta_ab='el dato dice que la venta abre el 4 de abril', det='Coincide por nombre con una sede de entradas', det2='detectado por la sede', nob='No requiere boleto', igualar='Igualar a la fecha del plan', mover='Mover la actividad', docs_vale='vale para el jueves 5 de mayo', nocal='Nota de calidad de datos', venc='vencida', gan='Reserva', total=r'(\d+) pendientes?\n(\d+) avisos? · (\d+) tareas?', res=r'(\d+) de (\d+) reservadas', hub=r'RESERVAS\s*(\d+) de (\d+)'),
+     'en': dict(dup='Possible duplicate', ent='entries to book', hecha='Task marked done, but the booking is missing', cub='Already covered in the itinerary', cerrar='Close task', impide='Could stop the trip', sinfecha='no deadline: add one', marzo='March 31', venta_ya='the dataset says sales opened', venta_ab='the dataset says sales open April 4', det='Matches an official ticket venue by name', det2='detected from the official site', nob='No ticket needed', igualar="Match the plan's date", mover='Move the activity', docs_vale='valid for Thursday, May 5', nocal='Data quality note', venc='overdue', gan='Booking', total=r'(\d+) items? to do\n(\d+) alerts? · (\d+) tasks?', res=r'(\d+) of (\d+) booked', hub=r'RESERVATIONS\s*(\d+) of (\d+)')}
 _C = caso(); USUARIO = [x for t in _C['tareas'] for x in (t['txt'], t['txt_en'])] + [p['txt'] for p in _C['plan']]
 ES_UI = ['Editar', 'Listo', 'Abrir entrada', 'Buscar hotel', 'Ya reservé', 'Agregar', 'pendiente', 'tareas', 'sin fecha', 'del itinerario', 'noches', 'entradas', 'Cerrar tarea', 'Detectado por', 'fecha límite', 'Puede impedir', 'vencida', 'Reservas', 'Hoteles', 'Traslados', 'Pendientes']
 EN_UI = ['Edit', 'Done', 'Open entry', 'Find hotel', 'I already booked', 'Add task', 'to do', 'tasks', 'nights', 'pending', 'Booked', 'deadline', 'Close task', 'Detected from', 'Could stop', 'overdue', 'Reservations', 'Stays', 'Transport', 'Travel documents', 'From the itinerary', 'from the itinerary']
@@ -46,8 +46,9 @@ with sync_playwright() as pw:
                 chk('A1', f'{tag}: el encabezado suma itinerario + tareas sin contar dos veces las 6 ligadas', bool(m) and tot == it + ta and ta == 4, pg.inner_text('#t-falta .avance-falta'))
                 chk('A1', f'{tag}: las ligadas se rotulan «es lo mismo que tu tarea» y dicen que no traen fecha', n_de(t, r'Es lo mismo que tu tarea|Same as your task') >= 2 and re.search(r'no trae fecha|it has no date', t) is not None, t[:200])
                 abre_todo(pg)
-                hl = pg.evaluate("document.querySelector('#t-falta .siguiente')?.innerText.replace(/\\s+/g,' ') || ''")
-                chk('A1', f'{tag}: el hotel de Roma (lo primero) lleva su tarea ligada en el mismo bloque', re.search(r'Reservar hotel en Roma|Book a hotel in Rome', hl) is not None, hl)
+                # v53 (MOTOR PEND-05): «Lo primero» es la cabeza de la lista y ya no es el hotel de Roma; la tarea ligada debe ir en el bloque del aviso del hotel de Roma
+                hl = pg.evaluate("[...document.querySelectorAll('#t-falta .siguiente, #t-falta .hall')].map(x => x.innerText.replace(/\\s+/g,' ')).find(x => /Sin hotel en Roma|No hotel in Rome/.test(x)) || ''"); hl = re.split(r'(?=Sin hotel en (?!Roma)|No hotel in (?!Rome))', re.sub(r'^.*?(?=Sin hotel en Roma|No hotel in Rome)', '', hl))[0]
+                chk('A1', f'{tag}: el aviso del hotel de Roma lleva su tarea ligada en el mismo bloque', re.search(r'Reservar hotel en Roma|Book a hotel in Rome', hl) is not None, hl)
                 # marcar la tarea de Borghese: el aviso sigue y el mismo renglón lo dice
                 pg.evaluate("[...document.querySelectorAll('#t-falta [data-ligada=\"w-t5\"] [data-a=hecho]')][0]?.click()"); pg.wait_for_timeout(500)
                 blq = pg.evaluate("(() => { const x = document.querySelector('#t-falta .hall-lig .hecha[data-falta]'); return x ? x.closest('.hall-lig').innerText.replace(/\\s+/g,' ') : ''; })()")
@@ -55,7 +56,7 @@ with sync_playwright() as pw:
                 m2 = re.search(T['total'], pg.inner_text('#t-falta .avance-falta')); chk('A1', f'{tag}: marcar la tarea no suma ni resta pendientes del itinerario', bool(m2) and int(m2.group(2)) == it, pg.inner_text('#t-falta .avance-falta'))
                 # al revés: el dato cubre la obligación
                 cambio(pg, 'plan', {'id': 'w-vat', 'd': 6, 'h': '08:30', 'quien': 'ambos', 'txt': 'Museos Vaticanos y Capilla Sixtina', 'boleto_obligatorio': True, 'reservado': 'VAT-9'}, 'UPDATE')
-                cambio(pg, 'hoteles', {'id': 'w-h1', 'nombre': 'Hotel Prueba Roma', 'ciudad': 'Roma', 'desde': 3, 'hasta': 7})
+                cambio(pg, 'hoteles', {'id': 'w-h1', 'nombre': 'Hotel Prueba Roma', 'ciudad': 'Roma', 'desde': 3, 'hasta': 7, 'confirmacion': 'HX-1'})
                 t2 = td(pg); m3 = re.search(T['total'], pg.inner_text('#t-falta .avance-falta')); it3 = int(m3.group(2)) if m3 else -1
                 cu = pg.evaluate("[...document.querySelectorAll('#t-falta .tarea-cubierta')].map(x => x.innerText.replace(/\\s+/g,' '))")
                 chk('A1', f'{tag}: si el dato ya cubre la obligación (hotel de Roma y entrada del Vaticano), sus dos tareas salen en «{T["cub"]}» con botón para cerrarlas', T['cub'].lower() in t2.lower() and len(cu) == 2 and all(T['cerrar'] in x for x in cu), cu)
@@ -67,7 +68,7 @@ with sync_playwright() as pw:
             if ver('A1'):
                 # una tarea que repite algo ya cubierto desde el principio no cuenta como pendiente
                 c, pg, errs = abrir(b, idioma, ancho, extra=caso())
-                cambio(pg, 'hoteles', {'id': 'w-h1', 'nombre': 'Hotel Prueba Roma', 'ciudad': 'Roma', 'desde': 3, 'hasta': 7}); t = td(pg); cab = pg.inner_text('#t-falta .avance-falta'); m = re.search(T['total'], cab)
+                cambio(pg, 'hoteles', {'id': 'w-h1', 'nombre': 'Hotel Prueba Roma', 'ciudad': 'Roma', 'desde': 3, 'hasta': 7, 'confirmacion': 'HX-1'}); t = td(pg); cab = pg.inner_text('#t-falta .avance-falta'); m = re.search(T['total'], cab)
                 chk('A1', f'{tag}: con el hotel de Roma ya registrado, la tarea «Reservar hotel en Roma» no cuenta (quedan 5 tareas contadas: Bienal, visa, ETIAS, adaptador y la ligada al tren)', bool(m) and int(m.group(3)) == 4 and pg.evaluate("document.querySelectorAll('#t-falta .tarea-cubierta').length") == 1, cab)
                 c.close()
             # ---------- A2 ----------
@@ -107,13 +108,14 @@ with sync_playwright() as pw:
             # ---------- A4 / A9 / A11 ----------
             if ver('A4'):
                 c, pg, errs = abrir(b, idioma, ancho, extra=caso()); t = td(pg); cab = pg.inner_text('#t-falta .avance-falta')
-                chk('A4', f'{tag}: el encabezado es una frase que se sostiene sola («N … / N del itinerario · N tareas») e incluye las tareas', re.fullmatch(T['total'], cab) is not None, cab)
+                chk('A4', f'{tag}: el encabezado es una frase que se sostiene sola («N … / N avisos · N tareas») e incluye las tareas', re.fullmatch(T['total'], cab) is not None, cab)
                 cf = pg.evaluate("document.querySelector('#t-falta .con-fecha-falta')?.innerText || ''")
-                chk('A4', f'{tag}: dice cuántos tienen fecha límite o venta conocida (4: Bienal y Coliseo por venta, la tarea de la Bienal y ETIAS)', re.match(r'4 ', cf) is not None, cf)
+                chk('A4', f'{tag}: dice cuántos tienen fecha límite o venta conocida (5: Bienal, Uffizi y Coliseo por venta, la tarea de la Bienal y ETIAS)', re.match(r'5 ', cf) is not None, cf)
                 chk('A4', f'{tag}: ya no hay explicación de tres renglones sobre la insignia ni «con plan»', not re.search(r'with a plan|con plan|La insignia|The badge', t), '')
                 chk('A9', f'{tag}: el tiempo libre ya no sale en To do', not re.search(r'free time|tiempo libre', t, re.I), '')
                 chk('A11', f'{tag}: la Bienal dice «{T["venta_ya"]}» y el Coliseo «{T["venta_ab"]}»', T['venta_ya'] in t and T['venta_ab'] in t, '')
-                chk('A11', f'{tag}: ordenan por apertura: la Bienal (ya a la venta) va antes que el Coliseo', t.find('Bienal') < t.find('Coliseo') and t.find('Coliseo') < t.find('Uffizi'), (t.find('Bienal'), t.find('Coliseo')))
+                chk('A11', f'{tag}: ordenan por apertura: Bienal (1-dic), Uffizi (14-dic) y Coliseo (4-abr)', 0 <= t.find('Bienal') < t.find('Uffizi') < t.find('Coliseo'), (t.find('Bienal'), t.find('Uffizi'), t.find('Coliseo')))
+                chk('A11', f'{tag}: el dato consultado antes de la apertura no afirma que ya abrió', (('debía abrir el' if idioma == 'es' else 'were due to open') in t) == (datetime.date.today().isoformat() >= '2026-12-14'), '')
                 chk('A11', f'{tag}: la tarea con fecha muestra el límite relativo', re.search(r'\((en \d+ (días|meses)|in \d+ (days|months))\)', t) is not None, '')
                 cambio(pg, 'tareas', {'id': 'w-old', 'txt': 'Pagar el seguro', 'txt_en': 'Pay the insurance', 'hecho': False, 'dueno': 'osv', 'fecha': '2020-01-01'}); t = td(pg)
                 chk('A11', f'{tag}: una tarea con fecha pasada dice «{T["venc"]}»', T['venc'] in t, '')

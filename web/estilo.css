@@ -364,7 +364,6 @@ button.ancho{width:100%;min-height:52px;font-weight:700;margin:4px 0 8px}
 .siguiente .solo-verbo .verbo{font-size:15px}
 .chip{font-size:12px;padding:3px 8px;margin-top:4px}
 .chip.ok{background:var(--turquesa);color:#111}.chip.mal{background:var(--rosa)}.chip.tuyo{background:var(--rosa)}
-.chip.tanque{background:#fff;border-style:dashed}
 .paso .cuerpo .chip{display:inline-block}
 .paso .meta{font-size:14px;color:var(--gris)}
 @media(max-width:899px){#t-dia #mapa{order:1;height:180px;margin:8px 0 18px}}
@@ -449,13 +448,10 @@ details.avanzado summary{justify-content:space-between;border-bottom:2px solid #
 .interruptor input:checked+i em{color:#fff}
 #portada .pt-fondo.lluvia{background:#fff}
 #portada .pt-lluvia{background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(255,95,162,.9) 16px 19px)}
-#fab-foto{position:fixed;left:14px;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));z-index:50;min-height:52px}
 .sinsenal{background:var(--amarillo);color:#111;font-weight:700;padding:4px 8px;font-size:12px}
 #mapa:empty::before,#mapa .maplibregl-canvas-container:empty{content:"Mapa sin conexión"}
-#fab-foto{left:auto;right:14px;width:60px;height:60px;min-height:0;border-radius:50%;padding:0;display:grid;place-items:center;font-size:13px;box-shadow:3px 3px 0 var(--rosa)}
 main section{padding-bottom:90px}
 .pago .monto,.pago b.monto,.pago .x>b:first-child{color:#111;font-size:18px}
-body[data-tab="gastos"] #fab-foto{display:none}
 
 /* ===== Ronda 4 ===== */
 /* Cada pestaña con su color: el título es un bloque plano, como un mueble Memphis */
@@ -483,7 +479,6 @@ main section>h2:first-child::after{content:"";position:absolute;right:-18px;top:
 .bienv-arte i:nth-child(3){right:18px;top:8px;width:40px;height:40px;background:var(--lau);transform:rotate(45deg)}
 .bienv .dos{display:grid;gap:10px}.bienv .dos button{min-height:48px}
 .titulo-dia b{font-size:32px;line-height:.95;letter-spacing:-.02em}
-body[data-tab="comer"] #fab-foto{display:none}
 .otra-moneda{font-weight:400;font-size:14px;color:#555}
 .saldo .otra-moneda{color:#333;font-size:16px}
 /* Mascota en la bienvenida: un pug geométrico */
@@ -644,7 +639,6 @@ body .chip.v-QUEDA,body .chip.ok{background:var(--o-verde);border-color:var(--o-
 body .chip.v-DUDOSO{background:var(--o-ocre);border-color:var(--o-ocre);color:var(--tinta)}
 body .chip.v-TRAMPA,body .chip.mal{background:var(--o-rojo);border-color:var(--o-rojo);color:#fff}
 body .chip.tuyo{background:var(--o-azul);border-color:var(--o-azul);color:#fff}
-body .chip.tanque{background:transparent;border-style:dashed;color:var(--tinta)}
 body .estado.pend{background:var(--o-ocre);color:var(--tinta);border-radius:99px;padding:3px 10px}
 body .estado{color:var(--ambar)}body .estado.listo{color:var(--o-verde)}
 body .v-QUEDA{color:var(--o-verde)}body .v-DUDOSO{color:var(--ambar)}body .v-TRAMPA{color:var(--o-rojo)}
@@ -737,7 +731,6 @@ body .bienv li::before{content:counter(b);position:absolute;left:0;top:-4px;font
 body #toast{background:var(--tinta);color:var(--papel);box-shadow:none;border-radius:0;border-left:8px solid var(--o-rojo)}
 body #toast button{background:var(--o-ocre);color:#16140f;border-radius:99px}
 body #hoy{box-shadow:none}
-body #fab-foto{background:var(--o-rojo);border:0;color:#fff;box-shadow:0 0 0 4px var(--papel),0 0 0 5.5px var(--tinta);font-weight:700;letter-spacing:.02em}
 body .sinsenal:not([hidden]){background:var(--o-ocre);color:#16140f;border-bottom:1px solid var(--tinta)}
 body .pin{border-color:var(--tinta)}
 
@@ -790,7 +783,6 @@ body.noche #t-gastos::before{color:var(--carril-lau)}
 body.noche .barra,body.noche .avance .barra{background:#3a352c}
 body.noche #mapa canvas{filter:grayscale(1) contrast(1.1) brightness(.8)}
 body.noche #toast{background:#f1ebdd;color:#14120e}
-body.noche #fab-foto{color:#fff}
 body.noche dialog{box-shadow:0 12px 40px rgba(0,0,0,.6)}
 body.noche .bienv li::before{color:var(--acento-txt)}
 body.noche .bienv-arte .pug em{color:#14120e}
@@ -808,8 +800,6 @@ body.noche .saldo small,body.noche .saldo .inc{color:#f1ebdd!important}
 body.noche .kpis small{color:#b8b0a0}
 
 /* Asistente siempre a mano, arriba del botón de foto */
-#fab-as{position:fixed;right:14px;bottom:calc(var(--nav) + 86px + env(safe-area-inset-bottom));z-index:50;width:60px;height:60px;border-radius:50%;padding:0;font-size:26px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--amarillo)}
-body[data-tab="comer"] #fab-as,body[data-tab="gastos"] #fab-as{bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom))}
 /* Escalas 1 a 5 de la encuesta */
 .opciones.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:center}
 .opciones.escala>span{grid-column:1/-1}.opciones.escala .extremo{grid-column:span 5;font-size:13px;color:#555}
@@ -973,12 +963,6 @@ body.piel-italia.noche{
 .hj-pregunta{border:2px solid var(--tinta);padding:8px 10px;font-size:14px}.hj-pregunta .acc{display:flex;gap:8px;margin-top:6px}
 
 /* Frente app.js (9-dic): botón flotante único, tarjeta de bienvenida y entrada con Google. */
-#fab{position:fixed;right:14px;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:transform .2s,opacity .2s}
-#fab.oculto{transform:translateY(24px);opacity:0;pointer-events:none}
-#fab #fab-btn{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;font-size:24px;display:grid;place-items:center}
-#fab #fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-#fab #fab-menu[hidden]{display:none}
-#fab #fab-menu #fab-as,#fab #fab-menu #fab-foto{position:static;display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;min-height:48px;border-radius:24px;padding:0 18px;font-size:15px;box-shadow:none;letter-spacing:0}
 body #hoy{right:auto;left:14px}
 .bienv-card{border:1px solid var(--tinta);padding:10px 12px;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .bienv-card p{margin:0;font-size:14px;flex:1 1 200px;overflow-wrap:anywhere}
@@ -992,7 +976,7 @@ body #hoy{right:auto;left:14px}
 #pendientes.sinsenal:not([hidden]){position:static;display:inline-block;left:auto;right:auto;top:auto;z-index:auto;width:auto;padding:4px 10px;margin-right:6px;font-size:12px;line-height:1.3;text-align:center;border:1px solid #111;border-radius:999px;cursor:pointer;font-family:inherit}
 
 /* Botones flotantes solo en Día (P2): en las demás pestañas no hay nada fijo que tape un botón; el asistente va en la cabecera. */
-body:not([data-tab="dia"]) #fab,body:not([data-tab="dia"]) #hoy{display:none!important}
+body:not([data-tab="dia"]) #hoy{display:none!important}
 .h-as{display:none;min-height:44px;padding:0 12px;font-size:13px;font-weight:700;border:1.5px solid var(--tinta);border-radius:99px;background:var(--papel);color:var(--tinta);cursor:pointer}
 body:not([data-tab="dia"]) .h-as{display:inline-flex;align-items:center;gap:4px}
 
@@ -1063,7 +1047,7 @@ body:has(#offline:not([hidden])){padding-top:40px}
 .hall.bandeja-item{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
 .bandeja-item .acc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* Sin llave del asistente: su entrada no se muestra (nunca un botón muerto). */
-body.sin-asistente #fab,body.sin-asistente .h-as,body.sin-asistente #asistente,body.sin-asistente #ticket-l{display:none!important}
+body.sin-asistente .h-as,body.sin-asistente #asistente,body.sin-asistente #ticket-l{display:none!important}
 .ficha .ev a,.ficha a.boton,.hj-ficha a{display:inline-flex;align-items:center;min-height:24px;min-width:24px} /* WCAG 2.5.8 en Comer */
 
 /* Pase editorial 9-dic: «Edit» va en la línea del título (antes ocupaba un renglón de 48 px por actividad). El área táctil sigue en 48 px: los márgenes negativos solo quitan alto al renglón. */
@@ -1078,3 +1062,5 @@ body.noche select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
 /* Gastos: «Editar» a la derecha del monto, no en un renglón propio */
 .pago .pago-ed{flex:none;align-self:flex-start;min-width:44px;min-height:44px;padding:0 0 0 12px;text-align:right}
 .hall .editar{flex:none;min-width:44px;min-height:44px}
+/* v53 (UX-04): sin banda de foto, el título deja sitio al botón Cerrar */
+.hj-panel.sin-foto .hj-ficha h2{padding-right:72px}

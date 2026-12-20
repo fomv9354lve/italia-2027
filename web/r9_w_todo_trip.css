@@ -6,3 +6,4 @@
 .res-detectada { font-style: italic; }
 .nota-calidad .x small { display: block; }
 .lugares-sin-fuente { margin: 4px 0 8px; overflow-wrap: anywhere; }
+.siguiente .venta-primero { font-size: 13px; line-height: 1.35; color: var(--suave, #555); margin-top: 2px; }

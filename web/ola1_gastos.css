@@ -33,8 +33,6 @@
 .as-falta{color:var(--rojo,#b5174f);font-weight:700}
 /* A04: la foto del recibo no depende del asistente: con el asistente apagado se sigue viendo (estilo.css la ocultaba) */
 body.sin-asistente #ticket-l{display:inline-flex!important}
-/* LED-098 (decisión del dueño): la bolita flotante desaparece; el asistente tiene UN acceso permanente, el botón de la cabecera, en todas las pestañas. */
-#fab{display:none!important}
 body:not(.sin-asistente) .h-as{display:inline-flex;align-items:center;gap:4px}
 .as-cambios label.as-falta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .as-cambios input[type=time],.as-cambios select{min-height:44px}

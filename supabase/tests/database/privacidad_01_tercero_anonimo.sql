@@ -4,7 +4,7 @@
 -- Dominio .invalid y ids sintéticos: sin datos reales. Todo corre en una transacción que se deshace.
 -- Correr: docker exec -i supabase_db_insieme_ronda_app psql -U postgres -d postgres -X -At < supabase/tests/database/privacidad_01_tercero_anonimo.sql
 begin;
-select plan(104);
+select plan(106); -- v53: +2 por la tabla errores_cliente (sembrada y huella intacta)
 
 create schema tprv;
 grant usage on schema tprv to anon, authenticated;
@@ -35,6 +35,7 @@ insert into lugares(id, nombre) values ('pv1', 'Lugar uno'), ('pv2', 'Lugar dos'
 insert into hoteles(ciudad, nombre, desde, hasta) values ('Roma', 'Hotel de prueba', 3, 5);
 insert into traslados(d, de, a) values (4, 'A', 'B');
 insert into plan(d, h, txt) values (4, '10:00', 'Plan de prueba');
+insert into errores_cliente(ocurrio, version, superficie, mensaje, navegador, sistema, rol, en_linea) values (now(), 'it27-prueba', 'dia', 'Error de prueba', 'Chrome', 'Android', 'osv', true); -- v53 (OBS)
 insert into slots(id, d, momento) values ('s1', 4, 'cena');
 insert into candidatas(slot_id, lugar_id) values ('s1', 'pv1');
 insert into votos(slot_id, lugar_id, rol, valor) values ('s1', 'pv1', 'osv', 'si'), ('s1', 'pv1', 'lau', 'veto');
@@ -70,7 +71,7 @@ do $$ declare t text; j jsonb; begin
 end $$;
 
 -- (1) Premisa: cada tabla del catálogo trae al menos una fila (si no, «0 filas» no prueba nada). Una aserción por tabla.
-select ok(n >= 1, 'sembrada: ' || t) from tprv.muestra order by t;                                             -- 27 (nº de tablas de public al 9-dic)
+select ok(n >= 1, 'sembrada: ' || t) from tprv.muestra order by t;                                             -- 28 (nº de tablas de public con la v53)
 -- (2) Estructura: RLS activo en toda tabla de public.
 select ok((select relrowsecurity from pg_class where oid = ('public.' || t)::regclass), 'RLS activo: ' || t) from tprv.muestra order by t;   -- 27
 

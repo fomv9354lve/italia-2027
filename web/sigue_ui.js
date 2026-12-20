@@ -1,7 +1,7 @@
 // Tarjeta «Benvenuti a <ciudad>» de «me sigue»: recibe los datos de motor/sigue.js → benvenuti() y devuelve HTML.
 // Es una sección del hilo (no un modal): título con id único y botón «Listo» con data-sigue para app.js.
 // Sobria: Olivetti de base, la ciudad solo pone el acento (borde y título), tomado de la paleta, nunca del dato.
-import { tr, ciu } from './reglas.js';
+import { tr, ciu, enlaceDeDistancia } from './reglas.js';
 import { bi } from './recos.js';
 import { ACENTO } from './motor/sigue.js';
 
@@ -9,11 +9,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ACENTOS = new Set(Object.values(ACENTO));
 const coordOk = (la, lo) => typeof la === 'number' && typeof lo === 'number' && Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180;
 
-/** Liga de Google Maps a pie, solo con coordenadas numéricas en rango; si no, null. */
-export function irA(la, lo) {
+/** Liga de Google Maps, solo con coordenadas numéricas en rango; si no, null. v53 (DIA-05): el modo sale de la regla única (reglas.js enlaceDeDistancia)
+ *  con la distancia en línea recta `m` si se sabe; sin ella, a pie. */
+export function irA(la, lo, m = null) {
   if (!coordOk(la, lo)) return null;
   const u = new URL('https://www.google.com/maps/dir/');
-  u.searchParams.set('api', '1'); u.searchParams.set('destination', `${la},${lo}`); u.searchParams.set('travelmode', 'walking');
+  u.searchParams.set('api', '1'); u.searchParams.set('destination', `${la},${lo}`); u.searchParams.set('travelmode', enlaceDeDistancia(m));
   return u.href;
 }
 /** Solo https: cualquier otro esquema (file:, javascript:, http:) se descarta. */
@@ -45,7 +46,7 @@ export function benvenutiHTML(b, fuente = 'fecha') {
   }
   const cerca = (b.cerca || []).map(({ r, estado, m }) => {
     const meta = [metros(m), estado ? ESTADO_TXT()[estado] : ''].filter(Boolean).join(' · ');
-    const nom = esc(bi(r.nombre)), href = irA(r.lat, r.lng);
+    const nom = esc(bi(r.nombre)), href = irA(r.lat, r.lng, m);
     const cuerpo = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${nom}</a>` : `<span>${nom}</span>`;
     return `<li${estado === 'cerrado_hoy' || estado === 'cerrado_ahora' ? ' class="bv-cerrado"' : ''}>${cuerpo}${meta ? `<small>${esc(meta)}</small>` : ''}</li>`;
   }).join('');

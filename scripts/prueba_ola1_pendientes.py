@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     tab(pg, 'mas'); tab(pg, 'falta')
     # Ola 4 (falta): un solo número con desglose en una línea, sin párrafo explicativo (antes «N pending» + «N pending: a to book…»).
     res = pg.evaluate("document.querySelector('#t-falta .avance-falta').innerText.replace(/\\n/g, ' ')")
-    m = re.search(r'(\d+) items to do (\d+) from the itinerary · (\d+) tasks?', res)
+    m = re.search(r'(\d+) items to do (\d+) alerts? · (\d+) tasks?', res)
     ok('el encabezado da un total que suma itinerario + tareas', bool(m) and int(m.group(1)) == int(m.group(2)) + int(m.group(3)), res)
     t = pg.inner_text('#t-falta')
     ok('«Mark booked» ya no aparece en entradas sin comprar', 'Mark booked' not in t and 'Open entry' in t)
@@ -148,7 +148,7 @@ with sync_playwright() as pw:
     print('Español')
     c, pg, errs = abrir(b); c.add_init_script("localStorage['it27-idioma']='es'"); pg.reload(); pg.wait_for_selector('#app:not([hidden])'); pg.wait_for_timeout(900); tab(pg, 'falta')
     t = pg.evaluate("document.querySelector('#t-falta').textContent")
-    ok('el desglose y la sección de tareas están en español', 'pendientes' in t and 'del itinerario' in t and 'Tareas' in t and 'Agregar tarea' in t, t[:300])
+    ok('el desglose y la sección de tareas están en español', 'pendientes' in t and 'avisos' in t and 'Tareas' in t and 'Agregar tarea' in t, t[:300])
     ok('sin errores', not errs, errs[:3]); c.close()
     b.close()
 print(f'\n{ok_n} bien, {fallas} fallas'); sys.exit(1 if fallas else 0)

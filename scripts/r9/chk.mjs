@@ -9,4 +9,4 @@ export const noCorrida = (id, nombre, motivo) => { noCorridas++; console.log('  
 export const bloqueada = (id, nombre, motivo) => { bloqueadas++; console.log('  -', id, nombre, '| BLOCKED:', motivo); lin('BLOCKED', id, nombre, motivo); };
 // Ejecuta una comprobación que puede lanzar: una excepción cuenta como falla con su mensaje.
 export function seguro(id, nombre, f) { try { const r = f(); chk(id, nombre, r === true || r?.ok === true, r?.extra ?? ''); } catch (e) { chk(id, nombre, false, 'excepción: ' + String(e?.message || e).slice(0, 250)); } }
-export function fin() { console.log(`\n${bien} bien, ${fallas} fallas, ${noCorridas + bloqueadas} no corridas`); }
+export function fin() { console.log(`\n${bien} bien, ${fallas} fallas, ${noCorridas + bloqueadas} no corridas`); if (fallas) process.exitCode = 1; } // ARQ-01: una falla sale con código 1

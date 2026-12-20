@@ -3,7 +3,7 @@
 // Fila: { id, tipo: 'pago'|'reserva'|'posible_duplicado'|'reingreso', rol, motivo, recorte, propuesta, ref_tabla, ref_id, creado }.
 // Se resuelve con rpc('resolver_por_confirmar', { p_id, p_decision: 'confirmar'|'descartar', p_datos }); datosDe() arma p_datos
 // con lo que la persona corrigió (pago: monto y moneda; reserva: fecha, hora y código). Sin nombres: los pone app.js.
-import { tr, fechaTxt } from './reglas.js';
+import { tr, fechaTxt, diaMes } from './reglas.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const MONEDAS = ['EUR', 'USD', 'MXN', 'CAD'];
@@ -20,7 +20,7 @@ export const pendientes = xs => (Array.isArray(xs) ? xs : []).filter(x => x && x
 /** Lista «campo: valor» de un registro (propuesta o registro existente). */
 function registro(o, titulo) {
   const f = o && typeof o === 'object' ? o : null;
-  const filas = f ? MOSTRAR.filter(k => f[k] != null && f[k] !== '').map(k => `<dt>${esc(ETQ_CAMPO()[k] || k)}</dt><dd>${esc(f[k])}</dd>`).join('') : '';
+  const filas = f ? MOSTRAR.filter(k => f[k] != null && f[k] !== '').map(k => `<dt>${esc(ETQ_CAMPO()[k] || k)}</dt><dd>${esc(['d', 'desde', 'hasta'].includes(k) && Number.isInteger(+f[k]) ? diaMes(+f[k]) : f[k])}</dd>`).join('') : '';
   return `<div class="pc-reg"><small>${titulo}</small>${filas ? `<dl>${filas}</dl>` : `<p class="tenue">${tr('No details', 'Sin detalles')}</p>`}</div>`;
 }
 
@@ -43,7 +43,9 @@ export function bandejaHTML(filas, { buscar = () => null } = {}) {
       // Formulario completo: sirve igual para completar una propuesta que para capturar desde el recorte (motivo 'sin_modelo').
       const t = CAMPOS[p.tabla] ? p.tabla : 'plan', c = CAMPOS[t], fi = p.fila || {};
       const campo = (n, et, tipo = 'text', v = '', extra = '') => `<label>${et}<input name="${n}" type="${tipo}" value="${esc(v ?? '')}" ${extra}></label>`;
-      cuerpo = `${p.fila ? registro(fi, tr('What arrived', 'Lo que llegó')) : ''}<div class="pc-campos pc-reserva">
+      // [v53 r3a] Sin código y parecida a una reserva que ya está: el servidor marcó propuesta.parecido_a; se dice y se pone al lado.
+      const parecida = p.parecido_a ? `<p class="tenue">${tr('It looks like one already saved. Confirm only if it is a different booking.', 'Se parece a una que ya está guardada. Confirma solo si es otra reserva distinta.')}</p>${registro(buscar(p.tabla, p.parecido_a), tr('Already there', 'Ya estaba'))}` : p.parecido_pendiente ? `<p class="tenue">${tr('It looks like another booking waiting here. Confirm only one, or both if they are different.', 'Se parece a otra reserva que espera aquí. Confirma solo una, o las dos si son distintas.')}</p>${registro((xs.find(o => String(o.id) === String(p.parecido_pendiente))?.propuesta || {}).fila, tr('Waiting too', 'También espera'))}` : '';
+      cuerpo = `${parecida}${p.fila ? registro(fi, tr('What arrived', 'Lo que llegó')) : ''}<div class="pc-campos pc-reserva">
         <label>${tr('Type', 'Tipo')}<select name="tabla">${TABLAS().map(([k, e]) => `<option value="${k}" ${k === t ? 'selected' : ''}>${e}</option>`).join('')}</select></label>
         ${campo('texto', tr('What / hotel', 'Qué / hotel'), 'text', fi.txt ?? fi.nombre, 'maxlength="120"')}
         ${campo('de', tr('From', 'De'), 'text', fi.de, 'maxlength="80"')}${campo('a', tr('To', 'A'), 'text', fi.a, 'maxlength="80"')}${campo('ciudad', tr('Hotel city', 'Ciudad del hotel'), 'text', fi.ciudad, 'maxlength="80"')}

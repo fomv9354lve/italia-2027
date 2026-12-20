@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     print('C08.1 contexto a la vista')
     ctx = pg.inner_text('#as-ctx')
     ok('C08.1 el diálogo dice qué día mira y de qué viaje', 'Viendo' in ctx and 'Viaje' in ctx and re.search(r'\d+ al \d+ de \w+', ctx), ctx)
-    ok('C08.1 dice que lee todo el viaje y qué datos están completos, parciales o sin cargar', 'Lee todo el viaje' in ctx and 'Completo' in ctx and ('Parcial' in ctx or 'Sin cargar' in ctx), ctx)
+    ok('C08.1 dice qué ve (resumen de todos los días y detalle del día) y qué datos están completos, parciales o sin cargar', 'Ve un resumen de todos los días' in ctx and 'Completo' in ctx and ('Parcial' in ctx or 'Sin cargar' in ctx), ctx)
     ok('C08.1 el dinero aparece como parcial (nunca completo)', re.search(r'Parcial:[^.]*dinero', ctx), ctx)
     print('S01.5 / S06.1 la foto viaja con la pregunta')
     preguntar(pg, '¿Qué me falta por resolver en todo el viaje?')
@@ -80,7 +80,8 @@ with sync_playwright() as pw:
     card = pg.inner_text('.as-cambios')
     ok('S06.5 la tarjeta muestra Antes y Después', 'Antes:' in card and 'Después:' in card and '23:15' in card, card)
     ok('S06.5 la tarjeta dice quién lo pide', 'Lo pide: ' in card and 'asistente' in card, card)
-    ok('S06.5 la tarjeta dice a qué afecta', 'Afecta' in card, card)
+    # v53 (ASI-01): a las 23:15 se encima con Drink Kong (22:30, sin duración → 60 min), así que la tarjeta dice «no cabe» en lugar de «Afecta».
+    ok('S06.5 la tarjeta dice a qué afecta (o que no cabe)', 'Afecta' in card or 'no cabe' in card, card)
     ok('S06.5 el hilo recuerda la propuesta (referencias entre preguntas)', 'Propuse: AUDIT V45 23:15' in pg.evaluate("Object.entries(localStorage).filter(([k]) => k.startsWith('it27d-as-hist-')).map(([, v]) => v).join('')"))
     print('S06.5 revalidar: si el día cambió desde que se propuso, no se aplica')
     pg.evaluate("(d) => { window.__it27.E.plan.push({ id: 'otro-dispositivo', d, h: '09:00', dur_min: 30, quien: 'lau', txt: 'Agregado por la otra persona' }) }", d_sel)

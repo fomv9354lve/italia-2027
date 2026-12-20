@@ -50,7 +50,7 @@ with sync_playwright() as pw:
     # ---- B: el día en curso (3 de mayo, 9:00 de Roma)
     c, pg = abrir(b, con_lugar, reloj='2032-05-03T07:00:00Z'); dia3(pg)
     re_txt = pg.locator('#dia .paso.reenc').first.inner_text()
-    punto(8, 'el reencuentro dice su hora una sola vez y no repite el lugar que ya es el título', re_txt.count('11:00') == 1 and re_txt.count('Leonardo Express to Termini') == 1 and pg.locator('[data-re="tarde"]').count() == 3, re_txt.replace('\n', ' | '))
+    punto(8, 'el reencuentro dice su hora una sola vez y no repite el lugar que ya es el título', re_txt.replace('not at 11:00', '').count('11:00') == 1 and re_txt.count('Leonardo Express to Termini') == 1 and pg.locator('[data-re="tarde"]').count() == 3, re_txt.replace('\n', ' | '))
     punto(9, 'sin «No data: how to get there»; los retrasos van bajo «Running late?»', 'No data' not in re_txt and 'Running late?' in re_txt and not re.search(r'\+1\s+[05]', re_txt), re_txt.replace('\n', ' | '))
     c.close()
     # ---- C: acompañante sin nombre en la tabla de miembros

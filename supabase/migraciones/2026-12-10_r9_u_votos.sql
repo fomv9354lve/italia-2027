@@ -1,4 +1,4 @@
--- Road to 9.0 · paquete u_votos (10-dic-2026). Salida de una votación sin decisión. Aditiva e idempotente. NO aplicada a ninguna base real.
+-- Road to 9.0 · paquete u_votos (10-dic-2026). Salida de una votación sin decisión. Aditiva e idempotente. Aplicada en la base de producción (comprobado el 12-dic-2026).
 -- Va DESPUÉS de 2026-12-10_r9_k_acuerdos_comer.sql (redefine su elegir_slot; no toca nada más de esa migración).
 --
 -- Problema: r9_k hizo que la cena sin marcar cuente como comida que se decide entre los dos (private.es_ancla), y elegir_slot en esa comida

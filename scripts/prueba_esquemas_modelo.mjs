@@ -8,11 +8,11 @@ const R = new URL('../supabase/functions/', import.meta.url);
 const leer = f => fs.readFileSync(new URL(f, R), 'utf8');
 const sinTipos = s => s.replace(/: Record<string, unknown>/g, '').replace(/\(t: string\)/g, '(t)');
 const ag = leer('agente/index.ts'), vg = leer('vigia/index.ts');
-const A = new Function(sinTipos(ag.slice(ag.indexOf('const obj ='), ag.indexOf('// Guarda con la MISMA'))) + '; return { TICKET, CORREO, CHAT };')();
+const A = new Function(sinTipos(ag.slice(ag.indexOf('const obj ='), ag.indexOf('// Guarda con la MISMA'))) + '; return { TICKET, CORREO, CHAT, CHAT_MOVER };')();
 const V = new Function(sinTipos(vg.slice(vg.indexOf('const obj ='), vg.indexOf('const sistema ='))) + '; return { EXTRACCION };')();
 const { ESQUEMA } = await import(new URL('concierge/logica.js', R));
 const { ESQUEMA_RESERVA } = await import(new URL('ingest/llm_reservas.js', R));
-const esquemas = { 'agente.TICKET': A.TICKET, 'agente.CORREO': A.CORREO, 'agente.CHAT': A.CHAT, 'vigia.EXTRACCION': V.EXTRACCION, 'concierge.ESQUEMA': ESQUEMA, 'ingest.ESQUEMA_RESERVA': ESQUEMA_RESERVA };
+const esquemas = { 'agente.TICKET': A.TICKET, 'agente.CORREO': A.CORREO, 'agente.CHAT': A.CHAT, 'agente.CHAT_MOVER': A.CHAT_MOVER, /* [r4b] esquema con accion y ref (mover/quitar) */ 'vigia.EXTRACCION': V.EXTRACCION, 'concierge.ESQUEMA': ESQUEMA, 'ingest.ESQUEMA_RESERVA': ESQUEMA_RESERVA };
 let ok = 0, uniones = 0;
 const revisar = (n, ruta) => {
   if (!n || typeof n !== 'object') return;

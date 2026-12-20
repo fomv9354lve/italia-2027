@@ -39,16 +39,16 @@ const pos = { lat: 41.9, lng: 12.47 };
 const sana = opcionesComida({ lugares, evidencias, d: 3, ciudad: 'Roma', pos });
 const nc = opcionesComida({ lugares, evidencias, d: 3, ciudad: 'Roma', pos, sinEvidencias: true });
 const vacia = opcionesComida({ lugares, evidencias: [], d: 3, ciudad: 'Roma', pos });
-ok('N1 (base) con evidencias, la que sirve a los dos va primero y la de pecera confirmada sale de la lista', sana.todos[0].id === 'c' && !sana.todos.some(f => f.id === 'a'), sana.todos.map(f => f.id));
+ok('N1 (base) con evidencias, la que sirve a los dos va primero; v52: la evidencia retirada (alerta:pecera) no saca a nadie de la lista', sana.todos[0].id === 'c' && sana.todos.some(f => f.id === 'a') && sana.todos.every(f => !('pecera' in f)), sana.todos.map(f => f.id));
 ok('N1 sin evidencias leídas, el resultado lo dice (sinEvidencias) y todas las fichas lo llevan', nc.sinEvidencias === true && nc.todos.every(f => f.evNC === true));
 ok('N1 el orden sin evidencias no castiga a nadie: es solo cercanía y nombre (el mismo que con la tabla vacía)', nc.todos.map(f => f.id).join() === vacia.todos.map(f => f.id).join() && nc.todos.map(f => f.id).join() === 'a,b,c', nc.todos.map(f => f.id));
-ok('N1 ningún lugar sale «verificado» ni con plato, pecera o horario deducidos de evidencias', nc.todos.every(f => !f.cumple && !f.ella && !f.el && f.horarioEstado === 'sin_confirmar' && f.abierto == null));
+ok('N1 ningún lugar sale «verificado» ni con plato u horario deducidos de evidencias', nc.todos.every(f => !f.cumple && !f.ella && !f.el && f.horarioEstado === 'sin_confirmar' && f.abierto == null));
 const html = comerHTML(nc, { nombres: { osv: 'Teo', lau: 'Mia' }, hoy: false });
 ok('N1 (es) la sección dice que no se pudo cargar la verificación de los lugares', /No se pudo cargar la verificación de los lugares/.test(html));
 const PROHIBIDAS_ES = /Menú sin verificar|Plato para cada uno|Sin dato de la pecera|Horario sin confirmar|Aún sin plato|No se cuenta como compatible|Sirve para los dos|Menú verificado|Pecera: no hay|Horario por confirmar|Horario verificado|sin verificar/;
-ok('N1 (es) ninguna ficha afirma menú, platos, pecera ni horario', !PROHIBIDAS_ES.test(html.replace(/<[^>]+>/g, ' ')), (html.replace(/<[^>]+>/g, ' ').match(PROHIBIDAS_ES) || [])[0]);
+ok('N1 (es) ninguna ficha afirma menú, platos ni horario', !PROHIBIDAS_ES.test(html.replace(/<[^>]+>/g, ' ')), (html.replace(/<[^>]+>/g, ' ').match(PROHIBIDAS_ES) || [])[0]);
 const htmlVacia = comerHTML(vacia, { nombres: { osv: 'Teo', lau: 'Mia' }, hoy: false });
-ok('N1 (control) con la tabla cargada pero vacía sí se dice «Menú sin verificar» (la comparación caída contra vacía distingue)', /Menú sin verificar/.test(htmlVacia));
+ok('N1 (control) con la tabla cargada pero vacía sí se dice, una vez, que el menú no está verificado (la comparación caída contra vacía distingue)', /menú aún no están verificados/.test(htmlVacia));
 ok('N1 sin evidencias no sale el aviso de «Revisar de nuevo en …» (viene de evidencias)', !/Revisar de nuevo/.test(html) && /Revisar de nuevo/.test(htmlVacia) === /Revisar de nuevo/.test(htmlVacia));
 ok('N1 la lista vacía de una comida no dice «nada verificado abierto»', !/No hay nada verificado/.test(comerHTML({ ...nc, almuerzo: [], cena: [], tomar: [], ahora: [], todos: [] }, {})));
 setIdioma('en');
@@ -65,7 +65,7 @@ ok('N9 (control) con posiciones leídas y sin ubicación sigue diciendo «aún n
 const fc = fichaComida(lugares[2], evidencias.concat([ev('c', 'horario', { texto: 'Lun-Dom 12-23' })]));
 const card = opcionHTML({ ...fc, cumple: true }, { nombres: { osv: 'Teo', lau: 'Mia' }, origen: null });
 const labels = [...card.matchAll(/<a class="fuente"[^>]*?aria-label="([^"]+)"/g)].map(m => m[1]);
-ok('N12a cada enlace «Fuente: …» de una ficha lleva un nombre accesible propio (plato, plato, pecera, horario)', labels.length >= 3 && new Set(labels).size === labels.length && labels.every(l => /^Fuente: example\.org, /.test(l)), labels);
+ok('N12a cada enlace «Fuente: …» de una ficha lleva un nombre accesible propio (plato, plato, horario; v52: ninguno de pecera)', labels.length === 3 && !labels.some(l => /pecera/i.test(l)) && new Set(labels).size === labels.length && labels.every(l => /^Fuente: example\.org, /.test(l)), labels);
 ok('N12a el nombre accesible empieza con el texto visible (etiqueta en el nombre)', labels.every(l => l.startsWith('Fuente: example.org')));
 
 // ---- N2: Cuenta ----

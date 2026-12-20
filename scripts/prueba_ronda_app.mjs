@@ -122,11 +122,13 @@ const EVS = [
   ev('b', 'confianza', { confianza: 'media', comidas: ['cena'], dias_abierto_viaje: [3] }),
   ev('c', 'plato_osv', { nombre: 'Carbonara' }), ev('c', 'confianza', { confianza: 'alta', comidas: ['almuerzo'], dias_abierto_viaje: [4] }),
 ];
-await ok('D: por día y comida, primero lo que cumple a los dos (plato de ella, de él, sin pecera con evidencia, abierto)', () => {
+await ok('D: por día y comida, primero lo que cumple a los dos (plato de ella y de él con fuente, abierto); la evidencia retirada (alerta:pecera) se ignora', () => {
   const r = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' });
   assert.deepEqual(r.almuerzo.map(o => o.id), ['a']);
   assert.deepEqual(r.cena.map(o => o.id), ['a', 'b']);
-  const a = r.cena[0]; assert.equal(a.cumple, true); assert.equal(a.pecera, 'local'); assert.equal(r.cena[1].cumple, false); assert.equal(r.cena[1].pecera, 'inferido');
+  // v52: b ya no queda fuera de «los dos» por la evidencia retirada; a va primero por confianza.
+  const a = r.cena[0]; assert.equal(a.cumple, true); assert.equal(r.cena[1].cumple, true); assert.ok(!('pecera' in a) && !('peceraBase' in a));
+  assert.equal(C.fichaComida({ id: 'q', nombre: 'Q' }, [ev('q', 'alerta:pecera', { valor: 'si', base: 'foto' })]).sinVerificar, true, 'solo con la evidencia retirada el lugar sigue sin verificar');
   assert.equal(a.horario.fuente, 'https://e.it/a'); assert.equal(a.horario.fecha, '2026-12-01'); assert.equal(a.aval[0].guia, 'Gambero Rosso');
 });
 await ok('D: el día que cierra no sale (c solo abre el 4); otra ciudad no sale; orden estable sin barajar', () => {
@@ -142,11 +144,12 @@ await ok('D: avisos de la carta tal cual (anchoa, guanciale, lardo, jamón), de 
   const a = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' }).cena[0];
   assert.ok(a.avisos.some(t => t.includes('lleva guanciale'))); assert.ok(a.avisos.some(t => t.includes('lleva anchoas')));
 });
-await ok('D: el HTML dice pecera «local / inferido / desconocido», el horario con fuente y fecha, y «revisar de nuevo en abril» (ola 4: una vez, arriba)', () => {
+await ok('D: el HTML dice «Sirve para los dos» sin mencionar peceras, el horario con fuente y fecha, y «revisar de nuevo en abril» (ola 4: una vez, arriba)', () => {
   R.setIdioma('es');
   const r = C.opcionesComida({ lugares: LUG, evidencias: EVS, d: 3, ciudad: 'Roma' });
   const h = C.comerHTML(r, { nombres: { osv: 'Teo', lau: 'Mia' }, hoy: false });
-  for (const t of ['Sin pecera: con evidencia del local', 'Sin pecera: solo inferido', 'Fuente', '1 de diciembre de 2026', 'Revisar de nuevo en abril', 'Para Mia', 'Para Teo', 'Gambero Rosso']) assert.ok(h.includes(t), t);
+  assert.doesNotMatch(h, /pecera|tanque|seafood tank|live seafood|mariscos vivos/i);
+  for (const t of ['Sirve para los dos', 'Plato para cada uno: sí', 'Fuente', '1 de diciembre de 2026', 'Revisar de nuevo en abril', 'Para Mia', 'Para Teo', 'Gambero Rosso']) assert.ok(h.includes(t), t);
   assert.doesNotMatch(h, /<script|javascript:/);
 });
 

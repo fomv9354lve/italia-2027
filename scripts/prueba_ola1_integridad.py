@@ -159,32 +159,31 @@ with sync_playwright() as pw:
     c, pg, errs = abrir(b)
     man = pg.evaluate("fetch('manifest.webmanifest').then(r => r.json())")
     ok('el manifiesto ya no ofrece «Compartir → Insieme» (no había quién lo atendiera)', 'share_target' not in man, list(man))
-    pg.set_input_files('#foto', files=[{'name': 'notas.txt', 'mimeType': 'text/plain', 'buffer': b'hola'}]); pg.wait_for_timeout(400)
+    tab(pg, 'gastos')  # v53: el flotante con #foto ya no existe; la foto del recibo se manda por #ticket, en Gastos
+    pg.set_input_files('#ticket', files=[{'name': 'notas.txt', 'mimeType': 'text/plain', 'buffer': b'hola'}]); pg.wait_for_timeout(400)
     ok('un archivo que no es foto se rechaza con aviso claro', "isn't a photo" in pg.inner_text('#toast') and not pg.evaluate("document.querySelector('#dlg').open"), pg.inner_text('#toast'))
-    pg.set_input_files('#foto', files=[{'name': 'enorme.jpg', 'mimeType': 'image/jpeg', 'buffer': b'0' * 26_000_000}]); pg.wait_for_timeout(600)
+    pg.set_input_files('#ticket', files=[{'name': 'enorme.jpg', 'mimeType': 'image/jpeg', 'buffer': b'0' * 26_000_000}]); pg.wait_for_timeout(600)
     ok('una foto de más de 25 MB se rechaza con aviso claro', 'too large' in pg.inner_text('#toast'), pg.inner_text('#toast'))
-    pg.set_input_files('#foto', files=[{'name': 'ticket.jpg', 'mimeType': 'image/jpeg', 'buffer': b'\xff\xd8\xff' + b'0' * 1000}]); pg.wait_for_timeout(600)
+    pg.set_input_files('#ticket', files=[{'name': 'ticket.jpg', 'mimeType': 'image/jpeg', 'buffer': b'\xff\xd8\xff' + b'0' * 1000}]); pg.wait_for_timeout(600)
     ok('una foto normal sigue su camino (en la demo abre el gasto a mano)', pg.evaluate("document.querySelector('#dlg').open"))
     ok('sin errores de página', not errs, errs); c.close()
 
     # ---------------- LED-020 ----------------
     print('LED-020 · la CSP propuesta, APLICADA (no solo informe), no rompe la demo')
     hdr = open(os.path.join(os.path.dirname(__file__), 'despliegue', '_headers'), encoding='utf-8').read()
-    csp = re.search(r'Content-Security-Policy-Report-Only: (.+)', hdr).group(1)
+    csp = re.search(r'(?m)^\s*Content-Security-Policy: (.+)', hdr).group(1)  # v53 (SEG-03): la CSP ya va aplicada, con frame-ancestors dentro
     c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
     c.add_init_script("localStorage['it27-idioma']='en'; localStorage['it27-bienvenida-osv']='1'")
     pg = c.new_page(); viol = []; errs = []
     pg.on('console', lambda m: viol.append(m.text[:160]) if 'Content Security Policy' in m.text else None); pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
     pg.route(re.compile(r'https://(tiles\.openfreemap|api\.open-meteo|api\.frankfurter).*'), lambda r: r.abort())
     def con_csp(r):
-        res = r.fetch(); r.fulfill(response=res, headers={**res.headers, 'content-security-policy': csp + "; frame-ancestors 'none'"})
+        res = r.fetch(); r.fulfill(response=res, headers={**res.headers, 'content-security-policy': csp})
     pg.route(re.compile(r'.*/web/(\?.*)?$'), con_csp)
     pg.goto(f'{BASE}/web/?demo&asistente'); pg.wait_for_selector('#app:not([hidden])', timeout=45000); pg.wait_for_timeout(1500)
     for t in ['dia', 'falta', 'comer', 'gastos', 'mas']: tab(pg, t)
-    otras = [v for v in viol if 'inline event handler' not in v]
-    ok('con la CSP aplicada la app arranca, recorre las 5 pestañas y no hay violaciones de origen (Supabase, mapa, clima, fotos)', not otras and not errs, (otras[:3], errs[:2]))
-    # Pendiente conocido (fuera de esta zona): recos.js:151 onerror= y hoteles_eval_ui.js:101 onsubmit= en línea; hay que pasarlos a addEventListener antes de aplicar la CSP.
-    print(f'    (aviso: {len(viol) - len(otras)} manejadores en línea bloqueados: recos.js onerror y hoteles_eval_ui.js onsubmit; por eso la CSP va en modo informe)')
+    # v53 (SEG-03): los dos manejadores en línea (recos.js onerror y hoteles_eval_ui.js onsubmit) pasaron a oyentes del módulo: ya no se tolera ninguna violación.
+    ok('con la CSP aplicada la app arranca, recorre las 5 pestañas y no hay ninguna violación (ni de origen ni manejadores en línea)', not viol and not errs, (viol[:3], errs[:2]))
     c.close()
 
     print(f'\n{ok_n} de {ok_n + fallas} pruebas pasaron'); b.close()

@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const G = await import('../web/reglas.js'), M = await import('../web/motor/margen.js'), MU = await import('../web/margen_ui.js'), R = await import('../web/recos.js'), C = await import('../web/comer.js');
-const RAIZ = new URL('../', import.meta.url).pathname, leer = p => readFileSync(RAIZ + p, 'utf8');
+const RAIZ = decodeURIComponent(new URL('../', import.meta.url).pathname), leer = p => readFileSync(RAIZ + p, 'utf8');
 G.configurarFechas({ inicio: '2032-05-03', fin: '2032-05-18' }); Object.assign(G.NOMBRES, { osv: 'Teo', lau: 'Mia' }); G.setIdioma('es');
 let n = 0, f = 0;
 const ok = (nombre, fn) => { try { fn(); n++; console.log('  ✓', nombre); } catch (e) { f++; console.log('  ✗', nombre, '|', String(e.message).split('\n')[0].slice(0, 300)); } };
@@ -140,7 +140,7 @@ ok('N1: la tarjeta separa la afinidad del encaje con el día y marca el traslado
   const r = { id: 'x', nombre: 'Prueba', ciudad: 'Roma', para: 'ambos', dur_min: 60, lat: 41.9, lng: 12.5 };
   const h = R.recosHTML('Roma', 'osv', 'Mia', [], { osv: 'Teo', lau: 'Mia' }, 4, [r], [{ nombre: 'Algo', lat: 41.91, lng: 12.49, h: '10:00' }], null, null, () => ['Horario habitual: 10:00–18:00', 'Posible choque: a esa hora Mia tiene «Museo» (11:00)']);
   assert.match(h, /Encaje con este día/); assert.match(h, /Horario habitual: 10:00–18:00/); assert.match(h, /Posible choque/); assert.match(h, /Traslado: sin verificar \(solo distancia en línea recta/);
-  assert.match(leer('web/recos.js'), /no cambia con el día/);
+  assert.match(leer('web/recos.js'), /No cambia con el día/);
 });
 ok('N6: «Reopened and verified» sin verificación con fuente: el chip dice qué afirma la nota y qué no está verificado', () => {
   G.setIdioma('en'); const h = R.fichaHTML({ id: 'y', nombre: 'Y', ciudad: 'Roma', para: 'ambos', por_que: { en: 'Reopened and verified; strong for both.', es: 'Reabierto y verificado; fuerte para ambos.' } }, 4, 'en');
@@ -149,7 +149,9 @@ ok('N6: «Reopened and verified» sin verificación con fuente: el chip dice qu�
   assert.match(h2, /Reapertura: según la nota de la ficha \(abr 2026\)/);
 });
 ok('N3: a más de 3 km en línea recta el enlace no es a pie (transporte público)', () => {
-  assert.match(leer('web/recos.js'), /travelmode=\$\{lejos \? 'transit' : 'walking'\}/); assert.match(A, /m > LEJOS_A_PIE_M \? 'transit' : 'walking'/);
+  // v53 (DIA-05): el «Ir» de app.js ya no lleva su propio umbral: usa la regla única de reglas.js (enlaceDeDistancia); a más de 3 km sin taxi, transporte público.
+  assert.match(leer('web/recos.js'), /travelmode=\$\{lejos \? 'transit' : 'walking'\}/); assert.match(A, /travelmode=\$\{enlaceDeDistancia\(m, taxiBase\(CIUDAD\[DIA\]\)\)\}/);
+  assert.equal(G.enlaceDeDistancia(3500, null), 'transit'); assert.equal(G.enlaceDeDistancia(500, null), 'walking');
   const lejos = R.recosHTML('Roma', 'osv', 'Mia', [], {}, 4, [{ id: 'x', nombre: 'Lejos', ciudad: 'Roma', para: 'ambos', lat: 41.83, lng: 12.47 }], [{ nombre: 'Centro', lat: 41.9, lng: 12.5, h: '10:00' }]);
   assert.match(lejos, /travelmode=transit/);
   const cerca = R.recosHTML('Roma', 'osv', 'Mia', [], {}, 4, [{ id: 'x', nombre: 'Cerca', ciudad: 'Roma', para: 'ambos', lat: 41.901, lng: 12.5 }], [{ nombre: 'Centro', lat: 41.9, lng: 12.5, h: '10:00' }]);
@@ -165,11 +167,11 @@ ok('N5: la pastilla del encabezado dice de qué es y tiene nombre accesible', ()
   assert.match(A, /Pendiente \(\$\{n\}\) por enviar/); assert.match(A, /b\.setAttribute\('aria-label'/);
 });
 ok('N7: la barra sin conexión dice la hora de la última sincronización correcta cuando no dice ya la hora de lo guardado', () => {
-  assert.match(A, /Última sincronización correcta/); assert.match(A, /\(h && !\(PEND > 0\) \|\| FALLAS\.size \? '' : horaSync\(\)\)/);
+  assert.match(A, /Última sincronización correcta/); assert.match(A, /\(h && !\(PEND > 0\) \|\| FALLAS\.size \? '' : \(horaSync\(\) \? '\.' : ''\) \+ horaSync\(\)\)/);
 });
 
 console.log('Caché');
-ok('sw.js sube a it27-v51', () => { assert.match(SW, /const V = 'it27-v51'/); });
+ok('sw.js sube a it27-v51 o posterior', () => { const m = /const V = 'it27-v(\d+)'/.exec(SW); assert.ok(m && +m[1] >= 51); });
 
 console.log(`\n${n} bien, ${f} mal`);
 process.exit(f ? 1 : 0);

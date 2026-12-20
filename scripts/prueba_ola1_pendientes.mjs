@@ -38,7 +38,11 @@ assert.equal(ap({ ...museo, nota: 'Reservar con anticipación' }, '08:30').lengt
 assert.equal(ap({ ...museo, horario: { mar: [['09:00', '18:00']] } }, '08:30').length, 0, 'con horario por día lo cubre «cerrado», no este aviso');
 // T02: lo primero sale de datos (responsable, fecha límite, día), no de buscar el nombre en el texto
 const A = [{ regla: 'x', sev: 'rojo', d: 9, txt: 'Mia: algo', responsable: 'osv' }, { regla: 'y', sev: 'rojo', d: 5, txt: 'Teo: otra cosa', responsable: 'lau', limite: '2032-06-01' }, { regla: 'z', sev: 'rojo', d: 7, responsable: 'lau', limite: '2032-05-01', txt: 'sin nombres' }, { regla: 'w', sev: 'ambar', d: 1, responsable: 'osv', txt: 'x' }];
-assert.equal(elegirPrimero(A, 'lau').regla, 'z', 'le toca a lau y su fecha límite cierra antes');
-assert.equal(elegirPrimero(A, 'osv').regla, 'x', 'el rojo de osv, aunque su texto nombre a otra persona');
+// v53 (PEND-05): «Lo primero» = la cabeza del orden de la lista (ordenarFalta: grupo por consecuencia, luego fecha límite o día), igual para los dos;
+// sigue saliendo de datos (límite y día), nunca del nombre escrito en el texto. Antes: solo rojos y primero lo de quien mira (otra regla que la lista).
+assert.equal(elegirPrimero(A, 'lau').regla, 'z', 'la fecha límite que cierra antes (1 de mayo), en la misma regla de la lista');
+assert.equal(elegirPrimero(A, 'osv').regla, 'z', 'la misma cabeza para los dos: no depende de quién mira');
+assert.equal(elegirPrimero(A.filter(h => h.regla !== 'z'), 'osv').regla, 'w', 'sin ese, lo del día 1 va antes que lo del 9 o el límite de junio, aunque sea ámbar');
+assert.equal(elegirPrimero([{ regla: 'noche_sin_hotel', sev: 'rojo', d: 3, txt: 'h' }, { regla: 'colchon_vuelo', sev: 'ambar', d: 3, txt: 'c' }], 'osv').regla, 'colchon_vuelo', 'un choque de horario va antes que el hotel, como en la lista');
 assert.equal(elegirPrimero([{ regla: 'a', sev: 'info', txt: 'x' }], 'osv'), null);
 console.log('ok prueba_ola1_pendientes.mjs');

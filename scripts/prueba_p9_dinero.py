@@ -1,4 +1,5 @@
 # Road to 9.0 · j_dinero en la demo: Spending sin pagos, con F04 y con liquidación; es y en; 360 y 390 px; dos personas; reembolso; captura (T02, T17, T18, T19).
+import sys
 # Correr: BASE=http://localhost:8812 nice -n 15 python3 scripts/prueba_p9_dinero.py
 import os, re
 from playwright.sync_api import sync_playwright
@@ -87,3 +88,4 @@ with sync_playwright() as pw:
     ok('T19 sin errores de página', not errs, errs); c.close()
     b.close()
 print(f'\n{ok_n} ok, {fallas} fallas')
+sys.exit(1 if fallas else 0)  # ARQ triage: antes terminaba con 0 aunque hubiera fallas

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { reintentarPorIdioma } from '../supabase/functions/agente/logica.js';
 
-const RAIZ = process.env.RAIZ || new URL('../', import.meta.url).pathname;
+const RAIZ = process.env.RAIZ || decodeURIComponent(new URL('../', import.meta.url).pathname);
 const leer = p => readFileSync(RAIZ + '/' + p, 'utf8');
 let n = 0, f = 0;
 const ok = async (nombre, fn) => { try { await fn(); n++; console.log('  ✓', nombre); } catch (e) { f++; console.log('  ✗', nombre, '|', String(e.message).split('\n')[0].slice(0, 300)); } };
@@ -45,14 +45,14 @@ await ok('P3-N2: schema.sql y la cabecera de s mencionan el reset', () => { asse
 
 console.log('P3-N3 · agente, reintento que falla');
 // El trozo real de index.ts: desde `if (await reintentarPorIdioma(` hasta antes de `const v = validarRespuesta`. Se le quitan solo los tipos de TypeScript.
-const trozo = () => { const a = IDX.indexOf('if (await reintentarPorIdioma('), b = IDX.indexOf('const v = validarRespuesta'); assert.ok(a > 0 && b > a, 'no se encontró el trozo'); return IDX.slice(a, b).replace(/\(e as any\)/g, '(e)').replace(/\(e as Error\)/g, '(e)'); };
+const trozo = () => { const a = IDX.indexOf('if (await reintentarPorIdioma('), b = Math.max(IDX.indexOf('const v = validarRespuesta'), IDX.indexOf('const v = cerrarChat')); /* [r4b] el cierre se llama cerrarChat (validarRespuesta + mover/quitar) */ assert.ok(a > 0 && b > a, 'no se encontró el trozo'); return IDX.slice(a, b).replace(/\(e as any\)/g, '(e)').replace(/\(e as Error\)/g, '(e)'); };
 const AF = Object.getPrototypeOf(async () => {}).constructor;
 const correr = async (segunda) => {
   const llamadas = []; const pedir = async (...a) => { llamadas.push(a[0]); return segunda(); };
   const errores = []; const consola = { error: (...a) => errores.push(a.join(' ')) };
   const cuotas = []; const cuota = async () => { cuotas.push(1); return 'ok'; };
-  const fn = new AF('r', 'pedir', 'encabezado', 'CHAT', 'SISTEMA_CHAT', 'rango', 'previos', 'idioma', 'texto', 'reintentarPorIdioma', 'cuota', 'sb', 'rol', 'console', trozo() + '\nreturn r;');
-  const r = await fn({ respuesta: 'Tienes la cena a las 8 de la noche en Roma.', cambios: [] }, pedir, () => 'enc', 'CHAT', () => 'SIS', '', [], 'en', 'What do I have tonight, please?', reintentarPorIdioma, cuota, {}, 'osv', consola);
+  const fn = new AF('r', 'pedir', 'encabezado', 'CHAT', 'SISTEMA_CHAT', 'rango', 'previos', 'idioma', 'texto', 'reintentarPorIdioma', 'cuota', 'sb', 'rol', 'console', 'esquema', 'sistema', trozo() + '\nreturn r;'); // [r4b] el reintento usa el mismo esquema y sistema que la primera llamada (variables esquema y sistema)
+  const r = await fn({ respuesta: 'Tienes la cena a las 8 de la noche en Roma.', cambios: [] }, pedir, () => 'enc', 'CHAT', () => 'SIS', '', [], 'en', 'What do I have tonight, please?', reintentarPorIdioma, cuota, {}, 'osv', consola, 'CHAT', 'SIS');
   return { r, llamadas, errores, cuotas };
 };
 await ok('P3-N3: si el segundo llamado lanza un error, se devuelve la primera respuesta (no se propaga)', async () => {

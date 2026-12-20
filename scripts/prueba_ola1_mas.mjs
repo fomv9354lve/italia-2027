@@ -6,6 +6,10 @@ const f = (tabla, accion, quien, antes, despues) => ({ tabla, accion, quien, t: 
 console.log('Historial en lenguaje de viajero (LED-111)');
 t('«postgres, insert in lugares» no se muestra', histFila(f('lugares', 'INSERT', 'postgres', null, { nombre: 'X' }), R, true) === null);
 t('operación interna (votos, bitacora, posiciones) se omite', ['votos', 'bitacora', 'posiciones'].every(x => histFila(f(x, 'UPDATE', 'osv', {}, {}), R, true) === null));
+// R5-1 (v53): toda fila de la bitácora sale con la misma forma; sin `detalle` la pantalla de Actividad entera dejaba de pintarse.
+{ const filas = [f('plan', 'UPDATE', 'osv', { txt: 'Paseo', h: '10:00' }, { txt: 'Paseo', h: '11:30' }), f('perfil', 'UPDATE', 'lau', {}, {}), f('tareas', 'DELETE', 'osv', { txt: 'X' }, null), f('plan', 'UPDATE', 'osv', { txt: 'Paseo', borrado: false }, { txt: 'Paseo', borrado: true })];
+  t('mover hora, perfil, quitar y borrar traen fila, completo y detalle', [true, false].every(en => filas.every(x => { const h = histFila(x, R, en); return h && Array.isArray(h.detalle) && typeof h.completo === 'string' && 'fila' in h && h.tabla; })));
+  t('mover hora dice antes y después', JSON.stringify(histFila(filas[0], R, false).detalle).includes('10:00')); }
 t('insert de Teo en inglés', histFila(f('lugares', 'INSERT', 'osv', null, { nombre: 'Pantheon' }), R, true).texto === 'Teo added a place: “Pantheon”');
 t('insert de Mia en español', histFila(f('tareas', 'INSERT', 'lau', null, { txt: 'Revisar ETIAS' }), R, false).texto === 'Mia agregó una tarea: «Revisar ETIAS»');
 t('un UPDATE que pone borrado se cuenta como «quitó», no como cambio', histFila(f('plan', 'UPDATE', 'osv', { txt: 'Cena', borrado: null }, { txt: 'Cena', borrado: '2032-05-04' }), R, false).texto === 'Teo quitó un punto del plan: «Cena»');

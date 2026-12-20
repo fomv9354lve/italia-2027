@@ -7,12 +7,13 @@
 #   - photon.komoot.io (buscador de lugares de respaldo, OpenStreetMap) · frame-src blob: (el visor de boletos abre el PDF guardado en un marco)
 #   - Enlaces que solo se abren (Google Maps, wa.me, webs oficiales, Booking…) no necesitan permiso: son navegación, no carga.
 #   - style-src lleva 'unsafe-inline' porque las plantillas usan atributos style=; no hay <script> en línea (script-src 'self').
-# Paso 1: la CSP completa va en modo SOLO INFORME (no bloquea nada; los avisos salen en la consola del navegador).
-# Paso 2, tras una semana sin avisos en la consola con la app real: cambiar «Content-Security-Policy-Report-Only» por
-# «Content-Security-Policy». frame-ancestors no vale en modo informe: por eso va desde ya en una CSP mínima que sí se aplica.
+# v53 (SEG-03): la CSP completa SE APLICA (antes iba en modo solo informe). Probada en navegador con la app entera: demo, mapa (MapLibre crea su
+# worker desde blob:), fotos locales y de Wikimedia, boletos (blob: en marco e imagen), Supabase por https y wss, clima, tipo de cambio, Photon.
+# Una sola excepción nueva y mínima: upload.wikimedia.org en connect-src, porque con el service worker al mando la foto la pide el propio
+# service worker con fetch() (y eso cuenta como conexión, no como imagen). Las dos plantillas con manejador en línea (onerror, onsubmit) se
+# cambiaron por oyentes del módulo, así que script-src sigue siendo solo 'self'. frame-ancestors va dentro de la misma política.
 /*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tiles.openfreemap.org; font-src 'self' data: https://tiles.openfreemap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.frankfurter.dev https://api.open-meteo.com https://tiles.openfreemap.org https://photon.komoot.io; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
-  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tiles.openfreemap.org; font-src 'self' data: https://tiles.openfreemap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.frankfurter.dev https://api.open-meteo.com https://tiles.openfreemap.org https://photon.komoot.io https://upload.wikimedia.org; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -20,3 +21,18 @@
 
 /web/sw.js
   Cache-Control: no-cache
+
+# v53 (UX-05): caché larga SOLO para lo que lleva la versión en el nombre (cambia de nombre si cambia) y para fotos e íconos, que no son código.
+# Todo lo demás (index, app.js, módulos, hojas) se queda con lo de Cloudflare (max-age=0, must-revalidate + ETag): un navegador sin service worker
+# nunca junta un index nuevo con un app.js viejo. El service worker instala cada versión con cache:'reload', así que esto no le estorba.
+/web/vendor/maplibre-gl-4.7.1.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/web/vendor/maplibre-gl-4.7.1.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/web/fotos/*
+  Cache-Control: public, max-age=604800
+
+/web/marca/*
+  Cache-Control: public, max-age=86400

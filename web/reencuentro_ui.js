@@ -33,7 +33,7 @@ export function reencuentroHTML({ encuentro, estado = null, rumbo: rb = null, br
   if (!encuentro || !HORA.test(encuentro.h)) return '';
   const lg = encuentro.lugar || {};
   const nom = lg.nombre ? String(lg.nombre) : tr('Meeting point', 'Punto de encuentro');
-  const ir = irA(lg.lat, lg.lng);
+  const ir = irA(lg.lat, lg.lng, rb?.m ?? null); // v53 (DIA-05): el modo del enlace con la misma regla que el Día
   const aMin = x => +x.slice(0, 2) * 60 + +x.slice(3, 5), vencido = vence && aMin(horaRoma(ahora)) > aMin(encuentro.h) + 30; // media hora después ya no tiene caso avisar retraso
   const enFila = original != null && HORA.test(original), movida = enFila && original !== encuentro.h, lugarVisible = !enFila || !titulo || nom !== titulo;
   const botones = MINUTOS.map(m => `<button type="button" data-re="tarde" data-min="${m}" aria-label="${esc(llegada ? tr(`I'm ${m} min late: share my arrival time`, `Llego ${m} min tarde: avisar mi hora de llegada`) : tr(`I'm ${m} min late: update and share`, `Llego ${m} min tarde: cambiar y compartir`))}">+${m}</button>`).join('');

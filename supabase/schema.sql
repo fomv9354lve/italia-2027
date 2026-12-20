@@ -1,3 +1,7 @@
+-- DESFASADO (v53, ARQ-11, 12-dic-2026): este archivo NO reproduce la base de producción. Está desfasado desde 2026-12-09_endurecer.sql (la primera migración
+-- que cambia lo que él crea: esquema private, funciones y permisos) y de ahí en adelante respecto de las 20 migraciones del orden completo (lista en
+-- scripts/desplegar.sh, variable ORDEN, y en scripts/auditoria/base_local.sh). No se regeneró a mano ni con pg_dump: regenerarlo exige levantar una base local
+-- (schema.sql + migraciones en orden + pg_dump --schema-only) y compararla con la real, y eso no se hizo en esta ronda. Para una base nueva: schema.sql y luego las migraciones EN ORDEN.
 -- ATENCIÓN (r9, 10-dic-2026): este archivo NO es el esquema completo. La fuente de verdad son las migraciones de supabase/migraciones/, aplicadas EN ORDEN
 -- (el de scripts/auditoria/base_local.sh): schema.sql, endurecer, funciones_codex, codex_sql, viaje, lugares_hotel, vigia_sin_fecha, lugares_reco, ola1_dia,
 -- ola1_gastos, ola1_integridad, ola1_pendientes, ola3_reabrir_ronda, plan_reservado_d, r9_i, r9_m, r9_k, r9_u_votos y, al final, registro_solo_admitidos.

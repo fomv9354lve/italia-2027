@@ -18,7 +18,7 @@ ok('T17 liquidar 230 (forma bruto.tipo): saldo 0, gasto 710, costos intactos, no
 ok('T17 liquidar con categoria liquidacion también vale', () => { const s = saldo([...F04(), P('l2', 230, 'lau', 'osv', { categoria: 'liquidacion' })], null); assert.equal(s.saldo, 0); assert.equal(s.gastado, 710); });
 ok('T17 liquidación parcial (100) deja saldo 130', () => assert.equal(saldo([...F04(), LIQ(100)], null).saldo, 130));
 ok('T17 la liquidación se puede quitar: borrada, el saldo vuelve a 230', () => assert.equal(saldo([...F04(), { ...LIQ(), borrado: '2032-05-10' }], null).saldo, 230));
-ok('T18 pago parcial no duplica: 300 de 600', () => { const h = [{ id: 'h', nombre: 'Hotel de prueba', costo_eur: 600 }], p = P('a', 300, 'osv', 'mitad', { comercio: 'Hotel de prueba' }); const c = consolidado({ pagos: [p], ...vacio, hoteles: h }); assert.equal(c.pagado.total, 300); assert.equal(c.estimado.total, 300); assert.equal(c.totalViaje, 600); });
+ok('T18 pago parcial no duplica: 300 de 600', () => { const h = [{ id: 'h', nombre: 'Hotel de prueba', costo_eur: 600 }], p = P('a', 300, 'osv', 'mitad', { comercio: 'Hotel de prueba', bruto: { hotel_id: 'h' } }); const c = consolidado({ pagos: [p], ...vacio, hoteles: h }); assert.equal(c.pagado.total, 300); assert.equal(c.estimado.total, 300); assert.equal(c.totalViaje, 600); });
 ok('T18 devolución ligada: total baja gasto, costo y saldo; parcial 30 de 80', () => {
   const base = [P('c', 80, 'lau', 'mitad', { categoria: 'comida' })];
   const tot = saldo([...base, P('r', 80, 'lau', 'mitad', { categoria: 'comida', bruto: { reembolsa: 'c' } })], null);
@@ -57,7 +57,7 @@ ok('S02.1 comidas: entran solo con unidad confirmada Y decisión explícita; si 
   const c = consolidado({ pagos: [], ...vacio, comidas }); assert.equal(c.estimado.comidas.total, 76); assert.equal(c.estimado.comidas.incluidas, 2); assert.equal(c.estimado.comidas.fuera, 2); assert.equal(c.estimado.total, 76);
   assert.equal(consolidado({ pagos: [], ...vacio }).estimado.comidas.total, 0);
 });
-ok('S02.1 hotel pagado no se cuenta dos veces; sobrepago visible', () => { const h = [{ id: 'h', nombre: 'Hotel de prueba', costo_eur: 600 }], p = [P('a', 600, 'osv', 'mitad', { comercio: 'Hotel de prueba' })]; const c = consolidado({ pagos: p, ...vacio, hoteles: h }); assert.equal(c.totalViaje, 600); assert.equal(c.estimado.total, 0); });
+ok('S02.1 hotel pagado no se cuenta dos veces; sobrepago visible', () => { const h = [{ id: 'h', nombre: 'Hotel de prueba', costo_eur: 600 }], p = [P('a', 600, 'osv', 'mitad', { comercio: 'Hotel de prueba', bruto: { hotel_id: 'h' } })]; const c = consolidado({ pagos: p, ...vacio, hoteles: h }); assert.equal(c.totalViaje, 600); assert.equal(c.estimado.total, 0); });
 ok('Filas de prueba (origen o fuente prueba) no cambian saldo, totales ni estimados', () => {
   const x = [...F04(), P('t1', 500, 'osv', 'mitad', { origen: 'prueba', categoria: 'comida' }), P('t2', 70, 'lau', 'osv', { fuente: 'prueba' })];
   assert.deepEqual(saldo(x, null), saldo(F04(), null)); assert.equal(porTipo(x, null).compartido, 680); assert.deepEqual(porCategoria(x, null), porCategoria(F04(), null));

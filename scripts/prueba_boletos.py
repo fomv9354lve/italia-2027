@@ -25,7 +25,7 @@ GUARDA = """async ([u, id, d, titulo, b64, tipo]) => { await B.abrirBoletos(u);
   const a = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
   return await B.guardarBoleto({ reserva_id: id, d, titulo, archivo: new Blob([a], { type: tipo }), tipo }); }"""
 INTENTA = """async ([u, id, tipo, n]) => { await B.abrirBoletos(u);
-  try { await B.guardarBoleto({ reserva_id: id, d: 4, titulo: 'x', archivo: new Blob([new Uint8Array(n)], { type: tipo }), tipo }); return 'ACEPTADO'; } catch (e) { return e.message; } }"""
+  try { await B.guardarBoleto({ reserva_id: id, d: 4, titulo: 'x', archivo: new Blob([Uint8Array.from({ length: n }, (_, i) => i < 5 ? '%PDF-'.charCodeAt(i) : i >= n - 5 ? '%%EOF'.charCodeAt(i - n + 5) : 0)], { type: tipo }), tipo }); return 'ACEPTADO'; } catch (e) { return e.message; } }"""
 
 def casos(url, mutar=None):
     r = []; ok = lambda n, c, det='': (r.append((n, bool(c), det)))
@@ -64,10 +64,13 @@ def casos(url, mutar=None):
         ctx.set_offline(False)
         m1 = otra.evaluate(INTENTA, ['A', 'm', 'text/html', 10]); ok('tipo no permitido rechazado', m1 != 'ACEPTADO' and 'no permitido' in m1, m1)
         m2 = otra.evaluate(INTENTA, ['A', 'g', 'application/pdf', 15 * 1024 * 1024 + 1]); ok('más de 15 MB rechazado', m2 != 'ACEPTADO' and '15 MB' in m2, m2)
-        m3 = otra.evaluate(INTENTA, ['A', 'g', 'image/webp', 15 * 1024 * 1024]); ok('exactamente 15 MB aceptado', m3 == 'ACEPTADO', m3)
+        m3 = otra.evaluate(INTENTA, ['A', 'g', 'application/pdf', 15 * 1024 * 1024]); ok('exactamente 15 MB aceptado', m3 == 'ACEPTADO', m3)
         pe = otra.evaluate("async()=>await B.pedirPersistencia()"); ok('pedirPersistencia devuelve forma', set(pe) == {'persistente', 'usado', 'cuota'}, str(pe))
         sin = otra.evaluate("async()=>{const o=navigator.storage; Object.defineProperty(navigator,'storage',{value:undefined,configurable:true}); const r=await B.pedirPersistencia(); return r}")
         ok('pedirPersistencia sin API no lanza', sin == {'persistente': False, 'usado': 0, 'cuota': 0}, str(sin))
+        sin_cierre = otra.evaluate("""async () => { await B.abrirBoletos('A'); const a = new Uint8Array(4000).fill(7); [...'%PDF-1.4'].forEach((c, i) => a[i] = c.charCodeAt(0));
+          try { await B.guardarBoleto({ reserva_id: 'cortado', d: 4, titulo: 'x', archivo: new Blob([a], { type: 'application/pdf' }), tipo: 'application/pdf' }); return 'ACEPTADO'; } catch (e) { return e.message; } }""")
+        ok('R6-3: un PDF con cabecera pero sin cierre se rechaza como dañado', 'dañado' in sin_cierre, sin_cierre)
         # Carreras de cuenta (Codex, 9-dic): cambiar A→B con la operación pendiente no mezcla cuentas
         r1 = otra.evaluate("""async () => { await B.abrirBoletos('A'); let libera; const puerta = new Promise(x => libera = x);
           const archivo = { size: 5, type: 'application/pdf', arrayBuffer: async () => { await puerta; return new Uint8Array([1, 2, 3, 4, 5]).buffer; } };

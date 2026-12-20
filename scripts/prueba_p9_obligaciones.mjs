@@ -37,7 +37,7 @@ t('T13 un hotel de otra base no cubre las noches de Roma: la cobertura es por ba
   assert.equal(coberturaViaje({ ciudades, hoteles: [{ id: 'n', desde: 3, hasta: 7 }] }).nochesCubiertas, 4, 'sin ciudad en el hotel solo cuenta la fecha');
 });
 t('S01.1 todo cubierto: 15 de 15, 5 bases completas, sin pendientes', () => {
-  const hoteles = [[3, 7], [7, 10], [10, 14], [14, 16], [16, 18]].map(([desde, hasta], i) => ({ id: 'h' + i, desde, hasta }));
+  const hoteles = [[3, 7], [7, 10], [10, 14], [14, 16], [16, 18]].map(([desde, hasta], i) => ({ id: 'h' + i, desde, hasta, confirmacion: 'C' + i })); // ronda 2: con número de confirmación (sin él, la base queda «registrada, sin confirmar»)
   const tras = [7, 10, 14, 16].map(d => ({ id: 't' + d, d, de: ciudades[d - 1], a: ciudades[d], boleto: 'ABC' }));
   const c = coberturaViaje({ ciudades, hoteles, traslados: tras });
   assert.equal(c.nochesCubiertas, 15); assert.equal(c.basesCompletas, 5); assert.equal(c.tramosResueltos, 4); assert.equal(c.pendientes, 0);

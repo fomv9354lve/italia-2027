@@ -20,6 +20,6 @@ with sync_playwright() as pw:
     chk('Q05', 'Eat día 3: Armando solo en la Cena', not any('Armando' in n for n in B.get('Almuerzo', [])) and any('Armando' in n for n in B.get('Cena', [])), B)
     ct = P.texto(pg, '#t-comer')
     chk('Q04', 'Eat dice que la carne 2 de 3 es preferencia y no se cuenta', 'solo una preferencia' in ct, ct[:200])
-    chk('Q04', 'Eat: Rifugio no dice «Sirve para los dos» ni «Pecera: no hay»', 'Sirve para los dos' not in ct.split('Rifugio Romano')[-1][:600] and 'Pecera: no hay (cocina' not in ct, '')
+    chk('Q04', 'Eat: Rifugio no dice «Sirve para los dos»; v52: Comer no menciona la pecera', 'Sirve para los dos' not in ct.split('Rifugio Romano')[-1][:600] and not re.search(r'pecera|mariscos vivos', ct, re.I), re.findall(r'.{0,30}pecera.{0,30}', ct, re.I)[:3])
     chk('Q05', 'sin errores de consola', not errs, errs[:3]); c.close(); b.close()
 fin()

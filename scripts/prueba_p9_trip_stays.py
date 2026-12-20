@@ -124,7 +124,8 @@ with sync_playwright() as p:
     f5, f6, f7 = [pg.locator(f'.hall:has-text("{n}")').filter(has_not=pg.locator('.base-fila')).first.inner_text() for n in ('Hotel P9 5', 'Hotel Locarno', 'Hotel P9 7')]
     ok('C04.3 pago ligado por id: «partly paid, €100 of €300», sin rótulo de coincidencia', 'partly paid, €100 of €300' in f5 and 'matched by' not in f5, f5)
     ok('C04.3 pago ligado por id que cubre el total: «paid, €200»', 'paid, €200' in f7 and 'partly' not in f7, f7)
-    ok('C04.3 respaldo por nombre rotulado «matched by name»', 'partly paid, €150 of €600 (matched by name)' in f6, f6)
+    # v53 (FIN-03, ENTREGA_V53_DINERO): ya no hay respaldo por nombre ni importe; un pago sin liga no se atribuye al hotel (ni «paid» ni «matched by»)
+    ok('C04.3 pago sin liga (solo nombre y importe parecidos): el hotel NO lo cuenta, ni lo rotula «matched by»', 'Hotel Locarno' in f6 and 'paid' not in f6 and 'matched by' not in f6, f6)
     # alternativas
     estado(pg, hoteles=[], pagos=[], lugares=[dict(id='p9alt1', tipo='hotel', nombre='Alt Uno', ciudad='Florencia'), dict(id='p9alt2', tipo='hotel', nombre='Alt Dos', ciudad='Florencia')])
     sub(pg, 'stays'); fl = pg.locator('.base-fila[data-base=Florencia]'); txt_f = fl.inner_text()

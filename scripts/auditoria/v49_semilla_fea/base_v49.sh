@@ -2,7 +2,7 @@
 # Revisión final: levanta la base local VACÍA y le aplica el esquema de la v49 publicada (no la candidata), como la base real.
 # Uso: bash base_v49.sh [con_reabrir]   (con_reabrir=1 incluye 2026-12-10_ola3_reabrir_ronda.sql)
 set -u
-V49="/Users/kreniq/Desktop/KRENIQ/AI Projects/04. Herramientas/viaje-italia-2027"; SB=/private/tmp/claude-501/s/219961583740/scratchpad/r9/q_sb; DBC=supabase_db_insieme_ronda_app
+V49="$(cd "$(dirname "$0")/../../.." && pwd)"; SB=/private/tmp/claude-501/s/219961583740/scratchpad/r9/q_sb; DBC=supabase_db_insieme_ronda_app
 CON_REABRIR="${1:-1}"
 ( cd "$SB" && npx --yes supabase@3.5.0 stop --no-backup ) > /dev/null 2>&1
 ( cd "$SB" && nice -n 15 npx --yes supabase@3.5.0 start -x imgproxy,mailpit,studio,edge-runtime,logflare,vector,supavisor ) > /private/tmp/claude-501/s/219961583740/scratchpad/r9/s_vuelta6b_logs/arranque.log 2>&1 || { echo no arranco; exit 1; }

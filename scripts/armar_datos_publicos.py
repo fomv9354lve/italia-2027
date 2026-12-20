@@ -19,7 +19,9 @@ import json, os, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(RAIZ, 'web', 'datos_publicos.js')
-SEDE_PUBLICO = ('id', 'sede', 'compra_oficial', 'estado', 'venta_desde', 'venta_dias_antes')
+# v53 (DAT-05): 'horario' lleva solo los cierres semanales, con el formato que ya lee reglas.js abre(): {dia: null} = cerrado ese día de la semana
+# (lun..dom); sin la clave, no se sabe. Las excepciones (primer lunes del mes, festivos) siguen en el texto de cierres_y_avisos, que no es público.
+SEDE_PUBLICO = ('id', 'sede', 'compra_oficial', 'estado', 'venta_desde', 'venta_dias_antes', 'venta_regla', 'venta_fuente', 'venta_consultado', 'horario')
 
 
 def leer(*ruta):

@@ -199,6 +199,7 @@ with sync_playwright() as p:
         if quiere('T8'):
             c, pg, errs = abrir(b, idioma, ancho)
             tab(pg, 'dia'); pg.wait_for_timeout(1500)
+            pg.evaluate("document.querySelector('#mapa')?.scrollIntoView()"); pg.wait_for_function("!!document.querySelector('#mapa .maplibregl-ctrl-zoom-in')", timeout=15000); pg.wait_for_timeout(300)  # v53 (UX-05): MapLibre se baja al llegar al mapa
             nom = pg.evaluate("document.querySelector('canvas.maplibregl-canvas')?.getAttribute('aria-label')")
             ok(f'{L} T8 la región del mapa se llama «{"Map" if en else "Mapa"}» en el idioma activo', nom == ('Map' if en else 'Mapa'), nom)
             c.close()

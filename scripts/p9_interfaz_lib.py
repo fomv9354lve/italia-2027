@@ -70,8 +70,7 @@ def sub(pg, s):
     pg.evaluate(f"document.querySelector('#t-mas [data-sub=\"{s}\"]')?.click()"); pg.wait_for_timeout(500)
 def cuenta(pg): pg.evaluate("document.querySelector('#yo')?.click()"); pg.wait_for_timeout(500)
 def asistente(pg):
-    pg.evaluate("document.querySelector('#fab-btn')?.click()"); pg.wait_for_timeout(250)
-    pg.evaluate("document.querySelector('#fab-as')?.click()"); pg.wait_for_timeout(700)
+    pg.evaluate("document.querySelector('#h-as')?.click()"); pg.wait_for_timeout(700)  # v53: el flotante ya no existe; queda el acceso de la cabecera
 
 def superficies():
     """Lista (nombre, función que la abre, selector de la raíz a medir)."""

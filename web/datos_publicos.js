@@ -67,130 +67,229 @@ export const ESTACIONES = [
  }
 ];
 export const ENTRADAS = {
- "verificado": "2026-12-09",
+ "verificado": "2026-12-12",
  "sedes": [
   {
    "id": "panteon",
    "sede": "Panteón",
    "compra_oficial": "https://www.museiitaliani.it/acquista-biglietto",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/",
+   "venta_consultado": "2026-12-12",
+   "horario": {}
   },
   {
    "id": "colosseo",
    "sede": "Coliseo, Foro Romano y Palatino",
    "compra_oficial": "https://ticketing.colosseo.it/en/eventi/24h-colosseo-foro-romano-palatino/",
    "estado": "parcial",
-   "venta_dias_antes": 30
+   "venta_dias_antes": 30,
+   "venta_regla": "dias_antes",
+   "venta_fuente": "https://colosseo.it/visita/orari-e-biglietti/",
+   "venta_consultado": "2026-12-12"
   },
   {
    "id": "castel_sant_angelo",
    "sede": "Castel Sant'Angelo",
    "compra_oficial": "https://www.museiitaliani.it/acquista-biglietto",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "maxxi",
    "sede": "MAXXI",
    "compra_oficial": "https://shop.articketing.com/en/monuments/archeoares-per-museo-maxxi-roma/tickets?s=maxxi-roma",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://maxxi.art/en/orari-e-biglietteria/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "borghese",
    "sede": "Galleria Borghese",
    "compra_oficial": "https://galleriaborghese.cultura.gov.it/visita/info-biglietti/",
-   "estado": "no confirmado"
+   "estado": "no confirmado",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://galleriaborghese.cultura.gov.it/nuove-modalita-acquisto-dei-biglietti-la-galleria-borghese-entra-nel-circuito-musei-italiani/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "vaticano",
    "sede": "Museos Vaticanos y Capilla Sixtina",
    "compra_oficial": "https://tickets.museivaticani.va/home",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.museivaticani.va/content/museivaticani/en/organizza-visita/tariffe-e-biglietti.html",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "dom": null
+   }
   },
   {
    "id": "mann",
    "sede": "Museo Archeologico Nazionale di Napoli (MANN)",
    "compra_oficial": "https://tickets.museoarcheologiconapoli.it/catalog/4D055402-7632-B083-0D75-019DAAA891F2?lang=en",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.museoarcheologiconapoli.it/en/timetables-and-fares/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "mar": null
+   }
   },
   {
    "id": "sansevero",
    "sede": "Cappella Sansevero (Museo Cappella Sansevero)",
    "compra_oficial": "https://ticket.museosansevero.it/en/eventi/ingresso/",
    "estado": "oficial",
-   "venta_dias_antes": 60
+   "venta_dias_antes": 60,
+   "venta_regla": "dias_antes",
+   "venta_fuente": "https://www.museosansevero.it/en/opening-hours-and-fees",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "mar": null
+   }
   },
   {
    "id": "pompeya",
    "sede": "Parque Arqueológico de Pompeya",
    "compra_oficial": "https://pompeii.vivaticket.it/",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://pompeiisites.org/en/buy-tickets/",
+   "venta_consultado": "2026-12-12"
   },
   {
    "id": "duomo_cupola",
    "sede": "Duomo de Florencia: cúpula de Brunelleschi (Brunelleschi Pass)",
    "compra_oficial": "https://tickets.duomo.firenze.it/it/prodotto/biglietti/brunelleschi-pass/3006/13344",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://duomo.firenze.it/en/720/brunelleschi-pass",
+   "venta_consultado": "2026-12-12"
   },
   {
    "id": "uffizi",
    "sede": "Galería Uffizi",
    "compra_oficial": "https://tickets.uffizi.it/",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_desde": "2026-12-14",
+   "venta_regla": "fecha",
+   "venta_fuente": "https://www.uffizi.it/en/notices/start-of-sales-for-2027-and-price-updates",
+   "venta_consultado": "2026-12-16",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "accademia",
    "sede": "Galleria dell'Accademia (David)",
    "compra_oficial": "https://webshop.b-ticket.com/webshop/webticket/timeslot?tsproduction=4&language=en",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.galleriaaccademiafirenze.it/en/tickets/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "novecento",
    "sede": "Museo Novecento (Florencia)",
    "compra_oficial": "https://ticketsmuseums.comune.fi.it/3_museo-novecento/",
-   "estado": "oficial"
+   "estado": "oficial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.museonovecento.it/en/visita/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "jue": null
+   }
   },
   {
    "id": "pitti_boboli",
    "sede": "Palazzo Pitti y Jardines de Boboli",
    "compra_oficial": "https://tickets.uffizi.it/",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_desde": "2026-12-14",
+   "venta_regla": "fecha",
+   "venta_fuente": "https://www.uffizi.it/en/notices/start-of-sales-for-2027-and-price-updates",
+   "venta_consultado": "2026-12-16",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "duomo_siena",
    "sede": "Duomo de Siena (complejo, pase OPA SI)",
    "compra_oficial": "https://operalaboratori.vivaticket.it/it/event/duomo-di-siena-no-pav/163947?idt=2589",
-   "estado": "oficial"
+   "estado": "oficial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.operaduomo.siena.it/en/",
+   "venta_consultado": "2026-12-12"
   },
   {
    "id": "biennale",
    "sede": "Bienal de Venecia (Giardini y Arsenale)",
    "compra_oficial": "https://labiennale.vivaticket.it/en/tour/biennale-architettura/5200",
    "estado": "oficial",
-   "venta_desde": "2026-12-01"
+   "venta_desde": "2026-12-01",
+   "venta_regla": "fecha",
+   "venta_fuente": "https://www.labiennale.org/en/architecture/2027",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "lun": null
+   }
   },
   {
    "id": "basilica_san_marco",
    "sede": "Basílica de San Marcos",
    "compra_oficial": "https://tickets.basilicasanmarco.it/it/negozio#/it/acquista?skugroup_id=2524",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.basilicasanmarco.it/",
+   "venta_consultado": "2026-12-12"
   },
   {
    "id": "guggenheim",
    "sede": "Colección Peggy Guggenheim",
    "compra_oficial": "https://ticket.guggenheim-venice.it/en/eventi/entranceticket/",
-   "estado": "oficial"
+   "estado": "oficial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.guggenheim-venice.it/en/visit/",
+   "venta_consultado": "2026-12-12",
+   "horario": {
+    "mar": null
+   }
   },
   {
    "id": "palazzo_ducale",
    "sede": "Palacio Ducal (MUVE)",
    "compra_oficial": "https://muve.vivaticket.it/en/tour/palazzo-ducale/2478",
-   "estado": "parcial"
+   "estado": "parcial",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://palazzoducale.visitmuve.it/en/",
+   "venta_consultado": "2026-12-12"
   },
   {
    "id": "punta_dogana",
    "sede": "Punta della Dogana (Pinault Collection)",
    "compra_oficial": "https://biglietteria-palazzograssi.pinaultcollection.com/m/palazzo-grassi-venezia",
-   "estado": "no confirmado"
+   "estado": "no confirmado",
+   "venta_regla": "no_publica",
+   "venta_fuente": "https://www.pinaultcollection.com/palazzograssi/en/practical-info",
+   "venta_consultado": "2026-12-12"
   }
  ]
 };

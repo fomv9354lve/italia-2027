@@ -61,7 +61,7 @@ const buscaFn = (re) => [...Object.entries(R), ...Object.entries(G)].filter(([k,
 {
   // Pago parcial vinculado a un hotel: dos pagos de 300 no duplican el total de 600.
   const hotel = { id: 'h1', nombre: 'Hotel de prueba', costo_eur: 600 };
-  const p1 = { id: 'a', monto: 300, moneda: 'EUR', pagado_por: 'osv', reparto: 'mitad', comercio: 'Hotel de prueba', categoria: 'hospedaje' };
+  const p1 = { id: 'a', monto: 300, moneda: 'EUR', pagado_por: 'osv', reparto: 'mitad', comercio: 'Hotel de prueba', categoria: 'hospedaje', bruto: { hotel_id: 'h1' } }; // v53 (FIN-03): la liga es por id, ya no por nombre ni importe
   const c1 = consolidado({ pagos: [p1], hoteles: [hotel], traslados: [], plan: [], presupuesto: null, tc: null });
   chk('T18', 'pago parcial 300 de 600: pagado 300, por pagar 300, total del viaje 600 (sin duplicar)', c1.pagado.total === 300 && c1.estimado.total === 300 && c1.totalViaje === 600, JSON.stringify({ pagado: c1.pagado.total, porPagar: c1.estimado.total, tv: c1.totalViaje }));
   const c2 = consolidado({ pagos: [p1, { ...p1, id: 'b' }], hoteles: [hotel], traslados: [], plan: [], presupuesto: null, tc: null });

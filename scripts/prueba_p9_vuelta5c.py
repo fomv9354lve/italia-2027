@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'r9'
 from playwright.sync_api import sync_playwright
 from chk import chk, fin
 import pw_r9 as P
+MOVER = re.search(r'^export const PROPONER_MOVER = true,', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'reglas.js'), encoding='utf8').read(), re.M) is not None  # [r4b] interruptor de mover/quitar: con él encendido los textos de alcance cambian a propósito
 from r9_w_caso import caso
 BASE = os.environ.get('BASE', 'http://localhost:8844')
 PET = []; RESP = {'respuesta': 'OK', 'cambios': []}
@@ -67,7 +68,7 @@ with sync_playwright() as pw:
             for nom, cambios in (('sin cambios', []), ('con id', [{**altaC, 'id': 'p1', 'txt': 'EDITADA'}])):
                 RESP.update(respuesta=f, cambios=cambios); preg(pg, 'Mueve o borra la cena' if idioma == 'es' else 'Move or delete the dinner')
                 r = limpio(pg.inner_text('#as-r'))
-                chk('A1', f'{tag}: «{f}» ({nom}) no queda visible, sin tarjeta ni aviso contradictorio, en el idioma de la interfaz', f.rstrip('.!') not in r and pg.locator('.as-cambios').count() == 0 and not re.search(r'Descarté|dropped', r) and re.search(r"I can't|I did not|I did not make|No puedo|No hice|No guardé", r), r[:200])
+                chk('A1', f'{tag}: «{f}» ({nom}) no queda visible, sin tarjeta ni aviso contradictorio, en el idioma de la interfaz', f.rstrip('.!') not in r and pg.locator('.as-cambios').count() == 0 and not re.search(r'Descarté|dropped', r) and re.search(r"I can't|I did not|I did not make|No puedo|No hice|No guardé" + (r"|No moví nada|No quité nada" if MOVER else ''), r), r[:200])
         for f in nivel2:
             for nom, cambios in (('sin cambios', []), ('con id', [{**altaC, 'id': 'p1', 'txt': 'EDITADA'}])):
                 RESP.update(respuesta=f, cambios=cambios); preg(pg, 'Mueve o borra la cena' if idioma == 'es' else 'Move or delete the dinner')

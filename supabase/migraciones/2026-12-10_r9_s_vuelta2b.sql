@@ -1,4 +1,4 @@
--- Road to 9.0 · vuelta 2 · paquete s_vuelta2b (10-dic-2026). Aditiva e idempotente. NO aplicada a ninguna base real.
+-- Road to 9.0 · vuelta 2 · paquete s_vuelta2b (10-dic-2026). Aditiva e idempotente. Aplicada en la base de producción (comprobado el 12-dic-2026).
 -- Requiere 2026-12-10_r9_k_acuerdos_comer.sql (acuerdos.primer_turno, acordar_primer_turno, aprobaciones objeto «primer_turno»).
 --
 --  D-G1  Together: la pantalla debe mostrar qué eligió cada persona para «quién elige primero» y decir «falta que X confirme» mientras no

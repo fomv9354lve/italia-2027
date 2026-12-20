@@ -1,5 +1,5 @@
 // Ola 4 · i_comer2: lógica pura de Comer (C3 hora factible, C4 aval sin notas internas, C6 sin doble pintado, C7 bares aparte, C8 aviso único,
-// C9 pecera por tipo de local desde datos reales, C10 estados que no se contradicen). Uso: node scripts/prueba_ola4_comer2.mjs → «ok N»
+// C9 tipo de local desde datos reales (v52: sin pecera), C10 estados que no se contradicen). Uso: node scripts/prueba_ola4_comer2.mjs → «ok N»
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -112,17 +112,17 @@ await ok('C8: «Revisar de nuevo en abril…» sale una vez, arriba; la ficha so
 });
 
 // ---- C9 (datos reales migrados) ----
-await ok('C9: Rifugio Romano (OSM diet:vegan=only) es solo «clasificación» (no «Sin pecera»); Il Margutta (vegan=yes) y Mater Terrae (sin ficha OSM) NO', () => {
+await ok('C9: Rifugio Romano (OSM diet:vegan=only) trae base tipo_local en los datos; Il Margutta (vegan=yes) y Mater Terrae (sin ficha OSM) NO; v52: la app no la usa ni la muestra', () => {
   const tl = JSON.parse(readFileSync(resolve(raiz, 'datos/tipo_local_osm.json')));
   const por = Object.fromEntries(tl.map(t => [t.nombre, t]));
   assert.equal(por['Rifugio Romano'].base, 'tipo_local'); assert.equal(por['Rifugio Romano'].vegan, 'only');
   assert.ok(!por['Mater Terrae']); assert.ok(!por['Il Margutta'] || por['Il Margutta'].base !== 'tipo_local');
   assert.deepEqual(tl.filter(t => t.base === 'tipo_local').map(t => t.nombre).sort(), ['La Tecia Vegana', 'Nirvana', 'Rifugio Romano']);
   const l = lug('rom1'); const e = [ev('rom1', 'alerta:pecera', { valor: 'no', base: 'tipo_local' })];
-  // R9 (Q04): la clasificación vegetariana de OSM no prueba la pecera: 'clasificacion', sin «Sin pecera» confirmada.
-  const f = C.fichaComida(l, e); assert.equal(f.pecera, 'clasificacion'); assert.equal(f.peceraBase, 'tipo_local');
+  // v52: la evidencia alerta:pecera (aunque venga de OSM) se ignora: la ficha no la lleva y el HTML no la menciona; sin platos con fuente no «sirve para los dos».
+  const f = C.fichaComida(l, e); assert.ok(!('pecera' in f) && !('peceraBase' in f)); assert.equal(f.sinVerificar, true);
   const hh = C.comerHTML(C.opcionesComida({ lugares: [l], evidencias: e, d: DIA, ciudad: 'Roma' }), { nombres: NM });
-  assert.ok(!hh.includes('Sin pecera: cocina vegetariana') && hh.includes('OpenStreetMap lo clasifica como vegetariano'));
+  assert.doesNotMatch(hh, /pecera|tanque|seafood tank|live seafood|mariscos vivos|OpenStreetMap/i); assert.ok(!hh.includes('Sirve para los dos'));
 });
 
 // ---- C10 ----
@@ -130,12 +130,12 @@ await ok('C10: una ficha no dice a la vez «Lugar sin verificar», «Sirve para 
   const l = lug('arm', { veredicto: null, verificado: '2026-12-09' });
   const evs = [ev('arm', 'plato_lau', { nombre: 'Cacio e pepe' }), ev('arm', 'plato_osv', { nombre: 'Bistecca' }), ev('arm', 'alerta:pecera', { valor: 'no', base: 'carta' })];
   const f = C.fichaComida(l, evs); const e = C.verificacionDe(f); const h = C.verificacionHTML(f);
-  assert.equal(e.lugar, 'sin_confirmar'); assert.equal(e.compat, 'dos_pecera_sin_confirmar');
+  assert.equal(e.lugar, 'sin_confirmar'); assert.equal(e.compat, 'dos'); // v52: un plato con fuente para cada quien basta
   assert.ok(!h.includes('confirmado con evidencia'), h); assert.ok(!/Revisado/.test(h));
-  assert.ok(h.includes('Menú verificado') && h.includes('Plato para cada uno: sí') && h.includes('Pecera: sin confirmar (solo la carta)') && h.indexOf('Plato para cada uno') < h.indexOf('Pecera:'));
-  // con evidencia del local sí es «confirmado con evidencia», y ahí cada frase habla de su objeto
+  assert.ok(h.includes('Menú verificado') && h.includes('Plato para cada uno: sí') && !/pecera/i.test(h));
+  // v52: la base de la evidencia retirada (carta o foto del local) ya no cambia nada de lo que se dice
   const f2 = C.fichaComida(l, evs.map(x => x.campo === 'alerta:pecera' ? ev('arm', 'alerta:pecera', { valor: 'no', base: 'foto' }) : x));
-  const h2 = C.verificacionHTML(f2); assert.ok(h2.includes('Lugar sin verificar') && h2.includes('Plato para cada uno: sí') && h2.includes('Pecera: no hay (prueba del local)') && h2.includes('Menú verificado'));
+  const h2 = C.verificacionHTML(f2); assert.equal(h2, h); assert.ok(h2.includes('Lugar sin verificar') && h2.includes('Plato para cada uno: sí') && h2.includes('Menú verificado'));
 });
 
 console.log(fallas.length ? `FALLAN ${fallas.length}; ok ${n}` : `ok ${n}`); process.exit(fallas.length ? 1 : 0);

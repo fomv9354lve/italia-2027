@@ -3,14 +3,56 @@
 # Uso:
 #   bash scripts/publicar.sh --armar DIR   arma el paquete EXACTO en DIR y no publica (para probarlo en local: prueba 1 de docs/ACEPTACION_100.md)
 #   bash scripts/publicar.sh               arma, revisa y publica
+#   bash scripts/publicar.sh --verificar URL   no publica: hace GET de web/sw.js, web/app.js y web/index.html en URL (https://… o file://…) y
+#                                          comprueba que el sitio sirve la versión de web/sw.js de este repo (v53, ARQ-05). Es el modo de prueba en seco.
+# PUERTA (v53, ARQ-04): para publicar de verdad hace falta que scripts/antes_de_publicar.sh haya dejado en .bateria/resumen.txt la línea
+# «RESULTADO: VERDE · sw=<versión actual de web/sw.js>» y que nada de web/ sea más nuevo que ese resumen. Si no, se niega. No hay modo de saltársela.
+#
+# VUELTA ATRÁS (v53, ARQ-05) si lo publicado sale mal. Cloudflare Pages conserva cada despliegue anterior (no se pudo comprobar desde aquí; confirmarlo
+# en el panel la primera vez que haga falta). Opciones, de la más segura a la más rápida:
+#   1. Panel de Cloudflare: Workers & Pages > insieme-italia-2027 > Deployments > el despliegue anterior bueno > «Rollback to this deployment».
+#   2. API: POST https://api.cloudflare.com/client/v4/accounts/<cuenta>/pages/projects/insieme-italia-2027/deployments/<id_anterior>/rollback
+#      (el <id_anterior> sale de `npx wrangler pages deployment list --project-name insieme-italia-2027`). wrangler no trae un subcomando «rollback» para Pages.
+#   3. Volver a publicar el código bueno: extraer la candidata anterior (docs/road-to-9/candidata_*.tgz), correr aquí scripts/publicar.sh desde esa copia.
+# Después del rollback, correr `bash scripts/publicar.sh --verificar https://insieme-italia-2027.pages.dev/web/` (el «web/» importa) para confirmar qué versión sirve.
+# Los teléfonos con la versión mala toman el sw.js anterior en su siguiente carga (sw.js se sirve con no-cache y su contenido cambia): no hay que tocar nada en ellos.
 # Lista POSITIVA (auditoría de Codex, 9-dic): solo entra web/ con extensiones de código y estáticos, más el único dato público
 # (transporte oficial). Nunca: demo, recomendaciones, comida, hoteles, portal, docs, relevos, correos, PDFs, llaves.
 # Lo personal vive en Supabase tras el login (decisión 7, 9-dic). Si una guarda falla, no se publica; con --armar el paquete
 # queda para probarlo, pero la salida dice NO PUBLICABLE y termina con código 3.
 set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Versión del service worker de un sw.js (texto por stdin).
+version_sw() { grep -m1 -oE "const V = '[^']+'" | sed "s/.*= '//; s/'//"; }
+# Comprueba por GET que BASE_URL (carpeta que contiene sw.js, app.js e index.html) sirve la versión local. Reintenta: la propagación tarda segundos.
+verificar_sitio() {
+  local url="${1%/}" esperado inten=0 vivo; esperado="$(version_sw < "$RAIZ/web/sw.js")"
+  while [ $inten -lt 6 ]; do
+    vivo="$(curl -fsSL --max-time 20 "$url/sw.js" 2>/dev/null | version_sw || true)"
+    if [ "$vivo" = "$esperado" ]; then
+      for f in app.js index.html; do
+        [ "$(curl -fsSL --max-time 20 "$url/$f" | shasum -a 256 | cut -d' ' -f1)" = "$(shasum -a 256 < "$RAIZ/web/$f" | cut -d' ' -f1)" ] \
+          || { echo "VERIFICACIÓN FALLÓ: $url/$f no es igual al de web/$f"; return 1; }
+      done
+      echo "VERIFICADO: $url sirve $esperado y app.js e index.html coinciden con web/."; return 0
+    fi
+    inten=$((inten+1)); echo "   (intento $inten: el sitio sirve «${vivo:-nada}», se espera «${esperado}»)"; [ $inten -lt 6 ] && sleep "${ESPERA_VERIFICAR:-10}"
+  done
+  echo "VERIFICACIÓN FALLÓ: $url no sirve $esperado. Si acabas de publicar, mira la VUELTA ATRÁS arriba."; return 1
+}
+if [ "${1:-}" = "--verificar" ]; then verificar_sitio "${2:?falta la URL (https://… o file://…)}"; exit $?; fi
 ARMAR=""
 if [ "${1:-}" = "--armar" ]; then ARMAR="${2:?falta la carpeta de destino}"; fi
+# Puerta (ARQ-04): sin batería en verde para la versión actual del service worker, no se publica (con --armar no hace falta: no publica).
+if [ -z "$ARMAR" ]; then
+  RES="$RAIZ/.bateria/resumen.txt"; VACT="$(version_sw < "$RAIZ/web/sw.js")"
+  [ -f "$RES" ] || { echo "No se publica: no hay $RES. Corre primero: BASE=http://localhost:<puerto> bash scripts/antes_de_publicar.sh"; exit 4; }
+  [ "$(tail -1 "$RES")" = "$(grep -m1 -F "RESULTADO: VERDE · sw=$VACT " "$RES" || echo NO)" ] \
+    || { echo "No se publica: el último resumen de la batería no está en VERDE para sw=$VACT ($(tail -1 "$RES"))."; exit 4; }
+  [ -z "$(find "$RAIZ/web" -type f -newer "$RES" -print -quit)" ] \
+    || { echo "No se publica: web/ cambió después de la última batería. Vuelve a correr scripts/antes_de_publicar.sh."; exit 4; }
+fi
 D="${ARMAR:-$(mktemp -d)/insieme}"
 rm -rf "$D"; mkdir -p "$D/datos"
 
@@ -88,3 +130,5 @@ echo "Revisión limpia."
 if [ -n "$ARMAR" ]; then echo "Solo armado (no se publicó). Para probarlo: cd \"$D\" && python3 -m http.server 8750 --bind 127.0.0.1"; exit 0; fi
 npx wrangler pages project list 2>/dev/null | grep -q "insieme-italia-2027" || npx wrangler pages project create insieme-italia-2027 --production-branch main
 nice -n 15 npx wrangler pages deploy "$D" --project-name insieme-italia-2027 --branch main --commit-dirty=true
+# ARQ-05: comprobar por GET que el sitio ya sirve esta versión (si no, el script termina con error y la salida remite a la vuelta atrás).
+verificar_sitio "https://insieme-italia-2027.pages.dev/web/"

@@ -8,6 +8,11 @@ def ok(nombre, cond, extra=''):
     print(('  ✓ ' if cond else '  ✗ ') + nombre + ('' if cond else f'   {extra}'))
     if not cond: fallas.append(nombre)
 RATES = json.dumps({'rates': {'CAD': 1.5, 'MXN': 20.5, 'USD': 1.08}})
+def _cotiza(r):
+    # v53 (ARQ-03): el cliente exige respuesta como la real (base EUR, fecha del día pedido, una moneda); una sin fecha o base queda sin convertir a propósito
+    m = re.search(r'/v1/(\d{4}-\d{2}-\d{2})\?from=EUR&symbols=([A-Z]{3})', r.request.url)
+    if not m: return r.fulfill(status=200, content_type='application/json', body=RATES)
+    r.fulfill(status=200, content_type='application/json', body=json.dumps({'amount': 1, 'base': 'EUR', 'date': m.group(1), 'rates': {m.group(2): json.loads(RATES)['rates'][m.group(2)]}}))
 def abrir(b, yo='osv', offline=False, pre=None, reloj=None):
     c = b.new_context(timezone_id='America/Toronto', viewport={'width': 420, 'height': 900}, service_workers='block')
     c.add_init_script("localStorage['it27-bienvenida-osv']='1'; localStorage['it27-bienvenida-lau']='1'; localStorage['it27-idioma']='en'")
@@ -15,10 +20,12 @@ def abrir(b, yo='osv', offline=False, pre=None, reloj=None):
     if reloj: pg.clock.set_fixed_time(reloj)  # los controles en vivo (voy tarde, ubicación) solo existen el día en curso
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
     if pre: pre(pg)
-    pg.route('https://api.frankfurter.dev/**', lambda r: r.fulfill(status=200, content_type='application/json', body=RATES))
+    pg.route('https://api.frankfurter.dev/**', _cotiza)
     pg.route(re.compile(r'https://(tiles\.openfreemap|api\.open-meteo).*'), lambda r: r.abort())
     pg.set_default_timeout(8000)
-    pg.goto(f'{BASE}/web/?demo&asistente' + ('&yo=lau' if yo == 'lau' else '')); pg.wait_for_timeout(1200)
+    pg.goto(f'{BASE}/web/?demo&asistente' + ('&yo=lau' if yo == 'lau' else ''))
+    # v52: esperar a que la app arranque; con la máquina cargada 1.2 s fijos no alcanzaban y #tabs seguía oculto (falla en tab(pg,'comer'), línea 80 en v51)
+    pg.wait_for_selector('#app:not([hidden])', state='visible', timeout=45000); pg.wait_for_timeout(600)
     return c, pg, errs
 RAIZ = os.path.join(os.path.dirname(__file__), '..')
 def muestra_js(): return open(os.path.join(RAIZ, 'web', 'muestra.js'), encoding='utf-8').read()
@@ -155,7 +162,7 @@ with sync_playwright() as p:
 
     print('Hilo v2: separarse, reencontrarse, firme y flexible, tramos libres, Ahora, vigía, búsqueda y tarjeta')
     c, pg, errs = abrir(b, 'osv'); dia(pg, 3); d3 = pg.inner_text('#dia')
-    ok('día 3: aparece «Time on your own» y «Meet up» (el rombo de reencuentro con su hora)', 'time on your own' in d3.lower() and pg.locator('.paso.reenc').count() == 1 and re.search(r'\d\d:\d\d', pg.locator('.paso.reenc > .h').first.inner_text()) and pg.inner_text('.paso.reenc').count(pg.locator('.paso.reenc > .h').first.inner_text()) == 1, d3[:400])
+    ok('día 3: aparece «Time on your own» y «Meet up» (el rombo de reencuentro con su hora)', 'time on your own' in d3.lower() and pg.locator('.paso.reenc').count() == 1 and re.search(r'\d\d:\d\d', pg.locator('.paso.reenc > .h').first.inner_text()) and pg.evaluate("""(() => { const p = document.querySelector('.paso.reenc').cloneNode(true); p.querySelectorAll('.llegada-tras-aterrizaje').forEach(x => x.remove()); return p.textContent.split(document.querySelector('.paso.reenc > .h').textContent).length - 1; })()""") == 1, d3[:400])  # v52: el aviso de aterrizaje de v51 («…not at 11:00») repite la hora a propósito; se cuenta la hora fuera de ese aviso
     ok('tramo libre punteado con «+ add something of your own» (solo en el carril propio de Teo; ola 4: tras el aterrizaje hay además la fila de margen, también punteada, y el tiempo libre empieza al terminarla)', pg.locator('.libre-fila.osv .hj-mas').count() == 1 and pg.locator('.libre-fila.lau .hj-mas').count() == 0 and pg.locator('.libre-fila.osv:not(.margen-aterrizaje) .riel i.pun').count() == 1 and pg.locator('.libre-fila.osv.margen-aterrizaje .riel i.pun').count() == 1, d3[:300])
     ok('sin reserva: ya no se rotula «Flexible» (no informaba nada); sigue «Edit»; sin errores', pg.locator('.paso .chip', has_text='Flexible').count() == 0 and 'Edit' in d3 and not sin_errores(errs), sin_errores(errs))
     pg.click('.libre-fila.osv .hj-mas'); pg.wait_for_timeout(500)

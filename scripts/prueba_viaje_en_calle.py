@@ -6,8 +6,11 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE", "http://127.0.0.1:8728")
 fallas = []
+hechas = 0
 
 def comprobar(nombre, resultado):
+    global hechas
+    hechas += 1
     print(("✓ " if resultado else "✗ ") + nombre)
     if not resultado:
         fallas.append(nombre)
@@ -47,4 +50,5 @@ with sync_playwright() as pw:
     comprobar("Con reglas aceptadas y los mismos votos, se puede elegir", pg.locator('[data-acc="elegir"]').count() == 1)
     navegador.close()
 
+print(f"{hechas} comprobaciones, {len(fallas)} fallas")
 raise SystemExit(bool(fallas))

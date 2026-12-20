@@ -6,7 +6,9 @@ header .quien #yo{border:0;padding:0;min-width:44px;min-height:44px;display:inli
 header .quien #yo:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 .avatar{width:38px!important;height:38px!important;min-height:0!important;min-width:0!important;padding:0!important;flex:none;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:17px;line-height:1;border:2px solid var(--tinta);box-sizing:border-box}
 body.noche .avatar{color:#161410}
-header .quien #yo.cta-on .avatar{box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--tinta)}
+/* v53 (UX-15): en Cuenta el aro del avatar pisaba la etiqueta; ahora la etiqueta va subrayada y el avatar sin aro doble */
+header .quien #yo.cta-on .avatar{box-shadow:none}
+header .quien #yo.cta-on .yo-txt{text-decoration:underline;text-underline-offset:2px}
 .avatar.grande{width:56px!important;height:56px!important;font-size:26px;flex:none}
 /* Cabecera más baja: el logotipo y la línea del viaje ocupan menos alto */
 body header{padding-bottom:6px}
@@ -16,6 +18,11 @@ body .dias{margin-top:-6px;padding-top:6px}
 /* Leyenda de las marcas del calendario, en la línea del viaje (solo donde se ve la tira de días) */
 body:not([data-tab=dia]):not([data-tab=comer]) .dias-ley{display:none}
 .dias-ley{display:inline-flex;align-items:center;gap:2px 4px;font-size:11px;line-height:1.2;color:var(--suave);letter-spacing:.04em;margin-left:auto;white-space:nowrap}
+/* v52: «días con pendientes» es más largo que «pendiente»: con zoom (180-195 px) se parte en dos líneas en vez de ensanchar la página */
+@media (max-width:300px){.dias-ley{white-space:normal;flex-wrap:wrap;max-width:100%;min-width:0}}
+/* v52: «días con pendientes» no cabe junto a «Faltan N días» en un teléfono sin añadir un renglón: ahí se ve «pendientes» y la frase completa queda para lectores */
+.dias-ley .ley-corta{display:none}
+@media (max-width:459px){.dias-ley .ley-larga{display:none}.dias-ley .ley-corta{display:inline}}
 .dias-ley i{display:inline-block;position:static!important;margin:0 0 0 4px}
 .dias-ley i.rojo{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--rojo,#c0392b);background:none!important;border-radius:0}
 @media (min-width:900px){header .dias-ley{margin-left:16px}}

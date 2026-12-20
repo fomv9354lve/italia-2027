@@ -47,7 +47,7 @@ ok('C04.3 estado: parcial con 200 de 600', estadoPagoHotel(L[0]).estado === 'par
 L = lineas([pago('a', 600, { comercio: 'Booking', bruto: { hotel_id: 'h1' } })]);
 ok('C04.3 estado: pagado con 600 de 600', estadoPagoHotel(L[0]).estado === 'pagado');
 L = lineas([pago('a', 150, { comercio: 'Hotel Cavour Firenze' })]);
-ok('C04.3 sin id, el nombre sigue sirviendo y se rotula como coincidencia por nombre', L[1].pagado === 150 && L[1].ligadoPor === 'nombre' && estadoPagoHotel(L[1]).por === 'nombre', L);
+ok('C04.3 [v53, FIN-03] sin id, el nombre YA NO liga: el pago queda sin ligar y el hotel sin pagar', L[1].pagado === 0 && L[1].ligadoPor === null && estadoPagoHotel(L[1]) === null, L);
 L = lineas([pago('a', 100, { comercio: 'Hotel Cavour Firenze', bruto: { hotel_id: 'h1' } })]);
 ok('C04.3 el id gana al nombre: el pago ligado a un hotel no se lo lleva otro por nombre', L[0].pagado === 100 && L[1].pagado === 0, L);
 L = lineas([pago('a', 100, { comercio: 'Booking', bruto: { hotel_id: 'h1' } }), pago('b', 50, { comercio: 'Hotel Locarno' })]);
@@ -58,8 +58,8 @@ L = lineas([pago('a', 100, { comercio: 'Booking', bruto: { hotel_id: 'h1' }, ori
 ok('C04.3 un pago de prueba no cuenta para el hotel', L[0].pagado === 0, L);
 L = lineas([pago('a', 100, { comercio: 'Booking', bruto: { hotel_id: 'h1' }, borrado: '2026-12-10T00:00:00Z' })]);
 ok('C04.3 un pago quitado deja el hotel sin pagar', L[0].pagado === 0, L);
-// --- el cálculo no cambió para quien no usa ids
+// --- [v53] sin id no se adivina nada
 const c0 = consolidado({ pagos: [pago('a', 100, { comercio: 'Otro', categoria: 'hospedaje' })], hoteles: [{ id: 'h1', nombre: 'Hotel Locarno', desde: 3, hasta: 7, costo_eur: 100 }], traslados: [], plan: [], tc: null });
-ok('C04.3 respaldo por importe en hospedaje sigue funcionando y se rotula', c0.estimado.hoteles.lineas[0].ligadoPor === 'importe' && c0.estimado.hoteles.lineas[0].porPagar === 0);
+ok('C04.3 [v53, FIN-03] el importe en hospedaje YA NO liga: el hotel sigue por pagar y el pago se dice sin ligar', c0.estimado.hoteles.lineas[0].ligadoPor === null && c0.estimado.hoteles.lineas[0].porPagar === 100 && c0.noLigado.total === 100);
 console.log(mal ? `${mal} fallas de ${n}` : `ok ${n} pruebas de p9 trip y stays`);
 process.exit(mal ? 1 : 0);

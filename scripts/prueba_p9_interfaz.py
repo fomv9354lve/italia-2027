@@ -82,7 +82,7 @@ with sync_playwright() as pw:
         c.close()
         # etiquetas de formulario y error dicho en texto y ligado al campo: se abre «Add/Agregar» en cada pestaña con un formulario
         c, pg, errs = abrir(b); pg.evaluate("document.querySelector('#tabs [data-t=falta]').click()"); pg.wait_for_timeout(400)
-        pg.evaluate("[...document.querySelectorAll('#t-falta button')].find(x => /Buscar hotel|Ya reservé/.test(x.innerText))?.click()"); pg.wait_for_timeout(500)
+        pg.evaluate("[...document.querySelectorAll('#t-falta button')].find(x => /Buscar hotel|Ya reservé/.test(x.innerText || x.getAttribute('aria-label') || ''))?.click()"); pg.wait_for_timeout(500)
         campos = pg.evaluate("[...document.querySelectorAll('dialog[open] input:not([type=hidden]), dialog[open] select, dialog[open] textarea')].map(e => ({ n: e.name, nombre: !!(e.labels?.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')), req: e.required }))")
         chk('T34', 'formularios', 'formulario de hotel: cada campo tiene etiqueta asociada', campos and all(x['nombre'] for x in campos), [x['n'] for x in campos if not x['nombre']])
         pg.evaluate("document.querySelector('dialog[open] form')?.querySelector('[type=submit], button.prim, [value=guardar]')?.click()"); pg.wait_for_timeout(400)

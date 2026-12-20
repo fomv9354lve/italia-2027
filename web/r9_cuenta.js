@@ -72,10 +72,13 @@ export function avisosNuevos(antes = [], despues = []) {
 }
 
 // ---- B04.6: lo pendiente de enviar al cerrar sesión ----
+// Decisión del dueño (16-dic-2026): cerrar sesión NO borra los cambios sin enviar ni los boletos guardados; se quedan en este teléfono, ligados a esta cuenta.
+// Lo que sí se va es la copia del viaje (se vuelve a bajar al entrar). Borrar la cuenta sí quita todo del teléfono.
 export function textoCierre(n, en = false) {
-  if (!n) return en ? 'Nothing is waiting to be sent.' : 'No hay nada pendiente de enviar.';
-  return en ? `${n} ${n === 1 ? 'change is' : 'changes are'} not sent yet. They stay on this phone and go out when you sign in again with this same account. They are never sent with another account.`
-    : `${n} ${n === 1 ? 'cambio sin enviar queda' : 'cambios sin enviar quedan'} en este teléfono y ${n === 1 ? 'sale' : 'salen'} cuando vuelvas a entrar con esta misma cuenta. Nunca se mandan con otra cuenta.`;
+  const bol = en ? ' Tickets saved on this phone stay here for when you sign in again.' : ' Los boletos guardados en este teléfono se quedan para cuando vuelvas a entrar.';
+  if (!n) return (en ? 'Nothing is waiting to be sent.' : 'No hay nada pendiente de enviar.') + bol;
+  return (en ? `${n} ${n === 1 ? 'change is' : 'changes are'} not sent yet. ${n === 1 ? 'It stays' : 'They stay'} on this phone and ${n === 1 ? 'goes' : 'go'} out when you sign in again with this same account, never with another one.`
+    : `${n} ${n === 1 ? 'cambio sin enviar se queda' : 'cambios sin enviar se quedan'} en este teléfono y ${n === 1 ? 'sale' : 'salen'} cuando vuelvas a entrar con esta misma cuenta, nunca con otra.`) + bol;
 }
 
 // ---- B04.8: reenviar el código con espera ----

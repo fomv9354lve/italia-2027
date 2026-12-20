@@ -64,8 +64,20 @@ with sync_playwright() as pw:
                 bueno = 'Sunday: no hours published' if idioma == 'en' else 'Domingo: sin horario publicado'
                 ok(f'P3 {et} Fallani dice «{bueno}»', bueno in t['txt'] and not re.search(r'(closed|cierra:)[^\n]*(not listed|no listado)', t['txt']), t['txt'][:300])
             ok(f'P3/P4 {et} {rid}: la tarjeta no se desborda', not t['desb'])
-            pg.evaluate(f"document.querySelector('[data-reco=\"{rid}\"]').click()"); pg.wait_for_timeout(900)
-            fl = pg.evaluate(f"(() => {{ const p = window.__it27.E.plan.filter(x => x.origen === 'recomendacion').pop(); return p ? {{ txt: p.txt, lugar: p.lugar, txt_en: p.txt_en ?? null }} : null; }})()")
+            # v51: si la recomendación no cabe ese día no se guarda (lo dice el aviso); se prueba el siguiente día con la tarjeta, y la fila se busca por SU origen
+            # (antes se tomaba la última recomendación guardada, que podía ser otra). v52.
+            FILA = "(n) => { const p = window.__it27.E.plan.filter(x => x.origen === 'recomendacion' && !x.borrado && (x.lugar === n || x.txt === n)).pop(); return p ? { txt: p.txt, lugar: p.lugar, txt_en: p.txt_en ?? null, d: p.d } : null; }"
+            fl = None; no_cabe = []
+            for d in range(hallado, 20):
+                if not pg.evaluate(f"!!document.querySelector('#dias [data-d=\"{d}\"]')"): continue
+                pg.evaluate(f"document.querySelector('#dias [data-d=\"{d}\"]').click()"); pg.wait_for_timeout(250)
+                if not pg.evaluate(f"!!document.querySelector('[data-reco=\"{rid}\"]')"): continue
+                antes = pg.evaluate(FILA, r['nombre'])
+                pg.evaluate(f"document.querySelector('[data-reco=\"{rid}\"]').click()"); pg.wait_for_timeout(900)
+                fl = pg.evaluate(FILA, r['nombre'])
+                if fl and fl != antes: break
+                no_cabe.append((d, pg.inner_text('#toast')[:120] if pg.is_visible('#toast') else '')); fl = None
+            ok(f'P4 {et} {rid}: los días en que no cupo no guardaron nada y lo dijeron', all(re.search(r"doesn't fit|no cabe", t) for _, t in no_cabe), no_cabe)
             ok(f'P4 {et} {rid}: agregar al día guarda el nombre en español como clave y el de inglés en txt_en', bool(fl) and fl['txt'] == r['nombre'] and fl['lugar'] == r['nombre'] and (fl['txt_en'] == r.get('nombre_en') if r.get('nombre_en') else True), fl)
         ok(f'P3/P4 {et} sin errores de consola', not errs, errs); c.close()
     b.close()

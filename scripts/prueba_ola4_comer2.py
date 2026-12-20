@@ -28,8 +28,8 @@ ESC = """(() => { const E = window.__it27.E; const ev = (l, c, v, f) => ({ lugar
   lugares.push(L('barra', { eur: null }), L('cafe1', { eur: null }), L('rifugio', { eur: null, fuente: 'portal:sin_verificar' }));
   evs.push(ev('barra', 'tipo_local', { amenity: 'bar' }), ev('cafe1', 'tipo_local', { amenity: 'cafe' }), ev('rifugio', 'alerta:pecera', { valor: 'no', base: 'tipo_local' }), ev('rifugio', 'confianza', { confianza: 'media', comidas: ['almuerzo', 'cena'] }));
   E.lugares = [...E.lugares.filter(l => l.ciudad !== 'Roma'), ...lugares]; E.evidencias = evs; window.__it27.pintar(); })()"""
-TXT = {'es': dict(plan='Cena ya en el plan: P0, 20:30', cambiar='Cambiarla', ninguna='No hay hora que evite el choque con lo que abre: revisa la actividad.', sin='no sugiero hora', hora='con algo abierto de estas opciones: 12:30', pp='aprox. 45 € por persona', npp='aprox. 35–50 € (la fuente no dice si es por persona)', tomar='Para tomar algo', rev='Revisar de nuevo en abril de 2027', rev2='Revisar de nuevo en junio de 2027', vegveg='Sin pecera: cocina vegetariana', sinver='sin verificar', ref='La ficha completa está en'),
-       'en': dict(plan='Dinner already in the plan: P0, 20:30', cambiar='Change it', ninguna='No time avoids the clash with what is open: check the activity.', sin='no time is suggested', hora='when one of these places is open: 12:30', pp='about 45 € per person', npp="about 35–50 € (the source doesn't say if it's per person)", tomar='Something to drink', rev='Check again in April 2027', rev2='Check again in June 2027', vegveg='No seafood tank: vegetarian kitchen', sinver='unverified', ref='The full card is under')}
+TXT = {'es': dict(plan='Cena ya en el plan: P0, 20:30', cambiar='Cambiarla', ninguna='No hay hora que evite el choque con lo que abre: revisa la actividad.', sin='no sugiero hora', hora='con algo abierto de estas opciones: 12:30', pp='aprox. 45 € por persona', npp='aprox. 35–50 € (la fuente no dice si es por persona)', tomar='Para tomar algo', rev='Revisar de nuevo en abril de 2027', rev2='Revisar de nuevo en junio de 2027', sinver='sin verificar', ref='La ficha completa está en'),
+       'en': dict(plan='Dinner already in the plan: P0, 20:30', cambiar='Change it', ninguna='No time avoids the clash with what is open: check the activity.', sin='no time is suggested', hora='when one of these places is open: 12:30', pp='about 45 € per person', npp="about 35–50 € (the source doesn't say if it's per person)", tomar='Something to drink', rev='Check again in April 2027', rev2='Check again in June 2027', sinver='unverified', ref='The full card is under')}
 def punto(b, idioma, ancho, yo):
     T = TXT[idioma]; et = f'[{idioma} {ancho}px {yo}]'
     c, pg, errs = abrir(b, idioma, ancho, yo); dia(pg, 3); tab(pg, 'comer')
@@ -67,8 +67,8 @@ def punto(b, idioma, ancho, yo):
     ok(f'C8 {et} «{T["rev"]}» sale una sola vez (arriba); la ficha de otra fecha sí dice la suya', n_rev == 1 and n_rev2 >= 1, (n_rev, n_rev2))
     # ---- C9
     rif = js(pg, "(() => { const a = [...document.querySelectorAll('#t-comer .op-comida:not(.op-ref)')].find(x => x.querySelector('h4').textContent === 'RIFUGIO'); return a ? a.innerText : ''; })()")
-    # R9 (Q04): la clasificación vegetariana de OSM no prueba la pecera: ya no dice «Sin pecera», dice que no está confirmada.
-    ok(f'C9 {et} un local con pecera por tipo_local NO dice «{T["vegveg"]}» (solo clasificación)', T['vegveg'] not in rif and ('OpenStreetMap' in rif), rif[:300])
+    # v52: la evidencia retirada alerta:pecera (aquí de tipo_local, OSM) se ignora: el local sale, sin mencionar pecera ni OpenStreetMap.
+    ok(f'C9 {et} v52: el local con evidencia retirada sale y no menciona pecera ni OpenStreetMap', rif != '' and not re.search(r'pecera|tanque|seafood tank|live seafood|mariscos vivos|OpenStreetMap', rif, re.I), rif[:300])
     # ---- C10
     ficha = js(pg, "(() => { const a = [...document.querySelectorAll('#t-comer .op-comida:not(.op-ref)')].find(x => x.querySelector('h4').textContent === 'P2'); return a ? a.querySelector('.verif').innerText : ''; })()")
     contra = re.search(r'(Lugar dudoso|Lugar sin verificar|Place not checked|Place doubtful)', ficha) and re.search(r'(confirmado con evidencia|confirmed with evidence)', ficha)

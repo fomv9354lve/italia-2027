@@ -13,7 +13,7 @@ ok('el módulo está al día con sus fuentes (armar_datos_publicos.py --comproba
   execFileSync('python3', [fileURLToPath(new URL('scripts/armar_datos_publicos.py', raiz)), '--comprobar'], { stdio: 'pipe' });
 });
 ok('cada sede lleva solo campos públicos y están las 20 de la fuente', () => {
-  const PUB = ['id', 'sede', 'compra_oficial', 'estado', 'venta_desde', 'venta_dias_antes'];
+  const PUB = ['id', 'sede', 'compra_oficial', 'estado', 'venta_desde', 'venta_dias_antes', 'venta_regla', 'venta_fuente', 'venta_consultado', 'horario']; // v53 (DAT-05): 'horario' = solo cierres semanales {dia: null}
   assert.equal(P.ENTRADAS.sedes.length, fuente.sedes.length);
   for (const s of P.ENTRADAS.sedes) { assert.deepEqual(Object.keys(s).filter(k => !PUB.includes(k)), [], s.id); assert.ok(s.id && s.sede && s.estado, s.id); }
   assert.deepEqual(Object.keys(P.ENTRADAS).sort(), ['sedes', 'verificado']);
@@ -40,7 +40,7 @@ ok('apertura de venta: regla de la sede y día de la actividad HOY en el plan (s
   assert.equal(L.ventaAbre(sede('sansevero'), { d: 8 }), menos(8, 60)); assert.equal(L.ventaAbre(sede('sansevero'), { d: 9 }), menos(9, 60));
   assert.equal(L.ventaAbre(sede('colosseo'), { d: 4 }), menos(4, 30)); assert.notEqual(L.ventaAbre(sede('colosseo'), { d: 4 }), L.ventaAbre(sede('colosseo'), { d: 6 }));
   assert.equal(L.ventaAbre(sede('biennale'), { d: 16 }), '2026-12-01'); assert.equal(L.ventaAbre(sede('biennale'), null), '2026-12-01');
-  assert.equal(L.ventaAbre(sede('uffizi'), { d: 11 }), null, 'sin regla publicada no se inventa fecha');
+  assert.equal(L.ventaAbre(sede('accademia'), { d: 12 }), null, 'sin regla publicada no se inventa fecha');
   assert.equal(L.ventaAbre(sede('colosseo'), { d: '' }), null); assert.equal(L.ventaAbre(sede('colosseo'), null), null, 'sin día no hay fecha');
   assert.equal(L.enlaceDeSede(sede('colosseo'), { d: 4 }).venta_abre, menos(4, 30)); assert.equal(L.enlaceDeSede(sede('colosseo')).venta_abre, null);
 });

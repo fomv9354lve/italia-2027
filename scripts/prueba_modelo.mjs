@@ -211,6 +211,28 @@ prueba('sin respaldo válido: agente/chat con Anthropic sin crédito → 200 {di
   assert.equal(r.status, 200); assert.deepEqual(await r.json(), { disponible: false, motivo: 'sin_credito' });
 });
 
+// ---- 4b. «Que conteste siempre»: segundo intento con otro modelo de Anthropic, nunca Google por una saturación ----
+const chatCon = async (anthropic, cupo = [true]) => {
+  const sb = sbTodo(), salidas = []; let k = 0; const { llamar } = await cargarFuncion('agente', { env: ANT, sb, anthropic });
+  const rpc = sb.rpc; sb.rpc = async (nm, a) => nm === 'cuota_consumir' ? { data: cupo[Math.min(k++, cupo.length - 1)], error: null } : rpc(nm, a);
+  globalThis.fetch = async u => { salidas.push(String(u)); return respuestaChat({ respuesta: 'Google', cambios: [] }); };
+  try { const r = await llamar('https://p/agente/chat', { ...SESION, body: JSON.stringify({ texto: '¿Qué hay hoy?', dia: 4, idioma: 'es' }) }); return { estado: r.status, j: await r.json(), salidas, b: sb.registros.filter(x => x.tabla === 'bitacora').map(x => x.datos) }; }
+  finally { globalThis.fetch = guardian; }
+};
+const bien = { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ respuesta: 'Hoy hay un paseo.', cambios: [] }) }] };
+const falla = status => Object.assign(new Error('x'), { status, error: {} });
+prueba('chat: si el principal se satura, tarda, rechaza o manda JSON roto, contesta el segundo modelo y nada sale a Google', async () => {
+  for (const malo of [() => { throw falla(529); }, () => { throw falla(429); }, () => { throw falla(500); }, () => { throw Object.assign(new Error('Request timed out.'), { name: 'APIConnectionTimeoutError' }); }, () => ({ stop_reason: 'refusal', content: [] }), () => ({ stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"resp' }] })]) {
+    const pedidos = []; const r = await chatCon(c => { pedidos.push(c); return c.model === 'claude-sonnet-5-5' ? bien : malo(); });
+    assert.equal(r.estado, 200); assert.equal(r.j.respuesta, 'Hoy hay un paseo.'); assert.deepEqual(pedidos.map(c => c.model), ['claude-opus-5-5', 'claude-sonnet-5-5']);
+    assert.ok(!('fallbacks' in pedidos[1]) && !('alterno' in pedidos[1])); assert.deepEqual(r.salidas, []); assert.ok(r.b.some(x => x.despues.motivo === 'segundo_intento'), 'queda anotado que contestó el segundo');
+  }
+});
+prueba('chat: si fallan los dos modelos, 502 (la app enseña el plan); sin cupo no hay segundo intento', async () => {
+  let n1 = 0; const r = await chatCon(() => { n1++; throw falla(529); }); assert.equal(r.estado, 502); assert.equal(n1, 2); assert.deepEqual(r.salidas, []);
+  let n2 = 0; const s = await chatCon(() => { n2++; throw falla(529); }, [true, false]); assert.equal(s.estado, 502); assert.equal(n2, 1);
+});
+
 // ---- 5. hoteles sin llave ----
 prueba('hoteles/buscar sin LITEAPI_KEY: 200 {disponible:false, motivo:"sin_llave"} (nunca 503); /enlaces sigue sin llave', async () => {
   const { llamar } = await cargarFuncion('hoteles', { env: BASE, sb: sbTodo() });

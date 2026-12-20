@@ -57,7 +57,8 @@ with sync_playwright() as p:
         fx = json.loads(json.dumps(L5.FX)); fx['entorno'] = [{'id': 'e1', 'ciudad': 'Roma', 'd': 3, 'para': 'ambos', 'severidad': 'info', 'titulo': 'Huelga de metro', 'titulo_en': 'Metro strike', 'accion': 'Camina', 'accion_en': 'Walk', 'fuente': 'https://example.org/x', 'desde': '2032-05-05T00:00:00Z'}]
         L5.FX = fx; import p9_vuelta5a_lib; p9_vuelta5a_lib.FX = fx
         com, sol, av, caida, vacia, sano, errs = comparar(b, 'entorno', idi='es', pantallas=PANT)
-        extra = {k: [l for l in v if 'Copia guardada' not in l] for k, v in sol.items()}
+        sin_hora = lambda m: {k: w for k, w in ((k, [l for l in v if 'Copia guardada' not in l]) for k, v in m.items()) if w}; com = sin_hora(com)  # esa línea lleva la hora: cambia si pasa un minuto
+        extra = sin_hora(sol)
         extra = {k: v for k, v in extra.items() if v}
         ok('N1 entorno (con un aviso del vigía cargado) caída: la pantalla solo pierde ese aviso, no gana ninguna frase nueva', not com and not extra and not av, (com, extra, av))
         ok('N1 entorno: con la tabla sana sí sale el aviso del vigía (la prueba no es hueca)', any('vigía' in l for l in sano.get('dia', [])), sano.get('dia', [])[:12])
@@ -156,11 +157,11 @@ with sync_playwright() as p:
         c, pg, errs = nuevo(b, 'es', 390, 'osv', '3'); ir(pg); ir_a(pg, 'dia')
         ok('N6 control, lugares sanos: Día sí ofrece «Agregar un lugar»', pg.locator('#quiero-lugar').count() >= 1)
         c.close()
-        # N10: tablas caídas que antes sacaban el aviso del aterrizaje
+        # N10: tablas caídas que antes sacaban el aviso del aterrizaje. Se busca el texto del aviso («quedan solo 40 minutos»): «Aterriza Mia» también es una fila del plan, y cuántos avisos quedan plegados depende de los datos.
         for tabla in ('presupuesto', 'por_confirmar', 'evidencias', 'posiciones', 'sugerencias'):
             o, av = un([tabla], dia='3', pant=[('dia', None)])
             t = '\n'.join(o.get('dia', []))
-            ok(f'N10 {tabla} caída: Día 3 sigue mostrando el aviso de «Aterriza Mia» (y no lo manda a «N avisos más»)', 'Aterriza Mia' in t and not re.search(r'[3-9] avisos más|[3-9] more alerts', t), t[:400])
+            ok(f'N10 {tabla} caída: Día 3 sigue mostrando el aviso de «Aterriza Mia» (y no lo manda a «N avisos más»)', 'Aterriza Mia' in t and 'quedan solo 40 minutos' in t, t[:400])
         # N11: Cuenta, «En este teléfono»: hora legible, no ISO
         c, pg, errs = nuevo(b, 'es', 390); ST['fail'] = set(); ir(pg); ir(pg)
         pg.click('#yo'); pg.wait_for_timeout(600)

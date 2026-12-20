@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'r9'
 from playwright.sync_api import sync_playwright
 from chk import chk, fin
 import pw_r9 as P
+MOVER = re.search(r'^export const PROPONER_MOVER = true,', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'reglas.js'), encoding='utf8').read(), re.M) is not None  # [r4b] interruptor de mover/quitar: con él encendido los textos de alcance cambian a propósito
 from r9_w_caso import caso
 BASE = os.environ.get('BASE', 'http://localhost:8838')
 PET = []; RESP = {'respuesta': 'OK', 'cambios': []}
@@ -97,7 +98,7 @@ with sync_playwright() as pw:
             otra = 'I moved your dinner to day 7. Enjoy Rome!' if idioma == 'es' else 'Moví la cena al 7. ¡Disfruta Roma!'
             RESP.update(respuesta=otra, cambios=[{**alta, 'id': 'p1', 'txt': 'EDITADA'}]); preg(pg, 'hola')
             r = limpio(pg.inner_text('#as-r'))
-            chk('A4', f'{tag}: interfaz y modelo en idiomas distintos: la corrección sale en el idioma de la interfaz y no hay aviso en otro idioma', re.search(r"I can't move" if idioma == 'en' else r'No puedo mover', r) and not re.search(r'Descarté|dropped', r), r[:240])
+            chk('A4', f'{tag}: interfaz y modelo en idiomas distintos: la corrección sale en el idioma de la interfaz y no hay aviso en otro idioma', re.search((r"I did not move anything" if idioma == 'en' else r'No moví nada') if MOVER else (r"I can't move" if idioma == 'en' else r'No puedo mover'), r) and not re.search(r'Descarté|dropped', r), r[:240])
             chk('A1', f'{tag}: sin errores de consola en el asistente', not pg.errs, pg.errs[:2]); c.close()
     b.close()
 fin()

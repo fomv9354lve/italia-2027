@@ -16,11 +16,18 @@ body.noche .chip.noof{background:#3a3014;border-color:#c9a64a;color:#f6ecd0}
 /* Foco: piso de respaldo (especificidad 0: cualquier regla propia de la piel manda). */
 :where(a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--r9-foco);outline-offset:2px}
 
-/* Zoom al 200 % en un teléfono (180 px): la barra de pestañas se desplaza en vez de cortar las pestañas. */
-@media(max-width:260px){
-  .tabs{display:flex;overflow-x:auto;justify-content:flex-start}
-  .tabs button{flex:0 0 auto;min-width:64px;padding:6px 10px}
+/* Zoom al 200 % en un teléfono (195 px): las cinco pestañas caben. Antes la barra se desplazaba y Comer, Gastos y Viaje quedaban fuera sin ninguna pista (R5-8). */
+@media(max-width:330px){
+  .tabs{display:grid;grid-template-columns:repeat(5,auto);padding-left:2px;padding-right:2px}
+  .tabs button,body .tabs button,body:not(.olivetti) .tabs button{min-width:0;padding-left:1px;padding-right:1px;font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap}
 }
+/* El contador va pegado a la orilla de su pestaña, no sobre la de al lado. */
+@media(max-width:330px){.tabs .n,body .tabs .n{left:auto;right:0;top:3px}}
+@media(max-width:230px){
+  .tabs button,body .tabs button,body:not(.olivetti) .tabs button{font-size:9.5px;letter-spacing:-.02em}
+}
+/* El título que recibe el foco al abrir una pantalla no es un control: sin contorno (R5-7). */
+main h2[tabindex="-1"]:focus{outline:none}
 
 /* Movimiento reducido: también el desplazamiento suave y los avances de las barras. */
 @media(prefers-reduced-motion:reduce){

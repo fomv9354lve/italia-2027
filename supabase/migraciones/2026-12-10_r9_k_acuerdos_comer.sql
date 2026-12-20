@@ -1,4 +1,4 @@
--- Road to 9.0 · paquete k_acuerdos_comer (10-dic-2026). Aditiva e idempotente. NO aplicada a ninguna base real.
+-- Road to 9.0 · paquete k_acuerdos_comer (10-dic-2026). Aditiva e idempotente. Aplicada en la base de producción (comprobado el 12-dic-2026).
 -- Requiere schema.sql + 2026-12-09_codex_sql.sql (y, si se usa, 2026-12-10_ola3_reabrir_ronda.sql).
 --
 --  Q06 / S03.5  Con las reglas de voto sin aceptar por los dos (acuerdos veto, elige y empate en su versión vigente) el servidor

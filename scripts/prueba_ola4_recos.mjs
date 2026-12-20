@@ -11,7 +11,7 @@ for (const idioma of ['es', 'en']) ok(`los ${RECOS.length} lugares (${idioma}): 
   G.setIdioma(idioma); let comprobados = 0;
   for (const r of RECOS) {
     const html = R.fichaHTML(r, null, idioma);
-    const total = /(?:Compatibility|Compatibilidad) ([\d.]+)\/3/.exec(html); if (!total) { assert.equal(r.criterios, undefined, r.id); continue; }
+    const total = /(?:Card score|Puntaje de la ficha) ([\d.]+)\/3/.exec(html); if (!total) { assert.equal(r.criterios, undefined, r.id); continue; }
     const filas = [...html.matchAll(/<li><span>[^<]*<small class="ficha-peso">\((\d+) %\)<\/small><\/span><span class="barra"[^>]*><i[^>]*><\/i><\/span><b>([\d.]+)<\/b><\/li>/g)].map(m => [+m[1], +m[2]]);
     assert.equal(filas.length, 6, `${r.id}: se muestran los seis criterios con su peso`);
     assert.equal(filas.reduce((a, [w]) => a + w, 0), 100, `${r.id}: los pesos mostrados suman 100`);
@@ -22,7 +22,7 @@ for (const idioma of ['es', 'en']) ok(`los ${RECOS.length} lugares (${idioma}): 
 });
 ok('Santa Prassede: aparece la décima que se pierde (Foto = 2, con su peso)', () => {
   G.setIdioma('es'); const html = R.fichaHTML(RECOS.find(r => r.id === 'santa-prassede'), null, 'es');
-  assert.match(html, /Foto <small class="ficha-peso">\(10 %\)<\/small>/); assert.match(html, /Compatibilidad 2\.9\/3/);
+  assert.match(html, /Foto <small class="ficha-peso">\(10 %\)<\/small>/); assert.match(html, /Puntaje de la ficha 2\.9\/3/);
 });
 
 console.log('2. Crédito de la foto');

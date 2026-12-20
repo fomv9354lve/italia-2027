@@ -33,7 +33,7 @@ prueba('F102: tareas abiertas con dueño y fecha; sin hechas ni borradas', () =>
   assert.match(ctx, /Tareas abiertas \(1\): Imprimir seguros \[osv\] \(para 2029-08-25\)/);
   assert.doesNotMatch(ctx, /Ya hecha|Borrada/);
 });
-prueba('F103: recupera todos los horarios del día con su hora', () => { for (const h of ['09:00', '12:00', '16:00', '18:33', '20:15']) assert.ok(ctx.includes(`${h} |`), h); assert.doesNotMatch(ctx, /Otro dia/); });
+prueba('F103: recupera todos los horarios del día con su hora', () => { for (const h of ['09:00', '12:00', '16:00', '18:33', '20:15']) assert.ok(ctx.includes(`${h} |`), h); assert.doesNotMatch(ctx.slice(ctx.indexOf('ACTIVIDADES DEL DIA 4')), /Otro dia/); /* v53 (ASI-02): las de otros días ya no faltan: van en el RESUMEN, no en el detalle del día */ assert.match(ctx, /Día 5 mié · Roma: 10:00 \[lau\] Otro dia/); });
 prueba('F100: orden cronológico, no el de la base', () => {
   const orden = [...ctx.matchAll(/^\d\. (\d\d:\d\d)/gm)].map(m => m[1]);
   assert.deepEqual(orden, ['09:00', '12:00', '16:00', '18:33', '20:15']);
@@ -42,8 +42,8 @@ prueba('F100: orden cronológico, no el de la base', () => {
 prueba('F109: hora más duración da el fin (16:00 + 90 = 17:30)', () => assert.match(ctx, /16:00 \| dur: 90 min \| fin: 17:30 \| ambos \| Museo Montemartini/));
 prueba('F108: la duración de 7 minutos aparece; «sin duración» solo cuando falta', () => {
   assert.match(ctx, /09:00 \| dur: 7 min \| fin: 09:07/);
-  assert.match(ctx, /12:00 \| dur: sin duración \| fin: no calculable/);
-  assert.equal((ctx.match(/sin duración \| fin/g) || []).length, 1);
+  assert.match(ctx, /12:00 \| dur: sin duración \(la app muestra una ESTIMADA de ~60 min por omisión; es estimación, no dato\) \| fin: no calculable/);
+  assert.equal((ctx.match(/\| dur: sin duración/g) || []).length, 1);
 });
 prueba('F101: 18:33 y una actividad que termina a las 17:30 NO chocan', () => {
   assert.match(ctx, /CHOQUES DE HORARIO DEL DIA 4: sin choques/);
@@ -69,6 +69,6 @@ prueba('sistema: «Add this», no recalcular, «no lo tengo en los datos», idio
 });
 prueba('día vacío y datos vacíos no truenan; tamaño razonable', () => {
   assert.match(construirContexto({ d: 9 }), /ninguna/);
-  assert.ok(ctx.length < 4000, String(ctx.length));
+  assert.ok(ctx.length < 4500, String(ctx.length)); // v53 r2: 4000 → 4500 por el bloque HORARIOS DE APERTURA (su tope propio se prueba en prueba_v53r2_asis.mjs)
 });
 console.log(`ok ${n} pruebas; contexto de ejemplo: ${ctx.length} caracteres`);

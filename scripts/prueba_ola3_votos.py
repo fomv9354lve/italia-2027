@@ -194,7 +194,7 @@ with sync_playwright() as p:
             if 'Borghese' in pg.inner_text('#hoja h2'): return True
             pg.click('#hoja .hj-cerrar'); pg.wait_for_timeout(150)
         return False
-    PNG = bytes.fromhex('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082')
+    from boletos_bytes import PNG  # v53 (R5-5): la app revisa que la imagen se pueda abrir; la de antes estaba mal formada
 
     print('T45-02 · la ficha muestra lo que dice la fila del plan')
     c, pg = abrir_demo(b, 'es'); tab(pg, 'dia')
@@ -215,7 +215,7 @@ with sync_playwright() as p:
     pg.evaluate("""(() => { const E = window.__it27.E; E.lugares.push({ id: 'zz-bor', nombre: 'Galleria Borghese', tipo: 'museo', ciudad: 'Roma', horario: { mie: [['09:00', '19:00']], lun: [], mar: [['09:00', '19:00']], jue: [['09:00', '19:00']], vie: [['09:00', '19:00']], sab: [['09:00', '19:00']], dom: [['09:00', '19:00']] }, verificado: '2026-12-01', fuente: 'https://example.org/borghese' }); const p = E.plan.find(x => x.id === 'p6'); p.lugar_id = 'zz-bor'; p.enlace = null; p.costo_eur = null; window.__it27.pintar(); })()""")
     ficha_borghese(pg); t = pg.inner_text('#hoja')
     ok('el horario del lugar con fecha y fuente dice «Verificado» con las dos', 'Verificado' in t and '1 de diciembre' in t and 'example.org' in t, t)
-    ok('sin costo ni enlace dice «Sin dato»', t.count('Sin dato') >= 2, t)
+    ok('sin costo ni enlace la ficha no muestra filas vacías (v53: ya no dice «Sin dato»)', 'Sin dato' not in t and 'Costo' not in t and 'Enlace oficial' not in t, t)
     pg.click('#hoja .hj-cerrar'); pg.wait_for_timeout(200)
     pg.evaluate("window.__it27.E.lugares.find(x => x.id === 'zz-bor').verificado = null; window.__it27.E.lugares.find(x => x.id === 'zz-bor').fuente = null; window.__it27.pintar()")
     ficha_borghese(pg); t = pg.inner_text('#hoja')
@@ -295,15 +295,15 @@ with sync_playwright() as p:
     ok('con cambios sin guardar, el botón de pago avisa en vez de tirar lo escrito', pg.locator('#dlg-f .fp-real-aviso').count() == 1 and pg.locator('#dlg-f [name=nota]').input_value() == 'cambio sin guardar')
     foto(pg, 'formulario_actividad'); c.close()
 
-    print('I45-03 · «Compatibilidad»')
+    print('I45-03 · «Puntaje de la ficha» (v53: antes «Compatibilidad»)')
     c, pg = abrir_demo(b, 'es'); dia(pg, 3)
     t = pg.evaluate("document.body.innerText")
     pg.evaluate("document.querySelector('#tabs [data-t=dia]')?.click()")
     html = pg.evaluate("[...document.querySelectorAll('.recos-orden, .ficha-total')].map(e => e.textContent).join(' | ')")
-    ok('donde se califica un lugar dice «Compatibilidad» y no «Nota global»', 'Nota global' not in t and 'nota global' not in html and ('ompatibilidad' in html or html == ''), html)
+    ok('donde se califica un lugar dice «Compatibilidad» y no «Nota global»', 'Nota global' not in t and 'nota global' not in html and ('Puntaje de la ficha' in html or html == ''), html)
     tot = pg.evaluate("[...document.querySelectorAll('.ficha-total')].map(e => e.textContent.trim().slice(0, 40))")
-    ok('las tarjetas de recomendación que traen calificación dicen «Compatibilidad n/3»', len(tot) >= 1 and all(x.startswith('Compatibilidad') for x in tot), tot)
-    ok('y el orden de las recomendaciones se explica por compatibilidad', 'compatibilidad' in pg.evaluate("[...document.querySelectorAll('.recos-orden')].map(e => e.textContent).join(' ')").lower() or pg.locator('.recos-orden').count() == 0)
+    ok('las tarjetas de recomendación que traen calificación dicen «Puntaje de la ficha n/3»', len(tot) >= 1 and all(x.startswith('Puntaje de la ficha') for x in tot), tot)
+    ok('y el orden de las recomendaciones se explica por el puntaje', 'puntaje' in pg.evaluate("[...document.querySelectorAll('.recos-orden')].map(e => e.textContent).join(' ')").lower() or pg.locator('.recos-orden').count() == 0)
     c.close()
 
     print(f'\n{ok_n} comprobaciones, {fallas} fallas'); b.close(); sys.exit(1 if fallas else 0)

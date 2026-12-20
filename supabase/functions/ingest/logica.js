@@ -65,7 +65,10 @@ function filaBase(c, rol, { mensajeId = null, indice = 0, viaje = null } = {}) {
     r = { tabla: 'plan', ...unica(c, rol, mensajeId, indice, d, 'nota'), parecido: c.confirmacion ? null : { d, h: hora, txt: c.nombre },
       fila: { d, h: hora, quien: 'ambos', txt: c.nombre, lugar: c.direccion || null, reservado: true, nota: c.confirmacion ? 'Booking ' + c.confirmacion : null, origen, editado_por: rol } };
   } else return pc('unknown_type');
-  if (llm) r.por_confirmar = 'extraida_por_modelo'; // texto libre leído por un modelo: se propone, no se escribe
+  // [v53 r2, SEG-04] NADA que llega por correo se escribe solo: ni el texto leído por un modelo ni el JSON-LD (un correo falsificado trae JSON-LD válido y
+  // el script de Gmail no comprueba al remitente). Todo queda «por confirmar» con un toque. [v53 r3a] La deduplicación sigue: itemReserva manda clave y
+  // parecido, y la base (private.ingresar_reserva, 2026-12-12_v53_ingest.sql) no crea pendiente para una reserva ya viva ni para la misma clave sin resolver.
+  r.por_confirmar = llm ? 'extraida_por_modelo' : 'correo_sin_verificar';
   if (!r.clave) delete r.clave;
   return r;
 }
@@ -86,7 +89,7 @@ export function itemReserva(f) {
     return { descartar: f?.motivo || 'descartada' }; // solo la fecha legible fuera del viaje llega aquí (descarte cierto)
   }
   const clave = f.fila.ingesta_clave;
-  if (f.por_confirmar) return { por_confirmar: true, motivo: f.por_confirmar, huella: 'reserva:' + clave, propuesta: { tabla: f.tabla, fila: f.fila } };
+  if (f.por_confirmar) return { por_confirmar: true, motivo: f.por_confirmar, huella: 'reserva:' + clave, propuesta: { tabla: f.tabla, fila: f.fila }, ...(f.clave ? { clave: f.clave } : {}), ...(f.parecido ? { parecido: f.parecido } : {}) };
   return { tabla: f.tabla, fila: f.fila, ...(f.clave ? { clave: f.clave } : {}), ...(f.parecido ? { parecido: f.parecido } : {}) };
 }
 // MODO SIN LLAVES (9-dic-2026): un correo sin marcado estructurado y SIN modelo no se reintenta sin fin (antes: 500). Queda «por confirmar» con motivo
@@ -194,7 +197,7 @@ export function leerAvisoEstricto(texto, titulo = '') {
   if (impT.some(x => x.monto !== imp[0].monto || x.moneda !== imp[0].moneda)) return pc('asunto_y_cuerpo_distintos');
   if (!VERBO_CARGO.test(op) && !VERBO_CARGO.test(opTitulo)) return pc('sin_verbo_de_cargo');
   const { monto, moneda } = imp[0];
-  if (!(monto > 0) || monto > 1e6) return pc('importe_fuera_de_rango');
+  if (!(monto > 0) || monto > MONTO_MAX) return pc('importe_fuera_de_rango');
   return { estado: 'cargo', monto, moneda, comercio: com };
 }
 // Compatibilidad: {monto, moneda, comercio} solo si es un cargo cierto; si no, null.
@@ -241,6 +244,8 @@ export function validarCotizacion(r, moneda, diaGasto) {
 
 // Cuerpo de POST /pago → {ok, lectura, leido?, id, fecha, fuente} o {error, status}. Nunca devuelve el texto recibido.
 // lectura: {estado:'cargo', monto, moneda, comercio} o {estado:'por_confirmar', motivo, propuesta, recorte}.
+// [v53, FIN-07] Mismo tope que la interfaz (MONTO_MAX en web/gastos_logica.js): un cargo directo de más de 100 000 va a «por confirmar», no se asienta solo.
+export const MONTO_MAX = 1e5;
 const MONTO_ESTRUCTURADO = /^\d{1,7}(?:\.\d{1,2})?$/;
 export function validarPago(b, leer = leerAvisoEstricto, ahora = Date.now()) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return { error: 'bad_body', status: 400 };
@@ -255,7 +260,7 @@ export function validarPago(b, leer = leerAvisoEstricto, ahora = Date.now()) {
     const moneda = typeof b.moneda === 'string' ? b.moneda.trim().toUpperCase() : '';
     const monto = MONTO_ESTRUCTURADO.test(crudo) ? +crudo : NaN;
     const propuesta = { monto: Number.isFinite(monto) ? monto : null, moneda: MONEDAS.includes(moneda) ? moneda : null, comercio: cad(b.comercio, 80) };
-    const motivo = !(monto > 0) || monto > 1e6 ? 'importe_no_valido' : !MONEDAS.includes(moneda) ? 'moneda_ausente_o_no_soportada'
+    const motivo = !(monto > 0) || monto > MONTO_MAX ? 'importe_no_valido' : !MONEDAS.includes(moneda) ? 'moneda_ausente_o_no_soportada'
       : b.tipo != null && b.tipo !== 'cargo' ? 'tipo_no_es_cargo' : null;
     lectura = motivo ? { estado: 'por_confirmar', motivo, propuesta } : { estado: 'cargo', monto, moneda, comercio: propuesta.comercio };
   } else if (texto) lectura = leer(cuerpo, asunto);
