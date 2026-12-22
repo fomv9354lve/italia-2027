@@ -172,8 +172,15 @@ function reservasDeHtml(html) {
 // Activador: reservasNuevas, cada 10 minutos.
 var ETIQUETA_RESERVAS = 'Insieme-reservas';
 var ETIQUETA_REVISAR = 'Insieme-revisar'; // de primer nivel: visible y NO excluida de la búsqueda (los demás mensajes del hilo siguen)
-var CONSULTA_RESERVAS_BASE = '(label:Insieme OR (from:(booking.com OR airbnb.com OR trenitalia.com OR trenitalia.it OR italotreno.it OR italotreno.com OR hotels.com OR expedia.com OR getyourguide.com OR tiqets.com) ' +
-  'subject:(confirmación OR confirmacion OR confirmation OR confirmed OR conferma OR prenotazione OR booking OR reserva OR biglietto OR ticket))) newer_than:60d -label:' + ETIQUETA_RESERVAS;
+// [vigía 22-dic-2026] Aerolíneas y avisos de CAMBIO (horario, retraso, cancelación), no solo confirmaciones: un vuelo movido que ya está
+// en el viaje llega a la app como «Cambió» (antes / ahora) en la bandeja; nada se cambia solo.
+var REMITENTES_RESERVAS = ['booking.com', 'airbnb.com', 'trenitalia.com', 'trenitalia.it', 'italotreno.it', 'italotreno.com', 'hotels.com', 'expedia.com', 'getyourguide.com', 'tiqets.com',
+  'airfrance.com', 'airfrance.fr', 'klm.com', 'delta.com', 'aircanada.com', 'aircanada.ca', 'lufthansa.com', 'aeromexico.com', 'latam.com', 'latamairlines.com',
+  'skyairline.com', 'jetsmart.com', 'ita-airways.com', 'iberia.com', 'united.com', 'aa.com', 'volaris.com', 'vivaaerobus.com'];
+var ASUNTOS_RESERVAS = ['confirmación', 'confirmacion', 'confirmation', 'confirmed', 'conferma', 'prenotazione', 'booking', 'reserva', 'biglietto', 'ticket',
+  'cambio', 'cambios', 'modificación', 'modificacion', 'change', 'changed', 'changes', 'schedule', 'horario', 'itinerario', 'itinerary', 'retraso', 'delay', 'delayed',
+  'cancelación', 'cancelacion', 'cancelado', 'cancelled', 'canceled', 'modification', 'changement', 'retard', 'annulation', 'variazione', 'ritardo', 'cancellato', 'vuelo', 'flight', 'vol', 'volo'];
+var CONSULTA_RESERVAS_BASE = '(label:Insieme OR (from:(' + REMITENTES_RESERVAS.join(' OR ') + ') subject:(' + ASUNTOS_RESERVAS.join(' OR ') + '))) newer_than:60d -label:' + ETIQUETA_RESERVAS;
 var MAX_INTENTOS_RESERVA = 5;
 var LOTE_RESERVAS = 20;
 

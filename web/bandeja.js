@@ -8,7 +8,7 @@ import { ALIAS_CIUDAD } from './paquete.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const MONEDAS = ['EUR', 'USD', 'MXN', 'CAD'];
-const TIPO = () => ({ pago: tr('Payment', 'Pago'), reserva: tr('Booking', 'Reserva'), posible_duplicado: tr('Possible duplicate', 'Posible duplicado'), reingreso: tr('Came back', 'Volvió a llegar') });
+const TIPO = () => ({ pago: tr('Payment', 'Pago'), reserva: tr('Booking', 'Reserva'), posible_duplicado: tr('Possible duplicate', 'Posible duplicado'), reingreso: tr('Came back', 'Volvió a llegar'), cambio: tr('Changed', 'Cambió') });
 // Campos de la reserva según la tabla destino: hora y código no se llaman igual en cada una.
 const CAMPOS = { traslados: { d: 'd', h: 'sale', codigo: 'boleto' }, hoteles: { d: 'desde', h: 'checkin', codigo: 'confirmacion', texto: 'nombre' }, plan: { d: 'd', h: 'h', codigo: 'confirmacion', texto: 'txt' } };
 const TABLAS = () => [['plan', tr('Plan or restaurant', 'Plan o restaurante')], ['traslados', tr('Train or transfer', 'Tren o traslado')], ['hoteles', tr('Hotel', 'Hotel')]];
@@ -23,6 +23,17 @@ function registro(o, titulo) {
   const f = o && typeof o === 'object' ? o : null;
   const filas = f ? MOSTRAR.filter(k => f[k] != null && f[k] !== '').map(k => `<dt>${esc(ETQ_CAMPO()[k] || k)}</dt><dd>${esc(['d', 'desde', 'hasta'].includes(k) && Number.isInteger(+f[k]) ? diaMes(+f[k]) : f[k])}</dd>`).join('') : '';
   return `<div class="pc-reg"><small>${titulo}</small>${filas ? `<dl>${filas}</dl>` : `<p class="tenue">${tr('No details', 'Sin detalles')}</p>`}</div>`;
+}
+
+/** Antes / ahora de un aviso de cambio de vuelo. `fila` = el registro que cambiaría (plan o traslado), si sigue en el viaje. */
+export function cambioHTML(p, fila) {
+  const a = p?.antes || {}, n = p?.despues || {}, cual = fila ? (fila.txt || [fila.de, fila.a].filter(Boolean).join(' → ')) : '';
+  const lado = (o, t, llega) => `<div class="pc-reg"><small>${t}</small><dl><dt>${tr('Day', 'Día')}</dt><dd>${Number.isInteger(+o.d) ? esc(diaMes(+o.d)) : '—'}</dd>`
+    + `<dt>${p?.llegada ? tr('Lands', 'Aterriza') : tr('Leaves', 'Sale')}</dt><dd>${esc(o.h || '—')}</dd>${llega ? `<dt>${tr('Lands', 'Llega')}</dt><dd>${esc(llega)}</dd>` : ''}</dl></div>`;
+  return `<p>${p?.vuelo ? tr(`Flight ${esc(p.vuelo)} changed its schedule.`, `El vuelo ${esc(p.vuelo)} cambió de horario.`) : tr('A booking changed its schedule.', 'Una reserva cambió de horario.')}${cual ? ` <span class="tenue">${esc(cual)}</span>` : ''}</p>`
+    + (fila ? '' : `<p class="tenue">${tr('That item is no longer in the trip.', 'Eso ya no está en el viaje.')}</p>`)
+    + `<div class="pc-lado">${lado(a, tr('Before', 'Antes'))}${lado(n, tr('Now', 'Ahora'), n.llega)}</div>`
+    + `<p class="tenue">${tr('Nothing changes until you choose. Check what else that day depends on this time.', 'Nada cambia hasta que elijas. Revisa qué más de ese día depende de esta hora.')}</p>`;
 }
 
 /**
@@ -56,12 +67,16 @@ export function bandejaHTML(filas, { buscar = () => null } = {}) {
     } else if (x.tipo === 'posible_duplicado') {
       cuerpo = `<div class="pc-lado">${registro(p.fila || p, tr('New', 'Nuevo'))}${registro(buscar(x.ref_tabla, x.ref_id), tr('Already there', 'Ya estaba'))}</div>`;
       si = tr('Duplicate: remove the old one', 'Es duplicado: quitar el anterior'); no = tr('They are different', 'Son distintos');
+    } else if (x.tipo === 'cambio') {
+      // [vigía 22-dic-2026] La aerolínea movió un vuelo que ya está en el viaje: antes / ahora; confirmar pone la hora nueva en esa misma fila.
+      cuerpo = cambioHTML(p, buscar(x.ref_tabla, x.ref_id));
+      si = tr('Use the new time', 'Poner la hora nueva'); no = tr('Keep it as it was', 'Dejar como estaba');
     } else if (x.tipo === 'reingreso') {
       cuerpo = registro(buscar(x.ref_tabla, x.ref_id) || p.fila || p, tr('Removed record', 'Registro quitado'));
       si = tr('Bring it back', 'Restaurarlo'); no = tr('Leave it removed', 'Dejarlo quitado');
     }
     return `<div class="hall bandeja-item" data-pc="${esc(x.id)}" data-tipo="${esc(x.tipo)}"><div class="x"><small>${esc(TIPO()[x.tipo] || x.tipo)}${x.creado ? ` · ${esc(fechaTxt(x.creado))}` : ''}</small>
-      <b>${esc(x.motivo || '')}</b>${x.recorte ? `<q class="pc-recorte">${esc(x.recorte)}</q>` : ''}${cuerpo}</div>
+      <b>${x.tipo === 'cambio' ? '' : esc(x.motivo || '')}</b>${x.recorte ? `<q class="pc-recorte">${esc(x.recorte)}</q>` : ''}${cuerpo}</div>
       <div class="acc"><button type="button" class="prim" data-bandeja="${esc(x.id)}" data-accion="confirmar">${si}</button><button type="button" class="liga" data-bandeja="${esc(x.id)}" data-accion="descartar" ${x.tipo === 'pago' || x.tipo === 'reserva' ? ` aria-label="${esc(`${no} ${TIPO()[x.tipo].toLowerCase()}${x.motivo ? ': ' + x.motivo : ''}`)}"` : ''}>${no}</button></div></div>`;
   };
   return `<section class="bandeja" aria-labelledby="bandeja-t"><h2 id="bandeja-t">${tr('To confirm', 'Por confirmar')} <span class="n">${xs.length}</span></h2>

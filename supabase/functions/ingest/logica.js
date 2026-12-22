@@ -59,6 +59,10 @@ function filaBase(c, rol, { mensajeId = null, indice = 0, viaje = null } = {}) {
     if (!c.origen || !c.destino) return pc('missing_route');
     r = { tabla: 'traslados', ...unica(c, rol, mensajeId, indice, d, 'boleto'), parecido: c.boleto || c.confirmacion ? null : { d, de: c.origen, a: c.destino },
       fila: { d, de: c.origen, a: c.destino, sale: c.hora, llega: c.hora_llegada, medio: c.medio || null, boleto: c.boleto || c.confirmacion || 'in the email', origen, editado_por: rol } };
+    // Vigía de cambios (22-dic-2026): un vuelo con número se compara en la base con lo que ya está en el plan o en traslados (mismo número, día ±1).
+    // Si ya está con otra hora, queda «Cambió» (antes / ahora) en la bandeja y nada se escribe solo; con la misma hora es repetido.
+    const vuelo = numeroVuelo(c.medio);
+    if (vuelo) r.vuelo = { numero: vuelo, d, d_llega: d2 || d, sale: c.hora || null, llega: c.hora_llegada || null };
   } else if (c.tipo === 'restaurante' || c.tipo === 'entrada') {
     if (!c.nombre) return pc('missing_name');
     const hora = c.hora || '12:00';
@@ -71,6 +75,15 @@ function filaBase(c, rol, { mensajeId = null, indice = 0, viaje = null } = {}) {
   r.por_confirmar = llm ? 'extraida_por_modelo' : 'correo_sin_verificar';
   if (!r.clave) delete r.clave;
   return r;
+}
+
+// «vuelo ZZ 123», «ZZ123», «Aerolínea ZZ 123» → «ZZ123». Solo con la palabra vuelo/flight/volo o con el formato de aerolínea (2 caracteres + 1 a 4 dígitos).
+export function numeroVuelo(medio) {
+  const t = String(medio || '').toUpperCase();
+  if (!t) return null;
+  const m = t.match(/(?:^|[^A-Z0-9])([A-Z]{2}|[A-Z][0-9]|[0-9][A-Z])\s?0*(\d{1,4})(?![0-9])/);
+  if (!m || (!/\b(VUELO|FLIGHT|VOLO|VOL)\b/.test(t) && !/^\s*[A-Z0-9]{2}\s?0*\d{1,4}\s*$/.test(t))) return null;
+  return m[1] + m[2];
 }
 
 export function filaDeReserva(c, rol, opciones) {
@@ -89,7 +102,7 @@ export function itemReserva(f) {
     return { descartar: f?.motivo || 'descartada' }; // solo la fecha legible fuera del viaje llega aquí (descarte cierto)
   }
   const clave = f.fila.ingesta_clave;
-  if (f.por_confirmar) return { por_confirmar: true, motivo: f.por_confirmar, huella: 'reserva:' + clave, propuesta: { tabla: f.tabla, fila: f.fila }, ...(f.clave ? { clave: f.clave } : {}), ...(f.parecido ? { parecido: f.parecido } : {}) };
+  if (f.por_confirmar) return { por_confirmar: true, motivo: f.por_confirmar, huella: 'reserva:' + clave, propuesta: { tabla: f.tabla, fila: f.fila }, ...(f.clave ? { clave: f.clave } : {}), ...(f.parecido ? { parecido: f.parecido } : {}), ...(f.vuelo ? { vuelo: f.vuelo } : {}) };
   return { tabla: f.tabla, fila: f.fila, ...(f.clave ? { clave: f.clave } : {}), ...(f.parecido ? { parecido: f.parecido } : {}) };
 }
 // MODO SIN LLAVES (9-dic-2026): un correo sin marcado estructurado y SIN modelo no se reintenta sin fin (antes: 500). Queda «por confirmar» con motivo

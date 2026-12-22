@@ -48,7 +48,8 @@ ORDEN=(2026-12-09_endurecer 2026-12-09_funciones_codex 2026-12-09_codex_sql 2026
        2026-12-09_lugares_reco 2026-12-09_ola1_dia 2026-12-09_ola1_gastos 2026-12-09_ola1_integridad 2026-12-09_ola1_pendientes
        2026-12-10_ola3_reabrir_ronda 2026-12-10_plan_reservado_d 2026-12-10_r9_i_reservas_docs 2026-12-10_r9_m_seguridad_cuenta
        2026-12-10_r9_k_acuerdos_comer 2026-12-10_r9_u_votos 2026-12-10_r9_s_vuelta2b 2026-12-10_r9_w_todo_trip 2026-12-10_registro_solo_admitidos
-       2026-12-12_v53_dinero 2026-12-12_v53_dinero_2 2026-12-12_v53_ingest 2026-12-12_v53_recos 2026-12-12_v53_obs 2026-12-12_v53_acuerdos_texto_en)
+       2026-12-12_v53_dinero 2026-12-12_v53_dinero_2 2026-12-12_v53_ingest 2026-12-12_v53_recos 2026-12-12_v53_obs 2026-12-12_v53_acuerdos_texto_en
+       2026-12-22_vigia_cambios)
 EXCLUIDAS=(2026-12-09_aplicar_pendiente)
 TABLAS=(plan tareas lugares evidencias slots candidatas)
 typeset -A ESPERADO=(plan 62 tareas 11 lugares 134 evidencias 377 slots 41 candidatas 255)

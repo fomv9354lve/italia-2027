@@ -24,7 +24,7 @@ echo "batería · $(date '+%Y-%m-%d %H:%M') · sw=$V · BASE=${BASE:-(sin BASE: 
 # Piden una base Supabase local (docker/psql, 54321/54322): se corren aparte con scripts/auditoria/base_local.sh.
 # Piden argumentos obligatorios (puerto, ruta, etc.): se corren a mano.
 # Medidores y cargadores: no son pruebas (sin aserción ni código de salida), aunque vivan junto a ellas.
-EXCLUIR_NODE=" prueba_privacidad_servidor prueba_migracion prueba_p9_votos_salida "                        # base local (la línea base de Node es 97 de 97 sin estas)
+EXCLUIR_NODE=" prueba_privacidad_servidor prueba_migracion prueba_p9_votos_salida prueba_vigia_cambios "                        # base local (la línea base de Node es 97 de 97 sin estas)
 EXCLUIR_PY=" prueba_cert_borrar_mientras_edita prueba_cert_primer_uso prueba_cert_sin_conexion prueba_compat_v49_local prueba_ola1_integridad prueba_ola1_integridad_local prueba_ola3_integridad prueba_p9_seguridad_local prueba_p9_votos_salida prueba_r9_base_local prueba_votacion_salida_local "   # base local
 EXCLUIR_PY="$EXCLUIR_PY prueba_contrato_local prueba_dos_cuentas_ui "                                       # base local y argumentos
 EXCLUIR_PY="$EXCLUIR_PY prueba_buscador_respaldo prueba_red_vuelve prueba_sin_migracion "                    # piden argumentos (a mano)
