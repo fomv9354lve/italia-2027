@@ -2,6 +2,7 @@
 // Cada hallazgo: {regla, sev: 'rojo'|'ambar'|'info', d, txt, evidencia:{tabla,id}, accion}
 
 import { distM as distTiempos } from './motor/tiempos.js';
+import { PAQUETE, CIU_EN, CIU_IT, ES_TRASLADO } from './paquete.js';
 
 // Idioma de la interfaz: 'en' o 'es'. Lo fija la app según el perfil de cada persona.
 export let IDIOMA = 'en';
@@ -37,7 +38,7 @@ export const DIA_ES = { dom: 'domingo', lun: 'lunes', mar: 'martes', mie: 'miér
 export const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 export const DIA_EN = { dom: 'Sunday', lun: 'Monday', mar: 'Tuesday', mie: 'Wednesday', jue: 'Thursday', vie: 'Friday', sab: 'Saturday' };
 export const MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const CIU_EN = { Roma: 'Rome', 'Nápoles': 'Naples', Pompeya: 'Pompeii', Florencia: 'Florence', Venecia: 'Venice' };
+export { CIU_EN };
 export const ciu = c => IDIOMA === 'es' ? c : (CIU_EN[c] || c);
 export const MOMENTO_EN = { desayuno: 'breakfast', comida: 'lunch', aperitivo: 'aperitivo', cena: 'dinner' };
 // Una sola regla de a qué servicio de comida pertenece una actividad del plan: por su hora (ventana de cada servicio, con 30 min de holgura;
@@ -256,7 +257,7 @@ const RECHAZO_PATRON = [
   ['voto_ya_enviado', /ya se envi/i], ['votacion_cerrada', /votaci[oó]n de este slot est[aá] cerrada/i], ['faltan_votos', /Faltan los dos votos/i],
   ['lugar_vetado', /tiene un veto/i], ['ya_decidido', /ya est[aá] decidido|Solo se reabre|Solo se reserva/i], ['turno_del_otro', /empate lo decide el otro/i],
   ['no_empatado', /no est[aá] entre los empatados/i], ['sin_primer_turno', /acordar qui[eé]n elige primero/i], ['resultado_otro', /resultado del voto es otro/i], ['sin_resultado', /todav[ií]a no da un resultado/i], ['lugar_cerrado', /cerrado ese d[ií]a/i],
-  ['no_candidata', /no es candidata/i], ['no_existe', /No existe ese/i], ['solo_miembros', /Solo miembros|iniciar sesi[oó]n|no es miembro/i], ['solo_tu_voto', /Solo puedes votar por ti/i],
+  ['no_candidata', /no es candidata/i], ['no_existe', /No existe ese/i], ['dia_fuera', /dia_fuera_del_viaje/i], ['solo_miembros', /Solo miembros|iniciar sesi[oó]n|no es miembro/i], ['solo_tu_voto', /Solo puedes votar por ti/i],
 ];
 const RECHAZO_TXT = {
   ronda_cerrada: ['The vote moved to a new round; vote again.', 'La votación cambió de ronda; vuelve a votar.'],
@@ -277,6 +278,7 @@ const RECHAZO_TXT = {
   sin_primer_turno: ['You have not agreed yet who chooses first in a tie (Trip → Together).', 'Todavía no acuerdan quién elige primero en un empate (Viaje → Juntos).'],
   no_candidata: ['That place is not an option for this meal.', 'Ese lugar no es una opción de esta comida.'],
   no_existe: ['That item no longer exists. Reload and try again.', 'Eso ya no existe. Recarga e inténtalo otra vez.'],
+  dia_fuera: ['That day is outside the trip. Choose another one.', 'Ese día está fuera del viaje. Elige otro.'],
   solo_miembros: ['Only the two travelers can do this. Sign in again.', 'Solo los dos viajeros pueden hacerlo. Vuelve a iniciar sesión.'],
   solo_tu_voto: ['You can only vote for yourself.', 'Solo puedes votar por ti.'],
 };
@@ -370,7 +372,6 @@ export function letreroResultado(r, voto = {}, yo = null) {
 // (día del traslado menos día del tramo). Si hay duda, el tramo NO se da por cubierto: lleva `posibles` para preguntar. Un traslado nunca cubre dos tramos.
 // v53 (PEND-01): también el del día exacto tiene que ser del mismo par (origen y destino): una excursión o un taxi al aeropuerto ese día no resuelve el tramo.
 // La ciudad se reconoce en español, inglés o italiano, y con la estación detrás («Roma Termini», «Firenze S.M.N.»).
-const CIU_IT = { Roma: 'Roma', 'Nápoles': 'Napoli', Pompeya: 'Pompei', Florencia: 'Firenze', Venecia: 'Venezia' };
 const claveCiudad = c => { const p = PLANO(c).trim(); const es = Object.keys(CIU_EN).find(k => [k, CIU_EN[k], CIU_IT[k]].filter(Boolean).some(a => p === PLANO(a) || p.startsWith(PLANO(a) + ' '))); return es ? PLANO(es) : p; };
 const mismoPar = (t, x) => !!claveCiudad(t.de) && claveCiudad(t.de) === claveCiudad(x.de) && claveCiudad(t.a) === claveCiudad(x.a);
 export function tramosViaje(ciudadDe, tras) {
@@ -416,7 +417,7 @@ export function estadoHotel(h, pagos) {
   if (String(h?.confirmacion ?? '').trim() === '') return 'tentativa';
   const costo = +(h && h.costo_eur);
   if (costo > 0 && Array.isArray(pagos)) {
-    const ps = reales(pagos), eur = p => (p.monto_eur != null && !isNaN(+p.monto_eur) ? +p.monto_eur : p.moneda === 'EUR' ? +p.monto : null);
+    const ps = reales(pagos), eur = p => (p.monto_eur != null && !isNaN(+p.monto_eur) ? +p.monto_eur : p.moneda === PAQUETE.dinero.base ? +p.monto : null);
     const lig = ps.filter(p => p.bruto?.hotel_id === h.id && reembolsaDe(p) == null), ids = new Set(lig.map(p => p.id));
     const neto = lig.reduce((a, p) => a + (eur(p) ?? 0), 0) - ps.filter(p => reembolsaDe(p) != null && ids.has(reembolsaDe(p))).reduce((a, p) => a + (eur(p) ?? 0), 0);
     if (neto >= costo - 0.005) return 'pagada';
@@ -430,8 +431,8 @@ export function coberturaViaje(E = {}) {
   const mismaCiudad = (h, c) => !h.ciudad || !c || [h.ciudad, CIU_EN[h.ciudad]].filter(Boolean).some(x => [c, CIU_EN[c]].filter(Boolean).some(y => PLANO(x) === PLANO(y)));
   // v53 (PEND-06): `confirmada` = la cubre un hotel con número de confirmación; registrada sin número sigue cubriendo la noche, pero se dice aparte.
   // `cubierta` = hay un hotel registrado (ya no es «falta hotel»); `confirmada` = alguno de esos hoteles está confirmado o pagado; `tentativa` = registrada pero solo con estancias sin confirmar.
-  const cubre = d => hoteles.filter(h => h.desde <= d && d < h.hasta && mismaCiudad(h, ciudadDe(d)));
-  const noches = DIAS.slice(0, -1).map(d => { const hs = cubre(d), confirmada = hs.some(h => estadoHotel(h, E.pagos) !== 'tentativa'); return { d, ciudad: ciudadDe(d), cubierta: hs.length > 0, confirmada, tentativa: hs.length > 0 && !confirmada }; });
+  const hotelesDeNoche = d => hoteles.filter(h => h.desde <= d && d < h.hasta && mismaCiudad(h, ciudadDe(d)));
+  const noches = DIAS.slice(0, -1).map(d => { const hs = hotelesDeNoche(d), confirmada = hs.some(h => estadoHotel(h, E.pagos) !== 'tentativa'); return { d, ciudad: ciudadDe(d), cubierta: hs.length > 0, confirmada, tentativa: hs.length > 0 && !confirmada }; });
   const bases = [];
   for (const n of noches) {
     const b = bases[bases.length - 1];
@@ -504,7 +505,6 @@ const horaV = h => HORA_V.test(String(h ?? '').trim()) ? min(String(h).trim()) :
 const textoV = p => (IDIOMA === 'en' && p?.txt_en) || p?.txt || '';
 const ES_SALIDA = /\bvuelos?\b|\bflights?\b|aeropuerto|airport|despeg|\btakes? ?off\b|\bdepart|\bflying home\b|\bregreso a casa\b/i;
 export const esSalidaPlan = p => !!p && ES_SALIDA.test(`${p.txt || ''} ${p.txt_en || ''}`) && !esAterrizaje(p);
-const ES_TRASLADO = /\b(traslados?|transfers?)\b|→|\b(tren|train|treno|frecciarossa|italo|regionale|autob[uú]s|bus|ferry|traghetto|aliscafo|hydrofoil|coche|car|drive)\b[^.;]{0,30}?\b(a|al|hacia|to)\b/i;
 export const esTrasladoPlan = p => !!p && ES_TRASLADO.test(`${p.txt || ''} ${p.txt_en || ''}`) && !esAterrizaje(p) && !esSalidaPlan(p);
 /** Duración escrita en el texto de una actividad: «(unas 4 h)», «2 h 30», «1h15», «3.5 horas», «90 min». Entre 5 min y 14 h; «a las 21 h» no cuenta. */
 export function durDeTexto(t) {
@@ -594,6 +594,7 @@ export function franjasDe({ lugar = null, texto = '', d = null } = {}) {
   for (const m of t.matchAll(/(\d{1,2})(?:[:.](\d{2}))?\s*(?:-|–|—|\ba\b|\bto\b)\s*(\d{1,2})(?:[:.](\d{2}))?(?!\s*(?:eur|€|%|\d))/gi)) {
     const a = +m[1] * 60 + +(m[2] || 0), b = +m[3] * 60 + +(m[4] || 0);
     if (+m[1] < 24 && +m[3] <= 24 && a < b) out.push([a, b]);
+    else if (m[2] && m[4] && +m[1] < 24 && b <= 360 && a >= 720) out.push([a, b + 1440]); // v54: «19:00-02:00» cierra pasada la medianoche
   }
   if (out.length) return out;
   const u = /\b(?:abre|desde|opens?|from)\s*(?:a las\s*|at\s*)?~?\s*(\d{1,2})[:.](\d{2})/i.exec(t);
@@ -627,6 +628,20 @@ export function huecoDisponible({ disp = null, dur = 60, franjas = null, desde =
   res.choques = bus.filter(o => o.a < hi && o.fin > lo);
   return res;
 }
+/** v54: huecoDisponible contando el camino desde lo anterior y hacia lo siguiente. `viaje(o)` → { min, ruta } con lo MENOS que puede tardar entre el lugar y la
+ *  actividad ocupada `o` (null si no se sabe: un camino desconocido no vale cero, se apartan VIAJE_SIN_DATO min y se dice). Se resta de los dos lados con ese mínimo: si ni así cabe, no cabe. → lo mismo que huecoDisponible, y además
+ *  `ruta`: true solo si lo de antes y lo de después tienen ruta calculada (lo demás es «podría caber»); motivo 'viaje' con `con` = la actividad a la que no se llega. */
+export const VIAJE_SIN_DATO = 15;
+export function huecoConViaje({ disp = null, viaje = null, ...op } = {}) {
+  const sin = huecoDisponible({ disp, ...op }); if (typeof viaje !== 'function' || !disp?.ocupados?.length) return { ...sin, ruta: false };
+  const bus = disp.ocupados.map(o => { const v = viaje(o), m = !v ? VIAJE_SIN_DATO : Number(v.min) > 0 ? +v.min : 0; return { ...o, a0: o.a, fin0: o.fin, a: o.a - m, fin: o.fin + m, viaje: m, sinDato: !v, ruta: !!v?.ruta }; });
+  const res = huecoDisponible({ disp: { ...disp, ocupados: bus }, ...op });
+  const antes = t => bus.filter(o => o.fin <= t).sort((x, y) => y.fin - x.fin)[0], luego = t => bus.filter(o => o.a >= t).sort((x, y) => x.a - y.a)[0];
+  if (res.cabe) { const v = [antes(res.ini), luego(res.fin)].filter(Boolean); return { ...res, descontado: v.some(o => o.viaje > 0), ruta: v.length > 0 && v.every(o => o.ruta) }; }
+  if (!sin.cabe) return { ...sin, ruta: false };
+  const con = bus.filter(o => o.viaje && o.a < sin.fin && o.fin > sin.ini).sort((x, y) => (x.a0 >= sin.fin ? 0 : 1) - (y.a0 >= sin.fin ? 0 : 1) || x.a0 - y.a0)[0];
+  return con ? { ...res, motivo: 'viaje', con: { ...con, sigue: con.a0 >= sin.fin }, ruta: false } : { ...res, ruta: false };
+}
 // v51 (N4): duraciones en horas y minutos («1 h 20 min»), nunca en decimales («1.3 h»).
 export const durHM = m => { m = Math.round(Number(m) || 0); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
 const durTxt = durHM;
@@ -647,10 +662,15 @@ export function textoNoCabe(res, { nombre: n = '', d = null, quien = 'ambos', yo
     return `${cab}: ${tr('that day', 'ese día')} ${que}; ${libre}.`;
   }
   if (res.motivo === 'llegada' && L) {
-    if (L.tipo === 'antes_de_llegar') return `${cab}: ${tr('you have not arrived in Italy yet that day', 'ese día todavía no llegan a Italia')}.`;
+    if (L.tipo === 'antes_de_llegar') return `${cab}: ${tr(...PAQUETE.txt.antes_de_llegar)}.`;
     if (L.tipo === 'llegada_ciudad' || L.tipo === 'llegada_desconocida') return `${cab}: ${L.tipo === 'llegada_ciudad' ? tr(`the ${L.txt} transfer arrives at ${L.h}`, `el traslado ${L.txt} llega a las ${L.h}`) : tr(`the ${L.txt} transfer leaves at ${L.h} and has no arrival time yet`, `el traslado ${L.txt} sale a las ${L.h} y todavía no tiene hora de llegada`)}; ${h ? tr(`it can start from ${hh(res.desde)}`, `se puede desde las ${hh(res.desde)}`) : tr(`after that there is no free gap of ${dur}`, `después no queda un hueco libre de ${dur}`)}.`;
     const q = L.de && L.de !== 'ambos' ? nombre(L.de) : null;
     return `${cab}: ${q ? tr(`${q} lands at ${L.h}`, `${q} aterriza a las ${L.h}`) : tr(`you land at ${L.h}`, `aterrizan a las ${L.h}`)} ${h ? tr(`and needs ${MARGEN_ATERRIZAJE.min} to ${MARGEN_ATERRIZAJE.max} min for passport control and baggage; it can start from ${hh(res.desde)}`, `y hacen falta de ${MARGEN_ATERRIZAJE.min} a ${MARGEN_ATERRIZAJE.max} min para migración y equipaje; se puede desde las ${hh(res.desde)}`) : tr(`and needs ${MARGEN_ATERRIZAJE.min} to ${MARGEN_ATERRIZAJE.max} min for passport control and baggage; after that there is no free gap of ${dur}`, `y hacen falta de ${MARGEN_ATERRIZAJE.min} a ${MARGEN_ATERRIZAJE.max} min para migración y equipaje; después no queda un hueco libre de ${dur}`)}${!h && res.franjas && res.franjas.length ? tr(` while it is open (${res.franjas.map(([a, b]) => `${hh(a)} to ${hh(b)}`).join(' and ')})`, ` dentro de su horario (${res.franjas.map(([a, b]) => `${hh(a)} a ${hh(b)}`).join(' y de ')})`) : ''}.`;
+  }
+  if (res.motivo === 'viaje' && res.con) {
+    const o = res.con, al = o.ruta ? tr('about', 'unos') : tr('at least', 'al menos');
+    if (o.sinDato) return `${cab}: ${o.sigue ? tr(`it leaves no time to get to ${o.txt} at ${o.h}, and that trip is not calculated`, `no deja tiempo para ir a ${o.txt} a las ${o.h}, y ese camino no está calculado`) : tr(`it leaves no time to get here from ${o.txt} (${o.h}), and that trip is not calculated`, `no deja tiempo para llegar desde ${o.txt} (${o.h}), y ese camino no está calculado`)}.`;
+    return `${cab}: ${o.sigue ? tr(`with ${al} ${o.viaje} min of travel you would not make ${o.txt} at ${o.h}`, `con ${al} ${o.viaje} min de camino no se llega a ${o.txt} a las ${o.h}`) : tr(`${o.txt} (${o.h}) ends too late: getting here takes ${al} ${o.viaje} min`, `${o.txt} (${o.h}) termina muy tarde: llegar aquí toma ${al} ${o.viaje} min`)}.`;
   }
   if (res.motivo === 'cerrado') return `${cab}: ${tr('it is closed that day', 'ese día cierra')}.`;
   if (res.motivo === 'horario') return `${cab}: ${h ? tr(`it is open ${res.franjas.map(([a, b]) => `${hh(a)} to ${hh(b)}`).join(' and ')}, and a visit of ${dur} does not fit at that time`, `abre de ${res.franjas.map(([a, b]) => `${hh(a)} a ${hh(b)}`).join(' y de ')}, y a esa hora no cabe una visita de ${dur}`) : tr(`it is open ${res.franjas.map(([a, b]) => `${hh(a)} to ${hh(b)}`).join(' and ')}, and in those hours there is no free gap of ${dur}`, `abre de ${res.franjas.map(([a, b]) => `${hh(a)} a ${hh(b)}`).join(' y de ')}, y en ese horario no queda un hueco libre de ${dur}`)}.`;
@@ -1810,12 +1830,12 @@ const fila_propuesta = c => ({ id: '__propuesta', d: c.d, h: c.h, quien: c.quien
 /** Reserva ya hecha que la propuesta pisaría: misma persona (o ambos), horas conocidas y encimadas. null si no hay. Una reserva hecha no se modifica ni se encima. */
 export function bloqueoPropuesta(c, E) {
   if (c?.tabla !== 'plan' || !HHMM.test(String(c.h || '').trim()) || !c.quien) return null;
-  const a = min(c.h.trim()), fa = a + (Number(c.dur_min) > 0 ? Number(c.dur_min) : 0);
+  const a = min(c.h.trim()), finA = a + (Number(c.dur_min) > 0 ? Number(c.dur_min) : 0);
   for (const p of vivos(E.plan)) {
     if (p.d !== c.d || !p.reservado || p.cancelada || reservaDeOtroDia(p) || !HHMM.test(String(p.h || '').trim())) continue;
     if (!(p.quien === 'ambos' || c.quien === 'ambos' || p.quien === c.quien)) continue;
     const b = min(p.h.trim()), fb = b + (Number(p.dur_min) > 0 ? Number(p.dur_min) : 0);
-    if ((a < fb && b < fa) || a === b) return { id: p.id ?? null, txt: p.txt, h: p.h, motivo: tr(`${p.txt} at ${p.h} is already booked: it is not changed or overlapped from here`, `${p.txt} a las ${p.h} ya está reservado: no se cambia ni se encima desde aquí`) };
+    if ((a < fb && b < finA) || a === b) return { id: p.id ?? null, txt: p.txt, h: p.h, motivo: tr(`${p.txt} at ${p.h} is already booked: it is not changed or overlapped from here`, `${p.txt} a las ${p.h} ya está reservado: no se cambia ni se encima desde aquí`) };
   }
   return null;
 }
@@ -1834,11 +1854,11 @@ export function afectaPropuesta(c, estado, hoy = new Date()) {
 /** [8a · A10] Choque entre dos propuestas del mismo turno: la que se va a guardar se encima con una que este turno ya guardó (mismo día, misma persona o «ambos», horas conocidas). null si no hay. */
 export function choqueConLote(c, lote) {
   if (c?.tabla !== 'plan' || !lote?.filas?.length || !HHMM.test(String(c.h || '').trim()) || !c.quien) return null;
-  const a = min(c.h.trim()), fa = a + (Number(c.dur_min) > 0 ? Number(c.dur_min) : 0);
+  const a = min(c.h.trim()), finA = a + (Number(c.dur_min) > 0 ? Number(c.dur_min) : 0);
   for (const p of lote.filas) {
     if (p.tabla !== 'plan' || p.d !== c.d || !HHMM.test(String(p.h || '').trim()) || !p.quien || !(p.quien === 'ambos' || c.quien === 'ambos' || p.quien === c.quien)) continue;
     const b = min(p.h.trim()), fb = b + (Number(p.dur_min) > 0 ? Number(p.dur_min) : 0);
-    if ((a < fb && b < fa) || a === b) return { txt: p.txt, h: p.h, motivo: tr(`It overlaps with ${p.txt} at ${p.h}, which you just added. Nothing was saved for this one: change a time and add it again.`, `Se encima con ${p.txt} a las ${p.h}, que acabas de agregar. No se guardó esta: cambia una hora y agrégala de nuevo.`) };
+    if ((a < fb && b < finA) || a === b) return { txt: p.txt, h: p.h, motivo: tr(`It overlaps with ${p.txt} at ${p.h}, which you just added. Nothing was saved for this one: change a time and add it again.`, `Se encima con ${p.txt} a las ${p.h}, que acabas de agregar. No se guardó esta: cambia una hora y agrégala de nuevo.`) };
   }
   return null;
 }
@@ -1846,14 +1866,14 @@ export function choqueConLote(c, lote) {
  *  lo del plan con hora y las comidas elegidas) + huecoDisponible (y el horario del lugar si se conoce) + textoNoCabe. → null si cabe o aún no se puede
  *  comparar (sin hora o sin participante); si no, el texto de por qué no cabe. `encaje` = { disp, franjas, yo } que calcula la app con su propia
  *  disponibilidad (dispDia); sin `disp` se calcula aquí con lo que hay en E. Sin duración se usan 60 min, como «Agregar al día». */
-export function noCabePropuesta(c, E = {}, { disp = null, franjas, yo = null } = {}) {
+export function noCabePropuesta(c, E = {}, { disp = null, franjas, yo = null, viaje = null } = {}) {
   if (c?.tabla !== 'plan' || !HHMM.test(String(c.h || '').trim()) || !c.quien || c.d == null) return null;
   const h = c.h.trim(), a = min(h), dur = Number(c.dur_min) > 0 ? +c.dur_min : 60;
   const D = disp || disponibilidadDia({ d: c.d, quien: c.quien, plan: E.plan || [], traslados: E.traslados || [], ultimoDia: DIAS.length ? DIAS[DIAS.length - 1] : null,
     comidas: (E.slots || []).filter(s => s.d === c.d && s.elegido).map(s => ({ id: s.id, h: s.reserva_hora || s.h || MOMENTO_H[s.momento], dur_min: 90, txt: (E.lugares || []).find(l => l.id === s.elegido)?.nombre || s.elegido })) });
   if (franjas === undefined) { const k = normTxt(c.lugar || c.txt), l = k ? vivos(E.lugares || []).find(x => normTxt(x.nombre) === k) : null; franjas = l ? franjasDe({ lugar: l, d: c.d }) : null; }
   // Sin salida ese día, terminar después de medianoche no es «no cabe» (la ventana normal del día acaba a las 24:00).
-  const res = huecoDisponible({ disp: D.hasta == null ? { ...D, hasta: Math.max(1440, a + dur) } : D, dur, franjas, desde: a, hasta: a + dur, paso: 1 });
+  const res = huecoConViaje({ viaje, disp: D.hasta == null ? { ...D, hasta: Math.max(1440, a + dur) } : D, dur, franjas, desde: a, hasta: a + dur, paso: 1 });
   return res.cabe ? null : textoNoCabe(res, { nombre: c.txt, d: c.d, quien: c.quien, yo, h });
 }
 /** Revalida al aplicar: { ok:true } o { ok:false, motivo:'cambio'|'bloqueo'|'no_cabe', texto }. `lote` (opcional) = lo que este mismo turno ya escribió: no cuenta como cambio ajeno, pero un choque con ello sí se avisa. */
@@ -1875,7 +1895,7 @@ export function revalidarPropuesta(c, E, huella0, lote = null, encaje = null) {
 // La propuesta llega ya traducida por el servidor (id de la fila y `antes` = lo que el servidor leyó). Aquí se comprueba: que la fila exista y siga vigente,
 // que no haya cambiado desde que se propuso, que no haya empezado (hora de Italia), que el destino sea del viaje y no haya pasado, que no pise una reserva
 // hecha y que quepa en el nuevo sitio con la MISMA regla que «Agregar al día» (noCabePropuesta), sin contar la propia actividad. Si algo falla no se aplica y se dice por qué.
-const horaRomaTxt = (ahora = new Date()) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(ahora).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`; };
+const horaRomaTxt = (ahora = new Date()) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: PAQUETE.zona, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(ahora).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`; };
 const inicioDiaHora = (d, h) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(h ?? '').trim()); return `${fecha(+d).toISOString().slice(0, 10)} ${m ? m[1].padStart(2, '0') + ':' + m[2] : '00:00'}`; };
 /** ¿Empieza (d, h) antes de `ahora`, a la hora de Italia? */
 export const empezoEnItalia = (d, h, ahora = new Date()) => inicioDiaHora(d, h) <= horaRomaTxt(ahora);
@@ -1909,11 +1929,11 @@ export function revisarMover(c, E, { ahora = new Date(), encaje = {}, huella0 } 
   if (huella0 !== undefined && huellaMover(c, E) !== huella0) return no('huella', tr('That changed since I suggested it.', 'Eso cambió desde que lo propuse.') + nada + tr(' Ask again to see it with the current data.', ' Vuelve a preguntar para verlo con los datos de ahora.'));
   if (+fila.d !== +a.d || hN(fila.h) !== hN(a.h) || String(fila.quien ?? '') !== String(a.quien ?? '') || String(fila.txt ?? '').slice(0, 200) !== String(a.txt ?? '') || !mismoInstante(fila.editado, a.editado))
     return no('cambio', tr('That changed since I suggested it.', 'Eso cambió desde que lo propuse.') + nada + tr(' Ask again to see it with the current data.', ' Vuelve a preguntar para verlo con los datos de ahora.'));
-  if (empezoEnItalia(fila.d, fila.h, ahora)) return no('empezada', tr('It already started or is over (Italy time).', 'Ya empezó o ya pasó (hora de Italia).') + nada);
+  if (empezoEnItalia(fila.d, fila.h, ahora)) return no('empezada', tr(`It already started or is over (${PAQUETE.txt.hora_de[0]}).`, `Ya empezó o ya pasó (${PAQUETE.txt.hora_de[1]}).`) + nada);
   const compromisos = compromisosDe(fila, E.pagos);
   if (c.accion === 'quitar') return { ok: true, fila, compromisos };
   if (DIAS.length && !DIAS.includes(+c.d)) return no('fuera', tr('That day is not part of the trip.', 'Ese día no es del viaje.') + nada);
-  if (empezoEnItalia(c.d, c.h, ahora)) return no('destino_pasado', tr('That day and time are already past (Italy time).', 'Ese día y esa hora ya pasaron (hora de Italia).') + nada);
+  if (empezoEnItalia(c.d, c.h, ahora)) return no('destino_pasado', tr(`That day and time are already past (${PAQUETE.txt.hora_de[0]}).`, `Ese día y esa hora ya pasaron (${PAQUETE.txt.hora_de[1]}).`) + nada);
   const resto = { ...E, plan: (E.plan || []).filter(p => p !== fila) }, nueva = { tabla: 'plan', d: +c.d, h: c.h, quien: fila.quien, txt: fila.txt, lugar: fila.lugar || null, dur_min: fila.dur_min || null };
   const b = bloqueoPropuesta(nueva, resto); if (b) return no('bloqueo', b.motivo + '.' + nada);
   const nc = noCabePropuesta(nueva, resto, encaje || {}); if (nc) return no('no_cabe', nc + nada);
@@ -1946,8 +1966,8 @@ export const conversionPendiente = p => p?.monto_eur == null && p?.bruto?.conver
 export function aEur(p, tc) {
   if (p.monto_eur != null && !isNaN(+p.monto_eur)) return +p.monto_eur;
   if (conversionPendiente(p)) return null;
-  const m = (p.moneda || 'EUR').toUpperCase();
-  if (m === 'EUR') return +p.monto;
+  const m = (p.moneda || PAQUETE.dinero.base).toUpperCase();
+  if (m === PAQUETE.dinero.base) return +p.monto;
   // [ola 1, S03] el tipo de cambio queda fijado por transacción: si el pago guardó el suyo (tc_eur) se usa ese; si no, NO se recalcula en silencio con el de hoy (movería saldos viejos): queda «pendiente de convertir».
   return +p.tc_eur > 0 ? +p.monto / +p.tc_eur : null;
 }

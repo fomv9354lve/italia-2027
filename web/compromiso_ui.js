@@ -3,6 +3,7 @@
 import { tr, ciu, nombre, diaLargo } from './reglas.js';
 import { irA, webSegura } from './sigue_ui.js';
 import { esDiaDelViaje } from './motor/sigue.js';
+import { PAQUETE } from './paquete.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -36,7 +37,7 @@ export function compromisoHTML(c) {
   const titulo = { reencuentro: tr('You meet again', 'Se ven de nuevo'), traslado: tr('Getting there', 'Traslado'), actividad: tr('Activity', 'Actividad') }[c.tipo] || tr('Activity', 'Actividad');
   const finOtroDia = hora(c.fin) && Number.isInteger(c.fin_d) && c.fin_d !== c.d && esDiaDelViaje(c.fin_d) ? ` (${diaLargo(c.fin_d)})` : '';
   const fin = hora(c.fin) ? ` ${tr('until', 'hasta')} ${c.fin}${finOtroDia}` : '';
-  const cuando = `<div class="pc-hora"><b>${esc(c.h)}</b>${esc(fin)}<span>${tr('Rome time', 'hora de Roma')} · ${esc(esDiaDelViaje(c.d) ? diaLargo(c.d) : '')}</span></div>`;
+  const cuando = `<div class="pc-hora"><b>${esc(c.h)}</b>${esc(fin)}<span>${tr(...PAQUETE.txt.hora_corta)} · ${esc(esDiaDelViaje(c.d) ? diaLargo(c.d) : '')}</span></div>`;
   let que = c.texto ? T(c.texto, c.texto_en) : '';
   if (c.tipo === 'traslado' && c.ruta) {
     const de = c.ruta.de ? ciu(c.ruta.de) : '', a = c.ruta.a ? ciu(c.ruta.a) : '';

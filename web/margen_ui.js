@@ -4,6 +4,7 @@
 import { tr } from './reglas.js';
 import { MINUTOS } from './reencuentro_ui.js';
 import { evaluar, firma, formatoInstante, instante, SUPUESTOS } from './motor/margen.js';
+import { ENSANCHE_CIUDAD } from './paquete.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hm = m => formatoInstante(m)?.h ?? '';
@@ -196,7 +197,7 @@ function veredictoEncuentro(res, ctx, { demoras = {} } = {}) {
     put('detalle', tr(`You would arrive between ${hm(lleg.lo)} and ${hm(lleg.hi)}.`, `Llegarías entre las ${hm(lleg.lo)} y las ${hm(lleg.hi)}.`));
     if (yP.tramo?.min != null) put('detalle', tr(`Travel: ~${yP.tramo.min} min ${modoTxt(yP.tramo.modo)}, ${origenTramo(false)}.`, `Traslado: ~${yP.tramo.min} min ${modoTxt(yP.tramo.modo)}, ${origenTramo(false)}.`));
     put('detalle', `${limiteTxt(c)} ${restoTxt(rangoP, lleg, yP.margen)}`);
-    if (ctx.ciudad === 'Venecia') put('detalle', tr('In Venice, bridges and canals can make it take much longer than a straight line suggests.', 'En Venecia, los puentes y canales pueden hacerlo tardar mucho más de lo que sugiere la línea recta.'));
+    if (ENSANCHE_CIUDAD.nota[ctx.ciudad]) put('detalle', tr(...ENSANCHE_CIUDAD.nota[ctx.ciudad]));
     if (ctx.ruta_url) put('ruta', tr('See route on Google Maps', 'Ver ruta en Google Maps'), { url: ctx.ruta_url });
     if (lect !== 'cabe') puente();
     otroLinea(); return out;

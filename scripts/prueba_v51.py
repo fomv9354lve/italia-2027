@@ -210,7 +210,7 @@ def n_aud(b):
         pg.evaluate("""() => { const E = __it27.E; E.plan = E.plan.filter(p => !/^v51/.test(p.id)); E.plan.push({ id: 'v51x', d: 4, h: '10:00', quien: 'osv', txt: 'Barbería de Teo', dur_min: 60 });
           if (!E.recomendaciones.find(r => r.id == 'v51-mia')) E.recomendaciones.push({ id: 'v51-mia', nombre: 'Taller de prueba', ciudad: 'Roma', lat: 41.9, lng: 12.47, tipo: 'paseo', para: 'lau', dur_min: 60, horario: '10:00-18:00', dias_cerrado: [] }); __it27.pintar(); }""")
         ir_dia(pg, 4); tl = ' '.join(pg.eval_on_selector_all('#dia .reco', "xs => xs.map(x => x.innerText.replace(/\\s+/g, ' '))"))
-        ok(f'{idioma} · N1 recomendación de Mia a las 10:00: «posible choque» con lo que Teo tiene a esa hora', re.search(T(idioma, r'Possible clash: at that time you have «Barbería de Teo» \(10:00\)', r'Posible choque: a esa hora tienes «Barbería de Teo» \(10:00\)'), tl) is not None, tl[-700:])
+        ok(f'{idioma} · N1 recomendación de Mia a las 10:00: dice lo que Teo tiene a esa hora y que no es un choque', re.search(T(idioma, r'Meanwhile you have «Barbería de Teo» \(10:00\)\. That is not a clash', r'Mientras tanto tienes «Barbería de Teo» \(10:00\)\. No es un choque'), tl) is not None, tl[-700:])
         # N2: el último bloque de Teo el día 3 (22:30, sin nada después)
         ir_dia(pg, 3)
         pg.evaluate("(() => { const d = document.querySelector('.mg-sitio[data-mg-id=p5] details.mg'); if (d) { d.open = true; d.dispatchEvent(new Event('toggle')); } })()"); pg.wait_for_timeout(400)

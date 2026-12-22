@@ -3,6 +3,7 @@
 // Límite: en iPhone una PWA no rastrea en segundo plano; la ciudad por GPS solo se ve con la app abierta.
 import { distM } from './tiempos.js';
 import { cierraDia, dow } from '../reglas.js';
+import { PAQUETE, CENTROS, ACENTO } from '../paquete.js';
 
 // El itinerario (fechas y ciudad de cada día) NO vive aquí: este archivo es público antes del login. app.js lo inyecta
 // con configurarViaje() después de entrar, con datos de Supabase. Sin configurar: «fuera del viaje», nunca datos inventados.
@@ -40,23 +41,13 @@ export const ciudadDeLaNoche = d => esDiaDelViaje(d) ? (VIAJE.noche[d] || null) 
 /** { anio, mes } del viaje (mes 1..12) o null. */
 export const mesDelViaje = () => VIAJE ? { anio: VIAJE.anio, mes: VIAJE.mes } : null;
 
-// Centros y radio de captura (km). Pompeya y San Gimignano son chicos: radio corto para no comerse a Nápoles ni a Siena.
-export const CENTROS = Object.freeze({
-  Roma: { lat: 41.9, lng: 12.5, km: 25 },
-  'Nápoles': { lat: 40.85, lng: 14.27, km: 15 },
-  Pompeya: { lat: 40.75, lng: 14.49, km: 5 },
-  Florencia: { lat: 43.77, lng: 11.25, km: 15 },
-  Siena: { lat: 43.32, lng: 11.33, km: 10 },
-  'San Gimignano': { lat: 43.47, lng: 11.04, km: 5 },
-  Venecia: { lat: 45.44, lng: 12.33, km: 15 },
-});
+// Centros con su radio de captura y acento de cada ciudad: en paquete.js.
+export { CENTROS, ACENTO };
 
-// Acento de cada ciudad: solo variables de la paleta (la piel decide el color real; regla 80/20, oro plano).
-export const ACENTO = Object.freeze({ Roma: '--acento', 'Nápoles': '--acento-2', Pompeya: '--acento-2', Florencia: '--acento-3', Siena: '--acento-3', 'San Gimignano': '--acento-4', Venecia: '--acento-4' });
 
 
 // Todo cálculo de reloj pasa por Intl con Europe/Rome (horario de verano incluido); nunca un offset fijo.
-const FMT_ROMA = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+const FMT_ROMA = new Intl.DateTimeFormat('en-CA', { timeZone: PAQUETE.zona, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
 /** Partes de la hora de Roma de un instante: { y, mo, d, h, mi, s } o null si la fecha no es válida. */
 export function partesRoma(ahora = new Date()) {
   const t = ahora instanceof Date ? ahora.getTime() : Number(ahora);
@@ -79,9 +70,9 @@ export function horaRoma(ahora = new Date()) {
 
 /** Instante (ms) de una hora de pared de Roma. Hora inexistente (salto de primavera) → se adelanta; repetida (otoño) → la primera. */
 export function instanteRoma(y, mo, d, h, mi) {
-  const pared = Date.UTC(y, mo - 1, d, h, mi); // Roma está en UTC+1 (invierno) o UTC+2 (verano): se prueban ambos y Intl decide
-  const cand = [pared - 7200000, pared - 3600000].filter(t => { const p = partesRoma(new Date(t)); return p.y === y && p.mo === mo && p.d === d && p.h === h && p.mi === mi; });
-  return cand.length ? cand[0] : pared - 3600000;
+  const pared = Date.UTC(y, mo - 1, d, h, mi); // se prueban los desfases posibles de la zona (paquete.js) y Intl decide
+  const cand = PAQUETE.desfases.map(h => pared - h * 3600000).filter(t => { const p = partesRoma(new Date(t)); return p.y === y && p.mo === mo && p.d === d && p.h === h && p.mi === mi; });
+  return cand.length ? cand[0] : pared - PAQUETE.desfases.at(-1) * 3600000;
 }
 /**
  * Suma minutos REALES a { d, h:'HH:MM' } (hora de pared de Roma del mes del viaje). Respeta el horario de verano:

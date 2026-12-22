@@ -6,6 +6,7 @@ import { tr } from './reglas.js';
 import { irA, webSegura } from './sigue_ui.js';
 import { horaRoma, esDiaDelViaje } from './motor/sigue.js';
 import { mensajeTarde, rumbo, giroFlecha, estadoAviso, diaConMes } from './motor/reencuentro.js';
+import { PAQUETE } from './paquete.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -50,7 +51,7 @@ export function reencuentroHTML({ encuentro, estado = null, rumbo: rb = null, br
   }
   return `<section class="reencuentro" ${enFila ? `aria-label="${tr('Meet-up', 'Reencuentro')}"` : 'aria-labelledby="re-titulo"'}>
 ${enFila ? '' : `<h2 id="re-titulo">${tr('Meet-up', 'Reencuentro')}</h2>`}
-${!enFila ? `<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr('Italy time', 'Hora de Italia')} · ${tr('now', 'ahora')} ${esc(horaRoma(ahora))}</span></div>` : movida ? (llegada ? `<div class="re-hora llega"><b>~${esc(encuentro.h)}</b><span>${tr(`Your estimated arrival. The meet-up stays at ${esc(original)}.`, `Tu llegada estimada. El reencuentro sigue a las ${esc(original)}.`)}</span></div>` : `<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr(`New time, it was ${esc(original)}`, `Nueva hora, era a las ${esc(original)}`)}</span></div>`) : ''}
+${!enFila ? `<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr(...PAQUETE.txt.hora)} · ${tr('now', 'ahora')} ${esc(horaRoma(ahora))}</span></div>` : movida ? (llegada ? `<div class="re-hora llega"><b>~${esc(encuentro.h)}</b><span>${tr(`Your estimated arrival. The meet-up stays at ${esc(original)}.`, `Tu llegada estimada. El reencuentro sigue a las ${esc(original)}.`)}</span></div>` : `<div class="re-hora"><b>${esc(encuentro.h)}</b><span>${tr(`New time, it was ${esc(original)}`, `Nueva hora, era a las ${esc(original)}`)}</span></div>`) : ''}
 <div class="re-lugar">${lugarVisible ? `<small>${tr('Meeting point', 'Punto de encuentro')}</small><b>${esc(nom)}</b>` : ''}${ir ? ` <a href="${esc(ir)}" target="_blank" rel="noopener" aria-label="${esc(tr(`Walking directions to ${nom}`, `Cómo llegar a pie a ${nom}`))}">${tr('Directions', 'Cómo llegar')}</a>` : ''}</div>
 ${vencido ? '' : confirma || `<div class="re-botones" role="group" aria-label="${tr('Running late', 'Voy tarde')}"><small>${tr('Running late?', '¿Vas a llegar tarde?')}</small>${botones}</div>`}
 ${estado && ESTADO_TXT()[estado] ? `<p class="re-estado" role="status">${esc(ESTADO_TXT()[estado])}</p>` : '<p class="re-estado" role="status" hidden></p>'}

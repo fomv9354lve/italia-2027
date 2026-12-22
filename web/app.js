@@ -16,16 +16,18 @@ import { fechaLegible, histLista, paqueteDatos, nombreArchivoDatos } from './mas
 import { bandejaHTML, datosDe, pendientes as pendientesBandeja, leerConfirmacion, pegarHTML } from './bandeja.js';
 import { buscarPhoton, agruparYOrdenar, fichaPhoton, centroCiudad, centroDePuntos, direccionRepiteNombre } from './lugares_cliente.js';
 import MUESTRA from './muestra.js';
-import { posiblesDuplicados, clavePar, porTipo, consolidado, ultimaImportacion, esImportado, duplicadoDe, fechaFueraDeViaje, huellaBytes, huellaLibre, porCategoria, reembolsable, origenTC, esAjena, MONTO_MAX, COSTO_MAX, PRESUPUESTO_MAX, errorImporte, errorEdicionPago, urlCotizacion, validarCotizacion } from './gastos_logica.js';
+import { posiblesDuplicados, clavePar, porTipo, consolidado, ultimaImportacion, esImportado, duplicadoDe, fechaFueraDeViaje, huellaBytes, huellaLibre, porCategoria, reembolsable, origenTC, esAjena, MONTO_MAX, topeDe, sinCentavos, COSTO_MAX, PRESUPUESTO_MAX, errorImporte, errorEdicionPago, urlCotizacion, validarCotizacion } from './gastos_logica.js';
 import { avisoSinComprobar, respuestaUtil } from './reglas.js'; // [v53 r2] ASI-05 / ASI-10
-import { aEur, esLiquidacion, esReembolso, reembolsaDe, aCentavosEur, esAterrizaje, MARGEN_ATERRIZAJE, partirHuecoAterrizaje, reservaDeOtroDia, reservadoDAlMover, disponibilidadDia, huecoDisponible, franjasDe, textoNoCabe, ajustarPorCiudad, duracionPlan, llegadasTrasAterrizaje, textoLlegadaTrasAterrizaje, comidaFuera, textoComidaFuera, tramoEstimado, enlaceDeDistancia, fijarTramo, heredaReembolsos } from './reglas.js';
+import { aEur, esLiquidacion, esReembolso, reembolsaDe, aCentavosEur, esAterrizaje, MARGEN_ATERRIZAJE, partirHuecoAterrizaje, reservaDeOtroDia, reservadoDAlMover, disponibilidadDia, huecoConViaje, esSalidaPlan, franjasDe, textoNoCabe, ajustarPorCiudad, duracionPlan, llegadasTrasAterrizaje, textoLlegadaTrasAterrizaje, comidaFuera, textoComidaFuera, tramoEstimado, enlaceDeDistancia, fijarTramo, heredaReembolsos } from './reglas.js';
 import { cargarRecos, recosHTML, reco, recoPorNombre, nombreReco, bi, todasRecos, compraOficial, estadoDatos, recosDeCiudad, primerHueco, rangoHorario, horarioInfo, franjasHorarioReco, hhmm, cerradoEseDia as cerradoRecoEseDia } from './recos.js';
 import { createClient } from './vendor/supabase-js.mjs';
 import { diaISO, configurarAnio, rangoNoches, estanciaCiudad, enlacesHotel, enlaceBookingHotel, enlacesTren, webOficial } from './hoteles.js';
-import { crearOutbox, almacenIDB, esErrorDeRed, uuid, baseDe, motivoDe } from './offline/outbox.js';
+import { crearOutbox, almacenIDB, esErrorDeRed, uuid, baseDe, igualValor, motivoDe } from './offline/outbox.js';
 import { SUPABASE_URL, SUPABASE_ANON } from './config.js';
 import { iniciarErrores, registrarError, montarEstado, superficieDe } from './errores.js';
 import { VENTANA_COMIDA, servicioDeComida, cadenaCambio, DIAS, marcaDia, diasQueEncajan, diaEscritoEnTarea, dow, fecha, configurarFechas, conversionPendiente, deRondaVigente, rondaDe, diaMes, mesTxt, VIAJE, revisar, tramosViaje, resumen, conteos, contarFalta, ordenarFalta, grupoFalta, diasHasta, elegirPrimero, resultado, turnoEmpate, nombre, Nombre, NOMBRES, MOMENTO_H, abre, saldo, ciu, momentoEn, tr, setIdioma, IDIOMA, diaLargo, fechaTxt, estadoVerificacion, aTi as aTiRegla, votosVisibles, estadoEnvio, resultadoSellado, quienVoto, letreroResultado, puedeCambiarVoto, puedeEnviarVoto, reglasVotoAceptadas, puedeVotar, primerTurnoAcordado, primerTurnoEstado, haySalidaDeVoto, aceptoVersion, acuerdoVigente, REGLAS_DE_VOTO, esAncla, faltanReglasDeVoto, motivoResultado, aceptablesTrasVoto, decisionComida, decididoDistinto, letreroSalida, textoRechazoConocido, estadoDato, actividadDeTarea, fechaIsoDia, costoRealDePlan, CIU_EN, entradasVisibles, choquesVisibles, campoDueno, coberturaViaje, vincularTareas, esPrueba, realesDe, sinBoletoNecesario, tieneBoleto, NO_REQUIERE_BOLETO, tareasYaCubiertas, esDocViaje, fechaLimiteTarea, fotoViaje, acuerdosAvance, pideNoModificar, pideAltaEnTexto, corregirAfirmaciones, cambiosPermitidos, huellaPropuesta, afectaPropuesta, revalidarPropuesta, bloqueoPropuesta, noCabePropuesta, MAX_TARJETAS, codigoRechazo, PROPONER_MOVER, CAPACIDAD_MOVER, esMoverQuitar, revisarMover, huellaMover, afectaMover } from './reglas.js';
+import { PAQUETE, COORD, CIUDAD_TAXI, TARIFA_TAXI, HORARIO_TODOS, DEMO_LUGARES, DEMO_HOTELES, CIUDAD_LOCAL, EN_T, REEMP, EN_OP, GUIA_CIUDADES, GUIA_ORDEN, MEDIO_RE, OPERADOR_TREN } from './paquete.js'; // configuración del lugar
+const BASE = PAQUETE.dinero.base, SIMB = PAQUETE.dinero.simbolo;
 
 const $ = s => document.querySelector(s);
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -77,7 +79,8 @@ function configurarItinerario() {
   return true;
 }
 
-const TABLAS = ['viaje', 'evidencias', 'por_confirmar', 'miembros', 'hoteles', 'traslados', 'lugares', 'plan', 'slots', 'candidatas', 'votos', 'votos_enviados', 'acuerdos', 'pagos', 'presupuesto', 'posiciones', 'tareas', 'sugerencias', 'perfil', 'entorno'];
+const TABLAS = ['viaje', 'evidencias', 'por_confirmar', 'miembros', 'hoteles', 'traslados', 'lugares', 'plan', 'slots', 'candidatas', 'votos', 'votos_enviados', 'acuerdos', 'pagos', 'presupuesto', 'posiciones', 'tareas', 'sugerencias', 'perfil', 'entorno', ...PAQUETE.tablas_propias];
+const TABLAS_LEE = TABLAS.filter(t => !PAQUETE.tablas_apagadas.includes(t)); // lo apagado existe vacío y no se pide al servidor
 const E = Object.fromEntries(TABLAS.map(t => [t, []]));
 const SIN_COL = new Set(); // v49: solo para pruebas en la demo (window.__it27.sinColumnas): simula una base sin esa columna opcional
 // miembros se lee por columnas (nunca columnas de credenciales); las credenciales solo por RPC (mis_credenciales), en memoria.
@@ -164,7 +167,8 @@ function pintaOffline(o) {
   o.replaceChildren(t, b);
 }
 function pintarRed() {
-  const o = $('#offline'); if (!o) return; const sin = sinSenal(); o.hidden = !sin; if (sin) pintaOffline(o); pintarMapaParcial(sin);
+  const o = $('#offline'); if (!o) return; const sin = sinSenal(); o.hidden = !sin; if (PAQUETE.sencilla) { const p = $('#pendientes'); if (p) p.hidden = sin || !(PEND || SIN_GUARDAR); } // una sola franja: sin señal, la de arriba ya cuenta los cambios que esperan
+  if (sin) pintaOffline(o); pintarMapaParcial(sin);
   if (sb && !!T_RED !== sin) vigilarRed();
 }
 function marcarRed(caida) { if (!caida) { EXITO_T = Date.now(); PAUSADO = false; SESION_RECHAZADA = false; } if (RED_CAIDA !== caida) { RED_CAIDA = caida; vigilarRed(); } pintarRed(); }
@@ -207,8 +211,8 @@ try { localStorage.removeItem('it27'); localStorage.removeItem('it27yo'); } catc
 aplicarIdioma();
 (async function inicio() {
   if (DEMO) {
-    Object.assign(E, structuredClone(MUESTRA)); E.votos_enviados ||= []; TABLAS.forEach(t => { E[t] ||= []; CARGADAS.add(t); });
-    YO = new URLSearchParams(location.search).get('yo') === 'lau' ? 'lau' : 'osv'; UID = 'demo-' + YO;
+    Object.assign(E, structuredClone(MUESTRA)); E.votos_enviados ||= []; YO = new URLSearchParams(location.search).get('yo') === 'lau' ? 'lau' : 'osv'; UID = 'demo-' + YO;
+    TABLAS.forEach(t => { E[t] = leida(t, E[t] || []); CARGADAS.add(t); });
     configurarNombres(); configurarItinerario();
     SBDEMO = sbDemo(); iniciarOutbox('it27-outbox-demo', UID); await aplicarPendientes(); // lo que quedó en la cola se ve encima de los datos de la demo
     window.__it27 = { dialogoConflicto, E, rpcCola, textoRechazoAs, fallaFila: (llave, motivo) => { FALLO_FILA.set(llave, motivo); return revisarEstadoAs(); }, boletoDemo: async (reserva_id, titulo = 'Boleto de prueba', d = null, codigo) => { await abrirBoletos(UID); const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0)); return guardarBoleto({ reserva_id: String(reserva_id), d, titulo, archivo: new Blob([png], { type: 'image/png' }), tipo: 'image/png', codigo }); }, cambio, alRealtime, pintar, marcarRed, formPago, outbox: () => OUTBOX, avisoCacheLlena, borrador: () => BORRADOR_PERFIL, sinColumnas: SIN_COL, moverEncuentro, coberturaActual, reservasViaje, get hub() { return HUB; }, histPrueba: (filas, lim = 120) => { HIST_C = { t: Date.now(), datos: filas, lim, n: 25, pidiendo: false }; pintarHistorial(); } }; // para las pruebas de la demo
@@ -270,22 +274,30 @@ aplicarIdioma();
   if (!(emailLocal && arrancarSinConexion(emailLocal))) {
     $('#entrar').hidden = false;
     // v53 (OFF-11): sesión que ya no vale (revocada o vencida) con una copia del viaje en el teléfono: la copia se va y se dice por qué se pide entrar.
-    let habiaCopia = false; try { habiaCopia = !!localStorage.getItem('it27cache'); localStorage.removeItem('it27cache'); localStorage.removeItem('it27hora'); } catch { }
+    let habiaCopia = false; try { habiaCopia = !!localStorage.getItem('it27cache'); localStorage.removeItem('it27cache'); localStorage.removeItem('it27hora'); } catch { } olvidarConversacion();
     if (habiaCopia && !ERR_RET) $('#m-entrar').textContent = tr('Your session ended. Sign in again; what you wrote is kept and goes out after you sign in.', 'Tu sesión terminó. Entra otra vez; lo que escribiste se conserva y sale al entrar.');
   }
-})();
+})().catch(e => sinBlanco(e));
 
+// Un error inesperado al arrancar nunca deja la pantalla vacía: se abre la copia de esta identidad y, si no hay, la entrada con una explicación.
+function sinBlanco(e, email) {
+  try { console.error('[arranque]', e); registrarError(e, 'arranque'); } catch { }
+  if (!$('#app').hidden || !$('#entrar').hidden) return;
+  try { if (email && arrancarSinConexion(email)) return; } catch (x) { console.error('[copia]', x); if (!$('#app').hidden) return; }
+  $('#entrar').hidden = false; $('#m-entrar').textContent = tr('The app could not open. Reload it; what you saved stays on this phone.', 'La app no pudo abrir. Recárgala; lo que guardaste sigue en este teléfono.');
+}
 const esFalloDeRedAuth = e => !!e && /retryable|fetch|network|failed|timeout/i.test(`${e.name || ''} ${e.message || ''}`);
 // El correo de la sesión que dejó supabase-js en este teléfono (no prueba nada por sí solo: solo decide qué copia se puede abrir sin señal).
+// La llave es la de ESTA app (la que arma supabase-js con su dirección): en el mismo sitio puede haber sesiones de otras páginas, y no son de aquí.
+function llaveSesion() { try { return `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`; } catch { return ''; } }
 function emailDeSesionGuardada() {
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { const e = JSON.parse(localStorage.getItem(k))?.user?.email; if (e) return e; } } } catch { }
-  return null;
+  try { return JSON.parse(localStorage.getItem(llaveSesion()) || 'null')?.user?.email || null; } catch { return null; }
 }
 // Abre la última copia válida de ESA identidad; nunca la de otra persona ni una guardada sin sesión.
 function arrancarSinConexion(email) {
   if (!cargarCache(email)) return false;
   // v53 (OFF-05): lo que la copia no tiene no está «guardado vacío»: es desconocido. Se marca como no cargado para que cada pantalla lo diga.
-  for (const t of TABLAS) if (!CARGADAS.has(t) && !NO_CACHE.has(t) && !AUSENTES.has(t)) FALLAS.add(t);
+  for (const t of TABLAS_LEE) if (!CARGADAS.has(t) && !NO_CACHE.has(t) && !AUSENTES.has(t)) FALLAS.add(t);
   if (UID) iniciarOutbox(null, UID); // la copia guarda el user_id de esa identidad: su cola (y solo la suya) se puede abrir sin señal
   configurarNombres(); configurarItinerario();
   marcarRed(true); mostrarApp(); return true;
@@ -302,15 +314,17 @@ function apodar() { // corre desde inicio(), antes de que el módulo termine de 
 }
 // Al salir (o si otra pestaña cierra la sesión): la cola deja de reintentar, los boletos dejan de servirse y se pide entrar.
 // Lo que quedó sin enviar NO se borra: es de esa identidad y sale cuando vuelva a entrar.
+// La conversación con el asistente habla del viaje: se va con la copia. Los boletos y lo que falta por enviar se quedan.
+function olvidarConversacion() { try { for (const k of Object.keys(localStorage)) if (/^it27d?-as-hist/.test(k)) localStorage.removeItem(k); } catch { } }
 function salirLocal() {
-  detenerCola(); cerrarBoletos(); olvidarSecreto(); CRED = { lista: null, nuevo: null, estado: null };
+  detenerCola(); cerrarBoletos(); olvidarConversacion(); olvidarSecreto(); CRED = { lista: null, nuevo: null, estado: null };
   try { localStorage.removeItem('it27cache'); localStorage.removeItem('it27hora'); localStorage.removeItem('it27-rutas'); localStorage.removeItem('it27-clima'); localStorage.removeItem('it27-errores'); for (const k of Object.keys(localStorage)) if (k.startsWith('it27-vistos-') || k.startsWith('it27d-vistos-')) localStorage.removeItem(k); } catch { } // los avisos vistos llevan texto del viaje: también se van al salir
   if (!DEMO) location.reload();
 }
 // v53 (N2): sin señal, signOut devuelve un error y DEJA la sesión guardada: la persona creía haber salido. Si el servidor no contesta en 6 s, la sesión de este teléfono se olvida aquí.
 async function cerrarSesionAuth(scope) {
   const r = await Promise.race([Promise.resolve(sb?.auth.signOut({ scope })).catch(error => ({ error })), new Promise(ok => setTimeout(ok, 6000, { error: { name: 'tiempo' } }))]);
-  if (r?.error) { try { sb?.auth.stopAutoRefresh?.(); } catch { } try { for (const k of Object.keys(localStorage)) if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); } catch { } }
+  if (r?.error) { try { sb?.auth.stopAutoRefresh?.(); } catch { } try { const l = llaveSesion(); if (l) for (const k of Object.keys(localStorage)) if (k === l || k.startsWith(l + '-')) localStorage.removeItem(k); } catch { } }
   return !r?.error;
 }
 // ¿Contesta el servidor de sesiones? Solo para «todos tus dispositivos»: sin él no se puede cerrar en los demás, y es mejor no cerrar ninguno que decir que sí.
@@ -323,6 +337,15 @@ function detenerCola() { try { OUTBOX?.detener(); } catch { } OUTBOX = null; OUT
 
 // El servidor confirma que el correo no está autorizado: rechazo explícito de vincular_miembro (42501, «no es miembro» / ya ligado a otra cuenta).
 const correoNoAutorizado = e => String(e?.code) === '42501' && /no es miembro|otra cuenta/i.test(String(e?.message || ''));
+// En la entrada: si el servidor está caído se dice eso, no que el acceso falló.
+function textoAcceso(r) {
+  if (navigator.onLine === false) return tr('No signal. Open the app once with signal and it will keep working on the road.', 'Sin señal. Abre la app una vez con señal y después funciona en el camino.');
+  const st = +(r?.error?.status ?? r?.status) || 0;
+  if (st >= 500) return tr('The server is not answering. Try again in a few minutes.', 'El servidor no contesta. Inténtalo en unos minutos.');
+  // Sin ninguna respuesta no se sabe si falta señal o si el servidor está caído: se dicen las dos cosas y qué hacer.
+  if (st !== 401 && esErrorDeRed({ ...r?.error, message: r?.error?.message, name: r?.error?.name, status: st || undefined })) return tr('No signal, or the server is not answering. Open the app once with signal and it will keep working on the road.', 'Sin señal, o el servidor no contesta. Abre la app una vez con señal y después funciona en el camino.');
+  return tr('We couldn\'t check your access. Try again.', 'No se pudo comprobar tu acceso. Inténtalo otra vez.');
+}
 let ARRANCANDO = false, CANAL = false;
 async function arrancar(session) {
   if (ARRANCANDO || ARRANCADO_RED) return; ARRANCANDO = true; // getSession y onAuthStateChange llegan juntos al volver de Google
@@ -337,27 +360,27 @@ async function arrancar(session) {
       $('#entrar').hidden = false; $('#app').hidden = true;
       // «No estás en la lista» solo si el servidor confirma que el correo no es miembro; cualquier otro fallo es «no se pudo comprobar».
       if (correoNoAutorizado(v.error)) $('#m-entrar').textContent = textoNoAdmitida(email, IDIOMA === 'en');
-      else $('#m-entrar').textContent = tr('We couldn\'t check your access. Try again.', 'No se pudo comprobar tu acceso. Inténtalo otra vez.');
+      else $('#m-entrar').textContent = textoAcceso(v);
       return;
     }
-    const { data: m, error } = await sb.from('miembros').select(COLS_MIEMBRO).eq('email', email).maybeSingle().then(x => x, e => ({ error: e }));
+    const { data: m, error, status: estado } = await sb.from('miembros').select(COLS_MIEMBRO).eq('email', email).maybeSingle().then(x => x, e => ({ error: e }));
     if (error) {
       // Un fallo de red o del servidor NO es «no estás en la lista»: se abre la copia de esta identidad, y al volver la señal se reintenta.
-      if (esErrorDeRed(error)) { if (!YO && !arrancarSinConexion(email)) { $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = tr('No signal. Open the app once with signal and it will keep working on the road.', 'Sin señal. Abre la app una vez con señal y después funciona en el camino.'); } return; }
+      if (esErrorDeRed(error)) { if (!YO && !arrancarSinConexion(email)) { $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = textoAcceso({ error, status: estado }); } return; }
       if (!YO && arrancarSinConexion(email)) return; // s_vuelta5a: con copia de esta identidad, un fallo del servidor tampoco impide abrir
-      $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = tr('We couldn\'t check your access. Try again.', 'No se pudo comprobar tu acceso. Inténtalo otra vez.'); return;
+      $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = textoAcceso({ error, status: estado }); return;
     }
-    if (!m && v.error) { $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = tr('We couldn\'t check your access. Try again.', 'No se pudo comprobar tu acceso. Inténtalo otra vez.'); return; } // vincular falló (servidor): una lectura vacía no prueba que no esté en la lista
+    if (!m && v.error) { $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = textoAcceso(v); return; } // vincular falló (servidor): una lectura vacía no prueba que no esté en la lista
     if (!m) { $('#entrar').hidden = false; $('#app').hidden = true; $('#m-entrar').textContent = textoNoAdmitida(email, IDIOMA === 'en'); return; }
     UID = session.user.id; CACHE_ID = email; cargarCache(email); YO = m.rol; // base: lo último que se vio de esta identidad; lo nuevo lo reemplaza tabla por tabla
     if (OUTBOX && OUTBOX.dueno !== UID) detenerCola(); // la cola abierta sin señal era de otra identidad
     if (!OUTBOX) iniciarOutbox(null, UID);
     if (!OUTBOX_INICIADO) { OUTBOX_INICIADO = true; OUTBOX?.iniciar(sb); }
-    await vaciarYa(); // primero sube lo pendiente, para que la lectura ya lo incluya
+    await vaciarYa().catch(e => registrarError(e, 'cola')); // un cambio que falla al salir no impide abrir la app. Primero sube lo pendiente, para que la lectura ya lo incluya
     await cargarTodo(); configurarNombres(); configurarItinerario(); aplicarIdioma(); // el asistente se ve por omisión; solo se oculta si una respuesta real dice disponible:false
     if (!CANAL) { CANAL = true; sb.channel('todo').on('postgres_changes', { event: '*', schema: 'public' }, alRealtime).subscribe(); }
     ARRANCADO_RED = true; mostrarApp();
-  } finally { ARRANCANDO = false; }
+  } catch (e) { sinBlanco(e, email); } finally { ARRANCANDO = false; }
 }
 let OUTBOX_INICIADO = false;
 // Al volver la señal: o se termina el arranque que quedó a medias, o se sube lo pendiente y se relee todo.
@@ -387,9 +410,9 @@ async function entrarDeNuevo() {
 }
 function mostrarApp() {
   $('#entrar').hidden = true; $('#app').hidden = false;
-  if (VIAJE.anio) { const t = document.querySelector('.marca h1'); if (t) t.textContent = `Italia ${VIAJE.anio}`; } // el año sale del viaje, no del código
+  if (VIAJE.anio) { const t = document.querySelector('.marca h1'); if (t) t.textContent = `${PAQUETE.titulo} ${VIAJE.anio}`; } // el año sale del viaje, no del código
   if (mostrarApp._lista) return pintar(); mostrarApp._lista = true; // se puede llamar otra vez (arranque sin señal y luego con señal)
-  $('#pendientes').onclick = async () => { const r = await vaciarYa(); const mt = r.detenido && r.pendientes ? motivoColaTxt(r.motivo, r.pendientes) : ''; if (mt) return toast(mt); toast(r.detenido && !RED_CAIDA ? tr(`The server answers, but ${r.pendientes} ${r.pendientes === 1 ? 'change has' : 'changes have'} not gone through yet. Retrying on its own.`, `El servidor contesta, pero ${r.pendientes} ${r.pendientes === 1 ? 'cambio todavía no pasó' : 'cambios todavía no pasan'}. Se reintenta solo.`) : r.detenido ? tr('Still no connection. It goes out on its own when you have signal.', 'Todavía sin conexión. Se envía solo cuando haya señal.') : r.pendientes ? tr('Not sent yet: something is waiting for your decision.', 'Aún no se envía: algo espera tu decisión.') : tr('Sent.', 'Enviado.')); };
+  $('#pendientes').onclick = async () => { if (SIN_GUARDAR) return revisarSinGuardar(); const r = await vaciarYa(); const mt = r.detenido && r.pendientes ? motivoColaTxt(r.motivo, r.pendientes) : ''; if (mt) return toast(mt); toast(r.detenido && !RED_CAIDA ? tr(`The server answers, but ${r.pendientes} ${r.pendientes === 1 ? 'change has' : 'changes have'} not gone through yet. Retrying on its own.`, `El servidor contesta, pero ${r.pendientes} ${r.pendientes === 1 ? 'cambio todavía no pasó' : 'cambios todavía no pasan'}. Se reintenta solo.`) : r.detenido ? tr('Still no connection. It goes out on its own when you have signal.', 'Todavía sin conexión. Se envía solo cuando haya señal.') : r.pendientes ? tr('Not sent yet: something is waiting for your decision.', 'Aún no se envía: algo espera tu decisión.') : tr('Sent.', 'Enviado.')); };
   // El secreto recién emitido se ve una sola vez: al salir de la pestaña se olvida (nunca se guarda).
   $('#tabs').onclick = e => { const t = e.target.closest('button')?.dataset.t; if (t) { if (t !== TAB) olvidarSecreto(); TAB = t; VSUB = null; pintar(); scrollTo(0, 0); } };
   $('#h-as').onclick = () => asistente(); // el asistente tiene un solo acceso: el de la cabecera
@@ -397,6 +420,7 @@ function mostrarApp() {
   // «Lo que sigue» se recalcula cada minuto y al volver a la app (cambia con la hora aunque nadie toque nada).
   setInterval(() => { if (TAB === 'dia' && !document.hidden && !$('#dlg').open) pintarCompromiso(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && TAB === 'dia') pintarCompromiso(); });
+  
   let x0 = null, y0 = 0; const zona = $('#t-dia');
   // Dentro de algo que ya se desliza de lado (recomendaciones, mapa) el dedo mueve ese carril, no el día.
   const enCarril = el => { for (let n = el; n && n !== zona; n = n.parentElement) { if (n.id === 'mapa' || n.classList.contains('recos-tira')) return true; const o = getComputedStyle(n).overflowX; if ((o === 'auto' || o === 'scroll') && n.scrollWidth > n.clientWidth + 1) return true; } return false; };
@@ -405,7 +429,7 @@ function mostrarApp() {
   DIA = diaGuardado() ?? hoyEsDia() ?? (DIAS.length && Date.now() >= +fecha(ULTIMO()) && Date.now() < +fecha(ULTIMO()) + 14 * 864e5 ? ULTIMO() : PRIMERO());
   DIA_LISTO = true;
   const h = location.hash.slice(1); if (['dia', 'falta', 'comer', 'gastos', 'mas', 'cuenta'].includes(h)) TAB = h;
-  pintar(); pedirTC(); cargarRecos(() => DEMO ? (E.recomendaciones || []) : (E.lugares || []).filter(l => l.reco).map(l => ({ ...l.reco, id: l.id, nombre: l.nombre, ciudad: l.ciudad, lat: l.lat, lng: l.lng }))).then(() => TAB === 'dia' && pintar()); cargarEntradas().then(() => (TAB === 'falta' || TAB === 'mas') && pintar()); cargarEstaciones().then(() => TAB === 'mas' && VSUB === 'stays' && pintar()); cargarTransporte().then(() => (TAB === 'mas' || TAB === 'dia') && pintar());
+  pintar(); pedirTC(); cargarAjustes(); cargarRecos(() => DEMO ? (E.recomendaciones || []) : (E.lugares || []).filter(l => l.reco).map(l => ({ ...l.reco, id: l.id, nombre: l.nombre, ciudad: l.ciudad, lat: l.lat, lng: l.lng }))).then(() => TAB === 'dia' && pintar()); cargarEntradas().then(() => (TAB === 'falta' || TAB === 'mas') && pintar()); cargarEstaciones().then(() => TAB === 'mas' && VSUB === 'stays' && pintar()); cargarTransporte().then(() => (TAB === 'mas' || TAB === 'dia') && pintar());
 }
 
 // Botón flotante único: ✦ se despliega en Asistente y Foto; se oculta al bajar y cuando taparía una acción.
@@ -470,7 +494,7 @@ function marcarCarga() {
   let av = $('#r9-carga');
   const en = IDIOMA === 'en';
   const { sin, con } = clasificarFallas(FALLAS, CARGADAS);
-  const mostrar = !DEMO && sb && (sin.length || (con.length && !sinSenal()));
+  const mostrar = !DEMO && sb && (sin.length || (con.length && !sinSenal())) && !(PAQUETE.sencilla && sinSenal()); // en la versión sencilla, sin conexión solo habla la franja de arriba
   if (!mostrar) { av?.remove(); }
   else {
     if (!av) { av = document.createElement('div'); av.id = 'r9-carga'; av.className = 'r9-carga'; av.setAttribute('role', 'status'); const m = $('#contenido'); m.parentNode.insertBefore(av, m); }
@@ -502,33 +526,33 @@ function marcarCarga() {
 }
 // Lee todas las tablas. Cada tabla reemplaza a la local SOLO si su lectura salió bien: un fallo parcial o la falta de red nunca deja tablas vacías (ni en pantalla ni en la copia).
 async function cargarTodo() {
-  const rs = await Promise.all(TABLAS.map(t => sb.from(t).select(t === 'miembros' ? COLS_MIEMBRO : '*').then(r => r, e => ({ error: e }))));
+  const rs = await Promise.all(TABLAS_LEE.map(t => sb.from(t).select(t === 'miembros' ? COLS_MIEMBRO : '*').then(r => r, e => ({ error: e }))));
   let red = 0;
   let pausa = 0;
   let fallo5 = 0, sesion = 0;
   const viajeAntes = FALLAS.has('viaje'), ahora = new Date().toISOString();
   FALLAS.clear();
   rs.forEach((r, i) => {
-    if (!r.error && Array.isArray(r.data)) { E[TABLAS[i]] = r.data; CARGADAS.add(TABLAS[i]); HORAS[TABLAS[i]] = ahora; AUSENTES.delete(TABLAS[i]); return; }
-    if (tablaAusente(r)) { AUSENTES.add(TABLAS[i]); return; } // la tabla no existe en esa base: no es una lectura fallida
-    FALLAS.add(TABLAS[i]); if (!(r.error && esErrorDeRed(r.error))) registrarError(r.error || 'carga', 'cargar'); // cualquier tabla que no se pudo leer se dice, sea red, pausa o error del servidor
+    if (!r.error && Array.isArray(r.data)) { E[TABLAS_LEE[i]] = leida(TABLAS_LEE[i], r.data); CARGADAS.add(TABLAS_LEE[i]); HORAS[TABLAS_LEE[i]] = ahora; AUSENTES.delete(TABLAS_LEE[i]); return; }
+    if (tablaAusente(r)) { AUSENTES.add(TABLAS_LEE[i]); return; } // la tabla no existe en esa base: no es una lectura fallida
+    FALLAS.add(TABLAS_LEE[i]); if (!(r.error && esErrorDeRed(r.error))) registrarError(r.error || 'carga', 'cargar'); // cualquier tabla que no se pudo leer se dice, sea red, pausa o error del servidor
     if (servidorEnPausa(r)) pausa++;
     else if (r.error && esErrorDeRed(r.error)) { red++; if (motivoDe({ ...r.error, status: r.error.status ?? r.status }) === 'sesion') sesion++; }
     else if (+r.status >= 500) fallo5++;
   });
-  PAUSADO = pausa > 0 && navigator.onLine; marcarRed(red >= TABLAS.length || PAUSADO || red + fallo5 >= TABLAS.length / 2); // si alguna lectura contestó, el servidor está; las que fallaron conservan su copia y se releen en el próximo ciclo
-  if (sesion >= TABLAS.length / 2) { SESION_RECHAZADA = true; pintarRed(); } // v53 (OFF-09): el servidor contesta, pero no acepta la sesión
-  if (FALLAS.size < TABLAS.length) HORA_DATOS = ahora; // sin ninguna lectura buena no hay hora de datos: no se inventa
+  PAUSADO = pausa > 0 && navigator.onLine; marcarRed(red >= TABLAS_LEE.length || PAUSADO || red + fallo5 >= TABLAS_LEE.length / 2); // si alguna lectura contestó, el servidor está; las que fallaron conservan su copia y se releen en el próximo ciclo
+  if (sesion >= TABLAS_LEE.length / 2) { SESION_RECHAZADA = true; pintarRed(); } // v53 (OFF-09): el servidor contesta, pero no acepta la sesión
+  if (FALLAS.size < TABLAS_LEE.length) HORA_DATOS = ahora; // sin ninguna lectura buena no hay hora de datos: no se inventa
   if (viajeAntes && !FALLAS.has('viaje')) configurarItinerario(); // el viaje llegó tarde: las fechas se rehacen
   await aplicarPendientes(); // lo que sigue en la cola se ve encima de lo que dice el servidor
   guardarCache();
-  return { red, total: TABLAS.length, fallas: [...FALLAS] };
+  return { red, total: TABLAS_LEE.length, fallas: [...FALLAS] };
 }
 async function recargarTabla(t) {
   if (!sb) return false;
   const r = await sb.from(t).select(t === 'miembros' ? COLS_MIEMBRO : '*').then(x => x, e => ({ error: e }));
   if (r.error || !Array.isArray(r.data)) { FALLAS.add(t); if (r.error && esErrorDeRed(r.error)) marcarRed(true); else registrarError(r.error || 'carga', 'cargar'); return false; }
-  marcarRed(false); FALLAS.delete(t); HORAS[t] = new Date().toISOString(); E[t] = r.data; CARGADAS.add(t); await aplicarPendientes(); guardarCache(); pintar(); return true;
+  marcarRed(false); FALLAS.delete(t); HORAS[t] = new Date().toISOString(); E[t] = leida(t, r.data); CARGADAS.add(t); await aplicarPendientes(); guardarCache(); pintar(); return true;
 }
 // Los votos del otro no llegan por tiempo real mientras estaban sellados: tras votar o enviar se vuelve a leer ese slot (RLS decide qué se ve).
 async function recargarVotos(slot) {
@@ -546,7 +570,11 @@ const LLAVES = { votos: ['slot_id', 'lugar_id', 'rol', 'ronda'], votos_enviados:
 const llaveDe = (t, r) => (LLAVES[t] || ['id']).map(k => r?.[k]).join('|');
 const COLS_M = COLS_MIEMBRO.split(',');
 const soloCols = r => r ? Object.fromEntries(Object.entries(r).filter(([k]) => COLS_M.includes(k))) : r; // el tiempo real podría traer columnas de más
-function poner(t, fila) { if (t === 'miembros') fila = soloCols(fila); const i = E[t].findIndex(r => llaveDe(t, r) === llaveDe(t, fila)); if (i >= 0) E[t][i] = fila; else E[t].push(fila); }
+// La configuración puede decir cómo se lee una fila (PAQUETE.fila); sin eso, la fila es la que llegó.
+// En las tablas de PAQUETE.solo_mias cada quien tiene su fila: una fila de otra persona no se guarda ni se enseña, aunque llegue.
+function ajena(t, f, yo = YO) { return PAQUETE.solo_mias.includes(t) && f?.rol !== yo; }
+function leida(t, xs, yo = YO) { if (!Array.isArray(xs)) return xs; const ys = PAQUETE.solo_mias.length ? xs.filter(f => !ajena(t, f, yo)) : xs; return PAQUETE.fila ? ys.map(f => PAQUETE.fila(t, f)) : ys; }
+function poner(t, fila) { if (ajena(t, fila)) return; if (PAQUETE.fila) fila = PAQUETE.fila(t, fila); if (t === 'miembros') fila = soloCols(fila); const i = E[t].findIndex(r => llaveDe(t, r) === llaveDe(t, fila)); if (i >= 0) E[t][i] = fila; else E[t].push(fila); }
 function quitarLocal(t, match) { E[t] = E[t].filter(r => !Object.keys(match).every(k => r[k] === match[k])); }
 function cambio(p) {
   const t = p.table; if (!E[t]) return;
@@ -609,7 +637,14 @@ function avisoCacheLlena() { if (CACHE_AVISADA) return; CACHE_AVISADA = true; tr
 const servidorEnPausa = r => !!r && [540, 503, 521, 522, 523].includes(+r.status) && navigator.onLine;
 // LED-271: si hay cambios en cola, el aviso dice cuántos y que se reintentan solos.
 function colaTxt() { return PEND > 0 ? tr(` · ${PEND} ${PEND === 1 ? 'change' : 'changes'} waiting, retrying on their own`, ` · ${PEND} ${PEND === 1 ? 'cambio' : 'cambios'} en cola, reintentando solos`) : ''; }
+function textoFranja() {
+  const { con } = clasificarFallas(FALLAS, CARGADAS), hs = con.map(t => HORAS[t]).filter(Boolean).sort(), t = hs[0] || HORA_DATOS, h = t ? new Date(t) : null, hoy = h && h.toDateString() === new Date().toDateString();
+  const cuando = h && !isNaN(h) ? h.toLocaleString(LOC(), { ...(hoy ? {} : { day: 'numeric', month: 'short' }), hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '', n = PEND, m = SIN_GUARDAR;
+  return (SESION_RECHAZADA && navigator.onLine !== false ? tr('Your session ended.', 'Tu sesión terminó.') : navigator.onLine === false ? tr('No signal.', 'Sin señal.') : tr('The server is not answering.', 'El servidor no contesta.')) + (cuando ? tr(` Data from ${cuando}.`, ` Datos de ${hoy ? 'las ' : ''}${cuando}.`) : '')
+    + (n ? tr(` ${n} ${n === 1 ? 'change' : 'changes'} to send.`, ` ${n} ${n === 1 ? 'cambio' : 'cambios'} por enviar.`) : '') + (m ? tr(` ${m} not saved.`, ` ${m} sin guardar.`) : '');
+}
 function textoSinSenal() {
+  if (PAQUETE.sencilla) return textoFranja();
   // v51 (N7): cuando la barra no dice ya a qué hora es lo que se ve (servidor en pausa o cambios en la cola), dice la hora de la última sincronización correcta.
   // Con una lectura parcial (FALLAS) no: unas partes acaban de sincronizar y otras no, y la barra ya habla de la hora de cada copia.
   const horaSync = () => { const t = EXITO_T ? new Date(EXITO_T) : HORA_DATOS ? new Date(HORA_DATOS) : localStorage.it27hora ? new Date(localStorage.it27hora) : null; return t && !isNaN(t) ? tr(` Last successful sync: ${t.toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}.`, ` Última sincronización correcta: ${t.toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}.`) : ''; };
@@ -624,7 +659,7 @@ function cargarCache(email) {
   try {
     const c = JSON.parse(localStorage.it27cache || 'null');
     if (!c || c.v !== 2 || !c.email || c.email !== email || !c.E) return false;
-    for (const t of c.cargadas || []) if (Array.isArray(c.E[t]) && E[t] !== undefined) { E[t] = c.E[t].filter(x => x && typeof x === 'object' && !Array.isArray(x)); CARGADAS.add(t); HORAS[t] = c.horas?.[t] || c.hora || null; } // v53 (OFF-06): un elemento que no es fila no deja el día en blanco
+    for (const t of c.cargadas || []) if (Array.isArray(c.E[t]) && E[t] !== undefined) { E[t] = leida(t, c.E[t].filter(x => x && typeof x === 'object' && !Array.isArray(x)), c.yo || YO); CARGADAS.add(t); HORAS[t] = c.horas?.[t] || c.hora || null; } // v53 (OFF-06): un elemento que no es fila no deja el día en blanco
     for (const t of c.ausentes || []) AUSENTES.add(t);
     CACHE_ID = c.email; YO = c.yo || YO; UID = UID || c.uid || null; HORA_DATOS = c.hora || null; return true;
   } catch { return false; }
@@ -652,6 +687,9 @@ function motivoColaTxt(m, n) {
 }
 function pintarPendientes(n = PEND) {
   PEND = n; const b = $('#pendientes'); if (!b) return;
+  if (SIN_GUARDAR) { // lo rechazado va primero: es lo único que no se arregla solo
+    b.hidden = false; b.title = ''; b.textContent = tr(`${SIN_GUARDAR} ${SIN_GUARDAR === 1 ? 'change' : 'changes'} not saved. Review`, `${SIN_GUARDAR} ${SIN_GUARDAR === 1 ? 'cambio' : 'cambios'} sin guardar. Revisar`) + (n ? tr(` · ${n} to send`, ` · ${n} por enviar`) : ''); b.removeAttribute('aria-label'); pintarRed(); return;
+  }
   // v51 (N5): la pastilla dice de qué es («por enviar») y su nombre accesible lo explica entero.
   const mot = n ? (MOTIVO_CORTO()[OUTBOX?.motivo?.()] || '') : '';
   b.hidden = !n; b.textContent = n ? tr(`Pending (${n}) to send`, `Pendiente (${n}) por enviar`) + (mot ? ' · ' + mot : '') : ''; b.title = n ? tr(`Pending to send (${n}), retrying on their own`, `Pendiente de enviar (${n}), reintentando solos`) : '';
@@ -720,7 +758,7 @@ function sbDemo() {
     reservar_slot: ({ p_slot, p_hora, p_pax, p_conf, p_nombre }) => { fila('slots', { id: p_slot, estado: 'reservado', reserva_hora: p_hora, reserva_pax: p_pax, reserva_conf: p_conf, reserva_nombre: p_nombre }); return { data: { estado: 'reservado' } }; },
     acordar_primer_turno: ({ p_quien, p_acepto }) => { const e = E.acuerdos.find(x => x.id === 'empate') || {}; const mio = p_acepto === false ? (e['primer_turno_' + YO] === p_quien ? null : e['primer_turno_' + YO] ?? null) : p_quien; const o = e['primer_turno_' + OTRO()] ?? null; fila('acuerdos', { id: 'empate', ['primer_turno_' + YO]: mio, primer_turno: mio && mio === o ? mio : null }); return { data: { ok: true } }; },
     aprobar_acuerdo: ({ p_id, p_version, p_acepto }) => { const a = E.acuerdos.find(x => x.id === p_id); if (a && (a.version ?? 1) !== p_version) return { error: { code: '40001', message: 'El acuerdo cambió' } }; fila('acuerdos', { id: p_id, [YO]: !!p_acepto }); return { data: { ok: true } }; },
-    resolver_por_confirmar: ({ p_id, p_decision, p_datos }) => { const x = E.por_confirmar.find(r => r.id === p_id); if (p_decision === 'confirmar' && x?.tipo === 'pago') fila('pagos', { id: 'pc-' + p_id, fecha: x.creado, ...(p_datos || x.propuesta), monto_eur: (p_datos || x.propuesta).moneda === 'EUR' ? (p_datos || x.propuesta).monto : null, pagado_por: x.rol, fuente: 'por_confirmar' }); if (p_decision === 'confirmar' && x?.tipo === 'reserva') { const f = p_datos || x.propuesta; fila(f.tabla, { id: 'pc-' + p_id, ...f.fila }); } fila('por_confirmar', { id: p_id, estado: p_decision === 'confirmar' ? 'confirmado' : 'descartado' }); return { data: p_decision }; },
+    resolver_por_confirmar: ({ p_id, p_decision, p_datos }) => { const x = E.por_confirmar.find(r => r.id === p_id); if (p_decision === 'confirmar' && x?.tipo === 'pago') fila('pagos', { id: 'pc-' + p_id, fecha: x.creado, ...(p_datos || x.propuesta), monto_eur: (p_datos || x.propuesta).moneda === BASE ? (p_datos || x.propuesta).monto : null, pagado_por: x.rol, fuente: 'por_confirmar' }); if (p_decision === 'confirmar' && x?.tipo === 'reserva') { const f = p_datos || x.propuesta; fila(f.tabla, { id: 'pc-' + p_id, ...f.fila }); } fila('por_confirmar', { id: p_id, estado: p_decision === 'confirmar' ? 'confirmado' : 'descartado' }); return { data: p_decision }; },
     mis_credenciales: () => ({ data: DEMO_CRED.filter(c => !c.revocada) }),
     emitir_credencial: ({ p_alcance }) => { const s = 'demo-' + Math.random().toString(36).slice(2, 14); DEMO_CRED.forEach(c => { if (c.alcance === p_alcance) c.revocada = new Date().toISOString(); }); DEMO_CRED.push({ alcance: p_alcance, pista: s.slice(-4), creada: new Date().toISOString() }); return { data: s }; },
     borrar_mi_cuenta: ({ p_confirmar }) => /^(borrar|delete)$/i.test(String(p_confirmar || '').trim()) ? { data: { cuenta: true, demo: true } } : { error: { code: 'P0001', message: 'Falta la confirmación' } },
@@ -758,14 +796,50 @@ async function manejarFallidos() {
   try { await manejarFallidos2(); } finally { MANEJANDO = false; revisarEstadoAs(); }
 }
 // [9a · A6c] El aviso general de la cola dice el motivo con texto de persona: lo conocido por su texto; lo demás, una frase general sin nombres de tablas ni de políticas. El crudo solo va a la consola.
-function motivoCola(m) { if (!codigoRechazo(m)) console.info('rechazo del servidor (texto crudo):', m); return textoRechazoAs(m); }
+// Explicar un rechazo nunca puede impedir sacarlo de la cola: si el texto no se puede clasificar, vale la frase general.
+function motivoRechazo(m) { try { return textoRechazoAs(m || ''); } catch (e) { registrarError(e, 'rechazo'); return tr('the server did not accept it', 'el servidor no lo aceptó'); } }
+function motivoCola(m) { try { if (!codigoRechazo(m)) console.info('rechazo del servidor (texto crudo):', m); } catch { } return motivoRechazo(m); }
+// Un cambio rechazado no se pierde: lo que escribió la persona (una actividad, un gasto…) se queda en el teléfono, se dice cuál fue y por qué, y ella lo corrige,
+// lo intenta otra vez o lo descarta. Lo que no tiene formulario (votos, acuerdos, decisiones) se avisa una vez y se vuelve a lo que dice el servidor.
+const CON_FORMULARIO = new Set(['plan', 'tareas', 'pagos', 'traslados', 'hoteles', 'lugares', 'perfil']);
+const seConserva = e => CON_FORMULARIO.has(e.tabla) && (e.modo === 'upsert' || e.modo === 'update' || e.modo === 'insert');
+var SIN_GUARDAR = 0; const FALLO_VISTO = new Set(); // cuántos hay rechazados, y cuáles ya se avisaron en esta sesión
+async function cuentaSinGuardar() { try { SIN_GUARDAR = (await OUTBOX.fallidos()).filter(seConserva).length; } catch { } pintarPendientes(PEND); }
 async function manejarFallidos2() {
-  const fs = await OUTBOX.fallidos(); if (!fs.length) return;
-  fs.forEach(e => { CID_FALLIDOS.add(e.cid); if (e.fila?.id !== undefined) FALLO_FILA.set(e.tabla + ':' + e.fila.id, textoRechazoAs(e.fallo || '')); }); await OUTBOX.descartarFallidos();
+  const fs = (await OUTBOX.fallidos()).filter(e => !FALLO_VISTO.has(e.cid)); if (!fs.length) return cuentaSinGuardar();
+  fs.forEach(e => { FALLO_VISTO.add(e.cid); CID_FALLIDOS.add(e.cid); if (e.fila?.id !== undefined) FALLO_FILA.set(e.tabla + ':' + e.fila.id, motivoRechazo(e.fallo)); });
+  for (const e of fs) if (!seConserva(e)) await OUTBOX.descartarFallido(e.cid);
+  await cuentaSinGuardar();
   for (const t of new Set(fs.map(e => TABLA_RPC[e.tabla] || e.tabla))) await recargarTabla(t);
   const msg = (fs.length === 1 ? tr('One change couldn\'t be saved', 'Un cambio no se pudo guardar') : tr(`${fs.length} changes couldn't be saved`, `${fs.length} cambios no se pudieron guardar`)) + ': ' + motivoCola(fs[0].fallo || '');
   if (fs.some(e => /ronda cerrada/i.test(e.fallo || ''))) { await recargarTabla('votos'); await recargarTabla('votos_enviados'); }
-  if ($('#dlg').open) toast(msg); else alerta(msg); // no pisa un formulario que se está llenando
+  const queda = fs.find(seConserva);
+  if ($('#dlg').open) toast(msg); else if (queda) dialogoFallido(queda); else alerta(msg); // no pisa un formulario que se está llenando
+}
+// ---------- un cambio que el servidor no aceptó ----------
+let CORRIGE = null; // el cambio rechazado que se está corrigiendo en el formulario abierto: lo que el formulario no vuelva a mandar se toma de aquí
+$('#dlg')?.addEventListener('close', () => { CORRIGE = null; });
+const QUE_ES = { plan: ['Activity', 'Actividad'], tareas: ['Task', 'Tarea'], pagos: ['Payment', 'Pago'], traslados: ['Transfer', 'Traslado'], hoteles: ['Lodging', 'Hospedaje'], lugares: ['Place', 'Lugar'], perfil: ['Your profile', 'Tu perfil'] };
+const formDe = t => ({ plan: formPlan, tareas: formTarea, pagos: formPago, traslados: formTraslado, hoteles: formHotel })[t];
+// El formulario sigue abierto y la base no aceptó lo último: lo siguiente que se mande corrige ese cambio, no crea otro. Si se cierra, el cambio se queda en la franja.
+async function corrigeEnForm(tabla, id) { const e = (await OUTBOX?.fallidos() || []).filter(x => x.tabla === tabla && x.fila?.id === id).pop(); if (e) CORRIGE = { cid: e.cid, tabla, fila: e.fila }; }
+async function revisarSinGuardar() { const e = OUTBOX && (await OUTBOX.fallidos()).find(seConserva); if (e) dialogoFallido(e); }
+function dialogoFallido(e) {
+  const id = e.fila.id, actual = id === undefined ? null : (E[e.tabla] || []).find(r => r.id === id), x = { ...(actual || {}), ...e.fila }, quitar = !!e.fila.borrado;
+  const nom = x.txt || x.nombre || x.comercio || (x.de && x.a ? `${x.de} → ${x.a}` : '') || (+x.monto ? dinero(+x.monto, x.moneda) : '');
+  const cambios = quitar || e.tabla === 'perfil' ? [] : entradasVisibles(e.fila).filter(([k, v]) => CAMPO_TXT[k] && (actual ? !igualValor(v, actual[k]) : v !== null && v !== '' && v !== false));
+  const corrige = !quitar && formDe(e.tabla) && Object.keys(e.fila).some(k => !['id', 'hecho', 'estado', 'reservado'].includes(k));
+  const f = $('#dlg-f'); f.innerHTML = `<h3>${tr('This change was not saved', 'Este cambio no se guardó')}</h3><p><b>${esc(tr(...QUE_ES[e.tabla]))}${nom ? ': ' + esc(corto(nom, 80)) : ''}</b>${quitar ? '. ' + tr('You wanted to remove it.', 'Querías quitarlo.') : ''}</p>
+    ${cambios.length ? `<p>${tr('What you wrote:', 'Lo que escribiste:')}</p><ul class="ola1-mios">${cambios.map(([k, v]) => `<li>${esc(campoTxt(k))}: <b>${esc(valorTxt(k, v))}</b></li>`).join('')}</ul>` : ''}
+    <p role="alert">${tr('Reason', 'Motivo')}: ${esc(motivoCola(e.fallo).replace(/\.$/, ''))}.</p><p class="tenue">${tr('It is still on this phone until you decide.', 'Sigue en este teléfono hasta que decidas.')}</p>
+    <div class="dos"><button type="button" data-fallo="descartar">${tr('Discard', 'Descartar')}</button><button type="button" class="prim" data-fallo="${corrige ? 'corregir">' + tr('Fix it', 'Corregir') : 'otra">' + tr('Try again', 'Intentar otra vez')}</button></div><button class="liga" value="no">${tr('Decide later', 'Decidir después')}</button>`;
+  const d = abrirDlg(); d.setAttribute('aria-labelledby', 'dlg-t'); d.removeAttribute('aria-label'); f.querySelector('h3').id = 'dlg-t'; f.querySelector('.prim').focus({ preventScroll: true });
+  f.querySelectorAll('[data-fallo]').forEach(b => { b.onclick = async () => {
+    const que = b.dataset.fallo;
+    if (que === 'corregir') { formDe(e.tabla)(x); f.querySelector('.dlg-cab .peligro')?.remove(); fotoForm(e.tabla, actual || {}); CORRIGE = { cid: e.cid, tabla: e.tabla, fila: e.fila }; return; }
+    d.close(); if (que === 'otra') { await OUTBOX.reintentarFallido(e.cid); FALLO_VISTO.delete(e.cid); CID_FALLIDOS.delete(e.cid); await vaciarYa(); } else { await OUTBOX.descartarFallido(e.cid); toast(tr('Discarded.', 'Descartado.')); }
+    await cuentaSinGuardar(); if (sb) await recargarTabla(e.tabla);
+  }; });
 }
 // Una lectura mínima: ¿contesta el servidor ahora mismo? (No cambia el estado: lo decide quien llama.)
 async function servidorContesta() { if (!sb) return false; try { const r = await conTope(sb.from('miembros').select('rol', { head: true }).limit(1)).then(x => x, e => ({ error: e })); return !r.error; } catch { return false; } }
@@ -802,13 +876,14 @@ function alGuardarServidor(e, datos, fusion) {
   if (quien && quien !== YO && (quien === 'osv' || quien === 'lau')) AVISO_FUSION = Date.now();
   if (quien && quien !== YO && (quien === 'osv' || quien === 'lau')) toast(tr(`Saved. ${nombre(quien)} had changed other details of this at the same time; both changes are kept.`, `Guardado. ${nombre(quien)} había cambiado otros datos de esto al mismo tiempo; se conservan los cambios de los dos.`));
 }
-const CAMPO_TXT = { h: ['Time', 'Hora'], d: ['Day', 'Día'], txt: ['What', 'Qué'], lugar: ['Where', 'Dónde'], dur_min: ['Minutes', 'Minutos'], quien: ['Who', 'Quién'], boleto_obligatorio: ['Needs a ticket', 'Necesita entrada'], compra_antes: ['Buy before', 'Comprar antes de'], reservado: ['Booked', 'Reservado'], cancelada: ['Booking cancelled', 'Reserva cancelada'], nota: ['Note', 'Nota'], alerta: ['Alert', 'Aviso'], borrado: ['Removed', 'Quitado'], nombre: ['Name', 'Nombre'], direccion: ['Address', 'Dirección'], ciudad: ['City', 'Ciudad'], desde: ['From', 'Desde'], hasta: ['Until', 'Hasta'], checkin: ['Check-in', 'Entrada'], checkout: ['Check-out', 'Salida'], confirmacion: ['Confirmation', 'Confirmación'], costo_eur: ['Cost (EUR)', 'Costo (EUR)'], pagado_por: ['Paid by', 'Pagó'], monto: ['Amount', 'Monto'], moneda: ['Currency', 'Moneda'], comercio: ['Merchant', 'Comercio'], reparto: ['Split', 'Reparto'], fecha: ['Date', 'Fecha'], hecho: ['Done', 'Hecho'], dueno: ['Owner', 'Responsable'], sale: ['Departs', 'Sale'], llega: ['Arrives', 'Llega'], de: ['From', 'De'], a: ['To', 'A'], medio: ['Transport', 'Medio'], boleto: ['Ticket', 'Boleto'], previo: ['Paid before the trip', 'Pagado antes del viaje'], propuesta_por: ['Proposed by', 'Propuesto por'], lat: ['Location', 'Ubicación'], lng: ['Location', 'Ubicación'] };
+const CAMPO_TXT = { h: ['Time', 'Hora'], d: ['Day', 'Día'], txt: ['What', 'Qué'], lugar: ['Where', 'Dónde'], dur_min: ['Minutes', 'Minutos'], quien: ['Who', 'Quién'], boleto_obligatorio: ['Needs a ticket', 'Necesita entrada'], compra_antes: ['Buy before', 'Comprar antes de'], reservado: ['Booked', 'Reservado'], cancelada: ['Booking cancelled', 'Reserva cancelada'], nota: ['Note', 'Nota'], alerta: ['Alert', 'Aviso'], borrado: ['Removed', 'Quitado'], nombre: ['Name', 'Nombre'], direccion: ['Address', 'Dirección'], ciudad: ['City', 'Ciudad'], desde: ['From', 'Desde'], hasta: ['Until', 'Hasta'], checkin: ['Check-in', 'Entrada'], checkout: ['Check-out', 'Salida'], confirmacion: ['Confirmation', 'Confirmación'], costo_eur: [`Cost (${BASE})`, `Costo (${BASE})`], pagado_por: ['Paid by', 'Pagó'], monto: ['Amount', 'Monto'], moneda: ['Currency', 'Moneda'], comercio: ['Merchant', 'Comercio'], reparto: ['Split', 'Reparto'], fecha: ['Date', 'Fecha'], hecho: ['Done', 'Hecho'], dueno: ['Owner', 'Responsable'], sale: ['Departs', 'Sale'], llega: ['Arrives', 'Llega'], de: ['From', 'De'], a: ['To', 'A'], medio: ['Transport', 'Medio'], boleto: ['Ticket', 'Boleto'], previo: ['Paid before the trip', 'Pagado antes del viaje'], propuesta_por: ['Proposed by', 'Propuesto por'], lat: ['Location', 'Ubicación'], lng: ['Location', 'Ubicación'], ...PAQUETE.campos };
 const campoTxt = k => CAMPO_TXT[k] ? tr(...CAMPO_TXT[k]) : tr('Another detail', 'Otro dato');
 function valorTxt(k, v) {
   if (v === null || v === undefined || v === '') return tr('(empty)', '(vacío)');
   if (k === 'borrado') return v ? tr('Removed', 'Quitado') : tr('Not removed', 'Sin quitar');
   if (typeof v === 'boolean') return v ? tr('Yes', 'Sí') : tr('No', 'No');
   if (v === 'osv' || v === 'lau') return nombre(v);
+  if (PAQUETE.valores?.[v]) return tr(...PAQUETE.valores[v]);
   if (v === 'ambos') return tr('Both', 'Los dos');
   if (k === 'd' && Number.isFinite(+v)) return diaMes(+v);
   return corto(typeof v === 'object' ? JSON.stringify(v) : String(v));
@@ -886,6 +961,7 @@ async function escribe(tabla, fila, onConflict, opc = {}) {
   if (tabla === 'perfil' && sinCopiaDe(['perfil'], FALLAS, CARGADAS).length) { toast(tr("Your profile couldn't be loaded, so nothing was saved: saving now would overwrite what you had. Try again when it loads.", 'No se pudo cargar tu perfil, así que no se guardó nada: guardar ahora escribiría encima de lo que tenías. Intenta de nuevo cuando cargue.')); return false; }
   const t0 = performance.now(); // F01: el aviso de quien escribe llega después de este instante (aunque no espere a escribe)
   if (!OUTBOX || NO_COLA.has(tabla)) return escribeDirecto(tabla, fila, onConflict, opc);
+  const corr = CORRIGE && CORRIGE.tabla === tabla && !onConflict && !('borrado' in fila) && (fila.id === undefined || fila.id === CORRIGE.fila.id) ? CORRIGE : null; if (corr) fila = { ...corr.fila, ...fila };
   const llave = onConflict ? onConflict.split(',') : ['id'];
   const previa = (fila.id !== undefined || onConflict) ? (E[tabla] || []).find(r => llave.every(k => r[k] === fila[k])) : null;
   const existe = !onConflict && fila.id !== undefined && (E[tabla] || []).some(r => r.id === fila.id);
@@ -896,6 +972,7 @@ async function escribe(tabla, fila, onConflict, opc = {}) {
   let enc; if (fila.id !== undefined) EN_COLA.add(tabla + ':' + fila.id);
   try { enc = await OUTBOX.encolar(tabla, fila, onConflict || null, { existe, ...(base ? { base } : {}), ...(DEVOLVER.has(tabla) ? { devolver: true } : {}), ...(opc.insertar ? { insertar: true } : {}), ...(opc.ignorar ? { ignorar: true } : {}) }); }
   catch (e) { registrarError(e, 'guardar'); if (previa) poner(tabla, previa); else quitarLocal(tabla, Object.fromEntries(llave.map(k => [k, nueva[k]]))); pintar(); return OUTBOX ? escribeDirecto(tabla, fila, onConflict, opc) : null; }
+  if (corr) { await OUTBOX.descartarFallido(corr.cid); await cuentaSinGuardar(); } // la corrección ya está en la cola: la versión rechazada sobra
   const r = [nueva]; Object.defineProperty(r, 'enviado', { value: terminar(enc.cid, tabla, fila) });
   // F01: el resultado sigue siendo verdadero (en la cola) para quien solo mira eso; `estado` dice lo que pasó de verdad y el aviso se completa solo.
   r.estado = 'enviando';
@@ -1011,7 +1088,7 @@ const soloCargados = hs => { const r = filtrarHallazgos(hs, FALLAS, CARGADAS); N
 // Un bloque de pantalla que depende de tablas sin leer y sin copia: devuelve cuáles (vacío si se puede afirmar).
 const sinCargaDe = id => DEMO || !sb ? [] : faltanDeBloque(id, FALLAS, CARGADAS);
 const lineaSinCarga = ts => `<p class="tenue r9-sin-carga" role="status">${esc(textoAvisosSinCarga(ts, IDIOMA === 'en'))}</p>`;
-const avisosAhora = () => soloCargados(revisar({ ...E, votos: VOT(), ciudades: CIUDAD_NOCHE, yo: YO, votos_enviados: ENV() }, new Date()));
+const avisosAhora = () => soloCargados(revisar({ ...E, votos: VOT(), votos_enviados: ENV(), ciudades: CIUDAD_NOCHE, yo: YO }, new Date()));
 const miSaldo = () => { const { saldo: sal } = saldo(vivos(E.pagos), TC); return YO === 'osv' ? sal : -sal; };
 async function restaurarFila(tabla, id, b) {
   const f = (E[tabla] || []).find(r => String(r.id) === String(id));
@@ -1054,25 +1131,26 @@ const fFecha = fechaTxt; // A4: 'AAAA-MM-DD' es fecha de calendario, sin pasar p
 let TC = JSON.parse(localStorage.getItem('it27-tc') || 'null');
 async function pedirTC() {
   if (TC && Date.now() - TC.t < 12 * 3600e3) return;
-  try { const j = await (await fetch('https://api.frankfurter.dev/v1/latest?from=EUR&symbols=CAD,MXN,USD')).json(); const hoy = new Date().toISOString().slice(0, 10), r = { EUR: 1 }; for (const m of ['CAD', 'MXN', 'USD']) { const v = validarCotizacion(j, m, hoy); if (v.tc) r[m] = v.tc; } // [v53, ARQ-03] la misma regla del servidor: base EUR, ventana de 7 días, banda de ±25 %; lo que no cumple no entra
+  try { const j = await (await fetch(`https://api.frankfurter.dev/v1/latest?from=${BASE}&symbols=${PAQUETE.dinero.otras.join(',')}`)).json(); const hoy = new Date().toISOString().slice(0, 10), r = { [BASE]: 1 }; for (const m of PAQUETE.dinero.otras) { const v = validarCotizacion(j, m, hoy); if (v.tc) r[m] = v.tc; } // [v53, ARQ-03] la misma regla del servidor: base EUR, ventana de 7 días, banda de ±25 %; lo que no cumple no entra
     TC = { t: Date.now(), fecha: j.date || null, r }; localStorage.setItem('it27-tc', JSON.stringify(TC)); pintar(); } catch { }
 }
 // [v53, ARQ-03] Tasa para un gasto: la del día del gasto (no la de hoy), validada con la regla del servidor. Sin red, solo vale la guardada si cumple esa misma regla para ese día. Sin tasa válida: null (el pago queda sin convertir, a la vista).
 async function cotizaCliente(moneda, dia) {
   const hoy = new Date().toISOString().slice(0, 10);
   try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000); const r = await fetch(urlCotizacion(moneda, dia, hoy), { signal: ctl.signal }); clearTimeout(t); const v = validarCotizacion(await r.json(), moneda, dia); if (v.tc) return v; } catch { }
-  if (TC?.r?.[moneda]) { const v = validarCotizacion({ base: 'EUR', amount: 1, date: TC.fecha, rates: { [moneda]: TC.r[moneda] } }, moneda, dia); if (v.tc) return v; }
+  if (TC?.r?.[moneda]) { const v = validarCotizacion({ base: BASE, amount: 1, date: TC.fecha, rates: { [moneda]: TC.r[moneda] } }, moneda, dia); if (v.tc) return v; }
   return null;
 }
 const miMoneda = () => E.perfil.find(p => p.rol === YO)?.respuestas?.op_moneda || null;
 // «€23.50» y, si tu moneda es otra, «≈ 431 MXN» al lado
-const enLaTuya = (n, m = 'EUR') => { const mm = miMoneda(); if (!mm || mm === m || !TC?.r[m] || !TC?.r[mm]) return ''; return ` <span class="otra-moneda">≈ ${dinero(n / TC.r[m] * TC.r[mm], mm)}</span>`; };
+const enLaTuya = (n, m = BASE) => { const mm = miMoneda(); if (!mm || mm === m || !TC?.r[m] || !TC?.r[mm]) return ''; return ` <span class="otra-moneda">≈ ${dinero(n / TC.r[m] * TC.r[mm], mm)}</span>`; };
 // [ola 3, I45-02] Euros como «9 €» en español y «€9» en inglés (es-MX escribía «EUR 9»); las demás monedas siguen con el formato de su idioma.
-const dinero = (n, m = 'EUR') => {
+const dinero = (n, m = BASE) => {
+  if (PAQUETE.dinero.formato) return PAQUETE.dinero.formato(+n, m, IDIOMA);
   const o = { minimumFractionDigits: +n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' };
-  if (m !== 'EUR') return (+n).toLocaleString(LOC(), { style: 'currency', currency: m, ...o });
+  if (m !== BASE) return (+n).toLocaleString(LOC(), { style: 'currency', currency: m, ...o });
   const x = Math.abs(+n).toLocaleString(LOC(), o), neg = +n < 0 ? '-' : '';
-  return IDIOMA === 'es' ? `${neg}${x} €` : `${neg}€${x}`;
+  return IDIOMA === 'es' ? `${neg}${x} ${SIMB}` : `${neg}${SIMB}${x}`;
 };
 const num = n => String(n);
 const distM = ([a, b], [c, d]) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742e3 * Math.asin(Math.sqrt(x)); };
@@ -1111,11 +1189,10 @@ async function cargarTransporte() {
   try { TRANS = await (await fetch('../datos/transporte_oficial.json')).json(); } catch { TRANS = {}; }
   return TRANS;
 }
-const CIUDAD_TAXI = { Roma: 'Roma', 'Nápoles': 'Nápoles', Pompeya: 'Nápoles', Florencia: 'Florencia', Siena: 'Florencia', 'San Gimignano': 'Florencia', Venecia: 'Venecia' };
-// Tarifa oficial de taxi por ciudad: salida, corrida mínima y euros por km (Nápoles: 0.05 EUR cada 42 m). Venecia no tiene taxi de calle: null.
+// Tarifa oficial de taxi por ciudad (paquete.js): salida, corrida mínima y euros por km. Ciudad sin taxi de calle: null.
 function taxiBase(ciudad) {
   const tm = TRANS?.ciudades?.[CIUDAD_TAXI[ciudad]]?.taxi?.tarifa_taximetro; if (!tm) return null;
-  const b = { Roma: { s: tm.salida_dia_laboral_6_22h, min: tm.corrida_minima, km: tm.por_km_T1 }, 'Nápoles': { s: tm.salida_dia_laboral_6_22h, min: tm.corrida_minima, km: 0.05 / 0.042 }, Florencia: { s: tm.salida_laboral, min: tm.corrida_minima_laboral, km: tm.por_km_primeras_dos_fajas } }[CIUDAD_TAXI[ciudad]];
+  const b = TARIFA_TAXI(tm)[CIUDAD_TAXI[ciudad]];
   return b && [b.s, b.min, b.km].every(Number.isFinite) ? b : null;
 }
 // Tiempo estimado entre dos puntos: línea recta × 1.3; a pie 4.5 km/h; más de 2 km, taxi a 25 km/h con la tarifa oficial.
@@ -1185,16 +1262,16 @@ function toast(txt, deshacer, accion = null) {
 // ---------- pintar ----------
 const miPerfil = () => (E.perfil || []).find(p => p.rol === YO)?.respuestas || {};
 // Pieles: Memphis por omisión (si el perfil no eligió nada); cada quien elige la suya en su perfil. Memphis es el body sin clase de piel; Italia usa la estructura de Olivetti.
-const PIELES = { Olivetti: ['olivetti', 'piel-olivetti'], Memphis: [], Italia: ['olivetti', 'piel-italia'] };
-function italiaListo() { // ¿piel-italia ya trae valores propios, distintos de los de Olivetti?
+const PIELES = PAQUETE.piel.clases;
+function pielPropiaLista() { // ¿la piel propia del viaje ya trae valores distintos de los de la piel de la que hereda?
   const b = document.body, vs = ['--acento', '--acento-2', '--acento-3', '--acento-4', '--carril-osv', '--carril-lau', '--punto', '--portada', '--morado', '--ambar', '--rojo'], k = b.className;
   const lee = cl => { b.className = cl; const c = getComputedStyle(b); return vs.map(v => c.getPropertyValue(v).trim()).join('|'); };
-  const r = lee('piel-italia') !== lee('piel-olivetti'); b.className = k; return r;
+  const r = lee('piel-' + PAQUETE.piel.propia.toLowerCase()) !== lee('piel-olivetti'); b.className = k; return r;
 }
 function aplicaPiel(v) {
-  const b = document.body; let n = PIELES[v] ? v : 'Memphis';
-  b.classList.remove('olivetti', 'piel-olivetti', 'piel-italia', 'piel-memphis');
-  if (n === 'Italia' && !italiaListo()) n = 'Olivetti';
+  const b = document.body; let n = PIELES[v] ? v : PAQUETE.piel.omision;
+  b.classList.remove('olivetti', 'piel-memphis', ...Object.values(PIELES).flat());
+  if (n === PAQUETE.piel.propia && !pielPropiaLista()) n = 'Olivetti';
   b.classList.add(...PIELES[n]); if (n === 'Memphis') b.classList.add('piel-memphis');
 }
 // El saludo de arriba lleva a «Tu cuenta» (idioma, apariencia, perfil, sesión): ahí es donde se buscan los ajustes.
@@ -1217,15 +1294,35 @@ function conservarMas() {
     if (Math.abs(scrollY - y) > 2) scrollTo(0, y);
   };
 }
+// Ajustes de la cuenta: cada quien pide los suyos al entrar, siempre con la misma llamada. Si vienen vacíos o fallan, no se dibuja nada: ni texto, ni hueco, ni aviso.
+let AJUSTES = {};
+async function cargarAjustes() {
+  let a = {}; AJUSTES = {};
+  try { a = DEMO ? MUESTRA.ajustes : sb ? (await sb.rpc('mis_ajustes')).data : {}; } catch { }
+  AJUSTES = a && typeof a === 'object' ? a : {}; pintarEnlaces(); if (PAQUETE.sencilla && TAB === 'mas') pintar();
+}
+function pintarEnlaces() {
+  const fila = document.querySelector('.marca h1')?.closest('.fila'), previo = $('#enlaces');
+  const xs = (Array.isArray(AJUSTES.enlaces) ? AJUSTES.enlaces : []).filter(x => x && String(x.n || '').trim() && /^https:\/\//.test(String(x.u || '')));
+  if (!xs.length || !fila) return void previo?.remove();
+  const d = previo || document.createElement('nav'); d.id = 'enlaces'; d.className = 'enlaces'; d.setAttribute('aria-label', tr('Links', 'Enlaces'));
+  d.innerHTML = xs.map(x => `<a href="${esc(x.u)}" rel="noreferrer">${esc(String(x.n).trim())}</a>`).join('');
+  if (!previo) fila.after(d);
+}
 function pintar() { const vuelve = conservarMas(), fm = capturarFocoMargen(); pintarYa(); vuelve?.(); restaurarFocoMargen(fm); }
+// Avisos del itinerario de este momento (regla por regla en reglas.js).
+function calculaAvisos() {
+  const H = revisar({ ...E, votos: VOT(), ciudades: CIUDAD_NOCHE, yo: YO, votos_enviados: ENV() }, new Date()); // sellado: revisar solo cuenta lo que esta persona puede ver
+  for (const p of E.perfil || []) { const n = (p.respuestas?.mascota || '').trim(); if (n && !vivos(E.tareas).some(t => t.txt.toLowerCase().includes(n.toLowerCase()))) H.push({ regla: 'mascota', sev: 'ambar', d: null, mascota: n, dueno: p.rol, txt: tr(`Who takes care of ${n} while you're away, ${diaMes(PRIMERO())} to ${ULTIMO()}?`, `¿Quién cuida a ${n} mientras viajan, del ${PRIMERO()} al ${diaMes(ULTIMO())}?`) }); }
+  return H;
+}
 function pintarYa() {
   apodar(); guardaDia();
   const qs = new URLSearchParams(location.search);
   document.body.classList.toggle('noche', qs.get('vista') ? qs.get('vista') === 'noche' : (BORRADOR_PERFIL?.op_vista || miPerfil().op_vista) === 'Night');
   aplicaPiel(qs.get('piel') ? cap(qs.get('piel').toLowerCase()) : (BORRADOR_PERFIL?.op_piel || miPerfil().op_piel));
-  aplicarIdioma();
-  H = revisar({ ...E, votos: VOT(), ciudades: CIUDAD_NOCHE, yo: YO, votos_enviados: ENV() }, new Date()); // sellado: revisar solo cuenta lo que esta persona puede ver
-  for (const p of E.perfil || []) { const n = (p.respuestas?.mascota || '').trim(); if (n && !vivos(E.tareas).some(t => t.txt.toLowerCase().includes(n.toLowerCase()))) H.push({ regla: 'mascota', sev: 'ambar', d: null, mascota: n, dueno: p.rol, txt: tr(`Who takes care of ${n} while you're away, ${diaMes(PRIMERO())} to ${ULTIMO()}?`, `¿Quién cuida a ${n} mientras viajan, del ${PRIMERO()} al ${diaMes(ULTIMO())}?`) }); }
+  aplicarIdioma(); pintarEnlaces();
+  H = calculaAvisos();
   H = soloCargados(H);
   const r = resumen(H); r.rojos = agrupar(H).filter(h => h.sev === 'rojo').length;
   for (const m of E.miembros) if (m.nombre) NOMBRES[m.rol] = m.nombre;
@@ -1266,7 +1363,7 @@ function pintarYa() {
   if (nbm) nbm.innerHTML = tr('Trip', 'Viaje') + (porConf ? `<span class="n" aria-label="${porConf} ${tr('to confirm', 'por confirmar')}">${porConf}</span>` : '');
   for (const t of ['dia', 'falta', 'comer', 'gastos', 'mas', 'cuenta']) $('#t-' + t).hidden = t !== TAB;
   $('#dias').hidden = !['dia', 'comer'].includes(TAB);
-  { const sl = document.querySelector('.salto'); if (sl) sl.textContent = $('#dias').hidden ? tr('Skip to the content', 'Saltar al contenido') : tr('Skip to the content, past the 16 days', 'Saltar al contenido, sin pasar por los 16 días'); }
+  { const sl = document.querySelector('.salto'); if (sl) sl.textContent = $('#dias').hidden ? tr('Skip to the content', 'Saltar al contenido') : tr(`Skip to the content, past the ${PAQUETE.dias} days`, `Saltar al contenido, sin pasar por los ${PAQUETE.dias} días`); }
   document.body.dataset.tab = TAB;
   ({ dia: pDia, falta: pFalta, comer: pComer, gastos: pGastos, mas: pMas, cuenta: pCuenta })[TAB]();
   marcarCarga();
@@ -1302,7 +1399,6 @@ function rielSVG(prevJ, actJ, quien, ultimo) {
 
 // Clima: pronóstico real (Open-Meteo, sin llave) cuando falten 15 días o menos; antes, el típico del mes
 const MESE_IT = ['GENNAIO', 'FEBBRAIO', 'MARZO', 'APRILE', 'MAGGIO', 'GIUGNO', 'LUGLIO', 'AGOSTO', 'SETTEMBRE', 'OTTOBRE', 'NOVEMBRE', 'DICEMBRE'];
-const COORD = { Roma: [41.9, 12.5, 23], 'Nápoles': [40.85, 14.27, 23], Pompeya: [40.75, 14.49, 23], Florencia: [43.77, 11.25, 24], Siena: [43.32, 11.33, 22], 'San Gimignano': [43.47, 11.04, 22], Venecia: [45.44, 12.33, 21] };
 const CLIMA = JSON.parse(localStorage.getItem('it27-clima') || '{}');
 const tipoClima = c => c <= 1 ? 'sol' : c <= 48 ? 'nublado' : c >= 95 ? 'tormenta' : 'lluvia';
 function climaDe(d) {
@@ -1315,7 +1411,7 @@ async function pedirClima(d) {
   if (faltan > 15 || faltan < -1 || (CLIMA[d] && Date.now() - CLIMA[d].cuando < 6 * 3600e3)) return;
   if (!COORD[CIUDAD[d]] || !VIAJE.anio) return; const [la, lo] = COORD[CIUDAD[d]];
   try {
-    const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max&timezone=Europe%2FRome&start_date=${f}&end_date=${f}`)).json();
+    const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max&timezone=${encodeURIComponent(PAQUETE.zona)}&start_date=${f}&end_date=${f}`)).json();
     CLIMA[d] = { tipo: tipoClima(j.daily.weather_code[0]), t: Math.round(j.daily.temperature_2m_max[0]), real: true, cuando: Date.now() };
     localStorage.setItem('it27-clima', JSON.stringify(CLIMA));
     if (d === DIA && TAB === 'dia') { $('#portada').innerHTML = portada(d); ajustarFecha(); }
@@ -1368,7 +1464,7 @@ const tieneHora = p => /^\d{1,2}:\d{2}/.test(String(p?.h || '').trim());
 let SIN_HORA = [];
 function sinHoraHTML() {
   if (!SIN_HORA.length) return '';
-  return `<section class="sin-hora" aria-label="${esc(tr('No time set', 'Sin hora'))}"><h3 class="sin-hora-t">${tr('No time set', 'Sin hora')}</h3>${SIN_HORA.map(p => `<div class="paso sin-hora-fila ${esc(p.quien || 'ambos')}"><div class="cuerpo"><div class="paso-cab"><h3><button type="button" class="hj-nombre" data-ficha="${esc(p.id)}" aria-label="${esc(tr(`Open details for ${txt(p, 'txt')}`, `Ver ficha de ${txt(p, 'txt')}`))}">${esc(txt(p, 'txt'))}</button></h3><button class="liga editar" data-plan="${esc(p.id)}" aria-label="${esc(tr(`Edit ${txt(p, 'txt')}`, `Editar ${txt(p, 'txt')}`))}">${tr('Edit', 'Editar')}</button></div>${p.nota ? `<div class="meta">${esc(p.nota)}</div>` : ''}</div></div>`).join('')}</section>`;
+  return `<section class="sin-hora" aria-label="${esc(tr('No time set', 'Sin hora'))}"><h3 class="sin-hora-t">${tr('No time set', 'Sin hora')}</h3>${SIN_HORA.map(p => `<div class="paso sin-hora-fila ${esc(p.quien || 'ambos')}"><div class="cuerpo"><div class="paso-cab"><h3><button type="button" class="hj-nombre" data-ficha="${esc(p.id)}" aria-label="${esc(tr(`Open details for ${txt(p, 'txt')}`, `Ver ficha de ${txt(p, 'txt')}`))}">${esc(txt(p, 'txt'))}</button></h3><button class="liga editar" data-plan="${esc(p.id)}" aria-label="${esc(tr(`Edit ${txt(p, 'txt')}`, `Editar ${txt(p, 'txt')}`))}">${tr('Edit', 'Editar')}</button></div>${p.boleto_obligatorio && !p.reservado ? `<div class="acc"><span class="chip mal">${tr('Ticket needed', 'Falta entrada')}</span></div>` : ''}${p.nota ? `<div class="meta">${esc(p.nota)}</div>` : ''}</div></div>`).join('')}</section>`;
 }
 // R9 (S03.2): la coincidencia de los dos ya vale como cena acordada aunque falte el toque de «Decidir»: aparece en su día (con su estado).
 function lugarAcordado(s) {
@@ -1557,7 +1653,7 @@ function pDia() {
   const plegarAvisos = !enViaje && planeando && !!antes, avisosVis = plegarAvisos ? avisosDia.filter(h => pesoDia(h) > 0).slice(0, 1) /* integrador: un encime real de ese día nunca se pliega */ : avisosDia.filter(esAvisoPropio).slice(0, 2).length ? avisosDia.filter(esAvisoPropio).slice(0, 2) : avisosDia.slice(0, 1);
   const avisosH = avisosDia.length ? `<div class="avisos${plegarAvisos && avisosVis.length ? ' compacto' : '' /* integrador: plegado, el encime va en la misma línea que «N más» y no empuja el plan */}">${avisosVis.map(h => `<button class="aviso ${sevYo(h.sev)} ${esMio(h) ? 'tuyo' : ''}" data-ir="${/ancla|voto/.test(h.regla) ? 'comer' : 'falta'}" data-largo="${esc(txtAvisoDia(h))}"><span class="s ${sevYo(h.sev)}"></span><span>${esc(txtAvisoDia(h))}</span><i aria-hidden="true"></i></button>`).join('')}${avisosDia.length > avisosVis.length && !NOCARGO_H.length ? `<button class="liga" data-ir="falta" data-n="${avisosDia.length - avisosVis.length}"${plegarAvisos && avisosVis.length ? ` aria-label="${esc(textoMasAvisos(avisosDia.length - avisosVis.length)[1])}"` : ''}>${esc(textoMasAvisos(avisosDia.length - avisosVis.length)[plegarAvisos && avisosVis.length ? 0 : 1])}</button>` : ''}</div>` : '';
   $('#cab-dia').innerHTML = `<div id="compromiso"></div>${enViaje ? '' : benv}${bienvHTML()}<h2 class="titulo-dia sr"><b>${diaLargo(DIA)}</b><span>, </span><span>${cc(DIA)}</span></h2>
-    <p class="linea-dia"><b>${tr(`${juntos} shared ${juntos === 1 ? 'activity' : 'activities'}`, `${juntos} ${juntos === 1 ? 'actividad juntos' : 'actividades juntos'}`)}</b>${prox && hoyEsDia() !== DIA ? tr(`, you meet up at ${esc(prox.h)}`, `, se ven a las ${esc(prox.h)}`) : ''}</p>
+    <p class="linea-dia"><b>${tr(`${juntos} shared ${juntos === 1 ? 'activity' : 'activities'}`, `${juntos} ${juntos === 1 ? 'actividad juntos' : 'actividades juntos'}`)}</b>${prox && hoyEsDia() !== DIA ? tr(`, meet-up at ${esc(prox.h)}`, `, cita a las ${esc(prox.h)}`) : ''}</p>
     ${planeando ? (antes ? (antes.regla === 'noche_sin_hotel' ? `<details class="antes-hotel"><summary><span class="s rojo" aria-hidden="true"></span><span class="x"><small>${tr('Before you go', 'Antes del viaje')}: </small>${esc(aTi(antes))}</span></summary>${botonesHotel(antes.d, antes.ciudad || CIUDAD_NOCHE[antes.d] || '', antes.hasta ?? '')}</details>` : `<div class="siguiente grande"><div class="x"><small>${tr('Before you go', 'Antes del viaje')}</small><b>${esc(aTi(antes))}</b></div>${fHall(antes).replace('class="hall fila"', 'class="prim solo-verbo"')}</div>`) : '') : sigTxt}
     ${NOCARGO_H.length ? lineaSinCarga(NOCARGO_H) : ''}${enViaje ? '' : avisosH}`;
   $('#cab-dia').querySelectorAll('[data-bienv]').forEach(b => b.onclick = () => cerrarBienv(b.dataset.bienv));
@@ -1582,7 +1678,7 @@ function pDia() {
     // y el horario del lugar si se conoce. Si no cabe, NO se guarda: se dice por qué y se ofrece otra fecha donde sí cabe.
     // v51 (A2): lo guardado conserva el punto del mapa de la recomendación (y su lugar, si existe en la base).
     const quien = r.para === 'ambos' ? 'ambos' : r.para, dur = r.dur_min > 0 ? +r.dur_min : 60, hi = horarioInfo(r);
-    const huecoEn = d => huecoDisponible({ disp: ajustarPorCiudad(dispDia(d, quien), r.ciudad), dur, franjas: franjasReco(r, d) });
+    const huecoEn = d => huecoConViaje({ disp: ajustarPorCiudad(dispDia(d, quien), r.ciudad), dur, franjas: franjasReco(r, d), viaje: viajeDesde(r, d) });
     const hu = huecoEn(DIA);
     if (!hu.cabe) {
       const otra = DIAS.filter(d => d !== DIA && (!r.ciudad || String(CIUDAD[d] || '').slice(0, 4) === String(r.ciudad).slice(0, 4) || recosDeCiudad(CIUDAD[d], [r]).length > 0 /* v53 (COMER-10): también los días de la ciudad de la excursión */) && !cerradoRecoEseDia(r, d)).sort((a, b) => Math.abs(a - DIA) - Math.abs(b - DIA) || a - b).find(d => huecoEn(d).cabe);
@@ -1590,10 +1686,10 @@ function pDia() {
       const alt = otra ? tr(` It fits on ${diaMes(otra)} at ${hhmm(huecoEn(otra).ini)}.`, ` Cabe el ${diaMes(otra)} a las ${hhmm(huecoEn(otra).ini)}.`) : tr(' No other day of the trip in this city has a free gap for it.', ' Ningún otro día del viaje en esta ciudad tiene un hueco libre para esto.');
       return toast(por + alt, undefined, otra ? { txt: tr(`See ${diaMes(otra)}`, `Ver el ${diaMes(otra)}`), fn: () => { DIA = otra; pintar(); scrollTo(0, 0); } } : null);
     }
-    const sinHorario = franjasReco(r, DIA) === null, h = hhmm(hu.ini), lat = Number(r.lat), lng = Number(r.lng), punto = Number.isFinite(lat) && Number.isFinite(lng) && (lat || lng) ? { lat, lng } : {}, lid = L(r.id)?.id ? { lugar_id: r.id } : {};
+    const sinHorario = franjasReco(r, DIA) === null, h = sinHorario ? '' : hhmm(hu.ini) /* v54: sin horario conocido no se inventa una hora: entra al día sin hora */, lat = Number(r.lat), lng = Number(r.lng), punto = Number.isFinite(lat) && Number.isFinite(lng) && (lat || lng) ? { lat, lng } : {}, lid = L(r.id)?.id ? { lugar_id: r.id } : {};
     const w = await escribe('plan', { d: DIA, h, quien, txt: r.nombre, lugar: r.nombre, ...(r.nombre_en && planTiene('txt_en') ? { txt_en: r.nombre_en } : {}), dur_min: r.dur_min, origen: 'recomendacion', ...punto, ...lid, ...(pideReserva(r) ? { boleto_obligatorio: true } : {}) }); const id = w?.[0]?.id; if (!w) return;
     const dem = r.dur_min > 0 ? '' : tr(' The length is an estimate (60 min).', ' La duración es una estimación (60 min).');
-    const cuando = tr(`Added ${r.nombre} to ${diaMes(DIA)} at ${h}, the first free gap that fits for ${quien === 'ambos' ? 'both of you' : quien === YO ? 'you' : nombre(quien)}.${hi && !hi.firme ? ' ' + tr('Its hours are still to confirm.', 'Su horario está por confirmar.') : ''}${sinHorario ? ' ' + tr('Opening hours are not checked: confirm it is open at that time before you go.', 'El horario no está comprobado: confirma que esté abierto a esa hora antes de ir.') : ''}`, `Se agregó ${r.nombre} al ${diaMes(DIA)} a las ${h}, el primer hueco libre donde cabe para ${quien === 'ambos' ? 'los dos' : quien === YO ? 'ti' : nombre(quien)}.${hi && !hi.firme ? ' Su horario está por confirmar.' : ''}${sinHorario ? ' El horario no está comprobado: confirma que esté abierto a esa hora antes de ir.' : ''}`);
+    const cuando = sinHorario ? tr(`Added ${nombreReco(r)} to ${diaMes(DIA)} with no time: its opening hours are not checked. Set the time once you confirm them.`, `Se agregó ${r.nombre} al ${diaMes(DIA)} sin hora: su horario no está comprobado. Ponle la hora cuando lo confirmes.`) : tr(`Added ${r.nombre} to ${diaMes(DIA)} at ${h}, the first free gap that fits for ${quien === 'ambos' ? 'both of you' : quien === YO ? 'you' : nombre(quien)}.${hi && !hi.firme ? ' ' + tr('Its hours are still to confirm.', 'Su horario está por confirmar.') : ''}`, `Se agregó ${r.nombre} al ${diaMes(DIA)} a las ${h}, el primer hueco libre donde cabe para ${quien === 'ambos' ? 'los dos' : quien === YO ? 'ti' : nombre(quien)}.${hi && !hi.firme ? ' Su horario está por confirmar.' : ''}`);
     toast(cuando + dem, id ? () => borrarSuave('plan', id) : undefined);
   });
   const bQuieroLugar = $('#quiero-lugar'); if (bQuieroLugar) bQuieroLugar.onclick = () => ASIS_OFF ? (scrollTo(0, 0), $('#q-hj')?.focus()) : asistente(tr('I want to add a place: ', 'Quiero agregar un lugar: '));
@@ -1619,24 +1715,35 @@ function pDia() {
 // Franjas de una recomendación ese día: [] si ese día cierra (cierra / dias_cerrado), si no las del lugar o las de su texto de horario; null si no se saben.
 // v53 (COMER-01): el horario sale del lugar (estructurado) o del campo `horario` de la recomendación, también por día; sin ninguno, null (no se sabe).
 function franjasReco(r, d) { if (cerradoRecoEseDia(r, d)) return []; const del = franjasDe({ lugar: L(r.id), texto: '', d }); return del !== null ? del : franjasHorarioReco(r, d); }
+// v54: lo menos que puede tardar el camino entre un lugar y lo ya puesto ese día: la ruta calculada si existe; si no, un mínimo prudente (nunca se promete como ruta).
+const viajeDesde = (x, d) => {
+  const la = Number(x?.lat), ln = Number(x?.lng); if (!Number.isFinite(la) || !Number.isFinite(ln) || !(la || ln)) return null;
+  const dia = ocupaDia(d);
+  return o => { const p = dia.find(q => o.clave === 'plan:' + q.id || o.clave === 'comida:' + String(q.id).replace(/^s-/, '')), c = p && coordsPlan(p); if (!c) return null;
+    const t = tramoEntre([la, ln], [+c[0], +c[1]], CIUDAD[d]); return t ? { min: t.ruta ? t.min : t.minimo ?? Math.floor((t.min || 0) * 0.8), ruta: !!t.ruta } : { min: 0, ruta: true }; };
+};
+// → { estado: 'cabe' | 'podria' | 'no', lineas }. 'cabe' solo con horario confirmado y ruta calculada a los dos lados; lo demás dice qué falta comprobar.
 function encajeReco(r) {
   const quien = r.para === 'ambos' ? 'ambos' : r.para, dur = r.dur_min > 0 ? +r.dur_min : 60, hi = horarioInfo(r);
   const fr = franjasReco(r, DIA), out = [];
   out.push(fr === null ? tr('Usual hours: not known', 'Horario habitual: sin dato') : !fr.length ? tr('Usual hours: closed that day', 'Horario habitual: cerrado ese día')
     : tr(`Usual hours: ${fr.map(([a, b]) => `${hhmm(a)}–${hhmm(b % 1440 || 1440)}`).join(', ')}${hi && !hi.firme ? ' (to confirm)' : ''}`, `Horario habitual: ${fr.map(([a, b]) => `${hhmm(a)}–${hhmm(b % 1440 || 1440)}`).join(', ')}${hi && !hi.firme ? ' (por confirmar)' : ''}`));
-  const hu = huecoDisponible({ disp: ajustarPorCiudad(dispDia(DIA, quien), r.ciudad), dur, franjas: fr });
+  const hu = huecoConViaje({ disp: ajustarPorCiudad(dispDia(DIA, quien), r.ciudad), dur, franjas: fr, viaje: viajeDesde(r, DIA) });
+  const falta = [fr === null || !hi?.firme ? tr('its opening hours', 'su horario') : '', hu.ruta ? '' : tr('the travel time', 'el traslado')].filter(Boolean), estado = !hu.cabe ? 'no' : falta.length ? 'podria' : 'cabe';
+  if (hu.cabe) out.unshift(estado === 'cabe' ? tr('Fits: hours and route checked', 'Cabe: horario y ruta comprobados') : tr(`Might fit. Not checked: ${falta.join(' and ')}`, `Podría caber. Falta comprobar ${falta.join(' y ')}`));
   const quienTxt = quien === 'ambos' ? tr('both of you', 'los dos') : quien === YO ? tr('you', 'ti') : nombre(quien);
   if (hu.cabe) {
     // v53 (COMER-02): el hueco real (de lo anterior a lo siguiente) y, aparte, la hora que se propone para esto.
     // El hueco libre se recorta a la franja abierta donde cae la hora propuesta: es tiempo libre de la persona Y con el lugar abierto (nunca antes de que abra).
     const fz = fr?.find(([a, b]) => a <= hu.ini && hu.fin <= b); if (fz) { hu.libreDesde = Math.max(hu.libreDesde ?? hu.ini, fz[0]); hu.libreHasta = Math.min(hu.libreHasta ?? hu.fin, fz[1]); }
-    out.push(tr(`Free gap: ${hhmm(hu.libreDesde ?? hu.ini)} to ${hhmm(hu.libreHasta ?? hu.fin)} for ${quienTxt}${fr === null ? ' (its opening hours are not checked)' : ''}`, `Hueco libre: de ${hhmm(hu.libreDesde ?? hu.ini)} a ${hhmm(hu.libreHasta ?? hu.fin)} para ${quienTxt}${fr === null ? ' (su horario no está comprobado)' : ''}`));
-    out.push(tr(`Suggested time: ${hhmm(hu.ini)} to ${hhmm(hu.fin)}`, `Hora propuesta: de ${hhmm(hu.ini)} a ${hhmm(hu.fin)}`));
+    const ld = Math.min(hu.ini, Math.ceil((hu.libreDesde ?? hu.ini) / 5) * 5), lh = Math.max(hu.fin, Math.floor((hu.libreHasta ?? hu.fin) / 5) * 5), desc = hu.descontado ? [', minus the least travel time', ', ya sin el camino mínimo'] : ['', ''];
+    out.push(tr(`Free gap: ${hhmm(ld)} to ${hhmm(lh)} for ${quienTxt}${desc[0]}${fr === null ? ' (its opening hours are not checked)' : ''}`, `Hueco libre: de ${hhmm(ld)} a ${hhmm(lh)} para ${quienTxt}${desc[1]}${fr === null ? ' (su horario no está comprobado)' : ''}`));
+    if (fr !== null) out.push(tr(`Suggested time: ${hhmm(hu.ini)} to ${hhmm(hu.fin)}`, `Hora propuesta: de ${hhmm(hu.ini)} a ${hhmm(hu.fin)}`));
     const otro = quien === 'osv' ? 'lau' : quien === 'lau' ? 'osv' : null;
     const ch = otro ? dispDia(DIA, otro).ocupados.filter(o => o.quien === otro && o.a < hu.fin && o.fin > hu.ini) : [];
-    if (ch.length) out.push(tr(`Possible clash: at that time ${otro === YO ? 'you have' : nombre(otro) + ' has'} ${ch.map(o => `«${o.txt}» (${o.h})`).join(', ')}`, `Posible choque: a esa hora ${otro === YO ? 'tienes' : nombre(otro) + ' tiene'} ${ch.map(o => `«${o.txt}» (${o.h})`).join(', ')}`));
+    if (ch.length) out.push(tr(`Meanwhile ${otro === YO ? 'you have' : nombre(otro) + ' has'} ${ch.map(o => `«${o.txt}» (${o.h})`).join(', ')}. That is not a clash`, `Mientras tanto ${otro === YO ? 'tienes' : nombre(otro) + ' tiene'} ${ch.map(o => `«${o.txt}» (${o.h})`).join(', ')}. No es un choque`));
   } else if (hu.motivo !== 'cerrado') { const t = textoNoCabe(hu, { nombre: '·', d: DIA, quien, yo: YO }), i = t.indexOf(': '); out.push(tr("Doesn't fit this day: ", 'No cabe este día: ') + (i >= 0 ? t.slice(i + 2) : t)); }
-  return out;
+  return { estado, lineas: out };
 }
 // «Lo que sigue» arriba del Día: se recalcula cada minuto y al volver a la app. Boletos: solo cuenta lo confirmado en este teléfono.
 let BOL_OK = new Set();
@@ -1721,14 +1828,14 @@ function rielHJ(pj, r, ultimo) {
   if (r.k === 'l' || (r.k === 'n' && !r.firme)) h = oli ? h.replace(/style="fill:[^;"]+;stroke/g, 'style="fill:var(--papel);stroke-width:2.5px;stroke') : h.replace(/<circle /g, '<circle style="fill:var(--papel)" ');
   return h;
 }
-const romaPartes = ts => { try { const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ts)); const g = t => +f.find(x => x.type === t).value; return { d: g('day'), m: g('hour') * 60 + g('minute') }; } catch { return null; } };
+const romaPartes = ts => { try { const f = new Intl.DateTimeFormat('en-GB', { timeZone: PAQUETE.zona, day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ts)); const g = t => +f.find(x => x.type === t).value; return { d: g('day'), m: g('hour') * 60 + g('minute') }; } catch { return null; } };
 // Avisos del vigía para este día: ciudad o día, y lo de «seguridad» (para = osv) solo si soy el rol osv
 function entornoDia() {
   return vivos(E.entorno || []).filter(e => (e.d === DIA || (e.d == null && e.ciudad && e.ciudad === CIUDAD[DIA])) && (e.para === 'ambos' || (e.para === 'osv' && YO === 'osv')) && !(e.hasta && new Date(e.hasta) < Date.now()));
 }
 function vigiaHTML(e) {
   let host = ''; try { host = new URL(e.fuente).hostname.replace(/^www\./, ''); } catch { }
-  const rev = e.revisado ? `, ${tr('checked', 'revisado')} ${new Date(e.revisado).toLocaleString(LOC(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' })}` : '';
+  const rev = e.revisado ? `, ${tr('checked', 'revisado')} ${new Date(e.revisado).toLocaleString(LOC(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: PAQUETE.zona })}` : '';
   return `<div class="hj-vigia ${esc(e.severidad || 'info')}" role="note"><b>${tr('Lookout alert', 'Aviso del vigía')}: ${esc(bi(e.titulo))}</b>${esc(bi(e.accion))}<div class="fu">${tr('Source', 'Fuente')}: ${/^https:\/\//.test(e.fuente || '') ? `<a href="${esc(urlHttp(e.fuente))}" target="_blank" rel="noopener">${esc(host)}</a>` : esc(e.fuente || '')}${rev}</div></div>`;
 }
 function etaHTML(p, i, todo) {
@@ -1868,36 +1975,20 @@ function hiloHTML(todo) {
     const tramo = c1 && c2 && enCarril ? tramoEntre(c1, c2, CIUDAD[DIA], true) : null;
     // LED-145, LED-188 y ola 4: el aviso de «sin punto en el mapa» sale UNA vez, en la actividad que no lo tiene (antes lo repetía también el paso anterior).
     const sinMapa = !c1 && !esSlot(p) && !sinCargaDe('dia:puntos_del_mapa').length ? `<div class="sin-mapa" role="note">${MAPA_AVISADO++ ? '' : tr('No map point: no travel time to or from here.', 'Sin punto en el mapa: no hay tiempo de traslado hacia o desde aquí.') + ' '}<button type="button" class="liga" data-plan="${esc(p.id)}" data-foco="mapa">${tr('Add a map point', 'Agregar punto en el mapa')}</button></div>` : '';
+    // v54: el camino al aeropuerto sin punto ni ruta no decide a qué hora salir: se dice de dónde sale el tiempo que se ve.
+    const aeroSin = !c1 && esSalidaPlan(p) && /aeropuerto|airport/i.test(`${p.txt || ''} ${p.txt_en || ''}`) ? `<p class="meta aero-sin" role="note"><b>${tr('Trip to the airport not checked.', 'Camino al aeropuerto sin comprobar.')}</b> ${dd.desconocida || dd.fuente === 'estimada' ? tr('Its length is not recorded.', 'No tiene duración anotada.') : tr(`The ${fmtH(dd.min)} are what you wrote down, not a timetable.`, `Las ${fmtH(dd.min)} son lo que anotaron, no un horario.`)} ${tr('Check the departure with the operator before deciding when to leave.', 'Confirma la salida con el operador antes de decidir a qué hora irse.')}</p>` : '';
     const tramoH = tramo ? `<div class="tramo"><span${tramo.modo === 'walking' ? ` data-rt="${claveRutaPar(c1, c2)}"` : ''}>${textoTramoModo(tramo)}</span><a class="liga" href="${irDe(c1, c2, tramo.enlace)}" target="_blank" rel="noopener">${tr('Directions', 'Cómo llegar')}</a></div>${tramo.min != null ? `<div class="tramo-origen">· ${origenTramo(!!tramo.ruta)}</div>` : ''}` : '';
     const reenc = r.k === 'r' ? `${etaHTML(p, r.i, todo)}${sitioReencuentro(p)}` : '';
     return `<div class="paso ${p.quien}${r.k === 'r' ? ' reenc' : ''}"><span class="h">${esc(p.h)}</span>${rielHJ(pj, r, ult)}<div class="cuerpo">
         <div class="quien-t">${NUMS.has(p.id) ? `<button type="button" class="pin-n ${p.quien}" data-pin="${esc(p.id)}" title="${esc(tr(`Pin ${NUMS.get(p.id)} on the map`, `Pin ${NUMS.get(p.id)} en el mapa`))}" aria-label="${esc(tr(`Show pin ${NUMS.get(p.id)} on the map: ${txt(p, 'txt')}`, `Ver el pin ${NUMS.get(p.id)} en el mapa: ${txt(p, 'txt')}`))}">${NUMS.get(p.id)}</button>` : ''}${p.quien === YO ? tr('You', 'Tú') : quienT}</div><div class="paso-cab"><h3><button type="button" class="hj-nombre" data-ficha="${esc(p.id)}" aria-label="${esc(tr(`Open details for ${txt(p, 'txt')}`, `Ver ficha de ${txt(p, 'txt')}`))}">${esc(txt(p, 'txt'))}</button></h3>${esSlot(p) ? '' : `<button class="liga editar" data-plan="${esc(p.id)}" aria-label="${esc(tr(`Edit ${txt(p, 'txt')}`, `Editar ${txt(p, 'txt')}`))}">${tr('Edit', 'Editar')}</button>`}</div>
         ${meta ? `<div class="meta">${meta}</div>` : ''}${chips ? `<div>${chips}</div>` : ''}${pendH}
-        ${recienHTML(p)}${llegaHTML(p)}${LLEG.filter(x => x.id === p.id).map(x => `<div class="al llegada-tras-aterrizaje" role="note">${esc(textoLlegadaTrasAterrizaje(x, YO))}</div>`).join('')}${p.alerta ? `<div class="al">${esc(p.alerta)}</div>` : ''}${p.nota ? `<div class="meta">${esc(p.nota)}</div>` : ''}${margenSitio(p)}${reenc}${sinMapa}${tramoH}${extra}
+        ${recienHTML(p)}${llegaHTML(p)}${LLEG.filter(x => x.id === p.id).map(x => `<div class="al llegada-tras-aterrizaje" role="note">${esc(textoLlegadaTrasAterrizaje(x, YO))}</div>`).join('')}${p.alerta ? `<div class="al">${esc(p.alerta)}</div>` : ''}${p.nota ? `<div class="meta">${esc(p.nota)}</div>` : ''}${margenSitio(p)}${reenc}${aeroSin}${sinMapa}${tramoH}${extra}
       </div></div>`;
   }).join('');
 }
 
 // ---- Búsqueda: un buscador arriba del hilo ----
 const BUSQ = { q: '', res: null, n: 0, token: Math.random().toString(36).slice(2) + Date.now().toString(36) };
-const HORARIO_TODOS = h => Object.fromEntries(['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'].map(d => [d, h]));
-const DEMO_LUGARES = [
-  { id: 'demo-roscioli', ciudad: 'Roma', nombre: 'Roscioli Salumeria con Cucina', s: { en: 'Deli, wine bar and trattoria', es: 'Salumería, vinoteca y trattoria' }, direccion: 'Via dei Giubbonari 21, 00186 Roma', tel: '+39 06 687 5287', web: 'https://salumeriaroscioli.com', google: 4.6, google_n: 12840, precio_nivel: 3, horario: HORARIO_TODOS([['12:30', '15:30'], ['19:30', '23:30']]), lat: 41.8935, lng: 12.4733 },
-  { id: 'demo-clemente', ciudad: 'Roma', nombre: 'Basilica di San Clemente', s: { en: 'Three-level basilica, 8 min on foot', es: 'Basílica de tres niveles, a 8 min a pie' }, direccion: 'Via Labicana 95, 00184 Roma', tel: '+39 06 774 0021', web: 'https://basilicasanclemente.com', google: 4.7, google_n: 21310, precio_nivel: 1, horario: HORARIO_TODOS([['09:00', '12:30'], ['15:00', '18:00']]), lat: 41.8893, lng: 12.4977 },
-  { id: 'demo-giolitti', ciudad: 'Roma', nombre: 'Giolitti', s: { en: 'Historic gelato shop since 1900', es: 'Heladería histórica desde 1900' }, direccion: 'Via degli Uffici del Vicario 40, 00186 Roma', tel: '+39 06 699 1243', web: 'https://giolitti.it', google: 4.3, google_n: 30570, precio_nivel: 1, horario: HORARIO_TODOS([['07:00', '24:00']]), lat: 41.9005, lng: 12.4803 },
-  // Ola 1 (D02): lugares públicos reales de varias ciudades del viaje de ejemplo, para probar resultado, vacío, ambiguo y cambio de ciudad. Sin horarios, teléfonos ni precios: solo nombre, tipo, dirección y punto en el mapa.
-  { id: 'demo-pantheon', ciudad: 'Roma', nombre: 'Pantheon', s: { en: 'Ancient Roman temple', es: 'Templo romano antiguo' }, direccion: 'Piazza della Rotonda, 00186 Roma', lat: 41.8986, lng: 12.4769 },
-  { id: 'demo-montemartini', ciudad: 'Roma', nombre: 'Centrale Montemartini', s: { en: 'Museum in a former power plant', es: 'Museo en una antigua central eléctrica' }, direccion: 'Via Ostiense 106, 00154 Roma', lat: 41.8676, lng: 12.4778 },
-  { id: 'demo-sanpietro', ciudad: 'Roma', nombre: 'Basilica di San Pietro', s: { en: 'Basilica', es: 'Basílica' }, direccion: 'Piazza San Pietro, 00120 Città del Vaticano', lat: 41.9022, lng: 12.4539 },
-  { id: 'demo-uffizi', ciudad: 'Florencia', nombre: 'Galleria degli Uffizi', s: { en: 'Art museum', es: 'Museo de arte' }, direccion: 'Piazzale degli Uffizi 6, 50122 Firenze', lat: 43.7678, lng: 11.2553 },
-  { id: 'demo-duomo-firenze', ciudad: 'Florencia', nombre: 'Duomo di Firenze', s: { en: 'Cathedral (Santa Maria del Fiore)', es: 'Catedral (Santa Maria del Fiore)' }, direccion: 'Piazza del Duomo, 50122 Firenze', lat: 43.7731, lng: 11.2560 },
-  { id: 'demo-pontevecchio', ciudad: 'Florencia', nombre: 'Ponte Vecchio', s: { en: 'Medieval bridge', es: 'Puente medieval' }, direccion: 'Ponte Vecchio, 50125 Firenze', lat: 43.7680, lng: 11.2531 },
-  { id: 'demo-duomo-siena', ciudad: 'Siena', nombre: 'Duomo di Siena', s: { en: 'Cathedral', es: 'Catedral' }, direccion: 'Piazza del Duomo 8, 53100 Siena', lat: 43.3173, lng: 11.3286 },
-  { id: 'demo-campo', ciudad: 'Siena', nombre: 'Piazza del Campo', s: { en: 'Main square', es: 'Plaza principal' }, direccion: 'Piazza del Campo, 53100 Siena', lat: 43.3186, lng: 11.3314 },
-  { id: 'demo-collegiata', ciudad: 'San Gimignano', nombre: 'Collegiata di San Gimignano', s: { en: 'Collegiate church', es: 'Colegiata' }, direccion: 'Piazza del Duomo, 53037 San Gimignano', lat: 43.4677, lng: 11.0432 },
-  { id: 'demo-accademia', ciudad: 'Venecia', nombre: "Gallerie dell'Accademia", s: { en: 'Art museum', es: 'Museo de arte' }, direccion: 'Campo della Carità, Dorsoduro 1050, 30123 Venezia', lat: 45.4310, lng: 12.3283 },
-  { id: 'demo-sanmarco', ciudad: 'Venecia', nombre: 'Basilica di San Marco', s: { en: 'Basilica', es: 'Basílica' }, direccion: 'Piazza San Marco, 30124 Venezia', lat: 45.4345, lng: 12.3397 },
-];
 async function llamarLugares(ruta, cuerpo) {
   const { data: { session } } = await sb.auth.getSession();
   const r = await fetch(`${SUPABASE_URL}/functions/v1/lugares/${ruta}`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (session?.access_token || '') }, body: JSON.stringify(cuerpo) });
@@ -2119,7 +2210,7 @@ function renderHoja() {
   if (conReserva) A += `<a class="boton mapas" href="${esc(urlHttp(url) || '#')}" target="_blank" rel="noopener" aria-label="${esc(tr('Open in Maps', 'Abrir en Maps') + ': ' + f.nombre)}">${tr('Open in Maps', 'Abrir en Maps')}</a>`;
   const web = f.web ? (() => { try { return new URL(f.web).hostname.replace(/^www\./, ''); } catch { return f.web; } })() : '';
   const fm = n => (+n).toLocaleString(LOC());
-  const precio = f.precio_nivel ? '€'.repeat(f.precio_nivel) : '';
+  const precio = f.precio_nivel ? SIMB.repeat(f.precio_nivel) : '';
   h.hidden = false; if (app) app.inert = true;
   h.innerHTML = `<button class="hj-fondo" data-hj="cerrar" tabindex="-1" aria-hidden="true"></button><div class="hj-panel${f.foto_url ? '' : ' sin-foto'}" role="dialog" aria-modal="true" aria-label="${esc(f.nombre)}"><button type="button" class="hj-cerrar" data-hj="cerrar">${tr('Close', 'Cerrar')}</button>
     ${f.foto_url ? `<div class="hj-foto"><img src="${esc(f.foto_url)}" alt="${esc(f.nombre)}" loading="lazy"><small>${tr('Photo', 'Foto')}: ${esc(f.foto_credito || 'Google')}</small></div>` : ''}
@@ -2256,9 +2347,16 @@ function cargarMapa() {
     const m = $('#mapa'); if (m && !m.childElementCount) m.textContent = tr('Loading the map…', 'Cargando el mapa…');
     if (!document.querySelector('link[href$="maplibre-gl-4.7.1.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/maplibre-gl-4.7.1.css'; document.head.insertBefore(l, document.querySelector('link[rel=stylesheet]')); }
     const sc = document.createElement('script'); sc.src = 'vendor/maplibre-gl-4.7.1.js';
-    sc.onload = () => ok(); sc.onerror = () => { MAPA_CARGA = null; sc.remove(); if (m && !m.childElementCount) m.textContent = ''; mal(new Error('mapa')); };
+    sc.onload = () => ok(); sc.onerror = () => { MAPA_CARGA = null; sc.remove(); mapaFalla(true); mal(new Error('mapa')); };
     document.head.append(sc);
   }).then(() => { const m = $('#mapa'); if (m && !m.childElementCount) m.textContent = ''; if (TAB === 'dia' && MAPA_TODO) { pMapa(MAPA_TODO); pMapa(MAPA_TODO); } }); // la 1.ª crea el mapa; la 2.ª pone los pines aunque el estilo no cargue (sin red), como antes al abrir
+}
+// v54: un mapa que no carga lo dice y ofrece la ruta; nunca queda un recuadro vacío.
+function mapaFalla(si) {
+  const m = $('#mapa'); if (!m) return; m.classList.toggle('sin-mapa-cargado', si); let n = $('#mapa-falla');
+  if (!si) return void n?.remove();
+  const ps = (MAPA_TODO || []).map(coordsPlan).filter(Boolean); if (!n) { n = document.createElement('div'); n.id = 'mapa-falla'; n.setAttribute('role', 'status'); m.before(n); }
+  n.innerHTML = `<p>${tr('The map could not load. Your plan is complete in the list.', 'El mapa no cargó. Tu plan está completo en la lista.')}</p>${ps.length ? `<a class="boton" href="${ps.length > 1 ? irDe(ps[0], ps[ps.length - 1], 'walking') : irA(ps[0][0], ps[0][1])}" target="_blank" rel="noopener">${tr('See the route', 'Ver ruta')}</a>` : ''}`;
 }
 function vigilarMapa() {
   const m = $('#mapa'); if (!m || MAPA_OBS) return;
@@ -2270,8 +2368,10 @@ function pMapa(todo) {
   MAPA_TODO = todo;
   if (!window.maplibregl) return vigilarMapa();
   if (!mapa) {
-    mapa = new maplibregl.Map({ container: 'mapa', style: 'https://tiles.openfreemap.org/styles/positron', center: [12.4769, 41.8986], zoom: 12.5, cooperativeGestures: true, attributionControl: { compact: true },
-      locale: localeMapa() });
+    try { mapa = new maplibregl.Map({ container: 'mapa', style: 'https://tiles.openfreemap.org/styles/positron', center: [12.4769, 41.8986], zoom: 12.5, cooperativeGestures: true, attributionControl: { compact: true },
+      locale: localeMapa() }); } catch (e) { mapa = null; registrarError(e, 'mapa'); return mapaFalla(true); } // sin WebGL el constructor truena
+    const nuevoMapa = mapa, plazo = setTimeout(() => { if (mapa === nuevoMapa && !nuevoMapa.isStyleLoaded?.()) mapaFalla(true); }, 9000);
+    mapa.on('load', () => { clearTimeout(plazo); if ($('#mapa-falla')) { mapaFalla(false); mapa.resize(); } });
     // LED-095: acercar y alejar con botones, sin gestos (el mapa también se recorre desde la lista: «Ver en el mapa» y «Ver en el plan»)
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     mapa.on('load', () => { etiquetasMapa(); document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); mapa.on('zoomend', abrirPines); pMapa(todo); });
@@ -2414,7 +2514,7 @@ function agrupar(hs) {
 // ===== Ola 1 · paquete 3: ayudantes de hoteles, traslados y tareas =====
 // Una columna nueva (cancela_hasta, telefono…) se pide y se manda solo si la base ya la tiene (sus filas traen la llave); en la demo siempre.
 const TIENE_COL = (tabla, col) => !sb || (E[tabla] || []).some(r => col in r);
-const eur0 = n => { try { return dinero(+n, 'EUR'); } catch { return '€' + n; } };
+const eur0 = n => { try { return dinero(+n, BASE); } catch { return SIMB + n; } };
 // Pagado por: la columna pagado_por ya existía; vacío = sin pagar todavía.
 // S1: «pagado» solo lo dicen los pagos reales (consolidado). Esta columna es quién lo pagará o lo reservó, no un pago.
 const pagoTxt = (q, bajo = false) => q === 'ambos' ? (bajo ? tr('the two of you will pay', 'lo pagarán los dos') : tr('The two of you will pay', 'Lo pagarán los dos')) : tr(`${nombre(q)} will pay`, `${bajo ? 'lo' : 'Lo'} pagará ${nombre(q)}`);
@@ -2583,7 +2683,7 @@ function pFalta() {
   const cubHTML = cub.length ? `<p class="grupo">${tr(`Already covered in the itinerary (${cub.length})`, `Ya cubiertas en el itinerario (${cub.length})`)}</p>${cub.map(({ t, h }) => `<div class="hall tarea-cubierta" data-cubierta="${esc(t.id)}"><div class="x">${esc(txt(t, 'txt'))}<small>${esc(cubTxt(h))}</small></div><button type="button" data-a="hecho" data-id="${esc(t.id)}" aria-label="${esc(tr('Close task: ', 'Cerrar tarea: ') + txt(t, 'txt'))}">${tr('Close task', 'Cerrar tarea')}</button></div>`).join('')}` : '';
   const impideHTML = impide.length ? `<section class="impide-viaje" aria-label="${esc(tr('Could stop the trip', 'Puede impedir el viaje'))}"><p class="grupo">${tr('Could stop the trip', 'Puede impedir el viaje')} (${impide.length})</p>${impide.map(t => { const f = fechaLimiteTarea(t); return tareaFila(t, f && diasHasta(f, hoy) < 30 ? 'rojo' : 'ambar'); }).join('')}</section>` : '';
   const orden = ordenarFalta([...arriba, ...entradas], hoy);
-  const htmlTareas = `<p class="grupo">${tr('Tasks', 'Tareas')}${seccion.length ? ` (${seccion.length})` : ''}</p>${seccion.map(t => tareaFila(t)).join('') || (arriba.length ? '' : `<p class="vacio">${tr('No tasks yet.', 'Todavía no hay tareas.')}</p>`)}<button type="button" id="n-tarea-p">${tr('Add task', 'Agregar tarea')}</button>${cubHTML}`;
+  const htmlTareas = `<p class="grupo">${tr('Tasks', 'Tareas')}${seccion.length ? ` (${seccion.length})` : ''}</p>${seccion.map(t => tareaFila(t)).join('') || (arriba.length || impide.length ? '' : `<p class="vacio">${tr('No tasks yet.', 'Todavía no hay tareas.')}</p>`)}<button type="button" id="n-tarea-p">${tr('Add task', 'Agregar tarea')}</button>${cubHTML}`;
   let k = orden.findIndex(h => grupoFalta(h, hoy) >= 4); if (k < 0) k = orden.length;
   const flujo = [...orden.slice(0, k).map(h => h.html), htmlTareas, ...orden.slice(k).map(h => h.html)].join('');
   // Por revisar: cada categoría con su número y su unidad; la deuda de fuentes va en una sola línea plegada, sin botones por lugar.
@@ -2934,11 +3034,11 @@ const fuenteTxt = f => f === 'ticket' ? tr('receipt photo', 'foto del ticket') :
 // LED-252: el presupuesto total del viaje se fija donde se lee, en Gastos. Vacío lo quita.
 function formPresupuesto() {
   const fila = E.presupuesto[0], actual = fila?.total_eur ?? '';
-  dialogo(`<h3>${tr('Trip budget', 'Presupuesto del viaje')}</h3>${campoL('total_eur', tr('Total budget in € (both of you). Leave empty for none.', 'Presupuesto total en € (los dos). Déjalo vacío si no hay.'), 'number', actual, 'min="1" max="1000000" step="any" inputmode="decimal"')}`,
+  dialogo(`<h3>${tr('Trip budget', 'Presupuesto del viaje')}</h3>${campoL('total_eur', tr(`Total budget in ${SIMB} (both of you). Leave empty for none.`, `Presupuesto total en ${SIMB} (los dos). Déjalo vacío si no hay.`), 'number', actual, 'min="1" max="1000000" step="any" inputmode="decimal"')}`,
     async f => {
       const v = String(f.total_eur ?? '').trim() === '' ? null : Math.round(parseFloat(f.total_eur) * 100) / 100;
       if (v !== null && !(v > 0)) return { aviso: tr('Enter an amount above zero, or leave it empty.', 'Escribe un monto mayor que cero, o déjalo vacío.') };
-      if (v > PRESUPUESTO_MAX) return { aviso: tr(`The budget can't be more than ${PRESUPUESTO_MAX.toLocaleString(LOC())} €.`, `El presupuesto no puede ser mayor que ${PRESUPUESTO_MAX.toLocaleString(LOC())} €.`) };
+      if (v > PRESUPUESTO_MAX) return { aviso: tr(`The budget can't be more than ${PRESUPUESTO_MAX.toLocaleString(LOC())} ${SIMB}.`, `El presupuesto no puede ser mayor que ${PRESUPUESTO_MAX.toLocaleString(LOC())} ${SIMB}.`) };
       return confirmaGuardado(await escribe('presupuesto', { id: fila?.id ?? 1, total_eur: v }), 'Budget saved.', 'Presupuesto guardado.');
     });
 }
@@ -3009,11 +3109,11 @@ function pGastos() {
 }
 // [ola 3, G45-03] Un pago en otra moneda enseña el tipo de cambio con el que se pasó a euros y de dónde salió; si no se guardó, lo dice.
 function textoTC(p) {
-  if (!p || (p.moneda || 'EUR') === 'EUR' || conversionPendiente(p)) return '';
+  if (!p || (p.moneda || BASE) === BASE || conversionPendiente(p)) return '';
   const o = origenTC(p);
-  if (!o.tasa) return `<small class="gt-tc" role="note">${tr(`No exchange rate was saved with this payment${o.eur != null ? ` (${dinero(o.eur)} was entered by hand)` : ', so it isn\'t counted in euros'}.`, `Este pago no guardó su tipo de cambio${o.eur != null ? ` (${dinero(o.eur)} se capturó a mano)` : ', así que no se cuenta en euros'}.`)}</small>`;
+  if (!o.tasa) return `<small class="gt-tc" role="note">${tr(`No exchange rate was saved with this payment${o.eur != null ? ` (${dinero(o.eur)} was entered by hand)` : `, so it isn't counted in ${tr(...PAQUETE.dinero.en_palabras)}`}.`, `Este pago no guardó su tipo de cambio${o.eur != null ? ` (${dinero(o.eur)} se capturó a mano)` : `, así que no se cuenta en ${tr(...PAQUETE.dinero.en_palabras)}`}.`)}</small>`;
   const dia = o.fecha ? fFecha(o.fecha) : fFecha(p.fecha), fuente = o.fuente === 'bce' || p.fuente === 'banco' ? tr(`ECB rate for ${dia}`, `tipo del BCE del ${dia}`) : tr(`ECB rate of the day it was entered (${dia})`, `tipo del BCE del día en que se capturó (${dia})`);
-  return `<small class="gt-tc" role="note">${dinero(o.original, o.moneda)} → ${o.eur != null ? `${dinero(o.eur)} · ` : ''}1 EUR = ${o.tasa.toLocaleString(LOC(), { maximumFractionDigits: 4 })} ${esc(p.moneda)}, ${fuente}${o.fuente === 'bce' || o.fecha ? '' : tr(' (date approximate)', ' (fecha aproximada)')}</small>`;
+  return `<small class="gt-tc" role="note">${dinero(o.original, o.moneda)} → ${o.eur != null ? `${dinero(o.eur)} · ` : ''}1 ${BASE} = ${o.tasa.toLocaleString(LOC(), { maximumFractionDigits: 4 })} ${esc(p.moneda)}, ${fuente}${o.fuente === 'bce' || o.fecha ? '' : tr(' (date approximate)', ' (fecha aproximada)')}</small>`;
 }
 function fPago(p) {
   if (esLiquidacion(p) || esReembolso(p)) { // no son compras: se muestran aparte, sin reparto y sin editar; solo se pueden quitar (y restaurar)
@@ -3028,13 +3128,14 @@ function fPago(p) {
     <div class="seg" role="group" aria-label="${tr('Whose it is', 'De quién es')}">${['mitad', YO, OTRO()].map(r => `<button data-p="${esc(p.id)}" data-r="${esc(r)}" class="${p.reparto === r ? 'on' : ''}" aria-pressed="${p.reparto === r}">${et(r)}</button>`).join('')}</div></div>`;
 }
 // Texto de error del importe, o '' si es válido. Una devolución no es un importe negativo: se registra con «Reembolso» en el pago original.
-function errorMonto(v) {
-  const c = errorImporte(v); // [v53, FIN-05] la regla vive en gastos_logica.js (también rechaza menos de un centavo)
+function errorMonto(v, moneda) {
+  const c = errorImporte(v, moneda); // [v53, FIN-05] la regla vive en gastos_logica.js (también rechaza menos de un centavo)
   if (c === 'invalido') return tr('Enter a valid amount.', 'Escribe un importe válido.');
   if (c === 'negativo') return tr('Enter the amount as a positive number. To return money, use Refund on the payment.', 'Escribe el importe como número positivo. Para devolver dinero, usa Reembolso en el pago.');
   if (c === 'cero') return tr('The amount must be greater than 0.', 'El importe debe ser mayor que 0.');
   if (c === 'menos_de_un_centavo') return tr('The amount must be at least 0.01.', 'El importe debe ser de al menos 0,01.');
-  if (c === 'tope') return tr(`The amount can\'t be more than ${MONTO_MAX.toLocaleString(LOC())}.`, `El importe no puede ser mayor que ${MONTO_MAX.toLocaleString(LOC())}.`);
+  if (c === 'sin_centavos') return tr(`${moneda} has no cents. Enter a whole number.`, `${moneda} no usa centavos. Escribe un número entero.`);
+  if (c === 'tope') return tr(`The amount can\'t be more than ${topeDe(moneda).toLocaleString(LOC())}.`, `El importe no puede ser mayor que ${topeDe(moneda).toLocaleString(LOC())}.`);
   return '';
 }
 // [ola 1] Ayudantes del formulario de pago (líneas nuevas): fecha efectiva, categoría (solo si la base ya la tiene) y dudas de un recibo leído
@@ -3085,34 +3186,35 @@ function formPago(pre = {}) {
   const ligas = [...vivos(E.hoteles).map(h => ['h:' + h.id, tr('Hotel: ', 'Hotel: ') + corto(h.nombre, 40)]), ...vivos(E.traslados).map(t => ['t:' + t.id, tr('Transfer: ', 'Traslado: ') + corto([t.de, t.a].filter(Boolean).join(' → '), 40)])];
   const ligaIni = (pre.hotel_id ?? pre.bruto?.hotel_id) != null ? 'h:' + (pre.hotel_id ?? pre.bruto.hotel_id) : pre.bruto?.traslado_id != null ? 't:' + pre.bruto.traslado_id : '';
   const folioIni = pre.folio || pre.bruto?.folio || '';
+  const ligaH = ligas.length && !esReembolso(pre) && !esLiquidacion(pre) ? `<label>${tr('Counts toward a booking', 'Cuenta para una reserva')}<select name="liga"><option value="">${tr('Not linked', 'Sin ligar')}</option>${ligas.map(l => `<option value="${esc(l[0])}" ${sel(l[0] === ligaIni)}>${esc(l[1])}</option>`).join('')}</select><small class="tenue">${tr('Link it to a hotel or a transfer so the trip total counts it once. Nothing is linked on its own.', 'Ligarlo a un hotel o a un traslado hace que el total del viaje lo cuente una vez. Nada se liga solo.')}</small></label>` : '';
   dialogo(`<h3>${ed ? tr('Edit payment', 'Editar pago') : pre.monto ? tr('Check the receipt', 'Revisa el ticket') : tr('Add a payment', 'Agregar un pago')}</h3>
     ${pre.leido ? `<p class="gt-borrador" role="status">${tr('This is a draft read from the photo. Nothing is saved until you tap Save. Check each field.', 'Este es un borrador leído de la foto. No se guarda nada hasta que toques Guardar. Revisa cada dato.')}</p>
     <p class="gt-porque tenue" id="gt-porque">${tr('Why these choices: you uploaded the receipt, so it shows you as the payer; the photo doesn\'t say whose it is, so it starts split evenly. Change either below.', 'Por qué estas opciones: subiste el recibo tú, así que figuras como quien pagó; la foto no dice de quién es, así que parte a partes iguales. Cámbialo abajo si no es así.')}</p>` : ''}
-    <div class="dos"><label>${tr('Amount', 'Monto')}<input name="monto" type="number" step="0.01" min="0.01" max="${MONTO_MAX}" inputmode="decimal" required value="${esc(pre.monto || '')}">${duda(pre, 'monto')}</label><label>${tr('Currency', 'Moneda')}<select name="moneda"${pre.leido && !pre.moneda ? ' required' : ''}>${pre.leido && !pre.moneda ? `<option value="" selected disabled>${tr('Choose', 'Elige')}</option>` : ''}${['EUR', 'MXN', 'CAD', 'USD'].map(m => `<option ${pre.moneda === m ? 'selected' : ''}>${m}</option>`).join('')}</select>${duda(pre, 'moneda')}</label></div>
-    <label>${tr('Where', 'Dónde')}<input name="comercio" placeholder="${tr('E.g. Trattoria da Enzo', 'Ej. Trattoria da Enzo')}" value="${esc(pre.comercio || '')}">${duda(pre, 'comercio')}</label>
+    <div class="dos"><label>${tr('Amount', 'Monto')}<input name="monto" type="number" step="0.01" min="0.01" max="${MONTO_MAX}" inputmode="decimal" required value="${esc(pre.monto || '')}">${duda(pre, 'monto')}</label><label>${tr('Currency', 'Moneda')}<select name="moneda"${pre.leido && !pre.moneda ? ' required' : ''}>${pre.leido && !pre.moneda ? `<option value="" selected disabled>${tr('Choose', 'Elige')}</option>` : ''}${PAQUETE.dinero.captura.map(m => `<option ${pre.moneda === m ? 'selected' : ''}>${m}</option>`).join('')}</select>${duda(pre, 'moneda')}</label></div>
+    <label>${tr('Where', 'Dónde')}<input name="comercio" placeholder="${tr(...PAQUETE.txt.ej_comercio)}" value="${esc(pre.comercio || '')}">${duda(pre, 'comercio')}</label>
     ${folioIni || pre.leido ? `<label>${tr('Receipt number (optional)', 'Número del ticket (opcional)')}<input name="folio" maxlength="40" value="${esc(folioIni)}"></label>` : ''}
-    ${ligas.length && !esReembolso(pre) && !esLiquidacion(pre) ? `<label>${tr('Counts toward a booking', 'Cuenta para una reserva')}<select name="liga"><option value="">${tr('Not linked', 'Sin ligar')}</option>${ligas.map(l => `<option value="${esc(l[0])}" ${sel(l[0] === ligaIni)}>${esc(l[1])}</option>`).join('')}</select><small class="tenue">${tr('Link it to a hotel or a transfer so the trip total counts it once. Nothing is linked on its own.', 'Ligarlo a un hotel o a un traslado hace que el total del viaje lo cuente una vez. Nada se liga solo.')}</small></label>` : ''}
+    ${PAQUETE.sencilla ? '' : ligaH}
     <div class="dos"><label>${tr('Date of the payment', 'Fecha del pago')}<input name="fecha" type="date" value="${esc(fIni)}" required>${duda(pre, 'fecha')}</label>${cat ? `<label>${tr('Category', 'Categoría')}<select name="categoria"><option value="">${tr('No category', 'Sin categoría')}</option>${CATEGORIAS().map(c => `<option value="${c[0]}" ${sel(pre.categoria === c[0])}>${c[1]}</option>`).join('')}</select></label>` : ''}</div>
     <div class="dos"><label>${tr('Who paid', 'Quién pagó')}<select name="pagado_por"><option value="${YO}" ${sel(pre.pagado_por === YO)}>${tr('Me', 'Yo')}</option><option value="${OTRO()}" ${sel(pre.pagado_por === OTRO())}>${nombre(OTRO())}</option></select></label>
     <label>${tr('Whose is it', 'De quién es')}<select name="reparto">${ed && !pre.reparto ? `<option value="" selected>${tr('Not split yet', 'Sin repartir')}</option>` : ''}<option value="mitad" ${sel(pre.reparto === 'mitad')}>${tr('Split evenly', 'A partes iguales')}</option><option value="${YO}" ${sel(pre.reparto === YO)}>${tr('Mine', 'Mío')}</option><option value="${OTRO()}" ${sel(pre.reparto === OTRO())}>${tr(Nombre(OTRO()) + '\'s', 'De ' + nombre(OTRO()))}</option></select></label></div>
     <label class="chk"><input type="checkbox" name="previo" aria-describedby="previo-ayuda" ${pre.previo ? 'checked' : ''}> ${tr('Paid before the trip', 'Pagado antes del viaje')}</label>
-    <small class="tenue gt-ayuda" id="previo-ayuda">${tr('It still counts in the balance and in the trip total. Use it for what you paid before leaving, like flights or a hotel deposit.', 'Sigue contando en el saldo y en el total del viaje. Úsalo para lo que pagaste antes de salir, como vuelos o el anticipo de un hotel.')}</small>`,
+    <small class="tenue gt-ayuda" id="previo-ayuda">${tr('It still counts in the balance and in the trip total. Use it for what you paid before leaving, like flights or a hotel deposit.', 'Sigue contando en el saldo y en el total del viaje. Úsalo para lo que pagaste antes de salir, como vuelos o el anticipo de un hotel.')}</small>${PAQUETE.sencilla ? ligaH : ''}`,
     async f => { // el formulario espera a que el pago quede a salvo (cola o servidor); «guardado» solo se dice cuando llegó de verdad
-      if (errorMonto(f.monto) || !f.moneda) return null; // validación también al guardar
+      if (errorMonto(f.monto, f.moneda) || !f.moneda) return null; // validación también al guardar
       const cambioFecha = !!f.fecha && f.fecha !== fIni;
       // [v53, FIN-01] Un pago con reembolsos no puede bajar de lo ya devuelto ni cambiar de moneda: los reembolsos siguen a su original en reparto, pagador y categoría, pero su importe está en la moneda del original.
       if (ed) { const eb = errorEdicionPago(pre, { monto: +f.monto, moneda: f.moneda }, E.pagos); if (eb) return { aviso: eb.codigo === 'moneda_con_reembolsos' ? tr('This payment has refunds, so its currency can\'t change. Remove the refunds first.', 'Este pago tiene reembolsos, así que no se puede cambiar su moneda. Quita primero los reembolsos.') : tr(`${dinero(eb.devuelto, pre.moneda)} of this payment was already refunded, so the amount can\'t be lower than that. Remove a refund first.`, `Ya se reembolsaron ${dinero(eb.devuelto, pre.moneda)} de este pago, así que el importe no puede ser menor. Quita antes un reembolso.`) }; }
       // [v53, ARQ-03] El valor en euros sale de la tasa del día del pago con la regla del servidor (o de la guardada si cumple esa regla); solo se recalcula si cambió el monto o la moneda.
       const cambio = ed && (+f.monto !== +pre.monto || f.moneda !== pre.moneda || (pre.monto_eur == null && !conversionPendiente(pre))); // también fija el tipo de cambio de un pago que nunca lo tuvo
-      let r = f.moneda === 'EUR' ? 1 : null, fxBruto = {};
-      if (f.moneda !== 'EUR' && (!ed || cambio)) {
+      let r = f.moneda === BASE ? 1 : null, fxBruto = {};
+      if (f.moneda !== BASE && (!ed || cambio)) {
         const mismaTasa = ed && f.moneda === pre.moneda && +pre.tc_eur > 0, conRef = ed && vivos(E.pagos).some(x => reembolsaDe(x) === pre.id);
         const conservar = () => { r = +pre.tc_eur; fxBruto = pre.bruto?.tc_fecha ? { tc_fecha: pre.bruto.tc_fecha, ...(pre.bruto.tc_fuente ? { tc_fuente: pre.bruto.tc_fuente } : {}) } : {}; }; // la tasa queda fijada por pago: si solo cambió el importe (o hay reembolsos) se conserva
         if (mismaTasa && (conRef || !cambioFecha)) conservar();
-        else { const c = await cotizaCliente(f.moneda, f.fecha || fIni); if (c) { r = c.tc; fxBruto = { tc_fecha: c.fecha, tc_fuente: 'bce' }; } else if (mismaTasa) conservar(); }
+        else { const c = await cotizaCliente(f.moneda, f.fecha || fIni); if (c) { r = c.tc; fxBruto = { tc_fecha: c.fecha, tc_fuente: c.fuente || 'bce' }; } else if (mismaTasa) conservar(); }
       }
       const eurDe = m => r ? aCentavosEur(m, r) / 100 : null;
-      if (f.moneda !== 'EUR' && r && eurDe(+f.monto) === 0) return { aviso: tr('That amount is worth less than one cent in euros. Check it.', 'Ese importe vale menos de un centavo de euro. Revísalo.') };
+      if (f.moneda !== BASE && r && eurDe(+f.monto) === 0) return { aviso: tr(`That amount is worth less than ${PAQUETE.dinero.centavo[0]}. Check it.`, `Ese importe vale menos de ${PAQUETE.dinero.centavo[1]}. Revísalo.`) };
       const folioN = String(f.folio ?? '').trim() || null, hayLiga = f.liga !== undefined, hotelId = hayLiga ? (String(f.liga).startsWith('h:') ? String(f.liga).slice(2) : null) : (pre.hotel_id ?? null), trasId = hayLiga && String(f.liga).startsWith('t:') ? String(f.liga).slice(2) : null;
       if (ed && cambioFecha) { const av = avisoFecha(f.fecha, fechaFueraDeViaje(f.fecha, E.viaje?.[0], E.pagos, hoyLocal())); if (av && avisadoF !== av) { avisadoF = av; return { aviso: av }; } }
       if (ed) { // corregir un pago: solo se recalcula su valor en euros si cambió el monto o la moneda; origen y ciudad no se tocan; la fecha solo si la cambiaste
@@ -3137,28 +3239,30 @@ function formPago(pre = {}) {
     },
     ed ? () => { borrarSuave('pagos', pre.id); toast(tr('Payment removed.', 'Pago quitado.'), () => escribe('pagos', { id: pre.id, borrado: null })); } : null);
   const im = $('#dlg-f [name=monto]'); // el importe se valida al capturar (mensaje propio del campo)
-  if (im) { const v = () => im.setCustomValidity(errorMonto(im.value)); im.addEventListener('input', v); v(); }
+  const mo = $('#dlg-f [name=moneda]');
+  if (im) { const v = () => { const m = mo?.value; if (sinCentavos(m)) im.step = im.min = '1'; else { im.step = im.min = '0.01'; } im.setCustomValidity(errorMonto(im.value, m)); }; im.addEventListener('input', v); mo?.addEventListener('change', v); v(); }
 }
 // [r9, S02.2] Liquidar: quien debe le paga a la otra persona. Se guarda como una fila de tipo liquidación (bruto.tipo): mueve el saldo, no es gasto.
 function formLiquidar(monto, meDeben) {
   const pagador = meDeben ? OTRO() : YO, recibe = meDeben ? YO : OTRO();
   dialogo(`<h3>${tr('Settle up', 'Liquidar')}</h3><p>${meDeben ? tr(`${Nombre(OTRO())} pays you`, `${Nombre(OTRO())} te paga`) : tr(`You pay ${nombre(OTRO())}`, `Le pagas a ${nombre(OTRO())}`)}. ${tr('This is not spending: it only brings the balance down.', 'Esto no es un gasto: solo baja el saldo.')}</p>
-    <div class="dos"><label>${tr('Amount (EUR)', 'Monto (EUR)')}<input name="monto" type="number" step="0.01" min="0.01" inputmode="decimal" required value="${monto}"></label><label>${tr('Date', 'Fecha')}<input name="fecha" type="date" value="${esc(hoyLocal())}" required></label></div>`,
+    <div class="dos"><label>${tr(`Amount (${BASE})`, `Monto (${BASE})`)}<input name="monto" type="number" step="0.01" min="0.01" inputmode="decimal" required value="${monto}"></label><label>${tr('Date', 'Fecha')}<input name="fecha" type="date" value="${esc(hoyLocal())}" required></label></div>`,
     async f => {
       const m = +f.monto; if (!(m > 0) || m > monto + 0.005) return { aviso: tr(`Enter an amount between 0.01 and ${monto}.`, `Escribe un importe entre 0,01 y ${monto}.`) };
-      const res = await escribe('pagos', { monto: m, moneda: 'EUR', monto_eur: m, tc_eur: 1, pagado_por: pagador, reparto: recibe, fecha: fechaISO(f.fecha), fuente: 'manual', previo: false, bruto: { tipo: 'liquidacion' } });
+      const res = await escribe('pagos', { monto: m, moneda: BASE, monto_eur: m, tc_eur: 1, pagado_por: pagador, reparto: recibe, fecha: fechaISO(f.fecha), fuente: 'manual', previo: false, bruto: { tipo: 'liquidacion' } });
       if (res) guardado(res, tr('Settled. It isn\'t counted as spending.', 'Liquidado. No cuenta como gasto.'));
       return res;
     }, null);
 }
 // [r9, S02.5] Reembolso: una devolución ligada al pago original (bruto.reembolsa). Importe positivo en la moneda del original; hereda pagador, reparto, categoría y tipo de cambio.
 function formReembolso(o) {
-  const tope = reembolsable(o, E.pagos);
+  const tope = reembolsable(o, E.pagos), paso = sinCentavos(o.moneda) ? '1' : '0.01';
   if (!(tope > 0)) { toast(tr('Everything on this payment was already refunded.', 'Este pago ya se reembolsó por completo.')); return; }
   dialogo(`<h3>${tr('Record a refund', 'Registrar un reembolso')}</h3><p>${tr(`Returns money from ${dinero(o.monto, o.moneda)}${o.comercio ? ' at ' + esc(o.comercio) : ''}. It lowers spending and the balance.`, `Devuelve dinero de ${dinero(o.monto, o.moneda)}${o.comercio ? ' en ' + esc(o.comercio) : ''}. Baja el gasto y el saldo.`)}</p>
-    <div class="dos"><label>${tr('Amount returned', 'Importe devuelto')} (${esc(o.moneda)})<input name="monto" type="number" step="0.01" min="0.01" inputmode="decimal" required value="${tope}"></label><label>${tr('Date', 'Fecha')}<input name="fecha" type="date" value="${esc(hoyLocal())}" required></label></div>`,
+    <div class="dos"><label>${tr('Amount returned', 'Importe devuelto')} (${esc(o.moneda)})<input name="monto" type="number" step="${paso}" min="${paso}" inputmode="decimal" required value="${tope}"></label><label>${tr('Date', 'Fecha')}<input name="fecha" type="date" value="${esc(hoyLocal())}" required></label></div>`,
     async f => {
-      const m = +f.monto; if (!(m > 0) || m > tope + 0.005) return { aviso: tr(`Enter an amount between 0.01 and ${tope}.`, `Escribe un importe entre 0,01 y ${tope}.`) };
+      const m = +f.monto; if (sinCentavos(o.moneda) && !Number.isInteger(m)) return { aviso: errorMonto(f.monto, o.moneda) };
+      if (!(m > 0) || m > tope + 0.005) return { aviso: tr(`Enter an amount between 0.01 and ${tope}.`, `Escribe un importe entre 0,01 y ${tope}.`) };
       const eur = o.monto_eur != null && !isNaN(+o.monto_eur) ? (m === +o.monto ? +o.monto_eur : aCentavosEur(m * +o.monto_eur, +o.monto) / 100) : null;
       const res = await escribe('pagos', { monto: m, moneda: o.moneda, monto_eur: eur, tc_eur: o.tc_eur ?? null, pagado_por: o.pagado_por, reparto: o.reparto || null, comercio: o.comercio || null, fecha: fechaISO(f.fecha), fuente: 'manual', previo: !!o.previo, ciudad: o.ciudad || null, ...(hayCategoria(o) ? { categoria: o.categoria || null } : {}), bruto: { ...(o.bruto?.tc_fecha ? { tc_fecha: o.bruto.tc_fecha, tc_fuente: o.bruto.tc_fuente } : {}), reembolsa: o.id } });
       if (res) guardado(res, tr('Refund saved.', 'Reembolso guardado.'));
@@ -3171,7 +3275,7 @@ async function leerTicket(file) {
   // LED-191: solo fotos, y de un tamaño razonable (la foto se reduce a 1400 px antes de enviarse; el servidor acepta hasta ~6 MB).
   if (!/^image\//i.test(file?.type || '')) { toast(tr('That file isn\'t a photo. Choose a photo of the receipt.', 'Ese archivo no es una foto. Elige una foto del ticket.')); return; }
   if (file.size > 25e6) { toast(tr('That photo is too large (over 25 MB). Take it again or enter the receipt by hand.', 'Esa foto es demasiado grande (más de 25 MB). Tómala otra vez o escribe el ticket a mano.')); return; }
-  if (!sb && DEMO) return formPago({ huella, monto: 23.4, moneda: 'EUR', comercio: null, fecha: null, confianza: { monto: 'baja', moneda: 'alta', comercio: 'baja', fecha: 'baja' }, leido: true }); // la demo no tiene servidor: borrador de ejemplo (datos inventados) para ver cómo se revisa un recibo
+  if (!sb && DEMO) return formPago({ huella, monto: 23.4, moneda: BASE, comercio: null, fecha: null, confianza: { monto: 'baja', moneda: 'alta', comercio: 'baja', fecha: 'baja' }, leido: true }); // la demo no tiene servidor: borrador de ejemplo (datos inventados) para ver cómo se revisa un recibo
   if (!sb) { toast(tr('Reading receipts isn\'t available right now. Enter it by hand.', 'Por ahora no se pueden leer tickets. Escríbelo a mano.')); return formPago({ huella }); }
   toast(tr('Reading the receipt…', 'Leyendo el ticket…'));
   try {
@@ -3191,16 +3295,8 @@ function reducir(file, lado) {
 
 // Transporte por ciudad. Lo de la fuente oficial va tal cual; lo «no oficial» o «no verificado» lleva una marca aparte.
 // Los textos largos del archivo están en español: en inglés se usa este resumen escrito a mano (EN_T) para no mezclar idiomas.
-const EN_T = {
-  Roma: { pago: 'Tap&Go: pay with a contactless bank card at the metro gates and on buses, no ticket needed.', boletos: ['BIT (single, 100 min)', 'Rome 24 h', 'Rome 48 h', 'Rome 72 h', 'Integrated weekly CIS (7 days)'], aero: 'Leonardo Express to Roma Termini, direct, 32 min, 14 EUR (contactless, full fare). Regional train FL1 and buses: unofficial, not verified.', uber: 'In Italy Uber is usually limited to Uber Black (licensed NCC driver), not regular taxis. No official source; confirm in the app.', avisos: ['The fixed fares include surcharges and tolls. Ask for them before the ride starts.', 'The phone number 06 3570 is the cooperative\'s name; confirm the number you actually dial.', 'Fare table in force since May 21, 2026 (Rome city decision no. 157).'] },
-  'Nápoles': { pago: 'Tap&Go: contactless Mastercard at the metro gates. On Busitalia Campania buses, contactless payment is on trial since July 8, 2026.', boletos: [], aero: 'No official train link found. Alibus and others: unofficial, not verified.', uber: 'Same as Rome: probably only Uber Black. No official source; confirm in the app.', avisos: ['Other operators charge 1.60 EUR from October 1, 2026; ANM and EAV kept their fare.', 'The fixed fares already include night, holiday, luggage and the airport surcharge. Ask for them at the start of the ride; the price is per vehicle.', 'The city does not publish radio taxi numbers: ask at a taxi rank or at the hotel.', 'City taxi table "in force since September 1, 2024"; the city page, read on December 10, 2026, still shows it as the current one.'] },
-  Florencia: { pago: 'Contactless card payment: unofficial, not verified. SMS ticket available.', boletos: ['90-min ticket in Florence', 'Urban SMS ticket', 'Tram T2 from the airport, 90 min'], aero: 'No train; tram T2 to the center (see tickets). Vola in bus: unofficial, not verified.', uber: 'No official source; confirm in the app.', avisos: ['The 90-min fare is from the 2025 service charter; there are new fares since August 1, 2026 that could not be read. Confirm.', 'The T2 airport fare comes from the operator\'s English page and may be old.', 'Fixed fares do not include night, summer or luggage surcharges (1.20 EUR per piece).', 'City fare table in force since May 1, 2024; no 2026 table found, confirm. The taxi phone numbers come from a local guide, not an official source.'] },
-  Venecia: { pago: 'Contactless card or phone: the validators accept it, according to AVM. Also at machines, in the official AVM Venezia app, at Venezia Unica points of sale and on board the vaporetto (by card terminal).', boletos: [], aero: 'No train. ACTV bus and Alilaguna: unofficial, not verified. The airport connects to the water terminal for the vaporetto and the water taxi.', uber: 'No official source; in Venice a taxi is either by water or at Piazzale Roma.', avisos: ['The 72 h pass at the youth price (6 to 29 years) needs a Rolling Venice card, 6 EUR.', 'The 1.50 EUR ticket does not work on the vaporetto. The 1.50 EUR single for the full network is only for Venezia Unica cardholders as "Carta Venezia" (residents).', 'The official water taxi fare table could not be read. Ask for a closed price before boarding.', 'The radio taxi number could not be read.'] }
-};
-const REEMP = [['Aeropuerto Vespucci', 'Vespucci airport'], ['Aeropuerto', 'Airport'], ['Estación', 'Station'], ['Estacion', 'Station'], ['cualquier punto dentro de las Murallas Aurelianas', 'any point inside the Aurelian Walls'], ['dentro de las Murallas Aurelianas', 'inside the Aurelian Walls'], ['por trayecto, en cualquiera de los dos sentidos', 'per ride, in either direction'], ['Tope Fiumicino con origen o destino dentro del GRA sin tarifa fija', 'Fiumicino cap, origin or destination inside the GRA, no fixed fare'], ['Extraurbana', 'Out of town'], ['solo ida, desde la ciudad', 'one way, from the city'], ['Parque Nacional del Vesubio', 'Vesuvius National Park'], ['Pompeya Scavi', 'Pompeii Scavi'], ['hoteles y destinos dentro del centro (área A)', 'hotels and places in the center (zone A)'], ['hoteles de', 'hotels in'], ['Área de renta de autos', 'Car rental area'], ['a centro', 'to the center'], [', día laboral', ', weekday'], ['día laboral', 'weekday'], ['mismo trayecto, festivo', 'same trip, holiday'], ['mismo trayecto, noche', 'same trip, night'], ['festivo', 'holiday'], ['estimado de terceros', 'third-party estimate'], ['según operador', 'per operator'], ['Taxi acuático', 'Water taxi'], ['Taxi terrestre fijo desde', 'Fixed land taxi from'], ['no oficial', 'unofficial'], [' a ', ' to ']];
 const enT = t => REEMP.reduce((x, [a, b]) => x.split(a).join(b), String(t).replace(/Estaci[oó]n ([A-ZÁÉÍÓÚ][A-Za-záéíóú]+)/g, '$1 Station')); // Ola 2 (B21): «Estación Tiburtina» → «Tiburtina Station», no «Station Tiburtina»
 // Nombres de operadores y apps que en los datos vienen solo en español: en inglés se dicen en inglés (lo que no está aquí se deja tal cual).
-const EN_OP = { 'ANM (metro y buses urbanos) dentro del sistema Unico Campania': 'ANM (metro and city buses), part of the Unico Campania system', 'Autolinee Toscane (buses) y GEST (tranvía T1 y T2)': 'Autolinee Toscane (buses) and GEST (tram lines T1 and T2)', 'ACTV / AVM (vaporetto y buses), venta en Venezia Unica': 'ACTV / AVM (vaporetto and buses), sold at Venezia Unica', 'Apps de 4242 y 4390': 'Apps for 4242 and 4390' };
 const opT = (x, es) => es ? x : (EN_OP[x] || x);
 const noOf = t => /no oficial|no verificado/i.test(t || '');
 const marcaNo = t => noOf(t) ? ` <span class="chip noof">${tr('Unofficial', 'No oficial')}</span>` : '';
@@ -3213,11 +3309,11 @@ const vigH = (b, pre = '') => vigT(b) ? ` <span class="vig">${esc(pre + vigT(b))
 // Sin confirmar: no se pinta como cifra firme; se dice y se da la salida (la fuente oficial va en la fila de al lado).
 const fechaTarifa = iso => { const f = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')) ? new Date(iso + 'T12:00:00') : null; return f ? f.toLocaleDateString(LOC(), { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
 // R5-6: un número italiano se marca con +39 y conserva su 0 inicial (así funciona también desde una línea extranjera). Los cortos (112, 118) van tal cual.
-const telItalia = t => { const n = String(t).replace(/[^\d+]/g, ''); return n.startsWith('+') || n.length <= 4 ? n : '+39' + n; };
-const textoTelItalia = t => telItalia(t).startsWith('+39') && !String(t).trim().startsWith('+') ? '+39 ' + String(t).trim() : String(t).trim();
+const telLocal = t => { const n = String(t).replace(/[^\d+]/g, ''); return n.startsWith('+') || n.length <= PAQUETE.telefono.corto ? n : PAQUETE.telefono.prefijo + n; };
+const textoTelLocal = t => telLocal(t).startsWith(PAQUETE.telefono.prefijo) && !String(t).trim().startsWith('+') ? PAQUETE.telefono.prefijo + ' ' + String(t).trim() : String(t).trim();
 // Los textos del archivo traen «1.50 EUR»; en pantalla van como el resto de la app («1.50 €» en español, «€1.50» en inglés).
 const eurosTexto = h => h.replace(/(\d+(?:\.\d{1,2})?) EUR\b/g, (_, n) => dinero(+n));
-const emergenciasHTML = () => `<div class="mv-emergencia" role="note"><a href="tel:112" aria-label="${tr('Call 112', 'Llamar al 112')}">112</a><p><b>${tr('Emergencies in Italy:', 'Emergencias en Italia:')}</b> <span>${tr('police, fire and ambulance; free, even without a SIM.', 'policía, bomberos y ambulancia; gratis, aun sin SIM.')} ${enlace('https://www.salute.gov.it/new/it/tema/112-118-e-pronto-soccorso/numero-unico-europeo-le-emergenze-nue-112/', tr('Source', 'Fuente') + `<span class="sr"> ${tr('(Italian Ministry of Health)', '(Ministerio de Salud de Italia)')}</span>`)}</span></p></div>`;
+const emergenciasHTML = () => { const M = PAQUETE.emergencias; return M.numeros.map(([n, t], i) => `<div class="mv-emergencia" role="note"><a href="tel:${n}" aria-label="${tr(`Call ${n}`, `Llamar al ${n}`)}">${n}</a><p>${i ? '' : `<b>${tr(...M.titulo)}</b> `}<span>${tr(...t)}${i < M.numeros.length - 1 ? '' : ` ${enlace(M.fuente, tr('Source', 'Fuente') + `<span class="sr"> ${tr(...M.fuente_de)}</span>`)}`}</span></p></div>`).join(''); };
 function tarifaLinea(b, es, leida) {
   const L = o => o ? (es ? o.es : o.en) || '' : '', sin = b.estado === 'sin_confirmar', p = [];
   if (sin) p.push(`<span class="chip mal">${tr('Unconfirmed', 'Sin confirmar')}</span>`);
@@ -3237,7 +3333,6 @@ function fBreve(c, d, es, aqui, detalle) {
   return `<details class="mv-ciudad${c === aqui ? ' hoy' : ''}" ${c === aqui ? 'open' : ''}><summary><span class="mv-nom">${esc(ciu(c))}${c === aqui ? ` <span class="chip ok">${tr('Today', 'Hoy')}</span>` : ''}</span> <span class="mv-gist">${esc(L(d.resumen))}</span></summary>${filas}${detalle}</details>`;
 }
 // Ciudades que solo traen guía de cómo llegar y moverse (sin aeropuerto ni taxi).
-const GUIA_CIUDADES = ['Pompeya', 'Siena', 'San Gimignano'];
 function fGuia(c, d, es, aqui, revT) {
   const g = d.guia || {}, L = o => es ? o.es : o.en, fu = o => o.fuente ? ' ' + enlace(o.fuente, tr('Source', 'Fuente')) : '';
   const uno = o => o ? esc(L(o)) + fu(o) : '';
@@ -3257,14 +3352,14 @@ function fTransporte() {
   const C = TRANS?.ciudades;
   const titulo = '';
   if (!C) return titulo + emergenciasHTML() + `<p class="tenue">${tr('Loading the transport notes. If this stays empty, open the app once with a signal.', 'Cargando las notas de transporte. Si sigue vacío, abre la app una vez con señal.')}</p>`;
-  const aqui = sinCargaDe('asistente:fecha').length ? null : C[CIUDAD[DIA]] ? CIUDAD[DIA] : CIUDAD_TAXI[CIUDAD[DIA]] || 'Roma';
+  const aqui = sinCargaDe('asistente:fecha').length ? null : C[CIUDAD[DIA]] ? CIUDAD[DIA] : CIUDAD_TAXI[CIUDAD[DIA]] || GUIA_ORDEN[0];
   const es = IDIOMA === 'es';
   // Fecha de revisión por ciudad (la propia de la ciudad si el dato la trae; si no, la general del archivo). Más de 60 días o sin fecha: «por revisar».
   const revT = d => { const v = String(d.verificado || TRANS.verificado || ''), f = /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T12:00:00') : null, ed = f ? (Date.now() - f) / 864e5 : null;
     return ed == null || ed > 60 ? ` <span class="chip mal mas-rev">${tr('To check before the trip', 'Por revisar antes del viaje')}</span>` : ` <span class="mas-n">${tr('Checked ', 'Revisado ')}${esc(f.toLocaleDateString(LOC(), { day: 'numeric', month: 'short', year: 'numeric' }))}</span>`; };
   const fila = (k, v) => v ? `<div class="tr-fila"><small>${k}</small><div>${v}</div></div>` : '';
   const eur = n => dinero(n);
-  const bloques = ['Roma', 'Nápoles', 'Pompeya', 'Florencia', 'Siena', 'San Gimignano', 'Venecia'].filter(c => C[c]).map(c => {
+  const bloques = GUIA_ORDEN.filter(c => C[c]).map(c => {
     if (GUIA_CIUDADES.includes(c)) return fBreve(c, C[c], es, aqui, fGuia(c, C[c], es, aqui, revT));
     const d = C[c], tp = d.transporte_publico || {}, ae = d.aeropuerto || {}, tx = d.taxi || {}, en = EN_T[c] || {}, tm = tx.tarifa_taximetro || {};
     const base = taxiBase(c);
@@ -3272,7 +3367,7 @@ function fTransporte() {
     const fijas = Object.entries(tx.tarifas_fijas_eur || {}).map(([k, v]) => `<li>${esc(es ? k : enT(k))}: <b>${typeof v === 'number' ? eur(v) : esc(es ? v : enT(String(v)))}</b>${marcaNo(k + ' ' + v)}</li>`).join('');
     const apps = (tx.apps || []).map(a => `${esc(opT(a.nombre, es))}${noOf(a.nota) ? marcaNo(a.nota) : urlHttp(a.fuente) ? ' (' + enlace(a.fuente, tr('official page', 'página oficial')) + ')' : ''}`).join('; ');
     const rt = tx.radiotaxi || {}, tels = rt.telefonos || (rt.telefono ? [rt.telefono] : []);
-    const telH = tels.map(t => noOf(t) ? tr('number not found', 'sin número oficial') + marcaNo(t) : `<a href="tel:${esc(telItalia(t))}">${esc(textoTelItalia(t))}</a>`).join(', ');
+    const telH = tels.map(t => noOf(t) ? tr('number not found', 'sin número oficial') + marcaNo(t) : `<a href="tel:${esc(telLocal(t))}">${esc(textoTelLocal(t))}</a>`).join(', ');
     const avisos = es ? [...(tp.boletos || []).map(b => b.nota), tm.nota, rt.nota, tx.vigencia && 'Vigencia: ' + tx.vigencia].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i) : en.avisos || [];
     const aviso = noOf(tm.estado) || noOf(tx.vigencia);
     const ficha = `<details class="avanzado transp"><summary>${tr('Details: ', 'Detalle: ')}${esc(ciu(c))}</summary><p class="tenue mv-rev">${revT(d)}</p>
@@ -3503,7 +3598,7 @@ async function pintarTelefono() {
   const copia = (() => { try { return (localStorage.getItem('it27cache') || '').length; } catch { return 0; } })();
   // s_vuelta7a (N11): la hora de la copia se dice con fecha y hora locales legibles, nunca como texto ISO crudo.
   const horaCopia = (() => { const d = hora ? new Date(hora) : null; return d && !Number.isNaN(+d) ? d.toLocaleString(LOC(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''; })();
-  n.innerHTML = `<ul class="r9-tel-l"><li>${tr('Saved copy of the trip', 'Copia guardada del viaje')}: ${copia ? textoBytes(copia, IDIOMA === 'en') + (horaCopia ? ' · ' + esc(horaCopia) : '') : tr('none', 'ninguna')}</li><li>${tr('Tickets saved', 'Boletos guardados')}: ${bol == null ? tr('unknown', 'no se sabe') : bol}</li><li>${tr('Changes not sent yet', 'Cambios sin enviar')}: ${cola}</li><li>${tr('Space used by the app', 'Espacio que usa la app')}: ${textoBytes(uso, IDIOMA === 'en')}</li><li>${tr('Protected from automatic cleanup', 'Protegido contra limpieza automática')}: ${pers == null ? tr('unknown', 'no se sabe') : pers ? tr('yes', 'sí') : tr('no', 'no')}</li><li>${tr('App version', 'Versión de la app')}: <span id="r9-version">${ver ? esc(ver) : tr('unknown', 'no se sabe')}</span></li></ul><div class="dos"><button type="button" id="r9-vaciar-copia">${tr('Clear saved copy', 'Vaciar copia guardada')}</button><button type="button" id="r9-quitar-boletos">${tr('Remove tickets from this phone', 'Quitar boletos de este teléfono')}</button></div>${cola ? `<p><button type="button" class="liga" id="r9-descartar-cola">${tr('Discard unsent changes', 'Descartar cambios sin enviar')}</button></p>` : ''}`;
+  n.innerHTML = `<ul class="r9-tel-l"><li>${tr('Saved copy of the trip', 'Copia guardada del viaje')}: ${copia ? textoBytes(copia, IDIOMA === 'en') + (horaCopia ? ' · ' + esc(horaCopia) : '') : tr('none', 'ninguna')}</li><li>${tr('Tickets saved', 'Boletos guardados')}: ${bol == null ? tr('unknown', 'no se sabe') : bol}</li><li>${tr('Changes not sent yet', 'Cambios sin enviar')}: ${cola}</li>${PAQUETE.sencilla ? '' : `<li>${tr('Space used by the app', 'Espacio que usa la app')}: ${textoBytes(uso, IDIOMA === 'en')}</li><li>${tr('Protected from automatic cleanup', 'Protegido contra limpieza automática')}: ${pers == null ? tr('unknown', 'no se sabe') : pers ? tr('yes', 'sí') : tr('no', 'no')}</li>`}<li>${tr('App version', 'Versión de la app')}: <span id="r9-version">${ver ? esc(ver) : tr('unknown', 'no se sabe')}</span></li></ul><div class="dos"><button type="button" id="r9-vaciar-copia">${tr('Clear saved copy', 'Vaciar copia guardada')}</button><button type="button" id="r9-quitar-boletos">${tr('Remove tickets from this phone', 'Quitar boletos de este teléfono')}</button></div>${cola ? `<p><button type="button" class="liga" id="r9-descartar-cola">${tr('Discard unsent changes', 'Descartar cambios sin enviar')}</button></p>` : ''}`;
 }
 // (B04.5) Solo se ofrece si la base ya tiene la función. La probamos con una confirmación vacía: no borra nada, solo responde «falta la confirmación».
 async function probarBorrar() {
@@ -3706,13 +3801,14 @@ async function pMas() {
 const correoSesion = () => CACHE_ID || null; // integrador: en la demo no hay correo (ni sintético: la guarda de publicación no admite direcciones en web/); se dice «sesión de demostración»
 async function pCuenta() {
   const { mio } = masDatosPerfil(), ot = NOMBRES[OTRO()];
-  $('#t-cuenta').innerHTML = `<div class="cta-cab"><span class="avatar grande" style="background:var(--${YO})" aria-hidden="true">${esc(String(nombre(YO) || '?').trim().charAt(0).toUpperCase())}</span><div class="x"><h2>${esc(nombre(YO))}</h2>${(correoSesion() || DEMO) ? `<p class="tenue cta-sesion" id="cta-sesion">${esc(correoSesion() ? textoSesion(correoSesion(), IDIOMA === 'en') : tr('Demo session (no real account)', 'Sesión de demostración (sin cuenta real)'))}</p>` : ''}<p class="tenue">${ot ? tr(`Traveling with ${esc(ot)}.`, `Viajas con ${esc(ot)}.`) + ' ' : ''}${sinPerfil() ? '' : `<button type="button" class="liga" data-cta="apodo">${ot ? tr('Change how you call them', 'Cambiar cómo le dices') : tr('Add your travel partner\'s name', 'Pon el nombre de tu acompañante')}</button>`}</p></div></div>
+  const salirH = `<p class="cta-salir"><small class="tenue res-salir-nota">${tr('Signing out removes the trip copy from this phone; it downloads again when you sign in. It also deletes your conversation with the assistant. Your saved tickets and anything not sent yet stay here.', 'Al cerrar sesión se quita de este teléfono la copia del viaje, que se baja otra vez al entrar. También se borra tu conversación con el asistente. Tus boletos guardados y lo que no se haya enviado se quedan aquí.')}</small><button id="salir">${tr('Sign out', 'Cerrar sesión')}</button> <button id="salir-todo" class="liga">${tr('Sign out on all my devices', 'Cerrar sesión en todos mis dispositivos')}</button></p>`;
+  $('#t-cuenta').innerHTML = `<div class="cta-cab"><span class="avatar grande" style="background:var(--${YO})" aria-hidden="true">${esc(String(nombre(YO) || '?').trim().charAt(0).toUpperCase())}</span><div class="x"><h2>${esc(nombre(YO))}</h2>${(correoSesion() || DEMO) ? `<p class="tenue cta-sesion" id="cta-sesion">${esc(correoSesion() ? textoSesion(correoSesion(), IDIOMA === 'en') : tr('Demo session (no real account)', 'Sesión de demostración (sin cuenta real)'))}</p>` : ''}<p class="tenue">${ot ? tr(`Traveling with ${esc(ot)}.`, `Viajas con ${esc(ot)}.`) + ' ' : ''}${sinPerfil() ? '' : `<button type="button" class="liga" data-cta="apodo">${ot ? tr('Change how you call them', 'Cambiar cómo le dices') : tr('Add your travel partner\'s name', 'Pon el nombre de tu acompañante')}</button>`}</p></div></div>${PAQUETE.sencilla ? salirH : ''}
     <section class="cta-bloque" aria-labelledby="cta-ap"><h3 class="mas-h" id="cta-ap">${tr('Language and appearance', 'Idioma y apariencia')}</h3><p class="tenue">${tr('Changes here apply as soon as you tap them.', 'Lo que cambies aquí se aplica al tocarlo.')}</p>${botonesIdioma()}${fEntrevista(mio, 'apariencia')}</section>
     <section class="cta-bloque" aria-label="${esc(tr('My travel profile', 'Mi perfil de viaje'))}">${masPerfil()}</section>
-    <section class="cta-bloque" aria-labelledby="cta-pr"><h3 class="mas-h" id="cta-pr">${tr('Privacy: what you turn on', 'Privacidad: lo que prendes')}</h3>${masPrende()}</section>
+    ${`<section class="cta-bloque" aria-labelledby="cta-pr"><h3 class="mas-h" id="cta-pr">${tr('Privacy: what you turn on', 'Privacidad: lo que prendes')}</h3>${masPrende()}</section>`}
     <section class="cta-bloque" aria-labelledby="cta-dt"><h3 class="mas-h" id="cta-dt">${tr('Connections and data', 'Conexiones y datos')}</h3>${masConexiones()}${masSinEnviar()}${masTelefono()}${masMisDatos()}</section>
     ${YO === 'osv' ? '<section class="cta-bloque" id="cta-estado" aria-labelledby="cta-estado-h"></section>' : ''}
-    <p class="cta-salir"><small class="tenue res-salir-nota">${tr('Signing out removes the trip copy from this phone; it downloads again when you sign in. Your saved tickets and anything not sent yet stay here.', 'Al cerrar sesión se quita de este teléfono la copia del viaje, que se baja otra vez al entrar. Tus boletos guardados y lo que no se haya enviado se quedan aquí.')}</small><button id="salir">${tr('Sign out', 'Cerrar sesión')}</button> <button id="salir-todo" class="liga">${tr('Sign out on all my devices', 'Cerrar sesión en todos mis dispositivos')}</button></p>`;
+    ${PAQUETE.sencilla ? '' : salirH}`;
   if (YO === 'osv') montarEstado($('#cta-estado'), { sb, demo: DEMO, en: IDIOMA === 'en', rol: YO }); // v53 OBS: solo el rol osv
   pintarConexiones(); $('#d-conexiones').ontoggle = e => { if (e.target.open && !CRED.lista) { CRED.estado = 'cargando'; pintarConexiones(); cargarCredenciales().then(pintarConexiones); } };
   masLigar($('#t-cuenta'));
@@ -3752,7 +3848,7 @@ function masLigar(sec) {
     if (b.id === 'exportar') return exportarDatos();
     if (b.id === 'salir' || b.id === 'salir-todo') {
       const todo = b.id === 'salir-todo', n = OUTBOX ? await OUTBOX.pendientes().catch(() => 0) : 0;
-      const msg = (todo ? tr('Sign out on all your devices? ', '¿Cerrar sesión en todos tus dispositivos? ') : tr('Sign out on this phone only? ', '¿Cerrar sesión solo en este teléfono? ')) + textoCierre(n, IDIOMA === 'en') + (!todo && sinSenal() ? tr(' There is no signal now: you will not be able to sign back in until there is.', ' Ahora no hay señal: no podrás volver a entrar hasta que haya.') : '');
+      const msg = (todo ? tr('Sign out on all your devices? ', '¿Cerrar sesión en todos tus dispositivos? ') : tr('Sign out on this phone only? ', '¿Cerrar sesión solo en este teléfono? ')) + textoCierre(n, IDIOMA === 'en') + tr(' Your conversation with the assistant is deleted from this phone.', ' Tu conversación con el asistente se borra de este teléfono.') + (!todo && sinSenal() ? tr(' There is no signal now: you will not be able to sign back in until there is.', ' Ahora no hay señal: no podrás volver a entrar hasta que haya.') : '');
       if (!(await confirmarApp(msg, tr('Sign out', 'Cerrar sesión')))) return;
       if (todo && !(await hayServidorSesion())) return alerta(tr('No connection: your other devices cannot be signed out now, so nothing was closed. Try again with signal, or sign out on this phone only.', 'Sin conexión: ahora no se puede cerrar en tus otros dispositivos, así que no se cerró ninguna sesión. Inténtalo con señal o cierra solo en este teléfono.'));
       // Decisión del dueño (16-dic-2026): cerrar sesión no borra lo no enviado ni los boletos; quedan en su almacén, ligados a esta cuenta.
@@ -3813,7 +3909,7 @@ async function cargarHistorial(forzar = false) {
   return bien;
 }
 
-const OPC = { comida: ['I eat anything', 'Vegetarian, with cheese and eggs', 'Vegan', 'No seafood'], novedad: ['1', '2', '3', '4', '5'], ritmo: ['One big thing, the rest free', 'Two or three things, with breaks', 'As much as fits'], plan: ['1', '2', '3', '4', '5'], moneda: ['EUR', 'CAD', 'MXN', 'USD'], evito: ['Nothing in particular', 'No seafood at all'], vista: ['Day', 'Night'], piel: ['Olivetti', 'Memphis', 'Italia'] };
+const OPC = { comida: ['I eat anything', 'Vegetarian, with cheese and eggs', 'Vegan', 'No seafood'], novedad: ['1', '2', '3', '4', '5'], ritmo: ['One big thing, the rest free', 'Two or three things, with breaks', 'As much as fits'], plan: ['1', '2', '3', '4', '5'], moneda: PAQUETE.dinero.perfil, evito: ['Nothing in particular', 'No seafood at all'], vista: ['Day', 'Night'], piel: PAQUETE.piel.opciones };
 // Los valores guardados en el perfil son estas claves en inglés; la etiqueta se muestra en el idioma de cada quien.
 // v52: la respuesta de «evito» que se retiró (la de v51 y antes) se muestra como «Nothing in particular»; no se reescribe en el servidor.
 const OPC_ES = { 'No seafood at all': 'Nada de mariscos', 'One big thing, the rest free': 'Una cosa grande y lo demás libre', 'Two or three things, with breaks': 'Dos o tres cosas, con pausas', 'As much as fits': 'Todo lo que quepa', 'Day': 'Día', 'Night': 'Noche', 'I eat anything': 'Como de todo', 'Vegetarian, with cheese and eggs': 'Sin carne, con queso y huevo', 'Vegan': 'Solo plantas', 'No seafood': 'Sin mariscos', 'Relaxed': 'Tranquilo', 'Medium': 'Medio', 'Full speed': 'A todo gas', 'Nothing in particular': 'Nada en particular', 'Seafood in general': 'Mariscos en general' };
@@ -3833,15 +3929,15 @@ const reglasViajeBase = () => YO === 'lau'
   : tr(`you want meat or seafood in about 2 of every 3 meals; ${nombre('lau')} is vegetarian (eats cheese and eggs)`, `tú quieres carne o mariscos en unas 2 de cada 3 comidas; ${nombre('lau')} es vegetariana (come queso y huevo)`);
 const EXTREMOS = { novedad: [['Somewhere new, even if it flops', 'Somewhere I know I\'ll like'], ['Lo desconocido, aunque salga mal', 'Lo conocido, que sé que me gusta']], plan: [['Everything booked', 'Make it up as we go'], ['Todo reservado', 'Sobre la marcha']] };
 const ETQ = () => tr({ novedad: 'New or familiar?', plan: 'Plan or wing it?', vista: 'Appearance', piel: 'Style', moneda: 'Your currency (to see what you spend in it)', comida: 'How you eat', ritmo: 'Your pace', evito: 'What you\'d rather avoid' }, { novedad: '¿Algo nuevo o algo seguro?', plan: '¿Planear o improvisar?', vista: 'Apariencia', piel: 'Estilo', moneda: 'Tu moneda (para ver lo que gastas en ella)', comida: 'Cómo comes', ritmo: 'Tu ritmo', evito: 'Lo que prefieres evitar' });
-const PREG = () => tr([['ver', 'What you most want to see or do', 'E.g. the Sistine Chapel, a sunset in Florence'], ['no', 'What you don\'t want to do', 'E.g. lines longer than an hour'], ['gustos', 'What you\'re craving to eat', 'E.g. cacio e pepe, Neapolitan pizza'], ['solo', 'What you want to do on your own', 'E.g. a morning of shopping'], ['mascota', 'Your pet\'s name, if you have one', 'E.g. Toby']],
-  [['ver', 'Lo que más quieres ver o hacer', 'Ej. la Capilla Sixtina, un atardecer en Florencia'], ['no', 'Lo que no quieres hacer', 'Ej. filas de más de una hora'], ['gustos', 'Lo que se te antoja comer', 'Ej. cacio e pepe, pizza napolitana'], ['solo', 'Lo que quieres hacer por tu cuenta', 'Ej. una mañana de compras'], ['mascota', 'Cómo se llama tu mascota, si tienes', 'Ej. Toby']]);
+const PREG = () => tr([['ver', 'What you most want to see or do', PAQUETE.txt.ej_ver[0]], ['no', 'What you don\'t want to do', 'E.g. lines longer than an hour'], ['gustos', 'What you\'re craving to eat', PAQUETE.txt.ej_gustos[0]], ['solo', 'What you want to do on your own', 'E.g. a morning of shopping'], ['mascota', 'Your pet\'s name, if you have one', 'E.g. Toby']],
+  [['ver', 'Lo que más quieres ver o hacer', PAQUETE.txt.ej_ver[1]], ['no', 'Lo que no quieres hacer', 'Ej. filas de más de una hora'], ['gustos', 'Lo que se te antoja comer', PAQUETE.txt.ej_gustos[1]], ['solo', 'Lo que quieres hacer por tu cuenta', 'Ej. una mañana de compras'], ['mascota', 'Cómo se llama tu mascota, si tienes', 'Ej. Toby']]);
 var BORRADOR_PERFIL = null; // (var: el repintado puede correr antes de llegar a esta línea) lo tocado en «Mi perfil» que aún no se guarda: sobrevive a cualquier repintado
 function fEntrevista(p, solo = '') {
   const r = { ...(p?.respuestas || {}), ...(BORRADOR_PERFIL || {}) };
   r.op_evito = evitoVigente(r.op_evito);
   const pu = (q => q ? cap(q.toLowerCase()) : '')(new URLSearchParams(location.search).get('piel')), puOk = !!(pu && PIELES[pu]); // ?piel=… en la dirección manda sobre lo guardado: se ve cuál se está usando
   const efectivo = k => k === 'piel' && puOk ? pu : k === 'vista' && !r.op_vista ? (document.body.classList.contains('noche') ? 'Night' : 'Day') : k === 'piel' && !r.op_piel ? 'Memphis' : r['op_' + k]; // (ola 3) sin elección guardada se marca la que se está viendo
-  const grupo = ks => ks.map(k => { const os = OPC[k], ex = EXTREMOS[k]; return `<div class="opciones ${ex ? 'escala' : ''}" role="${ex ? 'radiogroup' : 'group'}" aria-label="${esc(ETQ()[k])}"><span>${ETQ()[k]}</span><input type="hidden" name="op_${k}" value="${esc(r['op_' + k] || '')}"${solo ? ' form="f-perfil"' : ''}>${ex ? `<small class="extremo">${tr(...ex.map(x => x[0]))}</small>` : ''}${os.filter(o => !(k === 'piel' && o === 'Italia' && !italiaListo())).map((o, oi, lista) => { const prox = k === 'piel' && o === 'Italia' && !italiaListo(), sel = efectivo(k) === o; const foco = sel || (oi === 0 && !lista.some(x => efectivo(k) === x)); return `<button type="button" class="${sel ? 'on' : ''}" ${ex ? `role="radio" aria-checked="${sel}" tabindex="${foco ? 0 : -1}"` : sel ? 'aria-pressed="true"' : ''} data-op="${k}" data-v="${esc(o)}" ${prox ? 'disabled aria-disabled="true"' : ''} ${ex ? `aria-label="${esc(ETQ()[k] + ': ' + tr(`${o} of 5`, `${o} de 5`) + (oi === 0 ? ', ' + tr(...ex.map(x => x[0])) : oi === lista.length - 1 ? ', ' + tr(...ex.map(x => x[1])) : ''))}"` : ''}>${ex ? '' : prox ? tr('Italia, coming soon', 'Italia, próximamente') : etqOpc(o)}</button>`; }).join('')}${ex ? `<small class="extremo">${tr(...ex.map(x => x[1]))}</small>` : ''}${k === 'piel' && puOk ? `<small class="nota-piel" role="note">${tr(`This page was opened with ?piel=${esc(pu)}, so that style is shown. Your saved choice is used when you open the app without it.`, `Esta página se abrió con ?piel=${esc(pu)}, así que se ve ese estilo. Tu elección guardada se usa cuando abres la app sin eso.`)}</small>` : ''}</div>`; }).join('');
+  const grupo = ks => ks.map(k => { const os = OPC[k], ex = EXTREMOS[k]; return `<div class="opciones ${ex ? 'escala' : ''}" role="${ex ? 'radiogroup' : 'group'}" aria-label="${esc(ETQ()[k])}"><span>${ETQ()[k]}</span><input type="hidden" name="op_${k}" value="${esc(r['op_' + k] || '')}"${solo ? ' form="f-perfil"' : ''}>${ex ? `<small class="extremo">${tr(...ex.map(x => x[0]))}</small>` : ''}${os.filter(o => !(k === 'piel' && o === PAQUETE.piel.propia && !pielPropiaLista())).map((o, oi, lista) => { const prox = k === 'piel' && o === PAQUETE.piel.propia && !pielPropiaLista(), sel = efectivo(k) === o; const foco = sel || (oi === 0 && !lista.some(x => efectivo(k) === x)); return `<button type="button" class="${sel ? 'on' : ''}" ${ex ? `role="radio" aria-checked="${sel}" tabindex="${foco ? 0 : -1}"` : sel ? 'aria-pressed="true"' : ''} data-op="${k}" data-v="${esc(o)}" ${prox ? 'disabled aria-disabled="true"' : ''} ${ex ? `aria-label="${esc(ETQ()[k] + ': ' + tr(`${o} of 5`, `${o} de 5`) + (oi === 0 ? ', ' + tr(...ex.map(x => x[0])) : oi === lista.length - 1 ? ', ' + tr(...ex.map(x => x[1])) : ''))}"` : ''}>${ex ? '' : prox ? tr(...PAQUETE.piel.proxima) : etqOpc(o)}</button>`; }).join('')}${ex ? `<small class="extremo">${tr(...ex.map(x => x[1]))}</small>` : ''}${k === 'piel' && puOk ? `<small class="nota-piel" role="note">${tr(`This page was opened with ?piel=${esc(pu)}, so that style is shown. Your saved choice is used when you open the app without it.`, `Esta página se abrió con ?piel=${esc(pu)}, así que se ve ese estilo. Tu elección guardada se usa cuando abres la app sin eso.`)}</small>` : ''}</div>`; }).join('');
   if (solo === 'apariencia') return grupo(['vista', 'piel']);
   return `<form id="f-perfil"><p class="tenue">${tr('Recommendations and the day plan use these answers. Until you fill them in, what you see is general, not personal.', 'Las recomendaciones y el plan del día usan estas respuestas. Mientras no las llenes, lo que ves es general, no personal.')}</p><label>${tr('Your travel partner\'s name', 'El nombre de tu acompañante')}<input type="text" name="apodo_otro" maxlength="24" autocomplete="off" value="${esc(r.apodo_otro || '')}"></label>${grupo(ESENCIAL)}
     ${grupo(['moneda'])}
@@ -3936,10 +4032,10 @@ async function revisarEstadoAs() {
 }
 const histHTML = h => h.length ? `<div class="as-hist-cab"><b>${tr('Earlier in this chat', 'Antes en esta conversación')}</b><button type="button" class="liga" id="as-hist-borra">${tr('Clear history', 'Borrar historial')}</button></div><p class="tenue as-solo">${tr('Saved only on this phone, for this account and trip. Clearing it also stops sending it to the assistant.', 'Se guarda solo en este teléfono, para esta cuenta y este viaje. Al borrarlo también deja de mandarse al asistente.')}</p><div class="as-hist" role="log" aria-live="off" tabindex="0" aria-label="${tr('Earlier questions and answers', 'Preguntas y respuestas anteriores')}">${h.map(x => `<p class="as-q">${tr('You', 'Tú')}: ${esc(x.q)}</p><p class="as-a">${esc(x.r)}</p>${x.e ? estadoAsHTML(x.e, false) : ''}`).join('')}</div>` : '';
 // [v53 r2, ASI-05] Para probar el aviso de cifras sin comprobar en la demo: pregunta algo que lleve «12:30» (la respuesta de ejemplo cita 12:30 y 45, que no están en los datos).
-const respuestaDemo = (d, texto = '') => ({ ...(/12:30/.test(texto) ? { correcciones: ['hora_fuera_del_contexto:12:30', 'monto_fuera_del_contexto:45'] } : {}), respuesta: tr('(Demo) This is an example answer with made-up data. In the real app I read your plan, transfers, hotels and tasks.', '(Demo) Esta es una respuesta de ejemplo con datos inventados. En la app real leo tu plan, traslados, hoteles y tareas.') + (/12:30/.test(texto) ? tr(' Example: dinner at 12:30 for 45 EUR.', ' Ejemplo: cena a las 12:30 por 45 EUR.') : ''), cambios: [{ tabla: 'plan', d, h: '20:30', quien: 'ambos', txt: 'Cena en una trattoria de ejemplo', lugar: 'Trattoria de ejemplo', dur_min: 90 }, { tabla: 'plan', d, h: null, quien: null, txt: 'Paseo de ejemplo', lugar: null, dur_min: null }] });
+const respuestaDemo = (d, texto = '') => ({ ...(/12:30/.test(texto) ? { correcciones: ['hora_fuera_del_contexto:12:30', 'monto_fuera_del_contexto:45'] } : {}), respuesta: tr('(Demo) This is an example answer with made-up data. In the real app I read your plan, transfers, hotels and tasks.', '(Demo) Esta es una respuesta de ejemplo con datos inventados. En la app real leo tu plan, traslados, hoteles y tareas.') + (/12:30/.test(texto) ? tr(` Example: dinner at 12:30 for 45 ${BASE}.`, ` Ejemplo: cena a las 12:30 por 45 ${BASE}.`) : ''), cambios: [{ tabla: 'plan', d, h: '20:30', quien: 'ambos', txt: PAQUETE.txt.demo_cena[0], lugar: PAQUETE.txt.demo_cena[1], dur_min: 90 }, { tabla: 'plan', d, h: null, quien: null, txt: 'Paseo de ejemplo', lugar: null, dur_min: null }] });
 // Tarjeta de autorización: lo que se va a añadir, con su duración y su lugar (o diciendo que faltan)
 // [R9 S06.5] Lo que una propuesta cambia, quién la pide y a qué afecta. El «a qué afecta» sale de revisar() (los mismos avisos de To do) aplicando la propuesta a una copia.
-const estadoRevisar = () => ({ ...E, votos: VOT(), ciudades: CIUDAD_NOCHE, yo: YO, votos_enviados: ENV() });
+const estadoRevisar = () => ({ ...E, votos: VOT(), votos_enviados: ENV(), ciudades: CIUDAD_NOCHE, yo: YO });
 function afectaTxt(c) {
   // s_vuelta7a: «sin avisos nuevos» solo se dice si todas las tablas de las que dependen los avisos se leyeron.
   const faltan = c.tabla === 'plan' ? sinCargaDe('conteo:pendientes') : [];
@@ -3950,7 +4046,7 @@ function afectaTxt(c) {
   return a === null ? tr('Effects show once time and participant are set', 'Los efectos se ven al elegir hora y participante') : a.length ? `${tr('Affects', 'Afecta')}: ${a.map(esc).join(' · ')}` : `${tr('Affects', 'Afecta')}: ${tr('no new warnings', 'sin avisos nuevos')}`;
 }
 // v53 (ASI-01): la disponibilidad de quien va ese día (la misma de «Agregar al día»: dispDia) y el horario del lugar si es una recomendación conocida.
-const encajeAs = c => { const d = c.d || DIA, r = c.quien ? recoPorNombre(c.lugar) || recoPorNombre(c.txt) : null; return c.tabla === 'plan' && c.quien ? { disp: dispDia(d, c.quien), ...(r ? { franjas: franjasReco(r, d) } : {}), yo: YO } : {}; };
+const encajeAs = c => { const d = c.d || DIA, r = c.quien ? recoPorNombre(c.lugar) || recoPorNombre(c.txt) : null; return c.tabla === 'plan' && c.quien ? { disp: dispDia(d, c.quien), ...(r ? { franjas: franjasReco(r, d) } : {}), viaje: viajeDesde(Number(c.lat) ? c : r, d), yo: YO } : {}; };
 function lineasPropuesta(c) {
   const antes = c.tabla === 'plan' ? tr('not in the plan yet', 'todavía no está en el plan') : tr('no such task yet', 'todavía no existe esa tarea');
   const despues = c.tabla === 'plan' ? [sinCargaDe('asistente:fecha').length ? tr(`Day ${c.d || DIA}`, `Día ${c.d || DIA}`) : diaMes(c.d || DIA), c.h, c.dur_min ? c.dur_min + ' min' : null, c.quien ? nombre(c.quien) : null].filter(Boolean).join(' · ') : [tr('Task', 'Tarea'), c.fecha, c.quien ? nombre(c.quien) : null].filter(Boolean).join(' · ');
@@ -4016,7 +4112,7 @@ function montarCambios(cambios, alResolver = null, lote = { cola: null, ids: new
 const movPendientes = () => !!document.querySelector('#as-r [data-mov]:not([data-hecho])');
 const filaMov = c => vivos(E.plan).find(p => String(p.id) === String(c.id)) || null;
 const diaAs = d => (sinCargaDe('asistente:fecha').length ? tr(`Day ${d}`, `Día ${d}`) : diaMes(d));
-const encajeMov = c => { const f = filaMov(c); if (c.accion !== 'mover' || !f) return {}; const d = +c.d, r = recoPorNombre(f.lugar) || recoPorNombre(f.txt); return { disp: disponibilidadDia({ d, quien: f.quien, plan: vivos(E.plan).filter(p => p.id !== f.id), traslados: vivos(E.traslados), comidas: comidasElegidas(d), ultimoDia: ULTIMO(), recoDur: p => (recoPorNombre(p.lugar) || recoPorNombre(p.txt))?.dur_min || null }), ...(r ? { franjas: franjasReco(r, d) } : {}), yo: YO }; };
+const encajeMov = c => { const f = filaMov(c); if (c.accion !== 'mover' || !f) return {}; const d = +c.d, r = recoPorNombre(f.lugar) || recoPorNombre(f.txt); return { disp: disponibilidadDia({ d, quien: f.quien, plan: vivos(E.plan).filter(p => p.id !== f.id), traslados: vivos(E.traslados), comidas: comidasElegidas(d), ultimoDia: ULTIMO(), recoDur: p => (recoPorNombre(p.lugar) || recoPorNombre(p.txt))?.dur_min || null }), ...(r ? { franjas: franjasReco(r, d) } : {}), viaje: viajeDesde(((x) => x && { lat: x[0], lng: x[1] })(coordsPlan(f)), d), yo: YO }; };
 const revisarMovAs = c => revisarMover(c, E, { encaje: encajeMov(c), huella0: c._rev });
 function compromisoMovTxt(c, v) {
   const k = v?.compromisos; if (!k || !(k.reserva || k.boleto || k.pagos)) return '';
@@ -4102,16 +4198,19 @@ function contextoAsistenteHTML() {
     <p class="tenue">${tr('Sees a summary of every day, plus the full detail of the day you look at or name. ', 'Ve un resumen de todos los días y el detalle completo del día que miras o nombras. ')}${ok ? tr('Complete: ', 'Completo: ') + esc(ok) + '. ' : ''}${par ? tr('Partial: ', 'Parcial: ') + esc(par) + '. ' : ''}${sin ? tr('Not loaded: ', 'Sin cargar: ') + esc(sin) + '. ' : ''}${tr('Where it is not complete, it will say so instead of saying “nothing left”.', 'Donde no esté completo, lo dirá en vez de decir «no queda nada».')}</p></div>`;
 }
 const msgAsistenteSinRed = () => tr('There is no connection, so your question was not sent. Try again when the signal is back.', 'No hay conexión, así que tu pregunta no se envió. Inténtalo cuando vuelva la señal.');
+// Lo que el asistente ve, puede y no puede hacer, y las reglas de comida que aplica (se lee en el cuadro del asistente).
+const alcanceAsistente = () => `<details class="as-prefs"><summary>${tr('What the assistant takes into account', 'Qué toma en cuenta el asistente')}</summary><p class="tenue as-alcance">${PROPONER_MOVER ? tr('It can suggest adding things to the plan, or moving or removing a plan activity, and you approve each one with its button. Removing only takes it out of the plan: it does not cancel a booking. It can\'t edit other details, book or pay: do that by hand in the app.', 'Puede proponerte agregar cosas al plan, o mover o quitar una actividad del plan, y tú apruebas cada una con su botón. Quitar solo la saca del plan: no cancela una reserva. No puede editar otros datos, reservar ni pagar: hazlo a mano en la app.') : tr('It can only suggest adding things to the plan, and you approve each one. It can\'t edit, move, delete, book or pay: do that by hand in the app.', 'Solo puede proponerte agregar cosas al plan, y tú apruebas cada una. No puede editar, mover, borrar, reservar ni pagar: hazlo a mano en la app.')}</p><p class="tenue">${tr('It sees a summary of every day (activities with time and who, transfers with time, where you sleep) and the full detail of the day you look at or name. It also sees transfers between cities, hotels with address and check-in, tickets, agreements, meal votes, recent payments, the balance and the total budget, tasks, and your saved places (opening hours, booking rules and what each of you eats, for the ones you name, use that day or are in that city). Cancelled activities do not count. It does not see names, emails or photos. Times, conflicts, counts, the balance and pending items are calculated by the app, not guessed.', 'Ve un resumen de todos los días (actividades con hora y de quién, traslados con hora, dónde duermen) y el detalle completo del día que miras o nombras. También ve los traslados entre ciudades, los hoteles con dirección y check-in, entradas, acuerdos, votos de comida, los pagos recientes, el saldo y el presupuesto total, tareas, y tus lugares guardados (horario, reglas de reserva y qué come cada quien, de los que nombras, usas ese día o están en esa ciudad). Las actividades canceladas no cuentan. No ve nombres, correos ni fotos. Las horas, choques, conteos, el saldo y los pendientes los calcula la app, no los adivina.')}</p><p class="tenue">${tr('Food rules saved for this trip: ', 'Reglas de comida guardadas para este viaje: ')}${reglasViajeBase()}. ${tr('They are set for the trip, not taken from your profile answers.', 'Son reglas del viaje, no salen de las respuestas de tu perfil.')}</p></details>`;
 function asistente(inicio = '') {
   if (ASIS_OFF) return;
   const f = $('#dlg-f'); let HIST = histCarga();
-  f.innerHTML = `<h3>${tr('What should we do?', '¿Qué hacemos?')}</h3>${contextoAsistenteHTML()}<p class="tenue">${tr('Type, or dictate with your keyboard mic. E.g. “tomorrow at 7 dinner at Roscioli, already booked” or “where can we watch the sunset in Florence?”.', 'Escribe o dicta con el micrófono del teclado. Ej. “mañana a las 7 cena en Roscioli, ya reservada” o “¿dónde vemos el atardecer en Florencia?”.')}</p>
-    <textarea id="as-t" rows="3" aria-label="${tr('Your question for the assistant', 'Tu pregunta para el asistente')}"></textarea><div id="as-r" role="status" aria-live="polite"></div><div class="dos"><button value="no">${tr('Close', 'Cerrar')}</button><button type="button" class="prim" id="as-ir">${tr('Ask', 'Preguntar')}</button></div>
+  f.innerHTML = `<h3>${tr('What should we do?', '¿Qué hacemos?')}</h3>${contextoAsistenteHTML()}<p class="tenue">${tr(`Type, or dictate with your keyboard mic. ${PAQUETE.ejemplos ? 'Or start with one of these:' : 'E.g. ' + PAQUETE.txt.ej_asistente[0] + '.'}`, `Escribe o dicta con el micrófono del teclado. ${PAQUETE.ejemplos ? 'O empieza con uno de estos:' : 'Ej. ' + PAQUETE.txt.ej_asistente[1] + '.'}`)}</p>${PAQUETE.ejemplos ? `<div class="ejemplos">${PAQUETE.ejemplos.map(x => `<button type="button" class="bot" data-ej>${esc(tr(...x))}</button>`).join('')}</div>` : ''}
+    <textarea id="as-t" rows="3" aria-label="${tr('Your question for the assistant', 'Tu pregunta para el asistente')}"></textarea><div id="as-r" role="status" aria-live="polite"></div><div class="dos"><button value="no" formnovalidate>${tr('Close', 'Cerrar')}</button><button type="button" class="prim" id="as-ir">${tr('Ask', 'Preguntar')}</button></div>
     <div id="as-h">${histHTML(HIST)}</div>
-    <details class="as-prefs"><summary>${tr('What the assistant takes into account', 'Qué toma en cuenta el asistente')}</summary><p class="tenue as-alcance">${PROPONER_MOVER ? tr('It can suggest adding things to the plan, or moving or removing a plan activity, and you approve each one with its button. Removing only takes it out of the plan: it does not cancel a booking. It can\'t edit other details, book or pay: do that by hand in the app.', 'Puede proponerte agregar cosas al plan, o mover o quitar una actividad del plan, y tú apruebas cada una con su botón. Quitar solo la saca del plan: no cancela una reserva. No puede editar otros datos, reservar ni pagar: hazlo a mano en la app.') : tr('It can only suggest adding things to the plan, and you approve each one. It can\'t edit, move, delete, book or pay: do that by hand in the app.', 'Solo puede proponerte agregar cosas al plan, y tú apruebas cada una. No puede editar, mover, borrar, reservar ni pagar: hazlo a mano en la app.')}</p><p class="tenue">${tr('It sees a summary of every day (activities with time and who, transfers with time, where you sleep) and the full detail of the day you look at or name. It also sees transfers between cities, hotels with address and check-in, tickets, agreements, meal votes, recent payments, the balance and the total budget, tasks, and your saved places (opening hours, booking rules and what each of you eats, for the ones you name, use that day or are in that city). Cancelled activities do not count. It does not see names, emails or photos. Times, conflicts, counts, the balance and pending items are calculated by the app, not guessed.', 'Ve un resumen de todos los días (actividades con hora y de quién, traslados con hora, dónde duermen) y el detalle completo del día que miras o nombras. También ve los traslados entre ciudades, los hoteles con dirección y check-in, entradas, acuerdos, votos de comida, los pagos recientes, el saldo y el presupuesto total, tareas, y tus lugares guardados (horario, reglas de reserva y qué come cada quien, de los que nombras, usas ese día o están en esa ciudad). Las actividades canceladas no cuentan. No ve nombres, correos ni fotos. Las horas, choques, conteos, el saldo y los pendientes los calcula la app, no los adivina.')}</p><p class="tenue">${tr('Food rules saved for this trip: ', 'Reglas de comida guardadas para este viaje: ')}${reglasViajeBase()}. ${tr('They are set for the trip, not taken from your profile answers.', 'Son reglas del viaje, no salen de las respuestas de tu perfil.')}</p></details>`;
+    ${alcanceAsistente()}`;
   const pintaH = h => { $('#as-h').innerHTML = histHTML(h); const b = $('#as-hist-borra'); if (b) b.onclick = () => { HIST = []; histGuarda(HIST); pintaH(HIST); $('#as-t').focus(); }; const l = $('#as-h .as-hist'); if (l) l.scrollTop = l.scrollHeight; };
   AS_PINTAH = h => { HIST = h; pintaH(h); };
   pintaH(HIST);
+  f.querySelectorAll('[data-ej]').forEach(b => { b.onclick = () => { const c = $('#as-t'); c.value = b.textContent; c.focus(); c.setSelectionRange(c.value.length, c.value.length); }; }); // un ejemplo se escribe, no se manda
   $('#as-t').value = inicio; abrirDlg(); $('#as-t').focus({ preventScroll: true });
   // [8a · A11] con el diálogo ya abierto el registro se puede desplazar: abre en el último turno, con su línea «De la app» a la vista
   // [9a · A11] se repite un cuadro después, cuando el diálogo ya tiene su altura final (a 320×568 el primer desplazamiento a veces se hacía con la altura de antes)
@@ -4210,15 +4309,16 @@ function dialogo(html, alGuardar, alBorrar, etBorrar) {
   // El formulario se cierra solo cuando el cambio ya está a salvo (en la cola de este teléfono o en el servidor): lo tecleado nunca se pierde.
   // Con señal o sin ella el camino es el mismo; el aviso de «guardado» o «pendiente» lo da el toast cuando se sabe.
   const g = f.querySelector('.dos .prim');
+  // El aviso va junto al campo que falta o, si no hay uno, junto a «Guardar», y siempre a la vista: la primera «.dos» puede ser una pareja de campos de más arriba.
+  const avisa = (texto, campo) => { const a = document.createElement('p'), c = campo && f.elements[campo]?.closest('label'); a.className = 'sin-senal'; a.setAttribute('role', 'alert'); if (c) c.after(a); else g.closest('.dos').before(a); a.textContent = texto; a.scrollIntoView({ block: 'nearest' }); };
   g.onclick = async e => {
     e.preventDefault(); if (!f.reportValidity()) return;
     f.querySelector('.sin-senal')?.remove(); g.disabled = true;
     let r; try { r = await alGuardar(Object.fromEntries(new FormData(f))); } catch { r = null; }
     g.disabled = false;
-    if (r && r.aviso) { const a = document.createElement('p'); a.className = 'sin-senal'; a.setAttribute('role', 'alert'); a.textContent = r.aviso; f.querySelector('.dos').before(a); return; }
+    if (r && r.aviso) { avisa(r.aviso, r.campo); return; }
     if (r === null || r === false) {
-      const a = document.createElement('p'); a.className = 'sin-senal'; a.setAttribute('role', 'alert'); f.querySelector('.dos').before(a);
-      a.textContent = tr('That couldn\'t be saved. What you typed stays here; try again in a moment.', 'Eso no se pudo guardar. Lo que escribiste sigue aquí; inténtalo otra vez en un momento.'); return;
+      avisa(tr('That couldn\'t be saved. What you typed stays here; try again in a moment.', 'Eso no se pudo guardar. Lo que escribiste sigue aquí; inténtalo otra vez en un momento.')); return;
     }
     d.onclose = null; d.close('hecho');
   };
@@ -4322,7 +4422,7 @@ function formPlan(p = {}, op = {}) {
     ${conCan && p.reservado ? `<label class="chk"><input type="checkbox" name="reserva_cancelada" ${si(p.cancelada && op.foco !== 'reservado')}> ${tr('The booking was cancelled', 'La reserva se canceló')}</label>` : ''}
     ${conResD && p.reservado ? `${reservaDeOtroDia(p) ? `<p class="tenue" id="fp-res-otro">${tr(`The booking was made for ${diaMes(p.reservado_d)}.`, `La reserva se hizo para el ${diaMes(p.reservado_d)}.`)}</p>` : ''}<label class="chk"><input type="checkbox" name="reservado_hoy"> ${tr('The booking is already for this day', 'La reserva ya es para este día')}</label>` : ''}
     ${conEnlace ? campoL('enlace', tr('Official link to buy or book (optional)', 'Enlace oficial de compra o reserva (opcional)'), 'url', p.enlace || '', `pattern="https://.+" placeholder="https://…" title="${esc(tr('A link that starts with https://', 'Un enlace que empiece con https://'))}"`) : ''}
-    ${conCosto ? campoL('costo_eur', tr('Estimated cost in euros, for the plan (optional)', 'Costo estimado en euros, para el plan (opcional)'), 'number', p.costo_eur ?? '', 'min="0" max="100000" step="0.01" inputmode="decimal"') : ''}
+    ${conCosto ? campoL('costo_eur', tr(`Estimated cost in ${PAQUETE.dinero.en_palabras[0]}, for the plan (optional)`, `Costo estimado en ${PAQUETE.dinero.en_palabras[1]}, para el plan (opcional)`), 'number', p.costo_eur ?? '', 'min="0" max="100000" step="0.01" inputmode="decimal"') : ''}
     ${ed ? `<p class="fp-real" id="fp-real"><b>${tr('Real cost', 'Costo real')}</b>: ${real.n ? tr(`${dinero(real.eur)} from ${real.n} linked ${real.n === 1 ? 'payment' : 'payments'}${real.sinConvertir ? ` (${real.sinConvertir} not converted yet)` : ''}`, `${dinero(real.eur)} de ${real.n} ${real.n === 1 ? 'pago ligado' : 'pagos ligados'}${real.sinConvertir ? ` (${real.sinConvertir} sin convertir todavía)` : ''}`) : tr('no payments linked yet', 'todavía sin pagos ligados')} <button type="button" class="liga" id="fp-pago">${tr('Record a payment', 'Registrar un pago')}</button></p>` : ''}
     <label>${tr('Notes or plan B (optional)', 'Notas o plan B (opcional)')}<textarea name="nota" rows="2" maxlength="500">${esc(p.nota || '')}</textarea></label></details>`,
     async f => {
@@ -4442,10 +4542,6 @@ function formCandidata(slot) {
       return escribe('candidatas', { slot_id: slot, lugar_id: f.lugar_id, propuesta_por: YO }, 'slot_id,lugar_id', { ignorar: true }); });
 }
 // ---------- Buscar hotel (sustituye al formulario): enlaces con las fechas ya puestas, resultados si hay sesión y «Ya reservé» sin teclear ----------
-const CIUDAD_IT = { Roma: 'Roma', 'Nápoles': 'Napoli', Florencia: 'Firenze', Siena: 'Siena', Venecia: 'Venezia', 'San Gimignano': 'San Gimignano', Pompeya: 'Pompei' }; // los sitios de reservas entienden mejor el nombre italiano
-const DEMO_HOTELES = [
-  { id: 'demo-hotel-roma', nombre: 'Hotel Demo Roma', direccion: 'Via di Prova 1, 00184 Roma', web: 'https://hotel-demo.example/roma', lat: 41.8955, lng: 12.4823 },
-  { id: 'demo-hotel-napoli', nombre: 'Hotel Demo Napoli', direccion: 'Via di Prova 2, 80133 Napoli', web: 'https://hotel-demo.example/napoli', lat: 40.8518, lng: 14.2681 }];
 let BH = null;
 const bhDias = (de, a, sel) => Array.from({ length: a - de + 1 }, (_, i) => de + i).map(d => `<option value="${d}" ${d === sel ? 'selected' : ''}>${esc(diaLargo(d))}</option>`).join('');
 const bhCiudades = c0 => [...new Set([c0, ...Object.values(CIUDAD_NOCHE)])].filter(Boolean);
@@ -4479,7 +4575,7 @@ function buscarHotel(pre = {}, modo = 'buscar') {
 }
 function bhPintar() {
   const info = $('#bh-info'), box = $('#bh-enlaces'); if (!info || !BH) return;
-  const r = enlacesHotel({ ciudad: CIUDAD_IT[BH.ciudad] || BH.ciudad, entrada: diaISO(BH.a), salida: diaISO(BH.b), adultos: BH.huespedes, web: BH.web });
+  const r = enlacesHotel({ ciudad: CIUDAD_LOCAL[BH.ciudad] || BH.ciudad, entrada: diaISO(BH.a), salida: diaISO(BH.b), adultos: BH.huespedes, web: BH.web });
   if (!r.ok) { info.textContent = r.motivo === 'bad_adults' ? tr('The search works for 1 to 4 guests.', 'La búsqueda sirve para 1 a 4 huéspedes.') : tr('Check-out has to be after the first night.', 'La salida tiene que ser después de la primera noche.'); box.innerHTML = ''; $('#bh-lista').innerHTML = ''; return; }
   const n = r.noches; info.textContent = tr(`${n} ${n === 1 ? 'night' : 'nights'}: ${diaLargo(BH.a)} to ${diaLargo(BH.b)}`, `${n} ${n === 1 ? 'noche' : 'noches'}: del ${diaLargo(BH.a, true)} al ${diaLargo(BH.b, true)}`);
   const T = { maps: tr(`Google Maps: hotels in ${ciu(BH.ciudad)}`, `Google Maps: hoteles en ${ciu(BH.ciudad)}`), booking: tr(`Booking.com, ${diaLargo(BH.a)} to ${diaLargo(BH.b)}`, `Booking.com, del ${diaLargo(BH.a, true)} al ${diaLargo(BH.b, true)}`), oficial: tr('Hotel website', 'Sitio del hotel') + (BH.nombre ? ': ' + BH.nombre : '') };
@@ -4491,7 +4587,7 @@ function bhPintar() {
 function bhListaHtml(j, v) {
   const prueba = j.sandbox !== false;
   const hs = (j.hoteles || []).slice().sort((x, y) => (y.disponible !== false) - (x.disponible !== false) || (x.total ?? 1e12) - (y.total ?? 1e12)).slice(0, 8);
-  const precio = (x, m) => { try { return dinero(x, m || 'EUR'); } catch { return x + ' ' + (m || ''); } };
+  const precio = (x, m) => { try { return dinero(x, m || BASE); } catch { return x + ' ' + (m || ''); } };
   const chip = prueba ? `<span class="chip prueba">${tr('Test price', 'Precio de prueba')}</span> ` : '';
   const aviso = prueba ? `<p class="bh-prueba" role="note"><b>${tr('Test prices.', 'Precios de prueba.')}</b> ${tr('These amounts come from the provider\'s test system. They are not real rates and say nothing about availability.', 'Estos importes vienen del sistema de pruebas del proveedor. No son tarifas reales y no dicen nada de la disponibilidad.')}</p>` : '';
   if (!hs.length) return '';
@@ -4504,7 +4600,7 @@ function bhServidor() {
   if ((!sb && !fx) || BH.ya || !(BH.b > BH.a)) { lista.innerHTML = ''; return; }
   BH.k = setTimeout(async () => {
     try {
-      const v = { ciudad: CIUDAD_IT[BH.ciudad] || BH.ciudad, entrada: diaISO(BH.a), salida: diaISO(BH.b), adultos: BH.huespedes };
+      const v = { ciudad: CIUDAD_LOCAL[BH.ciudad] || BH.ciudad, entrada: diaISO(BH.a), salida: diaISO(BH.b), adultos: BH.huespedes };
       let j;
       if (fx) j = await fx(v);
       else {
@@ -4555,7 +4651,7 @@ function formHotel(pre = {}) {
   const c0 = pre.ciudad || CIUDAD_NOCHE[DIA], a0 = Math.min(U - 1, Math.max(P, +pre.desde || DIA)), b0 = Math.min(U, +pre.hasta || rangoNoches(CIUDAD_NOCHE, c0, a0, U).hasta);
   let avisado = '';
   dialogo(`<h3>${ed ? tr('Edit hotel', 'Editar hotel') : tr('Add hotel by hand', 'Agregar hotel a mano')}</h3><label>${tr('City', 'Ciudad')}<select name="ciudad">${bhCiudades(c0).map(c => `<option value="${esc(c)}" ${c === c0 ? 'selected' : ''}>${esc(ciu(c))}</option>`).join('')}</select></label>${campoL('nombre', tr('Name', 'Nombre'), 'text', pre.nombre || '', 'required')}${campoL('direccion', tr('Address', 'Dirección'), 'text', pre.direccion || '')}<div class="dos"><label>${tr('First night', 'Primera noche')}<select name="desde" id="fh-a">${bhDias(P, U - 1, a0)}</select></label><label>${tr('Check-out day', 'Día de salida')}<select name="hasta" id="fh-b">${bhDias(a0 + 1, U, Math.max(b0, a0 + 1))}</select></label></div><div class="dos">${campoL('checkin', tr('Check-in time', 'Hora de check-in'), 'time', pre.checkin || '')}${campoL('checkout', tr('Check-out time', 'Hora de check-out'), 'time', pre.checkout || '')}</div>${campoL('confirmacion', tr('Confirmation number', 'Número de confirmación'), 'text', pre.confirmacion || '')}<p class="tenue">${tr(`The app tracks the nights of the trip (${diaMes(P)} to ${diaMes(U)}). For a stay before or after, say so in Notes.`, `La app lleva las noches del viaje (del ${diaMes(P)} al ${diaMes(U)}). Si la estancia empieza antes o termina después, anótalo en Notas.`)}</p>
-      <div class="dos">${campoL('costo_eur', tr('Cost in €', 'Costo en €'), 'number', pre.costo_eur ?? '', 'min="0" max="100000" step="any" inputmode="decimal" id="fh-costo"')}<label>${tr('The amount is', 'El importe es')}<select name="costo_modo" id="fh-modo"><option value="total">${tr('the total stay', 'el total de la estancia')}</option><option value="noche">${tr('per night', 'por noche')}</option></select></label></div><p class="tenue" id="fh-suma" role="status"></p>
+      <div class="dos">${campoL('costo_eur', tr(`Cost in ${SIMB}`, `Costo en ${SIMB}`), 'number', pre.costo_eur ?? '', 'min="0" max="100000" step="any" inputmode="decimal" id="fh-costo"')}<label>${tr('The amount is', 'El importe es')}<select name="costo_modo" id="fh-modo"><option value="total">${tr('the total stay', 'el total de la estancia')}</option><option value="noche">${tr('per night', 'por noche')}</option></select></label></div><p class="tenue" id="fh-suma" role="status"></p>
       <label>${tr('Who will pay', 'Quién lo pagará')}<select name="pago"><option value="">${tr('Not decided yet', 'Sin definir todavía')}</option>${['osv', 'lau', 'ambos'].map(r => `<option value="${r}" ${pre.pagado_por === r ? 'selected' : ''}>${pagoTxt(r)}</option>`).join('')}</select></label>
       ${TIENE_COL('hoteles', 'cancela_hasta') ? campoL('cancela_hasta', tr('Free cancellation until', 'Cancelación gratis hasta'), 'date', String(pre.cancela_hasta || '').slice(0, 10)) : ''}
       ${TIENE_COL('hoteles', 'habitaciones') ? `<div class="dos">${campoL('habitaciones', tr('Rooms', 'Habitaciones'), 'number', pre.habitaciones ?? '', 'min="1" max="9" step="1"')}${campoL('huespedes', tr('Guests', 'Huéspedes'), 'number', pre.huespedes ?? '', 'min="1" max="20" step="1"')}</div>` : ''}
@@ -4571,7 +4667,7 @@ function formHotel(pre = {}) {
       if (aviso && avisado !== aviso) { avisado = aviso; return { aviso }; }
       if ('enlace' in f && f.enlace.trim() && !urlHttp(f.enlace)) return { aviso: tr('The link has to start with https://', 'El enlace tiene que empezar con https://') };
       const dir = f.direccion.trim() || null;
-      if (costoTotal(f, b - a) > COSTO_MAX) return { aviso: tr(`The cost can't be more than ${COSTO_MAX.toLocaleString(LOC())} €.`, `El costo no puede ser mayor que ${COSTO_MAX.toLocaleString(LOC())} €.`) };
+      if (costoTotal(f, b - a) > COSTO_MAX) return { aviso: tr(`The cost can't be more than ${COSTO_MAX.toLocaleString(LOC())} ${SIMB}.`, `El costo no puede ser mayor que ${COSTO_MAX.toLocaleString(LOC())} ${SIMB}.`) };
       return escribe('hoteles', { ...(ed ? { id: pre.id } : {}), ciudad: f.ciudad, nombre: f.nombre.trim(), direccion: dir, desde: a, hasta: b, checkin: f.checkin || (ed && pre.checkin && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(pre.checkin) ? pre.checkin : null), checkout: f.checkout || (ed && pre.checkout && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(pre.checkout) ? pre.checkout : null), confirmacion: f.confirmacion.trim() || null, costo_eur: costoTotal(f, b - a), pagado_por: f.pago || null, nota: (f.nota || '').trim() || null,
         ...('cancela_hasta' in f ? { cancela_hasta: f.cancela_hasta || null } : {}), ...('habitaciones' in f ? { habitaciones: +f.habitaciones || null, huespedes: +f.huespedes || null } : {}), ...('telefono' in f ? { telefono: f.telefono.trim() || null } : {}), ...('enlace' in f ? { enlace: urlHttp(f.enlace) || null } : {}),
         ...(ed && normDir(dir) !== normDir(pre.direccion) ? { lat: null, lng: null } : {}), ...(!ed && Number.isFinite(pre.lat) && Number.isFinite(pre.lng) && normDir(dir) === normDir(pre.direccion) ? { lat: pre.lat, lng: pre.lng } : {}) }); // otra dirección: el pin viejo ya no vale (mayúsculas, acentos o espacios no cuentan como cambio)
@@ -4587,8 +4683,8 @@ function formHotel(pre = {}) {
 // LED-249: el formulario muestra la ciudad en el idioma de la app; lo que se guarda y se compara sigue siendo el nombre canónico (en español).
 const ciuCanon = v => { const x = String(v ?? '').trim(), k = Object.keys(CIU_EN).find(c => CIU_EN[c].toLowerCase() === x.toLowerCase()); return k || x; };
 // Modalidad estructurada (R9 · C07.1): se guarda como prefijo del campo `medio` («Tren · Frecciarossa»), sin columna nueva. El operador es texto libre.
-const MODALIDADES = [['tren', 'Train', 'Tren', /\btren\b|\btrain\b|frecciar|italo|trenitalia|regionale/i], ['bus', 'Bus', 'Autobús', /\bbus\b|autob|autocar|pullman|flixbus/i], ['coche', 'Car', 'Coche', /\bcoche\b|\bcar\b|taxi|\bauto\b|renta|rental/i],
-  ['barco', 'Boat', 'Barco', /barco|\bboat\b|ferry|vaporetto|alilaguna|hidrofoil|hydrofoil/i], ['avion', 'Plane', 'Avión', /avi[oó]n|\bplane\b|vuelo|flight/i], ['pie', 'On foot', 'A pie', /a pie|\bon foot\b|\bwalk/i]];
+const MODALIDADES = [['tren', 'Train', 'Tren', MEDIO_RE.tren], ['bus', 'Bus', 'Autobús', /\bbus\b|autob|autocar|pullman|flixbus/i], ['coche', 'Car', 'Coche', /\bcoche\b|\bcar\b|taxi|\bauto\b|renta|rental/i],
+  ['barco', 'Boat', 'Barco', MEDIO_RE.barco], ['avion', 'Plane', 'Avión', /avi[oó]n|\bplane\b|vuelo|flight/i], ['pie', 'On foot', 'A pie', /a pie|\bon foot\b|\bwalk/i]];
 function medioPartes(m) {
   m = String(m || '').trim();
   const pref = MODALIDADES.find(([, en, es]) => [en, es].some(x => m.toLowerCase() === x.toLowerCase() || m.toLowerCase().startsWith(x.toLowerCase() + ' · ')));
@@ -4626,7 +4722,7 @@ function formTraslado(t = {}) {
     ${cuatro.includes('numero_servicio') ? campoL('numero_servicio', tr('Train, flight or service number', 'Número de tren, vuelo o servicio'), 'text', t.numero_servicio || '', 'maxlength="40"') : ''}
     ${campoL('boleto', tr('Confirmation or ticket code (leave empty if you don\'t have it)', 'Confirmación o código del boleto (déjalo vacío si no lo tienes)'), 'text', sinBol ? '' : t.boleto || '')}
     <label class="casilla"><input type="checkbox" name="sin_boleto" ${sinBol ? 'checked' : ''}> ${tr('No ticket needed (on foot, own car…)', 'No requiere boleto (a pie, coche propio…)')}</label>${campoL('compra_antes', tr('Buy before', 'Comprar antes de'), 'date', t.compra_antes || '', `max="${fechaIsoDia(Math.min(U, Math.max(P, +(t.d || DIA))))}"`)}<p class="tenue" id="ft-val" role="status"></p>
-    ${campoL('costo_eur', tr('Total price in € (both of you)', 'Precio total en € (los dos)'), 'number', t.costo_eur ?? '', 'min="0" max="100000" step="any" inputmode="decimal"')}
+    ${campoL('costo_eur', tr(`Total price in ${SIMB} (both of you)`, `Precio total en ${SIMB} (los dos)`), 'number', t.costo_eur ?? '', 'min="0" max="100000" step="any" inputmode="decimal"')}
     ${cuatro.includes('pagado') ? `<label>${tr('Payment', 'Pago')}<select name="pagado"><option value="no" ${t.pagado ? '' : 'selected'}>${tr('Not paid yet', 'Sin pagar todavía')}</option><option value="si" ${t.pagado ? 'selected' : ''}>${tr('Paid', 'Pagado')}</option></select></label>` : ''}
     <label>${tr('Notes', 'Notas')}<textarea name="nota" rows="2" maxlength="500">${esc(t.nota || '')}</textarea></label>`,
     async f => {
@@ -4635,7 +4731,7 @@ function formTraslado(t = {}) {
       if (normT(f.de).trim() && normT(f.de).trim() === normT(f.a).trim() && formTraslado.vistoIgual !== normT(f.de).trim()) { formTraslado.vistoIgual = normT(f.de).trim(); return { aviso: tr(`Origin and destination are both “${f.de.trim()}”. If that is right, save again; otherwise fix one of them.`, `El origen y el destino son los dos «${f.de.trim()}». Si está bien, guarda otra vez; si no, corrige uno.`) }; }
       // Validaciones dichas en palabras (R9 · T14): precio, fecha límite y horas. Nada se descarta en silencio.
       const costo = parseFloat(f.costo_eur);
-      if (costo > COSTO_MAX) return { aviso: tr(`The price can't be more than ${COSTO_MAX.toLocaleString(LOC())} €.`, `El precio no puede ser mayor que ${COSTO_MAX.toLocaleString(LOC())} €.`) };
+      if (costo > COSTO_MAX) return { aviso: tr(`The price can't be more than ${COSTO_MAX.toLocaleString(LOC())} ${SIMB}.`, `El precio no puede ser mayor que ${COSTO_MAX.toLocaleString(LOC())} ${SIMB}.`) };
       if (String(f.costo_eur ?? '').trim() !== '' && !(costo >= 0)) return { aviso: tr('The price cannot be negative. Leave it empty if you don\'t know it.', 'El precio no puede ser negativo. Déjalo vacío si no lo sabes.') };
       if (f.compra_antes && f.compra_antes > fechaIsoDia(dd)) return { aviso: tr(`The buy-before date (${fechaTxt(f.compra_antes)}) is after the transfer (${diaMes(dd)}). Pick a date on or before the trip day.`, `La fecha límite de compra (${fechaTxt(f.compra_antes)}) es posterior al traslado (${diaMes(dd)}). Elige una fecha del día del traslado o antes.`) };
       if (f.sale && f.llega && f.llega < f.sale && !f.llega_sig) return { aviso: tr(`Arrival (${f.llega}) is before departure (${f.sale}). If it arrives the next day, tick “Arrives the next day”; otherwise fix the times.`, `La llegada (${f.llega}) es antes de la salida (${f.sale}). Si llega al día siguiente, marca «Llega al día siguiente»; si no, corrige las horas.`) };
@@ -4656,7 +4752,7 @@ function formTraslado(t = {}) {
     const fuera = !Number.isInteger(d) || d < P || d > U, quedan = !fuera && CIUDAD[d] && CIUDAD[d - 1] && CIUDAD[d] === CIUDAD[d - 1] && (!de || !a || normT(de) === normT(a) || (normT(de) === normT(CIUDAD[d]) && normT(a) === normT(CIUDAD[d])));
     fm.elements.d.setCustomValidity(fuera ? tr(`Pick a day from ${diaMes(P)} to ${diaMes(U)}.`, `Elige un día del ${diaMes(P)} al ${diaMes(U)}.`) : '');
     if (dia) dia.textContent = fuera ? tr(`Pick a day from ${diaMes(P)} to ${diaMes(U)}.`, `Elige un día del ${diaMes(P)} al ${diaMes(U)}.`) : diaLargo(d) + (quedan ? ' · ' + tr(`By the itinerary you stay in ${ciu(CIUDAD[d])} that day, so no train is needed.`, `Según el itinerario te quedas en ${ciu(CIUDAD[d])} ese día, así que no hace falta tren.`) : '');
-    const T = { trenitalia: 'Trenitalia', italo: 'Italo' };
+    const T = OPERADOR_TREN;
     cont.innerHTML = r.ok && !fuera && !quedan ? `<p class="tenue">${tr('Look up trains for', 'Buscar trenes para')} ${esc(diaLargo(d, true))}${de && a ? ': ' + esc(de) + ' → ' + esc(a) : ''}</p><div class="hj-acciones tren-btns">${r.enlaces.map(x => `<a class="boton" href="${esc(x.url)}" target="_blank" rel="noopener">${x.fechas_prellenadas ? `${T[x.id]} · ${esc(diaLargo(d))}` : tr(`Open ${T[x.id]} (home page)`, `Abrir ${T[x.id]} (página de inicio)`)}</a>`).join('')}</div>${r.enlaces.some(x => !x.fechas_prellenadas) ? `<p class="tenue">${tr(`The site opens on its home page, without the date. Enter ${esc(diaLargo(d))} there.`, `El sitio abre en su página de inicio, sin la fecha. Escribe ahí ${esc(diaLargo(d, true))}.`)}</p>` : ''}` : '';
   };
   ['d', 'de', 'a'].forEach(n => { const i = $('#dlg-f').elements[n]; if (i) i.oninput = pintaTren; }); pintaTren();
@@ -4677,7 +4773,7 @@ function formTarea(pre = {}, foco = null) {
     async f => {
       const t = f.txt.trim(); if (!t) return { aviso: tr('Write what needs doing.', 'Escribe qué hay que hacer.') };
       if (!f.dueno) return { aviso: tr('Choose who does it.', 'Elige quién lo hace.') };
-      return confirmaGuardado(await escribe('tareas', { ...(ed ? { id: pre.id } : {}), txt: t, dueno: f.dueno, fecha: f.fecha || null }), 'Task saved.', 'Tarea guardada.');
+      return confirmaGuardado(await escribe('tareas', { ...(ed ? { id: pre.id, ...(pre.txt_en && t !== pre.txt ? { txt_en: null } : {}) } : {}), txt: t, dueno: f.dueno, fecha: f.fecha || null }), 'Task saved.', 'Tarea guardada.');
     },
     ed ? () => { borrarSuave('tareas', pre.id); toast(tr('Task removed.', 'Tarea quitada.'), () => escribe('tareas', { id: pre.id, borrado: null })); } : null);
   if (foco === 'fecha') $('#dlg-f [name=fecha]')?.focus();

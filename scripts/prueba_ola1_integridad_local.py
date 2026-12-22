@@ -132,7 +132,7 @@ with sync_playwright() as p:
         editar_hora(hora); A.wait_for_timeout(2500)
         pend = A.evaluate("!document.querySelector('#pendientes').hidden"); dlg = A.inner_text('#dlg') if A.evaluate("document.querySelector('#dlg').open") else ''
         if espera == 'pend': ok(f'{st}: queda «Pending», el servidor no cambió', pend and fila(pid)['h'] == h0, (pend, dlg))
-        else: ok(f'{st}: avisa «couldn\'t be saved» y vuelve a lo del servidor', "couldn't be saved" in dlg and fila(pid)['h'] == h0 and not pend, (pend, dlg[:120]))
+        else: ok(f'{st}: dice qué cambio no se guardó, lo conserva y el servidor no cambió', 'This change was not saved' in dlg and hora in dlg and fila(pid)['h'] == h0 and pend, (pend, dlg[:200])); A.click('[data-fallo=descartar]'); A.wait_for_timeout(800); ok(f'{st}: al descartarlo no queda nada pendiente', A.evaluate("document.querySelector('#pendientes').hidden"))
         if A.evaluate("document.querySelector('#dlg').open"): A.evaluate("document.querySelector('#dlg').close()")
         A.unroute('**/rest/v1/plan*'); A.evaluate("document.querySelector('#pendientes')?.click()"); A.wait_for_timeout(2500)
         if espera == 'pend': ok(f'{st}: al volver el servidor sale solo y el servidor tiene la hora', fila(pid)['h'][:5] == hora, (fila(pid)['h'], hora))

@@ -1,5 +1,6 @@
 // Road to 9.0 · n_interfaz (P07.1, T34): pase genérico de accesibilidad sobre lo que app.js ya pinta.
 // No cambia textos visibles ni estructura: pone nombres, regiones y estados cuando se derivan sin ambigüedad del propio control.
+import { PAQUETE } from './paquete.js';
 (() => {
   const idioma = () => (document.documentElement.lang || localStorage.getItem('it27-idioma') || 'es').slice(0, 2);
   const tr = (en, es) => (idioma() === 'en' ? en : es);
@@ -15,7 +16,7 @@
       const nombre = k === 'cuenta' ? tr('Account and settings', 'Cuenta y ajustes') : b ? limpio([...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ')) : '';
       if (nombre) { s.setAttribute('role', 'region'); s.setAttribute('aria-label', nombre); }
     }
-    const h = document.querySelector('header:not([aria-label])'); if (h && !h.closest('dialog')) h.setAttribute('aria-label', tr('Insieme header', 'Cabecera de Insieme'));
+    const h = document.querySelector('header:not([aria-label])'); if (h && !h.closest('dialog')) h.setAttribute('aria-label', tr(`${PAQUETE.app} header`, `Cabecera de ${PAQUETE.app}`));
   }
 
   // 2. El diálogo se llama como su primer encabezado (o su primer texto en negrita).

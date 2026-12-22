@@ -3,6 +3,7 @@
 // Límite: «a pie» es una estimación en línea recta con factor de calle, no una ruta.
 import { distM } from './tiempos.js';
 import { posicionValida, sumarMinutosRoma, mesDelViaje } from './sigue.js';
+import { PAQUETE } from '../paquete.js';
 
 const HORA = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const A_PIE_KMH = 4.5, FACTOR_CALLE = 1.3;
@@ -43,7 +44,7 @@ export function mensajeTarde({ minutos, encuentro, idioma = 'es' } = {}) {
   if (!nueva || minutos < 1) return null;
   const es = idioma !== 'en', nombre = limpio(encuentro.lugar?.nombre), pin = ligaPin(encuentro.lugar);
   const otroDia = nueva.d !== encuentro.d;
-  const cuando = es ? `${otroDia ? `el ${diaConMes(nueva.d, true)} ` : ''}a las ${nueva.h} (hora de Italia)` : `${otroDia ? `on ${diaConMes(nueva.d, false)} ` : ''}at ${nueva.h} (Italy time)`;
+  const cuando = es ? `${otroDia ? `el ${diaConMes(nueva.d, true)} ` : ''}a las ${nueva.h} (${PAQUETE.txt.hora_de[1]})` : `${otroDia ? `on ${diaConMes(nueva.d, false)} ` : ''}at ${nueva.h} (${PAQUETE.txt.hora_de[0]})`;
   const donde = nombre ? (es ? ` en ${nombre}` : ` at ${nombre}`) : '';
   const partes = [es ? `Llego ${minutos} min tarde.` : `I'm ${minutos} min late.`, `${es ? 'Nos vemos' : 'See you'} ${cuando}${donde}.`];
   if (pin) partes.push(`Pin: ${pin}`);

@@ -19,6 +19,7 @@ b64 = lambda b: base64.b64encode(b).decode()
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 def servir():
+    socketserver.TCPServer.request_queue_size = 128  # el navegador pide decenas de archivos a la vez; con 5 en espera, macOS corta conexiones
     s = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=RAIZ)); threading.Thread(target=s.serve_forever, daemon=True).start(); return s
 
 GUARDA = """async ([u, id, d, titulo, b64, tipo]) => { await B.abrirBoletos(u);

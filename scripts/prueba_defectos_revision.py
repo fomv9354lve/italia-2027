@@ -161,7 +161,7 @@ with sync_playwright() as p:
         ok(f'{nombre}: «{esperado}»', esperado in t and pg.locator('#app').is_hidden() and (esperado.startswith('check') == ("isn't on this trip's list" not in t)), t[-160:]); pg.close(); c.close()
     srv = Servidor(); srv.vincular = (500, {'message': 'caída'}); srv.datos['miembros'] = []
     c = contexto(b, srv); pg = abrir(c, 2500); t = pg.inner_text('#entrar')
-    ok('vincular con 500 y lectura vacía (cuenta registrada): no dice «no estás en la lista»', "isn't on this trip's list" not in t and 'check your access' in t, t[-160:]); pg.close(); c.close()
+    ok('vincular con 500 y lectura vacía (cuenta registrada): no dice «no estás en la lista», dice que el servidor no contesta', "isn't on this trip's list" not in t and 'server is not answering' in t, t[-160:]); pg.close(); c.close()
     b.close()
 print(f'\n{hechas - len(fallas)} de {hechas} pruebas pasaron')
 sys.exit(1 if fallas else 0)

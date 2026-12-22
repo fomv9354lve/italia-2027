@@ -4,6 +4,7 @@
 // Se resuelve con rpc('resolver_por_confirmar', { p_id, p_decision: 'confirmar'|'descartar', p_datos }); datosDe() arma p_datos
 // con lo que la persona corrigió (pago: monto y moneda; reserva: fecha, hora y código). Sin nombres: los pone app.js.
 import { tr, fechaTxt, diaMes } from './reglas.js';
+import { ALIAS_CIUDAD } from './paquete.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const MONEDAS = ['EUR', 'USD', 'MXN', 'CAD'];
@@ -103,7 +104,6 @@ const MES = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio
   january: 1, february: 2, march: 3, april: 4, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
   gennaio: 1, febbraio: 2, aprile: 4, maggio: 5, giugno: 6, luglio: 7, settembre: 9, ottobre: 10, dicembre: 12,
   ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6, jul: 7, ago: 8, sep: 9, sept: 9, oct: 10, nov: 11, dic: 12, jan: 1, apr: 4, aug: 8, dec: 12, gen: 1, mag: 5, giu: 6, lug: 7, set: 9, ott: 10 };
-const ALIAS_CIUDAD = { roma: ['roma', 'rome'], florencia: ['florencia', 'florence', 'firenze'], venecia: ['venecia', 'venice', 'venezia'], napoles: ['napoles', 'naples', 'napoli'], pompeya: ['pompeya', 'pompeii', 'pompei'], siena: ['siena'], 'san gimignano': ['san gimignano'] };
 const sinAcento = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '');
 const MESES_RE = Object.keys(MES).sort((a, b) => b.length - a.length).join('|');
 const RE_FECHAS = [

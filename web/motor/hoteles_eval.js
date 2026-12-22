@@ -2,6 +2,7 @@
 // Minutos a pie = distM × 1.3 (calle) a 4.5 km/h: aproximado, siempre redondeado a 5 y rotulado «aprox.». Nada de precisión inventada.
 // Un dato desconocido NUNCA suma como bueno: puntúa 0 en su criterio y sale en `faltan_datos`. Datos inválidos (coordenadas, escalas) se descartan, no se arreglan.
 import { distM } from './tiempos.js';
+import { CIUDAD_CON_PUENTES } from '../paquete.js';
 
 export const FACTOR_CALLE = 1.3;
 export const KMH_PIE = 4.5;
@@ -145,7 +146,7 @@ export function evaluarHotel(hotel, { plan = [], noches, umbral_excursion_m = UM
     a_llegada = { min: r5(w), aprox: true, taxi, taxi_min: taxi ? taxiDe(w) : null, puentes, puentes_desde_llegada: puentes, puentes_a_pie_desde_estacion: entero(l.puentes_a_pie_desde_estacion),
       nombre: txt(l.nombre), tipo: txt(l.tipo), linea: txt(l.linea), dias: [cubiertas[0], cubiertas[cubiertas.length - 1] + 1] };
   }
-  if (l && h.ciudad === 'Venecia' && !(Number.isInteger(l.puentes_desde_llegada) && l.puentes_desde_llegada >= 0) && !(Number.isInteger(l.puentes_venecia) && l.puentes_venecia >= 0)) faltan.push('puentes_venecia');
+  if (l && h.ciudad === CIUDAD_CON_PUENTES && !(Number.isInteger(l.puentes_desde_llegada) && l.puentes_desde_llegada >= 0) && !(Number.isInteger(l.puentes_venecia) && l.puentes_venecia >= 0)) faltan.push('puentes_venecia');
 
   const p = num(h.precio_noche_ref_eur && h.precio_noche_ref_eur.valor);
   if (!(p > 0)) faltan.push('precio');

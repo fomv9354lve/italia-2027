@@ -3,7 +3,8 @@
 //  Capa 1: Google Routes computeRouteMatrix (WALK) solo para finalistas y pares cercanos, con caché 24 h y cuota mensual.
 // La llave NO vive aquí: la lee la Edge Function supabase/functions/rutas (GOOGLE_PLACES_KEY en Deno.env).
 
-export const FACTOR_CIUDAD = Object.freeze({ Roma: 1.3, 'Nápoles': 1.3, Pompeya: 1.3, Florencia: 1.3, Siena: 1.3, 'San Gimignano': 1.3, Venecia: 1.3 }); // no calibrados; Venecia seguramente > 1.3
+import { FACTOR_CIUDAD } from '../paquete.js';
+export { FACTOR_CIUDAD };
 export const FACTOR_DEFECTO = 1.3;
 export const VELOCIDAD_PIE_KMH = 4.5;
 export const LIMITE_ELEMENTOS = Object.freeze({ WALK: 625, TRANSIT: 100 });

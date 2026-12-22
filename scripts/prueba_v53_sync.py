@@ -7,6 +7,7 @@
 import os, re, sys, json, time, copy, datetime, threading, functools
 from urllib.parse import urlparse, parse_qs, unquote
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+ThreadingHTTPServer.request_queue_size = 128  # el navegador pide decenas de archivos a la vez; con 5 en espera, macOS corta conexiones
 from playwright.sync_api import sync_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); sys.path.insert(0, AQUI)
 from ola3_mock import TABLAS, SESION, REF

@@ -4,6 +4,7 @@
 # Correr SOLO: BASE=http://localhost:8897 nice -n 15 python3 scripts/prueba_v53r2_pruebas.py   (sale con código 1 si algo falla)
 import os, re, sys, json, threading, functools, time, urllib.request
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+ThreadingHTTPServer.request_queue_size = 128  # el navegador pide decenas de archivos a la vez; con 5 en espera, macOS corta conexiones
 from playwright.sync_api import sync_playwright
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, 'r9'))
 from chk import chk, fin

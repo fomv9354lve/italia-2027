@@ -151,7 +151,7 @@ ok('día 3, Mia: aterriza 10:20 y Leonardo Express 11:00-12:00; el libre real es
   assert.equal(hu.cabe, true); assert.equal(hu.ini, 720); assert.equal(hu.fin, 750); assert.equal(hu.libreDesde, 720); assert.equal(hu.libreHasta, 900);
 });
 ok('app.js: el encaje rotula «Hueco libre» con libreDesde–libreHasta y «Hora propuesta» con ini–fin', () => {
-  assert.match(A, /Hueco libre: de \$\{hhmm\(hu\.libreDesde \?\? hu\.ini\)\} a \$\{hhmm\(hu\.libreHasta \?\? hu\.fin\)\}/); assert.match(A, /Hora propuesta: de \$\{hhmm\(hu\.ini\)\} a \$\{hhmm\(hu\.fin\)\}/);
+  assert.match(A, /Hueco libre: de \$\{hhmm\(ld\)\} a \$\{hhmm\(lh\)\}/); assert.match(A, /Hora propuesta: de \$\{hhmm\(hu\.ini\)\} a \$\{hhmm\(hu\.fin\)\}/);
 });
 
 console.log('COMER-04 · Eat y la tarjeta de voto, una sola regla de «cerrado ese día»');

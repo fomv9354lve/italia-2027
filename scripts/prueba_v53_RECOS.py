@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     ok('sin horario: el hueco se marca «su horario no está comprobado»', 'su horario no está comprobado' in t2, t2)
     pg.locator('.reco', has_text='Museo sin horario').locator('[data-reco]').click(); pg.wait_for_timeout(500)
     toast = pg.inner_text('#toast')
-    ok('sin horario: guardar dice en la misma acción que el horario no está comprobado', 'El horario no está comprobado' in toast, toast)
+    sh = it(pg, "return I.E.plan.filter(p => p.txt === 'Museo sin horario').map(p => p.h || '')"); ok('sin horario: entra al día sin hora inventada y el aviso dice por qué', sh == [''] and 'sin hora: su horario no está comprobado' in toast and 'Museo sin horario' in pg.inner_text('#dia .sin-hora'), (sh, toast))
     ok('sin errores de JavaScript', not errs, errs); c.close()
 
     print('COMER-03 · puntaje de la ficha')

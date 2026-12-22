@@ -1,6 +1,7 @@
 // Recomendaciones «Para ti»: lugares curados con foto libre (Wikimedia Commons) y una línea escrita para quien mira.
 // La foto lleva un tratamiento artístico distinto según quien la ve (CSS, funciona sin señal y con cualquier foto nueva).
 import { tr, IDIOMA, cierraDia, nombre, ciu, durHM, dow, franjasDe } from './reglas.js';
+import { EXCURSIONES } from './paquete.js';
 
 // Las recomendaciones tienen gustos de cada quien: viven detrás del login (Supabase) y nunca en el paquete público.
 // app.js las pasa ya leídas (o la muestra ficticia de la demo); aquí no se pide nada a la carpeta de datos.
@@ -290,7 +291,7 @@ export function ordenarRecos(lista, yo) {
 }
 
 /** Recomendaciones que se ofrecen en un día de `ciudad` (Pompeya con Nápoles; Siena y San Gimignano con Florencia, como excursión). */
-export const recosDeCiudad = (ciudad, lista = RECOS) => (lista || []).filter(r => ciudad && (r.ciudad === ciudad || (ciudad === 'Nápoles' && r.ciudad === 'Pompeya') || (ciudad === 'Florencia' && ['Siena', 'San Gimignano'].includes(r.ciudad))));
+export const recosDeCiudad = (ciudad, lista = RECOS) => (lista || []).filter(r => ciudad && (r.ciudad === ciudad || !!EXCURSIONES[ciudad]?.includes(r.ciudad)));
 // ciudad: nombre interno (Roma, Nápoles…); yo: 'osv' | 'lau'; nombreOtro: para «Para X»
 // puntos: actividades del día con coordenadas [{nombre, lat, lng, h}]; hospedaje {nombre, lat, lng} o null (respaldo si no hay puntos), para decir a cuánto queda cada recomendación (en línea recta).
 // v51 (N1): `encaje(r)` → [líneas de texto] del encaje con el día (horario habitual, hueco o posible choque de cada quien); el traslado se marca «sin verificar» si solo hay línea recta.
@@ -310,16 +311,22 @@ export function recosHTML(ciudad, yo, nombreOtro, enPlan = [], nombres = {}, d =
     const otra = r.ciudad && r.ciudad !== ciudad, cerca = otra ? null : elegirAncla(+r.lat, +r.lng, puntos, hospedaje, ref), nota = notaTotal(r.criterios);
     const lugarTxt = otra ? `<small class="reco-donde otra-ciudad" role="note"><b>${tr(`In ${ciu(r.ciudad)}, another city`, `En ${ciu(r.ciudad)}, otra ciudad`)}</b>: ${tr('getting there is a trip of its own; check the transfer before adding it.', 'ir es un viaje aparte; revisa el traslado antes de agregarlo.')}</small>`
       : cerca ? `<small class="reco-donde">${cerca.tipo === 'hospedaje' ? tr(`About ${distTxt(cerca.m)} in a straight line from your stay, ${esc(corta(cerca.nombre))}`, `A unos ${distTxt(cerca.m)} en línea recta de tu hospedaje, ${esc(corta(cerca.nombre))}`) : tr(`About ${distTxt(cerca.m)} in a straight line from ${esc(corta(cerca.nombre))}${cerca.h ? ', ' + esc(cerca.h) : ''}`, `A unos ${distTxt(cerca.m)} en línea recta de ${esc(corta(cerca.nombre))}${cerca.h ? ', ' + esc(cerca.h) : ''}`)}</small>` : '';
-    const lineasEncaje = [...(typeof encaje === 'function' ? (encaje(r) || []) : []), ...(otra ? [tr('Transfer: not verified (another city)', 'Traslado: sin verificar (otra ciudad)')] : cerca ? [tr('Transfer: not verified (straight-line distance only, not a route)', 'Traslado: sin verificar (solo distancia en línea recta, no es una ruta)')] : [])];
+    const enc = typeof encaje === 'function' ? encaje(r) || [] : [], estado = Array.isArray(enc) ? null : enc.estado; // v54: 'cabe' | 'podria' | 'no'
+    const lineasEncaje = [...(Array.isArray(enc) ? enc : enc.lineas || []), ...(otra ? [tr('Transfer: not verified (another city)', 'Traslado: sin verificar (otra ciudad)')] : cerca ? [tr('Transfer: not verified (straight-line distance only, not a route)', 'Traslado: sin verificar (solo distancia en línea recta, no es una ruta)')] : [])];
     const encajeH = lineasEncaje.length ? `<div class="reco-encaje" role="group" aria-label="${esc(tr('How it fits this day', 'Encaje con este día'))}"><b>${tr('How it fits this day', 'Encaje con este día')}</b><ul>${lineasEncaje.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     const cr = creditoFoto(r);
     return `<article class="reco ${r.para === yo ? 'mia' : ''}" aria-label="${esc(nombreReco(r))}" data-nota="${nota != null ? nota.toFixed(1) : ''}">
       ${cr.mostrar ? `<figure class="reco-foto ${yo}"><img src="fotos/${esc(r.id)}.jpg" data-respaldo="${esc(r.foto)}" alt="${esc(nombreReco(r))}" loading="lazy" referrerpolicy="no-referrer"><i aria-hidden="true"></i>
         ${notaFotoHTML(r)}${creditoHTML(cr)}</figure>` : ''}
       <div class="reco-txt"><span class="reco-para">${para}</span><h3>${esc(nombreReco(r))}</h3>${linea ? `<p>${esc(linea)}</p>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}${lugarTxt}${encajeH}${bi(r.nota) ? `<small class="reco-nota">${esc(bi(r.nota))}</small>` : ''}${fichaHTML(r, d, IDIOMA, !!linea)}
-        <div class="reco-acc">${ya ? `<span class="chip ok">${tr('In the plan', 'Ya en el plan')}</span>` : cerrado ? `<span class="chip mal">${tr('Closed that day', 'Cerrado ese día')}</span>` : `<button class="prim" data-reco="${esc(r.id)}" aria-label="${tr('Add to the day', 'Agregar al día')}: ${esc(nombreReco(r))}">${tr('Add to the day', 'Agregar al día')}</button>`}<a class="boton" href="${ir(r.lat, r.lng, otra || (cerca && cerca.m > LEJOS_A_PIE_M))}" target="_blank" rel="noopener" aria-label="${tr('Directions', 'Cómo llegar')}: ${esc(nombreReco(r))}">${tr('Directions', 'Cómo llegar')}</a></div></div></article>`;
+        <div class="reco-acc">${ya ? `<span class="chip ok">${tr('In the plan', 'Ya en el plan')}</span>` : cerrado ? `<span class="chip mal">${tr('Closed that day', 'Cerrado ese día')}</span>` : botonReco(r, estado)}<a class="boton" href="${ir(r.lat, r.lng, otra || (cerca && cerca.m > LEJOS_A_PIE_M))}" target="_blank" rel="noopener" aria-label="${tr('Directions', 'Cómo llegar')}: ${esc(nombreReco(r))}">${tr('Directions', 'Cómo llegar')}</a></div></div></article>`;
   }).join('');
   return `<section class="recos"><h2>${tr('Picked for you two', 'Elegidos para ustedes')}</h2><p class="recos-orden tenue">${tr('Sorted by card score, highest first. With the same score, what was picked for you comes first.', 'Ordenados por el puntaje de la ficha, de mayor a menor. Con la misma nota, primero lo pensado para ti.')}</p><div class="recos-tira">${tarjetas}</div></section>`;
+}
+// v54: el botón no promete lo que la app no va a hacer. Si no cabe, busca otro día (al tocarlo no se guarda nada); si falta comprobar, lo dice.
+function botonReco(r, estado) {
+  const t = estado === 'no' ? tr('See which day it fits', 'Ver qué día cabe') : tr('Add to the day', 'Agregar al día');
+  return `<button ${estado === 'no' ? '' : 'class="prim" '}data-reco="${esc(r.id)}" data-encaje="${estado || ''}" aria-label="${t}: ${esc(nombreReco(r))}">${t}</button>`;
 }
 const corta = t => { t = String(t || '').trim(); return t.length > 40 ? t.slice(0, 39).trimEnd() + '…' : t; };
 // v50: nombre que se muestra. `nombre` (español, es la clave con la que el plan encuentra la recomendación) manda siempre; `nombre_en`, si existe, solo se ve en inglés.

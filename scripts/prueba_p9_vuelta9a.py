@@ -81,7 +81,7 @@ with sync_playwright() as pw:
             c.set_offline(True); pg.evaluate("() => window.dispatchEvent(new Event('offline'))"); pg.click('#as-ok'); pg.wait_for_timeout(5200)
             pg.evaluate(FAKE); c.set_offline(False); pg.evaluate("() => window.dispatchEvent(new Event('online'))"); pg.wait_for_timeout(6500)
             avisos = pg.evaluate("() => [window.__avisos.join(' | '), document.querySelector('#toast')?.innerText || '', document.querySelector('#dlg')?.open ? document.querySelector('#dlg-f').innerText : ''].join(' | ')")
-            ok(f'A6c {idioma} · hubo un aviso de cambio no guardado: «{avisos[:200]}»', re.search(r'couldn.t be saved|no se pudo guardar|no se pudieron', avisos) is not None, avisos)
+            ok(f'A6c {idioma} · hubo un aviso de cambio no guardado: «{avisos[:200]}»', re.search(r'couldn.t be saved|was not saved|no se pudo guardar|no se pudieron|no se guardó', avisos) is not None, avisos)
             ok(f'A6c {idioma} · el aviso no trae el texto crudo (ni «row-level», ni «policy», ni el nombre de la tabla)', not re.search(r'row-level|policy|violates|"plan"|"tareas"|42501', avisos), avisos)
             ok(f'A6c {idioma} · el crudo solo fue a la consola', any('row-level security' in m for m in msgs), msgs[:5])
             c.close()

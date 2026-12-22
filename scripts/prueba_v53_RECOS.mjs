@@ -47,7 +47,7 @@ ok('se dice fuente y fecha de consulta en la ficha; sin fuente comprobada no es 
 ok('lo que dice la app: «Agregar al día» avisa que el horario no está comprobado y «Hueco libre» lo marca', () => {
   const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
   assert.match(app, /const sinHorario = franjasReco\(r, DIA\) === null/);
-  assert.match(app, /El horario no está comprobado: confirma que esté abierto a esa hora antes de ir\./);
+  assert.match(app, /sin hora: su horario no está comprobado\. Ponle la hora cuando lo confirmes\./);
   assert.match(app, /\(su horario no está comprobado\)/);
 });
 

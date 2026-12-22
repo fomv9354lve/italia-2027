@@ -8,7 +8,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { FILA_VIAJE } from './viaje_sintetico.mjs';
 
-const FN = new URL('../../supabase/functions/', import.meta.url);
+const FN = process.env.FUNCIONES ? pathToFileURL(path.resolve(process.env.FUNCIONES) + '/') : new URL('../../supabase/functions/', import.meta.url); // FUNCIONES: otra carpeta con la misma forma
 const AQUI = new URL('./', import.meta.url);
 const salida = mkdtempSync(path.join(tmpdir(), 'arnes-'));
 let n = 0;

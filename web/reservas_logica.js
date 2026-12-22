@@ -1,6 +1,7 @@
 // Lógica pura de Reservas y Documentos de viaje (Road to 9.0, paquete i_reservas_docs). Sin DOM: se prueba en Node.
 // Una sola función dueña por regla: emparejar sede, estados de reserva, orden por plazo, índice de documentos, huérfanos, sentidos de fecha.
 import { costoRealDePlan, actividadDeTarea, diaEscritoEnTarea, fechaIsoDia, mismoLugar, esPrueba, fijarDetectorSedes, entradasDetectadas, exigeEntrada } from './reglas.js';
+import { ALIAS_SEDE, CONCEPTOS, NUCLEOS, SEDES_UNA_PALABRA, CIUDADES_VIAJE } from './paquete.js';
 
 const vivos = xs => (xs || []).filter(x => !x.borrado);
 export const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -8,36 +9,13 @@ export const httpsUrl = u => { try { const x = new URL(String(u ?? '').trim()); 
 
 // Frases con las que el plan nombra cada sede de datos/entradas_oficial.json (por id). Es solo para emparejar: no agrega ningún dato turístico.
 // Una frase tiene que aparecer completa y sola en el texto de la actividad.
-export const ALIAS_SEDE = {
-  panteon: ['panteon', 'pantheon'], colosseo: ['coliseo', 'colosseo', 'colosseum', 'foro romano', 'palatino', 'palatine hill', 'anfiteatro flavio', 'flavian amphitheatre', 'flavian amphitheater', 'roman forum', 'foro romano y palatino'], castel_sant_angelo: ['sant angelo', 'castel sant angelo', 'castillo sant angelo', 'mausoleo di adriano', 'mausoleo de adriano', 'hadrian s mausoleum', 'mausoleum of hadrian'],
-  maxxi: ['maxxi', 'museo maxxi', 'arti del xxi secolo', 'museum of 21st century arts'], borghese: ['borghese'], vaticano: ['museos vaticanos', 'vaticano', 'vatican museums', 'capilla sixtina', 'sistine chapel', 'musei vaticani', 'cappella sistina', 'stanze di raffaello', 'raphael rooms', 'estancias de rafael', 'salas de rafael', 'raphael s rooms'],
-  mann: ['mann'], sansevero: ['sansevero', 'cristo velado', 'veiled christ', 'cristo velato'], pompeya: ['pompeya', 'pompeii', 'pompei', 'scavi di pompei'],
-  duomo_cupola: ['brunelleschi', 'cupola', 'cupula', 'duomo de florencia', 'duomo di firenze', 'santa maria del fiore', 'duomo y piazza della signoria', 'florence duomo'], uffizi: ['uffizi'],
-  accademia: ['accademia', 'academia', 'david de miguel angel', 'michelangelo s david', 'david di michelangelo'], novecento: ['novecento'], pitti_boboli: ['pitti', 'boboli'], duomo_siena: ['duomo de siena', 'duomo di siena', 'siena duomo', 'siena cathedral', 'catedral de siena', 'cattedrale di siena', 'opa si'],
-  biennale: ['bienal', 'biennale'], basilica_san_marco: ['basilica de san marcos', 'basilica san marco', 'basilica di san marco', 'san marcos', "st mark's basilica", 'st marks basilica', 'saint mark s basilica', 'basilica of san marco', 'pala d oro'],
-  guggenheim: ['guggenheim'], palazzo_ducale: ["doge's palace", 'doges palace', 'doge s palace', 'palais des doges'], punta_dogana: ['punta della dogana', 'punta dogana'],
-};
+export { ALIAS_SEDE };
 // [R9 vuelta 6a · R1] Emparejar por PALABRAS, no por frases. Cada sede define sus palabras núcleo como CONCEPTOS (un concepto agrupa sus sinónimos en es, en e it: museo/museum/musei).
 // Un texto nombra la sede si contiene todos los conceptos de un conjunto, en cualquier orden, cerca unos de otros y en la misma cláusula (se ignoran artículos, preposiciones, tildes y mayúsculas).
 // Cada palabra de 6 letras o más admite UNA errata de distancia 1 (sustitución, falta, sobra o transposición), comparando las palabras sin letras dobles («Ufizzi» = «Uffizi», «Colliseo» = «Coliseo»).
 // Un conjunto con «@ciudad» es de nombre genérico (Duomo, Museo Arqueológico Nacional): además exige esa ciudad en el texto o que el día de la actividad caiga en ella (fijarSedes recibe cómo saber la ciudad de un día).
 // Una sede sin conjunto propio toma el suyo del catálogo: las palabras distintivas de su nombre (`sede`), sin tipos de lugar ni palabras de relleno.
-const CONCEPTOS = {
-  museo: 'museo museos museum museums musei museu', arqueologico: 'arqueologico arqueologica arqueologia archaeological archaeology archeological archeologico archeologica archeologia', nacional: 'nacional national nazionale',
-  napoles: 'napoles naples napoli', florencia: 'florencia florence firenze', siena: 'siena', venecia: 'venecia venice venezia', roma: 'roma rome', galeria: 'galeria galerias gallery galleries galleria',
-  capilla: 'capilla chapel cappella', cupula: 'cupula dome cupola', catedral: 'catedral cathedral cattedrale duomo', palacio: 'palacio palace palazzo', castillo: 'castillo castle castel castello', basilica: 'basilica',
-  san: 'san st saint santo', marcos: 'marcos marco mark marks', sant: 'sant', angelo: 'angelo', vaticano: 'vaticano vaticanos vatican vaticani', sixtina: 'sixtina sistine sistina', foro: 'foro forum', romano: 'romano roman',
-  anfiteatro: 'anfiteatro amphitheatre amphitheater anfiteatro', flavio: 'flavio flavian flavia flavius', stanze: 'stanze estancias estancia salas sala rooms room stanza', raffaello: 'raffaello rafael raphael', mausoleo: 'mausoleo mausoleum', adriano: 'adriano hadrian hadrians', miguel: 'miguel michelangelo michelangelos',
-  bienal: 'bienal biennale biennal', ducal: 'ducal ducale', doge: 'doge doges dogo dogos dogi', cristo: 'cristo christ', velado: 'velado veiled velato', academy: 'academy academia accademia', man: 'man', punta: 'punta', dogana: 'dogana', santa: 'santa', fiore: 'fiore', maria: 'maria',
-};
-for (const k of ['panteon pantheon', 'coliseo colosseum colosseo', 'pompeya pompeii pompei', 'uffizi', 'accademia academia', 'borghese', 'maxxi', 'mann', 'sansevero', 'novecento', 'pitti', 'boboli', 'guggenheim', 'brunelleschi', 'piccolomini']) CONCEPTOS[k.split(' ')[0]] = k;
-const NUCLEOS = {
-  panteon: [['panteon']], colosseo: [['coliseo'], ['foro', 'romano'], ['anfiteatro', 'flavio']], castel_sant_angelo: [['sant', 'angelo'], ['mausoleo', 'adriano']], maxxi: [['maxxi']], borghese: [['borghese']],
-  vaticano: [['vaticano'], ['sixtina'], ['stanze', 'raffaello']], mann: [['mann'], ['man', 'napoles'], ['museo', 'arqueologico', 'napoles'], ['museo', 'arqueologico', 'nacional', '@napoles'], ['arqueologico', 'nacional', '@napoles']],
-  sansevero: [['sansevero'], ['cristo', 'velado']], pompeya: [['pompeya']], duomo_cupola: [['cupula'], ['brunelleschi'], ['catedral', 'florencia'], ['santa', 'maria', 'fiore'], ['catedral', '@florencia']], uffizi: [['uffizi']],
-  accademia: [['accademia'], ['galeria', 'academy'], ['david', 'miguel']], novecento: [['novecento']], pitti_boboli: [['pitti'], ['boboli']], duomo_siena: [['catedral', 'siena'], ['catedral', '@siena'], ['piccolomini']], biennale: [['bienal']],
-  basilica_san_marco: [['basilica', 'marcos'], ['san', 'marcos']], guggenheim: [['guggenheim']], palazzo_ducale: [['palacio', 'ducal', '@venecia'], ['doge', 'palacio']], punta_dogana: [['punta', 'dogana']],
-};
+for (const k of SEDES_UNA_PALABRA) CONCEPTOS[k.split(' ')[0]] = k;
 const RELLENO_SEDE = new Set(['de', 'del', 'di', 'da', 'la', 'el', 'los', 'las', 'y', 'e', 'and', 'the', 'of', 'en', 'in', 'complejo', 'pase', 'jardines', 'giardini', 'arsenale', 'coleccion', 'parque', 'museos', 'pass', 'collection']);
 // Palabras de un nombre del catálogo → un conjunto (sin tipos de lugar ni relleno ni lo que va entre paréntesis).
 const nucleoDelCatalogo = s => { const nombre = String(s?.sede ?? '').replace(/\([^)]*\)/g, ' '), ws = norm(nombre).split(' ').filter(w => w && !RELLENO_SEDE.has(w) && !TIPO_SEDE.has(w)); return ws.length ? [ws.slice(0, 2)] : []; };
@@ -48,7 +26,6 @@ const damerauUno = (a, b) => { if (a === b) return true; if (Math.abs(a.length -
 const esPalabra = (tok, w) => tok === w || (w.length >= 5 && (tok === w + 's' || tok + 's' === w)) || (w.length >= 6 && tok.length >= 5 && damerauUno(plega(tok), plega(w)));
 const esConcepto = (tok, c) => (CONCEPTOS[c] || c).split(' ').some(w => esPalabra(tok, w));
 // Otra ciudad nombrada en el texto («Duomo di Milano») descarta un nombre genérico: no es el de este viaje, aunque el día caiga en una ciudad del viaje.
-const CIUDADES_VIAJE = ['napoles', 'florencia', 'siena', 'venecia', 'roma'];
 const OTRAS_CIUDADES = new Set('milan milano madrid atenas athens orvieto pisa lucca bologna verona torino turin genova genoa parma ravenna padua padova asis assisi perugia barcelona paris londres london lisboa lisbon viena vienna berlin praga prague cagliari palermo catania bari lecce trieste bergamo cremona mantua mantova modena ferrara rimini urbino arezzo cortona viterbo tivoli sorrento amalfi positano salerno taranto reggio cuma bilbao york bruselas brussels amsterdam munich munchen zurich ginebra geneva budapest estambul istanbul'.split(' '));
 let CIUDAD_DIA = null;
 // Sin saber la ciudad del día (la app la pasa en fijarSedes), la ciudad del día es la de la sede de nombre genérico que el catálogo planea para ese día (dia_plan).

@@ -69,15 +69,15 @@ with sync_playwright() as pw:
 
     print('LED-065 · agregar una recomendación va al primer hueco libre donde cabe, y lo dice')
     c, pg, errs = abrir(b); dia(pg, 4)
-    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-ambos', 'nombre': 'Alfa de prueba', 'ciudad': 'Roma', 'dur_min': 60, 'lat': 41.9, 'lng': 12.49})
+    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-ambos', 'nombre': 'Alfa de prueba', 'horario': '8:00-23:00', 'horario_estado': 'confirmado', 'ciudad': 'Roma', 'dur_min': 60, 'lat': 41.9, 'lng': 12.49})
     ok('día vacío: queda a las 10:00 como antes (no se mueve lo que ya cabía)', (toca(pg, '#dia [data-reco="r-ambos"]'), 'at 10:00' in pg.inner_text('#toast'))[1], pg.inner_text('#toast'))
     plan(pg, {'id': 'x1', 'd': 5, 'h': '10:00', 'quien': 'ambos', 'txt': 'Ocupado uno', 'dur_min': 120}); plan(pg, {'id': 'x2', 'd': 5, 'h': '12:30', 'quien': 'ambos', 'txt': 'Ocupado dos', 'dur_min': 60})
-    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-dos', 'nombre': 'Bravo de prueba', 'ciudad': 'Roma', 'dur_min': 90, 'lat': 41.9, 'lng': 12.49}); dia(pg, 5)
+    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-dos', 'nombre': 'Bravo de prueba', 'horario': '8:00-23:00', 'horario_estado': 'confirmado', 'ciudad': 'Roma', 'dur_min': 90, 'lat': 41.9, 'lng': 12.49}); dia(pg, 5)
     toca(pg, '#dia [data-reco="r-dos"]'); f = it(pg, "return I.E.plan.find(p => p.txt === 'Bravo de prueba');")
-    ok('con 10:00-12:00 y 12:30-13:30 ocupados y 90 min de duración: no cabe a las 10:00 ni en el hueco de 30 min; va a las 13:30', f and f['h'] == '13:30', f)
-    ok('el aviso dice la hora y que es el primer hueco donde cabe', 'at 13:30' in pg.inner_text('#toast') and 'first free gap' in pg.inner_text('#toast'), pg.inner_text('#toast'))
+    ok('con 10:00-12:00 y 12:30-13:30 ocupados y 90 min de duración: no cabe a las 10:00 ni en el hueco de 30 min; va a las 13:45 (lo ocupado no tiene punto en el mapa: 15 min para el camino)', f and f['h'] == '13:45', f)
+    ok('el aviso dice la hora y que es el primer hueco donde cabe', 'at 13:45' in pg.inner_text('#toast') and 'first free gap' in pg.inner_text('#toast'), pg.inner_text('#toast'))
     plan(pg, {'id': 'x3', 'd': 7, 'h': '09:00', 'quien': 'ambos', 'txt': 'Todo el día', 'dur_min': 780})
-    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-tres', 'nombre': 'Charlie de prueba', 'ciudad': 'Florencia', 'dur_min': 60, 'lat': 43.77, 'lng': 11.25}); dia(pg, 7)
+    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-tres', 'nombre': 'Charlie de prueba', 'horario': '8:00-23:00', 'horario_estado': 'confirmado', 'ciudad': 'Florencia', 'dur_min': 60, 'lat': 43.77, 'lng': 11.25}); dia(pg, 7)
     toca(pg, '#dia [data-reco="r-tres"]'); t = pg.inner_text('#toast')
     # v51 (decisión del dueño): si no cabe, NO se guarda; se explica por qué y se ofrece otra fecha con un botón.
     g = it(pg, "return I.E.plan.filter(p => p.txt === 'Charlie de prueba' && !p.borrado).length;")
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
     toca(pg, '#dia [data-reco="r-cuatro"]'); f = it(pg, "return I.E.plan.find(p => p.txt === 'Delta con horario');")
     ok('respeta el horario conocido del lugar: abre a las 14:00, no se pone a las 10:30', f and f['h'] == '14:00', f)
     plan(pg, {'id': 'x5', 'd': 10, 'h': '10:00', 'quien': 'lau', 'txt': 'Solo ella', 'dur_min': 240})
-    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-cinco', 'nombre': 'Eco para Teo', 'ciudad': 'Florencia', 'para': 'osv', 'dur_min': 60, 'lat': 43.77, 'lng': 11.25}); dia(pg, 10)
+    it(pg, "I.E.recomendaciones.push(a[0]); I.pintar();", {**SIENA, 'id': 'r-cinco', 'nombre': 'Eco para Teo', 'horario': '8:00-23:00', 'horario_estado': 'confirmado', 'ciudad': 'Florencia', 'para': 'osv', 'dur_min': 60, 'lat': 43.77, 'lng': 11.25}); dia(pg, 10)
     toca(pg, '#dia [data-reco="r-cinco"]'); f = it(pg, "return I.E.plan.find(p => p.txt === 'Eco para Teo');")
     ok('el carril de la otra persona no estorba: lo de Mia no ocupa a Teo (10:00)', f and f['h'] == '10:00', f)
     ok('sin errores de consola', not errs, errs[:3]); c.close()
@@ -123,7 +123,7 @@ with sync_playwright() as pw:
     ok('vacío: «Duomo» en Roma no da nada y el buscador ofrece salida', res('Duomo') == [] and pg.locator('#res-hj [data-manual]').count() == 1)
     dia(pg, 8); ok('cambio de ciudad: «Duomo» en Florencia es el de Florencia', res('Duomo') == ['Duomo di Firenze'], res('Duomo'))
     dia(pg, 11); ok('y en Siena es el de Siena', res('Duomo') == ['Duomo di Siena'])
-    s_ = open(os.path.join(RAIZ, 'web/app.js'), encoding='utf-8').read(); i_ = s_.index('const DEMO_LUGARES'); bloque = s_[i_:s_.index('];', i_)]
+    s_ = open(os.path.join(RAIZ, 'web/paquete.js'), encoding='utf-8').read(); i_ = s_.index('const DEMO_LUGARES'); bloque = s_[i_:s_.index('];', i_)]
     ls = [{'id': m[1], 'ciudad': m[2], 'nombre': m[3][1:-1], 'direccion': m[4], 'lat': float(m[5]), 'lng': float(m[6])} for m in re.finditer(r"id: '([^']+)', ciudad: '([^']+)', nombre: ('[^']*'|\"[^\"]*\").*?direccion: '([^']+)'.*?lat: ([\d.]+), lng: ([\d.]+)", bloque)]
     tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8'); json.dump({'lugares': ls}, tmp); tmp.close()
     r3 = subprocess.run([sys.executable, os.path.join(RAIZ, 'scripts/auditoria/coordenadas.py'), '--datos', tmp.name], capture_output=True, text=True); os.unlink(tmp.name)

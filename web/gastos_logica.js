@@ -1,5 +1,6 @@
 // Lógica pura de la pestaña Gastos (ola 1, paquete 4). Sin DOM ni estado global: se prueba en Node (scripts/prueba_ola1_gastos.mjs).
 import { esRealDinero, esPrueba, aEur, esLiquidacion, signoPago, reembolsaDe, aCentavosEur, heredaReembolsos, sinRepetidos, devueltoDe } from './reglas.js';
+import { PAQUETE } from './paquete.js';
 
 const vivos = xs => (xs || []).filter(x => x && !x.borrado);
 const reales = xs => vivos(xs).filter(esRealDinero); // filas de prueba fuera de todo cálculo de dinero
@@ -172,7 +173,7 @@ export function reembolsable(original, pagos) {
 }
 // [r9, S02.3] Origen de la conversión de un pago, para enseñarlo: importe y moneda originales, tasa, fecha y fuente. null si es en euros o no tiene tasa propia.
 export function origenTC(p) {
-  const m = (p?.moneda || 'EUR').toUpperCase(); if (!p || m === 'EUR') return null;
+  const m = (p?.moneda || PAQUETE.dinero.base).toUpperCase(); if (!p || m === PAQUETE.dinero.base) return null;
   const tasa = +p.tc_eur > 0 ? +p.tc_eur : null;
   return { original: +p.monto, moneda: m, eur: p.monto_eur != null && !isNaN(+p.monto_eur) ? +p.monto_eur : (tasa ? aCentavosEur(p.monto, tasa) / 100 : null), tasa, fecha: p.bruto?.tc_fecha || null, fuente: p.bruto?.tc_fuente || (p.fuente === 'banco' ? 'bce' : null) };
 }
@@ -181,17 +182,20 @@ export const esAjena = p => p?.bruto?.ajena === true;
 export const excluirAjenas = pagos => (pagos || []).filter(p => !esAjena(p));
 
 // [v53, FIN-05/07] Tope de un pago capturado, en la moneda capturada. El importador de avisos usa el mismo (ingest/logica.js, MONTO_MAX).
-export const MONTO_MAX = 100000;
+export const MONTO_MAX = PAQUETE.dinero.monto_max;
+// Topes por moneda y monedas sin centavos, si la configuración los trae; si no, vale el tope único y dos decimales.
+export const topeDe = m => PAQUETE.dinero.topes?.[m] ?? MONTO_MAX, sinCentavos = m => !!PAQUETE.dinero.sin_centavos?.includes(m);
 // [v53, FIN-04] Topes de costos y presupuesto: los mismos que los CHECK de supabase/migraciones/2026-12-12_v53_dinero.sql.
-export const COSTO_MAX = 100000, PRESUPUESTO_MAX = 1000000;
+export const COSTO_MAX = PAQUETE.dinero.costo_max, PRESUPUESTO_MAX = PAQUETE.dinero.presupuesto_max;
 // [v53, FIN-05] Código de error del importe de un formulario, o '' si es válido (la app lo traduce). Mínimo un centavo; el atributo min del campo ya no es lo único que lo impide.
-export function errorImporte(v) {
+export function errorImporte(v, moneda) {
   const t = String(v ?? '').trim(), m = Number(t);
   if (t === '' || !Number.isFinite(m)) return 'invalido';
   if (m < 0) return 'negativo';
   if (m === 0) return 'cero';
   if (m < 0.01) return 'menos_de_un_centavo';
-  if (m > MONTO_MAX) return 'tope';
+  if (sinCentavos(moneda) && !Number.isInteger(m)) return 'sin_centavos';
+  if (m > topeDe(moneda)) return 'tope';
   return '';
 }
 // [v53, FIN-01] ¿Se puede guardar esta edición de un pago que ya tiene reembolsos? Regla simple: el importe no baja de lo ya devuelto y la moneda no cambia

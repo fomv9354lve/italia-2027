@@ -7,6 +7,7 @@
 // (d+1)*1440+25). No se modelan saltos de horario de verano dentro de un cálculo: una hora local ambigua llega
 // marcada {ambigua:true} y el resultado es indeterminado hasta desambiguarla con el modelo de fechas existente.
 // Un campo ausente NUNCA equivale a cero: falta, y se nombra.
+import { PAQUETE, ENSANCHE_CIUDAD } from '../paquete.js';
 
 const HORA = /^([01]\d|2[0-3]):([0-5]\d)$/;
 const num = x => typeof x === 'number' && Number.isFinite(x);
@@ -20,7 +21,7 @@ const EV_FUENTE = { ruta: 'verificada', dado: 'verificada', plan: 'verificada', 
 const FUENTE_ANTIGUA = { verificada: 'dado', guardada: 'dado', recta: 'estimado', falta: 'desconocido' }; // T_evidencia de antes
 // Un estimado en línea recta se ENSANCHA de forma explícita (sin calibrar; Venecia, con puentes y canales, más). Nunca es un punto.
 export const COLCHON_RUTA = Object.freeze({ pct: 0.1, min: 2 });
-export const ENSANCHE_ESTIMADO = Object.freeze({ factor_min: 0.8, factor_max: 1.5, extra_min: 3, venecia: Object.freeze({ factor_max: 2, extra_min: 6 }) });
+export const ENSANCHE_ESTIMADO = Object.freeze({ factor_min: 0.8, factor_max: 1.5, extra_min: 3, ...ENSANCHE_CIUDAD.valores });
 // Supuestos por omisión según el tipo de ancla. Tabla única y congelada; el viajero puede cambiarlos solo en la simulación abierta.
 export const SUPUESTOS = Object.freeze({
   ancla_dura: Object.freeze({ tolerancia: 0, anticipacion: 15 }),      // vuelo, tren con boleto, entrada con hora
@@ -54,7 +55,7 @@ function normTramo(t, evAntigua, ciudad, faltan, campo) {
   const mn = leerDur(o.min, campo, faltan); if (mn === null) return null;
   let mx = o.max === undefined || o.max === null ? mn : leerDur(o.max, campo, faltan); if (mx === null || mx < mn) { if (mx !== null) faltan.push({ campo, motivo: 'invalido' }); return null; }
   let lo = mn, hi = mx;
-  if (fuente === 'estimado') { const v = ciudad === 'Venecia' ? ENSANCHE_ESTIMADO.venecia : ENSANCHE_ESTIMADO; lo = Math.max(0, Math.floor(mn * ENSANCHE_ESTIMADO.factor_min)); hi = Math.ceil(mx * v.factor_max + v.extra_min); }
+  if (fuente === 'estimado') { const v = ENSANCHE_ESTIMADO[ENSANCHE_CIUDAD.clave[ciudad]] || ENSANCHE_ESTIMADO; lo = Math.max(0, Math.floor(mn * ENSANCHE_ESTIMADO.factor_min)); hi = Math.ceil(mx * v.factor_max + v.extra_min); }
   let colchon = 0;
   // ruta real: se suma el mayor entre el 10 % y 2 min (supuesto declarado en margen_ui.js); lo dado por el viajero no se toca
   if (fuente === 'ruta') { colchon = Math.max(COLCHON_RUTA.min, Math.ceil(mx * COLCHON_RUTA.pct)); lo = mn + colchon; hi = mx + colchon; }
@@ -321,7 +322,7 @@ export function contextoDesdePlan({ p, plan = [], traslados = [], yo, otro, nomb
   const propios = [...mismo.filter(x => x.id !== p.id && x.quien === yo && ((x.reservado && !x.cancelada) || x.boleto_obligatorio)).map(x => ({ x, m: min(x.h), nombre: titulo(x) })),
     ...(traslados || []).filter(t => t && !t.borrado && t.d === dia && (t.quien === undefined || t.quien === 'ambos' || t.quien === yo) && min(t.sale) !== null).map(t => ({ x: t, m: min(t.sale), nombre: `${t.de} → ${t.a}` }))]
     .filter(c => mp !== null && c.m > mp).sort((a, b) => a.m - b.m);
-  const ctx = { zona: 'Europe/Rome', ciudad: ciudad ?? null, actores: [], encuentro: null, reserva: null, advertencias: [] };
+  const ctx = { zona: PAQUETE.zona, ciudad: ciudad ?? null, actores: [], encuentro: null, reserva: null, advertencias: [] };
   const dur = Number.isFinite(+p.dur_min) && +p.dur_min > 0 ? +p.dur_min : null;
   const yoA = { id: yo, nombre: nombre(yo), modo: 'continuo' }, otroA = { id: otro, nombre: nombre(otro), modo: 'continuo' };
   if (mp !== null && dur !== null) yoA.listo = { d: dia, h: hh(mp + dur) };

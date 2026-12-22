@@ -1,5 +1,6 @@
 // Ola 1 · paquete Más: lógica pura (sin DOM, sin red) para poder probarla con Node.
 // Historial en lenguaje de viajero, exportar los datos propios y razones de contraste.
+import { PAQUETE } from './paquete.js';
 
 // Qué tablas se cuentan en el historial y cómo se llaman. Lo que no está aquí (votos, perfil, posiciones, miembros,
 // sugerencias, la propia bitácora, slots y candidatas) es operación interna y no se muestra.
@@ -109,7 +110,7 @@ export function paqueteDatos(E, meta = {}, yo = null, en = false) {
   }
   return { exportado: new Date().toISOString(), aviso: en ? 'Copy of what the app has loaded on this device. It includes your own profile and what is shared on the trip, not the other person\'s private profile.' : 'Copia de lo que la app tiene cargado en este dispositivo. Incluye tu propio perfil y lo compartido del viaje, no el perfil privado de la otra persona.', ...meta, tablas };
 }
-export const nombreArchivoDatos = (hoy = new Date()) => `insieme-mis-datos-${hoy.toLocaleDateString('sv')}.json`;
+export const nombreArchivoDatos = (hoy = new Date()) => `${PAQUETE.app.toLowerCase()}-mis-datos-${hoy.toLocaleDateString('sv')}.json`;
 
 // Contraste WCAG 2.x entre dos colores #rrggbb.
 const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };

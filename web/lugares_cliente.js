@@ -3,18 +3,18 @@
 // (desde un equipo normal responde 200 con la misma consulta), así que en producción TODA búsqueda fallaba. Photon admite este uso y CORS.
 // Qué sale del teléfono: el texto buscado y un recuadro alrededor del día (o Italia). Nada del viaje ni de la persona.
 // Lo que OpenStreetMap no da queda en null: nunca se inventa horario, precio ni calificación. Lógica pura más un fetch; prueba: scripts/prueba_lugares_cliente.mjs.
+import { PAQUETE, CENTROS_BUSCAR, ALIAS_BUSCAR } from './paquete.js';
 export const PHOTON = 'https://photon.komoot.io/api/';
-const ITALIA = [6.6, 35.4, 18.6, 47.1];                       // oeste, sur, este, norte
+const RECUADRO = PAQUETE.buscar.recuadro;                       // oeste, sur, este, norte
 const TIPO = { N: 'node', W: 'way', R: 'relation' };
 const plano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`´']/g, ' ').replace(/\s+/g, ' ').trim(); // v53 (COMER-15): el apóstrofo (recto o curvo) cuenta como espacio: «Sant’Eustachio» = «Sant Eustachio»
 // Orden de los resultados: primero los que llevan el texto buscado tal cual en el nombre («Centrale Montemartini» antes que el quiosco «Monte Martini»);
 // dentro de eso, lo que se visita (museos, monumentos) antes que servicios, tiendas y, al final, calles, cerros o edificios sin uso. A igualdad, el orden de Photon.
 const NIVEL = { tourism: 0, historic: 0, amenity: 1, leisure: 1, railway: 1, aeroway: 1, shop: 2 };
 
-const enItalia = c => !!c && typeof c.lat === 'number' && typeof c.lng === 'number' && c.lat >= ITALIA[1] && c.lat <= ITALIA[3] && c.lng >= ITALIA[0] && c.lng <= ITALIA[2];
+const enElPais = c => !!c && typeof c.lat === 'number' && typeof c.lng === 'number' && c.lat >= RECUADRO[1] && c.lat <= RECUADRO[3] && c.lng >= RECUADRO[0] && c.lng <= RECUADRO[2];
 // Centros de las ciudades del viaje: la misma tabla que usa el servidor (supabase/functions/lugares/logica.js), para acotar igual.
-const CENTROS = { roma: [41.9028, 12.4964], napoles: [40.8518, 14.2681], pompeya: [40.7462, 14.4989], florencia: [43.7696, 11.2558], siena: [43.3188, 11.3308], 'san gimignano': [43.4677, 11.0432], venecia: [45.4408, 12.3155] };
-const ALIAS = { rome: 'roma', naples: 'napoles', napoli: 'napoles', pompei: 'pompeya', pompeii: 'pompeya', florence: 'florencia', firenze: 'florencia', venice: 'venecia', venezia: 'venecia' };
+const CENTROS = CENTROS_BUSCAR, ALIAS = ALIAS_BUSCAR;
 // Centro de la ciudad de un día. Acepta «Roma», «Naples», «Siena y San Gimignano» o «Roma → Nápoles» (gana la que se nombra primero). Desconocida: null.
 export function centroCiudad(ciudad) {
   const k = plano(ciudad); if (!k) return null;
@@ -24,7 +24,7 @@ export function centroCiudad(ciudad) {
 }
 // Mediana de puntos [lat, lng] conocidos (pines del día, hotel). Ignora lo vacío y lo que no cae en Italia: un dato sin coordenadas no es «0, 0».
 export function centroDePuntos(puntos) {
-  const xs = (Array.isArray(puntos) ? puntos : []).filter(c => Array.isArray(c) && c[0] != null && c[1] != null && c[0] !== '' && c[1] !== '').map(c => ({ lat: Number(c[0]), lng: Number(c[1]) })).filter(enItalia);
+  const xs = (Array.isArray(puntos) ? puntos : []).filter(c => Array.isArray(c) && c[0] != null && c[1] != null && c[0] !== '' && c[1] !== '').map(c => ({ lat: Number(c[0]), lng: Number(c[1]) })).filter(enElPais);
   if (!xs.length) return null;
   const med = k => { const v = xs.map(c => c[k]).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
   return { lat: med('lat'), lng: med('lng') };
@@ -32,8 +32,8 @@ export function centroDePuntos(puntos) {
 
 export function urlPhoton({ texto, centro = null, idioma = 'en', limite = 10, medio = 0.3 }) {
   const p = new URLSearchParams({ q: String(texto || '').trim().slice(0, 200), limit: String(Math.min(15, Math.max(1, limite))), lang: idioma === 'en' ? 'en' : 'default' });
-  const ok = enItalia(centro);   // un centro vacío o fuera de Italia no acota: se busca en toda Italia
-  const caja = ok ? [centro.lng - medio, centro.lat - medio, centro.lng + medio, centro.lat + medio] : ITALIA;
+  const ok = enElPais(centro);   // un centro vacío o fuera de Italia no acota: se busca en toda Italia
+  const caja = ok ? [centro.lng - medio, centro.lat - medio, centro.lng + medio, centro.lat + medio] : RECUADRO;
   p.set('bbox', caja.map(n => n.toFixed(2)).join(',')); // solo el recuadro (unos 30 km de lado, a 1 km): nunca un punto exacto
   return `${PHOTON}?${p}`;
 }
@@ -49,7 +49,7 @@ export function dePhoton(geo, texto = '') {
     const lng = Number(c?.[0]), lat = Number(c?.[1]);
     if (!nombre || !tipo || !/^\d{1,15}$/.test(id) || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
     if (p.countrycode && String(p.countrycode).toUpperCase() !== 'IT') continue;
-    if (lng < ITALIA[0] || lng > ITALIA[2] || lat < ITALIA[1] || lat > ITALIA[3]) continue;
+    if (lng < RECUADRO[0] || lng > RECUADRO[2] || lat < RECUADRO[1] || lat > RECUADRO[3]) continue;
     const calle = [txt(p.street), txt(p.housenumber)].filter(Boolean).join(' ');
     const secundario = [calle, txt(p.district) || txt(p.locality), txt(p.city) || txt(p.county)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ');
     const place_id = `osm-${tipo}-${id}`;
@@ -109,6 +109,6 @@ export async function buscarPhoton({ texto, centro = null, ciudad = '', idioma =
   // v53 (COMER-09): `signal` cancela la petición anterior cuando llega otra búsqueda; el plazo sigue corriendo aparte.
   const una = async url => { const r = await pedir(url, { headers: { accept: 'application/json' }, signal: signal && AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(plazoMs)]) : (signal || AbortSignal.timeout(plazoMs)) }); if (!r.ok) throw new Error('Photon ' + r.status); return dePhoton(await r.json(), texto); };
   const cerca = await una(urlPhoton({ texto, centro, idioma }));
-  if (cerca.length || !enItalia(centro)) return cerca;
+  if (cerca.length || !enElPais(centro)) return cerca;
   return una(urlPhoton({ texto: [texto, ciudad].filter(Boolean).join(' '), centro: null, idioma }));
 }

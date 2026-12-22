@@ -35,7 +35,7 @@ class M(http.server.SimpleHTTPRequestHandler):
         for n, v in cab(s.path.split('?')[0]).items(): s.send_header(n, v)
         super().end_headers()
     def log_message(s, *a): pass
-socketserver.TCPServer.allow_reuse_address = True
+socketserver.TCPServer.allow_reuse_address = True; socketserver.TCPServer.request_queue_size = 128  # el navegador pide decenas de archivos a la vez; con 5 en espera, macOS corta conexiones
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', PUERTO), M); threading.Thread(target=srv.serve_forever, daemon=True).start()
 viol = []; err = []
 try:

@@ -273,11 +273,15 @@ export function crearOutbox({ almacen = null, reloj = { set: (f, ms) => setTimeo
 
   // Borrar la cuenta: lo que quedaba por enviar era de esa cuenta y ya no tiene a dónde ir.
   async function descartarTodo() { for (const e of await todas()) await alm.quitar(e.seq); await avisar(); }
+  // Lo que el servidor rechazó se queda en el teléfono hasta que la persona lo corrige, lo intenta otra vez o lo descarta: cada uno por separado.
+  const fallido = async cid => (await fallidos()).find(e => e.cid === cid);
+  async function descartarFallido(cid) { const e = await fallido(cid); if (!e) return false; await alm.quitar(e.seq); await avisar(); return true; }
+  async function reintentarFallido(cid) { const e = await fallido(cid); if (!e) return false; const { fallo, ...n } = e; await alm.guardar({ ...n, intentos: 0 }); await avisar(); return true; }
   async function descartarFallidos() { for (const e of await fallidos()) await alm.quitar(e.seq); await avisar(); }
   // Recuperación explícita de lo que no tiene dueño comprobable: solo a pedido de quien está en la sesión.
   async function adoptarHuerfanos() { for (const e of await huerfanos()) await alm.guardar({ ...e, dueno: DUENO }); await avisar(); }
   async function descartarHuerfanos() { for (const e of await huerfanos()) await alm.quitar(e.seq); await avisar(); }
   const suscribir = f => { oyentes.add(f); pendientes().then(f, () => { }); return () => oyentes.delete(f); };
 
-  return { encolar, vaciar, iniciar, detener, motivo: () => motivo, pendientes, lista, fallidos, conflictos, resolverConflicto, descartarFallidos, descartarTodo, huerfanos, adoptarHuerfanos, descartarHuerfanos, suscribir, dueno: DUENO, texto: textoPendientes };
+  return { encolar, vaciar, iniciar, detener, motivo: () => motivo, pendientes, lista, fallidos, conflictos, resolverConflicto, descartarFallido, reintentarFallido, descartarFallidos, descartarTodo, huerfanos, adoptarHuerfanos, descartarHuerfanos, suscribir, dueno: DUENO, texto: textoPendientes };
 }

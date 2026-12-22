@@ -2,12 +2,13 @@
 // Regla: «desconocido» no es «vacío». Una tabla que falló y no tiene copia previa no se pinta como «Todavía no hay…».
 // Se prueba con Node (scripts/prueba_p9_vuelta3b.mjs).
 
+import { PAQUETE } from './paquete.js';
 const NOMBRES = {
   viaje: ['trip dates', 'fechas del viaje'], hoteles: ['hotels', 'hoteles'], traslados: ['transfers', 'traslados'], plan: ['day plans', 'planes de cada día'],
   pagos: ['payments', 'pagos'], presupuesto: ['budget', 'presupuesto'], tareas: ['tasks', 'tareas'], acuerdos: ['agreements', 'acuerdos'],
   slots: ['meals', 'comidas'], candidatas: ['meals', 'comidas'], votos: ['meals', 'comidas'], votos_enviados: ['meals', 'comidas'], lugares: ['places', 'lugares'],
   miembros: ['people', 'personas'], perfil: ['profile', 'perfil'], por_confirmar: ['bookings to confirm', 'reservas por confirmar'], evidencias: ['place checks', 'la verificación de los lugares'],
-  sugerencias: ['suggestions', 'sugerencias'], posiciones: ['locations', 'ubicaciones'], entorno: ['surroundings', 'entorno'],
+  sugerencias: ['suggestions', 'sugerencias'], posiciones: ['locations', 'ubicaciones'], entorno: ['surroundings', 'entorno'], ...PAQUETE.partes,
 };
 export const nombreParte = (t, en = false) => { const n = NOMBRES[t]; return n ? n[en ? 0 : 1] : String(t); };
 // Nombres de las partes (sin repetir) de una lista de tablas.
