@@ -42,6 +42,14 @@ ok('tren: lee ruta, día, horas, medio y boleto', () => {
   assert.deepEqual([r.pre.de, r.pre.a, r.pre.d, r.pre.sale, r.pre.llega, r.pre.medio, r.pre.boleto], ['Roma', 'Florencia', 7, '10:05', '11:35', 'Frecciarossa 9425', 'ABC123']);
   assert.equal(r.pre.estacion_sale, 'Roma Termini');
 });
+ok('traslado: «Origen: X Destino: Y» en un mismo renglón se separa', () => {
+  const r = leerConfirmacion('Confirmación de compra de pasaje de bus\nCódigo de reserva: ZXQ123\nOrigen: Florencia Destino: Siena\nFecha: 7 de mayo de 2032\nSalida 09:30 Llegada 11:15', ctx);
+  assert.equal(r.tipo, 'traslado'); assert.deepEqual([r.pre.de, r.pre.a, r.pre.sale, r.pre.llega], ['Florencia', 'Siena', '09:30', '11:15']);
+});
+ok('traslado: lo que falta se nombra por lo que es (origen, destino), no por la clave del campo', () => {
+  const r = leerConfirmacion('Confirmación de compra de pasaje de bus\nCódigo de reserva: ZXQ124\nOrigen: Florencia\nFecha: 7 de mayo de 2032\nSalida 09:30', ctx);
+  assert.ok(r.faltan.includes('destino'), JSON.stringify(r.faltan)); assert.ok(!r.faltan.includes('a') && !r.faltan.includes('de'), JSON.stringify(r.faltan));
+});
 ok('entrada: lee qué es, día, hora y código', () => {
   const r = leerConfirmacion(ENTRADA, ctx);
   assert.equal(r.tipo, 'entrada'); assert.equal(r.estado, 'ok');

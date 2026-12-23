@@ -3448,7 +3448,8 @@ function pegarConfirmacion() {
   if (r.estado === 'no') { msg.textContent = tr('I could not read a booking in that text. Paste the whole confirmation, or add the booking by hand.', 'No pude leer una reserva en ese texto. Pega la confirmación completa, o agrégala a mano.'); return; }
   ta.value = ''; msg.textContent = ''; const d = $('#d-pegar'); if (d) d.open = false;
   if (r.tipo === 'hotel') formHotel(r.pre); else if (r.tipo === 'traslado') formTraslado(r.pre); else formPlan({ quien: 'ambos', ...r.pre });
-  const falta = r.faltan.length ? ' ' + tr('Not found, fill in: ', 'No encontré, complétalo: ') + r.faltan.join(', ') + '.' : '';
+  const EN_FALTA = { origen: 'origin', destino: 'destination', 'día': 'day', 'hora de salida': 'departure time', hora: 'time', nombre: 'name', ciudad: 'city', 'primera noche': 'first night', 'día de salida': 'check-out day', 'confirmación': 'confirmation code', boleto: 'ticket code', 'qué es': 'what it is', 'fecha dentro del viaje': 'a date within the trip' };
+  const falta = r.faltan.length ? ' ' + tr('Not found, fill in: ', 'No encontré, complétalo: ') + r.faltan.map(x => tr(EN_FALTA[x] || x, x)).join(', ') + '.' : '';
   const tit = $('#dlg-f h3'); if (tit && r.tipo === 'hotel') tit.textContent = tr('Hotel from the pasted text', 'Hotel del texto pegado');
   tit?.insertAdjacentHTML('afterend', `<p class="tenue pegar-aviso" role="status">${esc(tr('This came from the text you pasted. Check it before saving.', 'Esto salió del texto que pegaste. Revísalo antes de guardar.') + falta)}</p>`);
 }

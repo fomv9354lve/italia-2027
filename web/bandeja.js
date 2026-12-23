@@ -192,11 +192,11 @@ export function leerConfirmacion(texto, ctx = {}) {
     let de = '', a = '';
     const lin = t.split(/\r?\n/);
     for (const l of lin) { const p = l.split(/\s*(?:→|->|➔|➝|=>)\s*/); if (p.length === 2 && p[0].trim() && p[1].trim()) { de = limpia(p[0].replace(/^.*?:\s*/, '').replace(/\d{1,2}[:h]\d{2}/g, '')); a = limpia(p[1].replace(/\d{1,2}[:h]\d{2}.*$/, '').replace(/\d{1,2}[:h]\d{2}/g, '')); break; } }
-    if (!de) de = nombreEtiquetado(/^\s*(?:origen|origin|from|da|partenza|salida desde)\s*:\s*(.{2,60})$/im);
-    if (!a) a = nombreEtiquetado(/^\s*(?:destino|destination|to|arrivo|llegada a)\s*:\s*(.{2,60})$/im);
+    if (!de) de = nombreEtiquetado(/^\s*(?:origen|origin|from|da|partenza|salida desde)\s*:\s*(.{2,60}?)\s*(?=(?:destino|destination|to|arrivo|llegada a)\s*:|$)/im); // «Origen: X Destino: Y» en un renglón: el origen se corta antes de «Destino:»
+    if (!a) a = nombreEtiquetado(/(?:^|[ \t])(?:destino|destination|to|arrivo|llegada a)\s*:\s*(.{2,60})$/im);
     if (!de || !a) { const m = /\b(?:de|from|da)\s+([A-ZÀ-Ý][^\n,.]{1,40}?)\s+(?:a|to|per|hasta)\s+([A-ZÀ-Ý][^\n,.]{1,40}?)(?=[,.\n]|\s+(?:el|on|il|the)\b|\s+\d|$)/.exec(t); if (m) { de = de || limpia(m[1]); a = a || limpia(m[2]); } }
     const cde = ciudadDe(de), ca = ciudadDe(a);
-    poner('de', cde || de, 'de'); poner('a', ca || a, 'a');
+    poner('de', cde || de, 'origen'); poner('a', ca || a, 'destino');
     if (cde && de && de !== cde) pre.estacion_sale = de; if (ca && a && a !== ca) pre.estacion_llega = a;
     poner('d', fechas.length ? dentro(fechas[0]) : null, 'día');
     const rS = /salida|sale|departure|depart|partenza|partida/, rL = /llegada|llega|arrival|arrive|arrivo/;
