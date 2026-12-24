@@ -142,9 +142,9 @@ with sync_playwright() as pw:
         r = (pg.evaluate("[...document.querySelectorAll('.venta-falta')].map(e => e.textContent.trim())"), pg.evaluate("[...document.querySelectorAll('.detectada-falta')].map(e => e.textContent.trim())"), pg.errs[:2]); c.close(); return r
     mut = "const s = ENTRADAS.sedes.find(x => x.id === 'borghese'); s.estado = 'oficial'; s.compra_oficial = 'https://galleriaborghese.cultura.gov.it/'; %s"
     ventas, det, errs = con_sede(mut % "s.venta_dias_antes = 30;")
-    chk('PEND-04', 'fecha «tantos días antes» (calculada): consultada antes de la apertura, dice «…la venta debía abrir… (fecha habitual, sin confirmar)», no que abrió', len(ventas) >= 1 and re.search(r'As checked on December \d+(, 2026)?, the dataset says sales were due to open .*\(usual date, not confirmed\)', ventas[0]), ventas)
+    chk('PEND-04', 'fecha «tantos días antes» (calculada): consultada antes de la apertura, dice «…la venta debía abrir… (fecha habitual, sin confirmar)», no que abrió', len(ventas) >= 1 and re.search(r'As checked on December \d+(, 2026)?, the dataset says sales were due to open .*check the official page.*\(usual date, not confirmed\)', ventas[0]), ventas)
     abierta, _, _ = con_sede(mut % "s.venta_desde = '2026-12-01'; delete s.venta_dias_antes;")
-    chk('PEND-04', 'consultada después de la apertura: dice «según lo consultado el…, el dato dice que la venta abrió…»', len(abierta) >= 1 and re.search(r'As checked on December \d+(, 2026)?, the dataset says sales opened December 1', abierta[0]), abierta)
+    chk('PEND-04', 'consultada después de la apertura: dice «según lo consultado el…, el dato dice que la venta abrió…»', len(abierta) >= 1 and re.search(r'As checked on December \d+(, 2026)?, the dataset says sales opened December 1(, 2026)? and tickets are now being sold', abierta[0]), abierta)
     chk('PEND-04', 'ninguna línea afirma «ya está a la venta» / «tickets are on sale»', not any(re.search(r'on sale|already|ya está a la venta', v, re.I) for v in ventas), ventas)
     ventas, det, errs = con_sede(mut % "s.venta_desde = '2032-06-01'; delete s.venta_dias_antes;")
     chk('PEND-04', 'fecha fija en el futuro: dice «el dato dice que la venta abre…» y NO lleva «fecha habitual»', len(ventas) >= 1 and 'the dataset says sales open June 1' in ventas[0].replace('  ', ' ') and 'usual date' not in ventas[0], ventas)
@@ -152,8 +152,8 @@ with sync_playwright() as pw:
         c = contexto(b); c.route(re.compile(r'.*/web/datos_publicos\.js(\?.*)?$'), lambda r: r.fulfill(status=200, content_type='text/javascript', body=datos + '\n' + js))
         pg = abrir(c); tab(pg, 'mas'); pg.evaluate("document.querySelector('#t-mas [data-sub=\"reservas\"]')?.click()"); pg.wait_for_timeout(500)
         t = ' '.join(pg.evaluate("[...document.querySelectorAll('.res-enl-e')].map(e => e.textContent)")); c.close(); return t
-    for js, frase in (("s.venta_desde = '2026-12-01'; delete s.venta_dias_antes;", 'sales opened December 1'), ("s.venta_desde = '2026-12-01'; delete s.venta_dias_antes; ENTRADAS.verificado = '2026-11-20';", 'sales were due to open December 1'), ("s.venta_desde = '2032-06-01'; delete s.venta_dias_antes;", 'sales open June 1')):
-        t = en_reservas(mut % js); chk('PEND-04', f'Reservas usa el mismo tiempo verbal que Pendientes: «{frase}»', frase in t, t[:300])
+    for js, frase in (("s.venta_desde = '2026-12-01'; delete s.venta_dias_antes;", 'sales opened December 1(, 2026)?: tickets are now being sold'), ("s.venta_desde = '2026-12-01'; delete s.venta_dias_antes; s.venta_consultado = '2026-11-20';", 'sales were due to open December 1'), ("s.venta_desde = '2032-06-01'; delete s.venta_dias_antes;", 'sales open June 1')):
+        t = en_reservas(mut % js); chk('PEND-04', f'Reservas usa el mismo tiempo verbal que Pendientes: «{frase}»', re.search(frase, t) is not None, t[:300])
     ventas, det, errs = con_sede(mut % "s.venta_desde = '2032-03-01'; s.estado = 'parcial';")
     chk('PEND-04', 'sede con datos parciales: avisa «dato parcial: revísalo en el sitio oficial»', len(ventas) >= 1 and 'partial data: check the official site' in ventas[0], ventas)
     chk('DAT-09', 'una actividad emparejada solo por nombre dice «coincide por nombre con una sede de entradas», no «detectada del sitio oficial»', det and all(d == 'Matches an official ticket venue by name' for d in det), det)

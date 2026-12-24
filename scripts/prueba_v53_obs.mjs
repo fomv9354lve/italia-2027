@@ -86,4 +86,21 @@ const mk = (extra = {}) => {
 // 9. el texto del estado: sin gráficas, vacío en una línea, y escapa HTML
 assert.match(estadoHTML({ total: 0, filas: [] }), /Sin errores en los últimos 7 días/); ok();
 assert.ok(!estadoHTML({ total: 1, filas: [{ ocurrio: '2032-01-01T10:00:00Z', version: 'v', superficie: 's', mensaje: '<b>x</b>' }] }).includes('<b>')); ok();
+// 10. lo lanzado que no es un Error: clase, nombres de campos y código; los valores libres siguen tapados
+{ const msg = (x, origen = 'js') => { const m = mk(); const r = m.reg.registrar(x, { origen }); return r.mensaje; };
+  let s = msg({ viaje: { 'Mia Rossi': true, inicio: '2032-09-03' }, nota: 'Cena con Mia', 'teo@ejemplo.com': 1 });
+  assert.equal(s, 'js: Object {viaje{?,inicio},nota,?}'); ok();
+  s = msg({ code: '42501', message: 'permiso negado para "Mia" en 41.9028', details: 'Mia Rossi', hint: null }, 'cargar');
+  assert.ok(s.startsWith('cargar: permiso negado para [texto]') && s.includes('Object code=42501 {code,message,details,hint}') && !/Mia|41\.9/.test(s), s); ok();
+  class RespuestaRara { constructor() { this.status = 503; this.cuerpo = 'Teo'; } }
+  assert.equal(msg(new RespuestaRara(), 'promesa'), 'promesa: RespuestaRara status=503 {status,cuerpo}'); ok();
+  // el caso real: el JSON de un objeto lanzado como texto (o como mensaje de un Error)
+  const j = JSON.stringify({ permisos: { camara: true, mapa: true }, quien: 'Mia' });
+  assert.equal(msg(j), 'js: JSON {permisos{camara,mapa},quien}'); ok();
+  assert.equal(msg(new Error(j)), 'js: JSON {permisos{camara,mapa},quien}'); ok();
+  assert.equal(msg([{ id: 1, txt: 'Teo' }]), 'js: Array(1) {id,txt}'); ok();
+  const grande = Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['campo_largo_numero_' + 'abcdefghij'[i % 10] + 'x'.repeat(i % 7), 1]));
+  assert.ok(msg({ a: grande, b: grande, message: 'z '.repeat(300) }).length <= 200); ok();
+  assert.equal(msg(new TypeError('x is undefined')), 'js: TypeError: x is undefined'); ok();
+}
 console.log(`prueba_v53_obs: ${n} comprobaciones, todas bien`);

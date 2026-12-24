@@ -108,7 +108,7 @@ ok('un tramo entre ciudades con 20 min de hueco sí avisa, con «al menos» y si
 });
 ok('app.js: el tramo, «Lo siguiente», la simulación («Ver ruta») y los «Ir» usan la regla única; nada de travelmode=walking fijo en el hilo', () => {
   assert.match(A, /const t = tramoEstimado\(a, b, \{ tarifa: taxiBase\(ciudad\) \}\)/);
-  assert.match(A, /fijarTramo\(\(a, b, ciudad\) => tramoEntre\(a, b, ciudad\)\)/);
+  assert.match(A, /fijarTramo\(\(a, b, ciudad, ctx\) => tramoEntre\(a, b, ciudad, false, ctx\)\)/);
   assert.match(A, /rutaUrl: \(a, b\) => irDe\(a, b, tramoEntre\(a, b, CIUDAD\[p\.d\]\)\?\.enlace \|\| 'walking'\)/);
   assert.match(A, /irDe\(c1, c2, tramo\.enlace\)/); assert.match(A, /enlaceDeDistancia\(m, taxiBase\(CIUDAD\[DIA\]\)\)/);
   assert.doesNotMatch(A, /rutaUrl: \(a, b\) => irDe\(a, b, 'walking'\)/); assert.doesNotMatch(A, /LEJOS_A_PIE_M/);

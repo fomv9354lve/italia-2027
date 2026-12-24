@@ -57,7 +57,37 @@ export function origenDePila(pila) {
 const sinParametros = s => (/^[a-z_]{1,24}$/.test(s) ? s : 'otra');
 export const superficieDe = (tab, sub) => sinParametros(String(tab || '')) + (sub && /^[a-z_]{1,24}$/.test(String(sub)) ? ':' + sub : '');
 export const firmaDe = r => `${r.mensaje}|${r.archivo || ''}|${r.linea || ''}`;
-const textoDe = e => { try { if (e == null) return ''; if (typeof e === 'string') return e; const n = e.name && e.name !== 'Error' ? e.name + ': ' : ''; return n + (e.message ?? e.reason ?? String(e)); } catch { return ''; } };
+// ---- Lo lanzado que no es un Error (un objeto, o su JSON como texto): se guarda la forma (clase y nombres de campos), no los valores ----
+// Un nombre de campo lo escribe el código, no la persona; aun así, lo que no parece identificador (correo, frase, id) se tapa.
+const nombreCampo = k => /^[A-Za-z_$][A-Za-z0-9_$]{0,29}$/.test(k) && !/\d{4}/.test(k) && !(k.length >= 16 && /\d/.test(k)) ? k : '?';
+const esObjeto = v => !!v && typeof v === 'object';
+const camposDe = (o, hondo) => {
+  const ks = Object.keys(o), x = ks.slice(0, 12).map(k => { let h = ''; if (hondo && esObjeto(o[k]) && !Array.isArray(o[k])) h = camposDe(o[k], false); return nombreCampo(k) + h; });
+  return '{' + x.join(',') + (ks.length > 12 ? ',…' : '') + '}';
+};
+function formaDe(o, clase) {
+  if (!clase) { try { clase = o.constructor?.name; } catch { } }
+  const txt = v => typeof v === 'string' && v ? filtrarMensaje(v) : '';
+  const dicho = [txt(o.name), txt(o.message) || txt(o.reason) || txt(o.error_description) || txt(o.error)].filter(Boolean).join(': ');
+  const codigo = ['code', 'status', 'type'].map(k => /^[A-Za-z0-9_-]{1,19}$/.test(String(o[k] ?? '')) ? ` ${k}=${o[k]}` : '').join('');
+  const forma = Array.isArray(o) ? `Array(${o.length})${esObjeto(o[0]) ? ' ' + camposDe(o[0], false) : ''}` : `${nombreCampo(clase || 'Object')}${codigo} ${camposDe(o, true)}`;
+  return (dicho ? dicho + ' · ' : '') + forma;
+}
+const deJSON = t => { if (!/^\s*[[{]/.test(t)) return null; try { const x = JSON.parse(t); return esObjeto(x) ? x : null; } catch { return null; } };
+const cortar = s => s.length > LARGO_MENSAJE ? s.slice(0, LARGO_MENSAJE - 1) + '…' : s;
+// Devuelve el mensaje ya filtrado.
+function textoDe(e, pref = '') {
+  try {
+    if (e == null) return '';
+    if (typeof e === 'string') { const j = deJSON(e); return j ? pref + formaDe(j, 'JSON') : filtrarMensaje(pref + e); }
+    if (typeof e !== 'object') return filtrarMensaje(pref + String(e));
+    const esError = e instanceof Error || (typeof e.message === 'string' && typeof e.stack === 'string');
+    if (!esError) return pref + formaDe(e);
+    const n = e.name && e.name !== 'Error' ? e.name + ': ' : '', m = e.message ?? '';
+    const j = typeof m === 'string' ? deJSON(m) : esObjeto(m) ? m : null;
+    return j ? filtrarMensaje(pref + n) + ' ' + formaDe(j, 'JSON') : filtrarMensaje(pref + n + m);
+  } catch { return ''; }
+}
 const CAMPOS = ['ocurrio', 'version', 'superficie', 'mensaje', 'archivo', 'linea', 'navegador', 'sistema', 'rol', 'en_linea'];
 
 // ---- Núcleo: límites, copia en el teléfono y envío único ----
@@ -73,7 +103,7 @@ export function crearRegistro({ leer, guardar, enviar, contexto, enLinea = () =>
       const pref = opc.origen && /^[a-z_]{1,16}$/.test(opc.origen) ? opc.origen + ': ' : '';
       const r = {
         ocurrio: new Date(ahora()).toISOString(), version: String(c.version || 'desconocida').slice(0, 40), superficie: /^[a-z_]{1,24}(:[a-z_]{1,24})?$/.test(String(c.superficie || '')) ? c.superficie : 'otra',
-        mensaje: filtrarMensaje(pref + textoDe(err)) || 'sin mensaje', archivo: opc.archivo ?? ps.archivo, linea: Number.isFinite(+(opc.linea ?? ps.linea)) && (opc.linea ?? ps.linea) != null ? Math.trunc(+(opc.linea ?? ps.linea)) : null,
+        mensaje: cortar(textoDe(err, pref)) || 'sin mensaje', archivo: opc.archivo ?? ps.archivo, linea: Number.isFinite(+(opc.linea ?? ps.linea)) && (opc.linea ?? ps.linea) != null ? Math.trunc(+(opc.linea ?? ps.linea)) : null,
         navegador: familiaNavegador(c.ua), sistema: sistemaDe(c.ua), rol: c.rol === 'osv' || c.rol === 'lau' ? c.rol : null, en_linea: !!enLinea(),
       };
       r.archivo = r.archivo ? archivoDe(r.archivo) : null;

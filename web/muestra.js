@@ -310,7 +310,10 @@ export default {
    "texto": "En empate, se turnan para elegir.",
    "texto_en": "Take turns choosing in a tie.",
    "osv": true,
-   "lau": false
+   "lau": false,
+   "primer_turno": null,
+   "primer_turno_osv": null,
+   "primer_turno_lau": null
   }
  ],
  "pagos": [

@@ -115,7 +115,7 @@ with sync_playwright() as pw:
                 chk('A9', f'{tag}: el tiempo libre ya no sale en To do', not re.search(r'free time|tiempo libre', t, re.I), '')
                 chk('A11', f'{tag}: la Bienal dice «{T["venta_ya"]}» y el Coliseo «{T["venta_ab"]}»', T['venta_ya'] in t and T['venta_ab'] in t, '')
                 chk('A11', f'{tag}: ordenan por apertura: Bienal (1-dic), Uffizi (14-dic) y Coliseo (4-abr)', 0 <= t.find('Bienal') < t.find('Uffizi') < t.find('Coliseo'), (t.find('Bienal'), t.find('Uffizi'), t.find('Coliseo')))
-                chk('A11', f'{tag}: el dato consultado antes de la apertura no afirma que ya abrió', (('debía abrir el' if idioma == 'es' else 'were due to open') in t) == (datetime.date.today().isoformat() >= '2026-12-14'), '')
+                chk('A11', f'{tag}: una apertura pasada y confirmada por la consulta dice que ya está en venta, no «abre»', (datetime.date.today().isoformat() < '2026-12-14') or (('ya está en venta' if idioma == 'es' else 'tickets are now being sold') in t), '')
                 chk('A11', f'{tag}: la tarea con fecha muestra el límite relativo', re.search(r'\((en \d+ (días|meses)|in \d+ (days|months))\)', t) is not None, '')
                 cambio(pg, 'tareas', {'id': 'w-old', 'txt': 'Pagar el seguro', 'txt_en': 'Pay the insurance', 'hecho': False, 'dueno': 'osv', 'fecha': '2020-01-01'}); t = td(pg)
                 chk('A11', f'{tag}: una tarea con fecha pasada dice «{T["venc"]}»', T['venc'] in t, '')

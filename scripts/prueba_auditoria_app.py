@@ -179,7 +179,7 @@ with sync_playwright() as p:
     ok('Deshacer lo quita', 'Giolitti' not in pg.inner_text('#dia'))
     # lugar cerrado a la hora propuesta: ofrece la siguiente hora abierta, no lo agrega cerrado
     pg.fill('#q-hj', 'roscioli'); pg.wait_for_timeout(600); pg.click('#res-hj [data-res="0"]'); pg.wait_for_timeout(300); hoja = pg.inner_text('#hoja')
-    ok('Roscioli cerrado a la hora propuesta (12:00, tras el tren; LED-243): «opens at 12:30» y el botón ofrece 12:30', 'Closed at 12:00, opens at 12:30' in hoja and 'opens at 12:30' in pg.inner_text('#hoja [data-hj=agregar]'), hoja)
+    ok('Roscioli cerrado a la hora propuesta (v57: con el Leonardo Express de 32 min cabe en el hueco de la mañana; LED-243): «opens at 12:30» y el botón ofrece 12:30', re.search(r'Closed at \d\d:\d\d, opens at 12:30', hoja) and 'opens at 12:30' in pg.inner_text('#hoja [data-hj=agregar]'), hoja)
     pg.click('#hoja [data-hj="agregar"]'); pg.wait_for_timeout(400)
     ok('se agrega a las 12:30, no cerrado', pg.locator('.paso .h', has_text='12:30').count() == 1)
     pg.click('#hoja .hj-cerrar') if pg.locator('#hoja').is_visible() else None

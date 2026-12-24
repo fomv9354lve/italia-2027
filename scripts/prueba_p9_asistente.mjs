@@ -94,8 +94,8 @@ prueba('Q12 una fecha fuera del viaje (mes, año o día) se marca fuera', () => 
 const pedida = fechaPedida('¿Qué hacemos el 11 de mayo de 2038?', viaje);
 const planDia = [{ id: 'p1', d: 11, h: '19:00', dur_min: 90, quien: 'ambos', txt: 'Paseo del 11' }, { id: 'p2', d: 4, h: '10:00', dur_min: 60, quien: 'ambos', txt: 'Solo del 4' }];
 const ctx12 = construirContexto({ ...F01, plan: planDia, viaje, d: 4, ahora: hoy, foto: f01, pedida, idioma: 'es' });
-prueba('Q12 el contexto separa HOY EN ITALIA, DIA SELECCIONADO y FECHA PEDIDA', () => {
-  assert.match(ctx12, /HOY EN ITALIA = 2037-12-10 \(el viaje empieza en 144 días: hoy NO es un día del viaje\)/); assert.match(ctx12, /DIA SELECCIONADO EN LA APP = 2038-05-04/);
+prueba('Q12 el contexto separa HOY, DIA SELECCIONADO y FECHA PEDIDA', () => {
+  assert.match(ctx12, /HOY = 2037-12-10 \(el viaje empieza en 144 días: hoy NO es un día del viaje\)/); assert.match(ctx12, /DIA SELECCIONADO EN LA APP = 2038-05-04/);
   assert.match(ctx12, /FECHA PEDIDA EN EL MENSAJE = 2038-05-11 \(día 11 del viaje\) · NO es hoy/); assert.match(ctx12, /nunca el día seleccionado ni la fecha pedida/);
 });
 prueba('Q12 el plan del día pedido (11) va en el contexto aunque el seleccionado sea el 4', () => { assert.match(ctx12, /PLAN DEL DIA PEDIDO \(2038-05-11/); assert.match(ctx12, /Paseo del 11/); assert.match(ctx12, /Solo del 4/); });

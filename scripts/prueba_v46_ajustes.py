@@ -26,7 +26,7 @@ with sync_playwright() as p:
     for d, tope in ((3, '11:00'), (4, None)):  # revisión: no proponer encima de lo siguiente ni arrastrar el día anterior a un día vacío
         pg.click(f'#dias [data-d="{d}"]'); pg.wait_for_timeout(400); pg.fill('#q-hj', 'pantheon'); pg.wait_for_timeout(900); pg.click('#res-hj [data-res="0"]'); pg.wait_for_timeout(800); t = pg.inner_text('#hoja')
         if d == 4: ok('día vacío: sin explicación de otro día', 'Suggested time' not in t and 'Fiumicino' not in t, t[:300])
-        else: ok('día 3: no propone las 11:05, encima del tren de las 11:00', 'at 11:05' not in t and 'at 08:55' not in t, t[:300])
+        else: ok('día 3: no propone las 11:05, encima del tren de las 11:00', 'Add to the day at 11:05' not in t and 'Add to the day at 08:55' not in t and 'by taxi' not in t, t[:300])
         pg.click('#hoja .hj-cerrar'); pg.wait_for_timeout(300)
     # (sin enlace de reserva: lo cubre prueba_defectos_revision.py, parte 2)
     print('3. Traslado: llegada antes de salida')

@@ -202,11 +202,17 @@ export function ventaAbre(s, p) {
   f.setUTCDate(f.getUTCDate() - n); return f.toISOString().slice(0, 10);
 }
 const iso2 = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ''));
+// Qué se puede decir de una apertura de venta hoy. 'futura': todavía no llega. 'abierta': ya pasó y la fuente, consultada ese día o después,
+// publica esa fecha fija. 'debia': ya pasó pero nada lo confirma (fecha calculada, o dato consultado antes): hay que comprobarlo en la página oficial.
+export function estadoVenta(abre, { hoy, consultado = null, calculada = false } = {}) {
+  if (abre > hoy) return 'futura';
+  return !calculada && iso2(consultado) && consultado >= abre ? 'abierta' : 'debia';
+}
 export function enlaceDeSede(s, p = null) {
   const url = httpsUrl(s?.compra_oficial), est = s?.estado === 'oficial' ? 'oficial' : s?.estado === 'parcial' ? 'parcial' : 'no_confirmado';
   const abre = ventaAbre(s, p);
   // v53 (PEND-04): `venta_calculada` = la fecha sale de «tantos días antes» (habitual, no confirmada), no de una fecha fija publicada.
-  return { sede: s?.id || null, nombre: s?.sede || '', url: est === 'no_confirmado' ? '' : url, estado: est, venta_abre: abre, venta_calculada: !!abre && !iso2(s?.venta_desde), venta_no_publica: !abre && s?.venta_regla === 'no_publica' };
+  return { sede: s?.id || null, nombre: s?.sede || '', url: est === 'no_confirmado' ? '' : url, estado: est, venta_abre: abre, venta_calculada: !!abre && !iso2(s?.venta_desde), venta_no_publica: !abre && s?.venta_regla === 'no_publica', venta_consultado: iso2(s?.venta_consultado) ? s.venta_consultado : null };
 }
 // Enlaces oficiales para una actividad: solo de las sedes inequívocas. Vacío si no hay emparejamiento seguro.
 export function enlacesDeActividad(p, emp, sedes) {

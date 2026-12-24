@@ -57,6 +57,26 @@ export function servicioDeComida(p) {
   if (/\b(desayuno|breakfast)\b/.test(t)) return 'desayuno';
   return null;
 }
+// Una sola respuesta para Day, Eat y To do: ¿esta actividad del plan ya fija la comida del slot? Sí cuando es el mismo lugar que el elegido o una
+// candidata (o su nombre, sin hora o con hora de ese servicio) o cuando es de los dos, a la hora de ese servicio, en un lugar de comida o dice
+// «cena», «comida»… Así Day no muestra firme lo que Eat presenta en votación. Una propuesta sin aceptar no fija nada.
+const llano = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// v57: la palabra tiene que abrir el texto («Cena en…», «Dinner at…»); «Paseo después de la cena» o «Comprar comida para el tren» no fijan nada.
+const DICE_COMIDA = { desayuno: /^\W*(desayuno|breakfast)\b/, comida: /^\W*(almuerzo|lunch|comida)\b/, cena: /^\W*(cena|dinner)\b/ };
+export function actividadEsComida(p, s, cands = [], lug = {}) {
+  const ids = new Set([s.elegido, ...cands.map(c => c.lugar_id)].filter(Boolean)), noms = [...ids].map(i => llano(lug[i]?.nombre)).filter(n => n.length > 3);
+  // B3 / C3: una comida del plan resuelve SOLO el servicio que le toca (servicioDeComida); sin hora ni palabra, se empareja como antes.
+  const sv = servicioDeComida(p);
+  if (sv && VENTANA_COMIDA[s.momento] && sv !== s.momento) return false;
+  return !!((p.lugar_id && ids.has(p.lugar_id)) || ((!p.h || sv) && noms.some(n => llano(p.txt).includes(n))));
+}
+export function fijaLaComida(p, s, cands = [], lug = {}) {
+  if (p.cancelada) return false; // v57: una comida cancelada ya no fija el servicio
+  if (actividadEsComida(p, s, cands, lug)) return true;
+  if (p.quien !== 'ambos' || p.propuesta_por || !p.h || servicioDeComida(p) !== s.momento) return false;
+  const v = VENTANA_COMIDA[s.momento], x = min(p.h);
+  return !!v && ((lug[p.lugar_id]?.tipo === 'comida' && x >= v[0] && x <= v[1]) || (!!DICE_COMIDA[s.momento]?.test(llano(p.txt)) || !!DICE_COMIDA[s.momento]?.test(llano(p.txt_en))));
+}
 export const momentoEn = m => IDIOMA === 'es' ? m : (MOMENTO_EN[m] || m);
 const cap = s => s[0].toUpperCase() + s.slice(1);
 // Una fecha 'AAAA-MM-DD' es una fecha de calendario: no se pasa por zona horaria (si no, sale un día antes en América).
@@ -66,7 +86,12 @@ export function fechaCal(f) {
   if (m) return { y: +m[1], m: +m[2] - 1, d: +m[3] };
   const d = new Date(f); return isNaN(d) ? null : { y: d.getFullYear(), m: d.getMonth(), d: d.getDate() };
 }
-export const fechaTxt = f => { const c = fechaCal(f); return c ? tr(`${MESES_EN[c.m]} ${c.d}`, `${c.d} de ${MESES_ES[c.m]}`) : String(f ?? ''); };
+// El año se dice cuando no es el del viaje ni el actual (si no, una tarea de otro año parece de este).
+export const fechaTxt = f => {
+  const c = fechaCal(f); if (!c) return String(f ?? '');
+  const otro = c.y !== VIAJE.anio && c.y !== new Date().getFullYear();
+  return tr(`${MESES_EN[c.m]} ${c.d}${otro ? ', ' + c.y : ''}`, `${c.d} de ${MESES_ES[c.m]}${otro ? ' de ' + c.y : ''}`);
+};
 const fTxt = fechaTxt;
 // `medio` = va a media frase («del lunes 3 de mayo al…»): en español el día va en minúscula.
 export const diaLargo = (d, medio = false) => tr(`${DIA_EN[dow(d)]}, ${diaMes(d)}`, `${medio ? DIA_ES[dow(d)] : cap(DIA_ES[dow(d)])} ${diaMes(d)}`);
@@ -482,6 +507,33 @@ export function enlaceDeDistancia(m, tarifa = null) {
   const R = REGLA_TRAMO, recta = m / 1000, km = recta * R.factor;
   return recta > R.otraCiudadRectaKm ? 'transit' : km > R.aPieKm && tarifa ? 'driving' : km > R.aPieKm && recta > R.aPieSinTaxiRectaKm ? 'transit' : 'walking';
 }
+// El modo que dice el propio plan manda sobre el taxi supuesto. Se lee del texto, del medio y (solo con «en tren», «by bus»…) de la nota.
+const sinTilde = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const MEDIOS = [['leonardo', /leonardo express/], ['tren', /\btren(es)?\b|\btreno\b|\btrain\b/], ['bus', /\bbus\b|\bautobus\b|\bshuttle\b|\balibus\b/], ['metro', /\bmetro\b|\bsubway\b/], ['tranvia', /\btranvia\b|\btram\b/]];
+const FRASE_MEDIO = /\b(en|in|by|take the|toma el|tomar el) (leonardo express|tren|treno|train|bus|autobus|metro|subway|tranvia|tram)\b/;
+const PALABRA_AEROPUERTO = /aeropuerto|airport|aeroporto|fiumicino|ciampino|\bfco\b/;
+const medioEn = t => MEDIOS.find(([, re]) => re.test(t))?.[0] || null;
+const tituloDe = x => sinTilde([x?.txt, x?.txt_en, x?.medio, x?.medio_en].filter(Boolean).join(' · '));
+const notaMedio = x => { const m = FRASE_MEDIO.exec(sinTilde(`${x?.nota || ''} · ${x?.nota_en || ''}`)); return m ? medioEn(m[2]) : null; };
+/** ¿El tramo une un aeropuerto de la ciudad con otro punto de ella? aer = { centro, radioKm, lista: [{ pos, fija, tren }] } → { ...aeropuerto, enCentro } | null */
+export function aeropuertoDelTramo(a, b, aer) {
+  if (!aer) return null;
+  const km = (x, y) => distTiempos({ lat: +x[0], lng: +x[1] }, { lat: +y[0], lng: +y[1] }) / 1000;
+  for (const ap of aer.lista) for (const [aqui, alla] of [[a, b], [b, a]]) if (km(aqui, ap.pos) <= 3 && km(alla, ap.pos) > 5) return { ...ap, enCentro: km(alla, aer.centro) <= aer.radioKm };
+  return null;
+}
+/** Medio que el plan dice para este tramo: 'leonardo' | 'tren' | 'bus' | 'metro' | 'tranvia' | null. `de` y `hacia` son las actividades de cada punta;
+ *  en un tramo de aeropuerto también vale otra actividad del día que hable de ese traslado. Si el plan dice taxi, no se cambia nada. */
+export function medioDelTramo({ de = [], hacia = [], delDia = [], aeropuerto = false } = {}) {
+  const puntas = aeropuerto ? [...de, ...hacia] : hacia;
+  if (puntas.some(x => /\btaxis?\b/.test(tituloDe(x)))) return null;
+  if (!aeropuerto) { for (const x of hacia) { const f = FRASE_MEDIO.exec(tituloDe(x)); const m = f ? medioEn(f[2]) : notaMedio(x); if (m) return m; } return null; }
+  for (const x of puntas) { const m = medioEn(tituloDe(x)) || notaMedio(x); if (m) return m; }
+  const delTraslado = delDia.filter(x => { const t = `${tituloDe(x)} · ${sinTilde(`${x?.de || ''} · ${x?.a || ''}`)}`; return /leonardo express/.test(t) || PALABRA_AEROPUERTO.test(t); });
+  if (delTraslado.some(x => /\btaxis?\b/.test(tituloDe(x)))) return null;
+  for (const x of delTraslado) { const m = medioEn(tituloDe(x)); if (m) return m; }
+  return null;
+}
 // La app fija su tramo (la misma regla con la tarifa de la ciudad y, a pie, la ruta calculada si ya llegó) para que el aviso diga lo mismo que el Día.
 let TRAMO_APP = null;
 export const fijarTramo = f => { TRAMO_APP = typeof f === 'function' ? f : null; };
@@ -764,6 +816,9 @@ export function revisar(E, hoy = new Date()) {
   for (const s of E.slots || []) {
     if (!esAncla(s, E.slots)) continue;
     if (s.estado === 'abierto') {
+      // Si el plan ya fija esta comida, no hay voto que pedir: Day y Eat dicen lo mismo.
+      const suyas = (E.candidatas || []).filter(c => c.slot_id === s.id);
+      if (plan.some(p => p.d === s.d && p.h && fijaLaComida(p, s, suyas, lug))) continue;
       // Con quién mira (E.yo) y la lista de votos enviados, solo cuenta lo que esa persona puede ver (voto sellado).
       const sellado = E.yo && E.votos_enviados !== undefined, env = sellado ? estadoEnvio(E.votos_enviados, s.id, E.yo) : null;
       const vv = sellado ? votosVisibles(E.votos || [], s.id, E.yo, E.votos_enviados) : (E.votos || []);
@@ -891,7 +946,7 @@ export function revisar(E, hoy = new Date()) {
           if (hueco < 0) continue;
           const px = posDe(x.p, lug), py = posDe(y.p, lug); if (!px || !py) continue;
           // v53 (DIA-04): el mismo tramo que muestra el Día (modo y minutos); sin minutos (otra ciudad, transporte público) no se afirma nada.
-          const r = typeof E.tiempoEntre === 'function' ? E.tiempoEntre(px, py, ciudadDe(d)) : TRAMO_APP ? TRAMO_APP(px, py, ciudadDe(d)) : tramoEstimado(px, py);
+          const r = typeof E.tiempoEntre === 'function' ? E.tiempoEntre(px, py, ciudadDe(d)) : TRAMO_APP ? TRAMO_APP(px, py, ciudadDe(d), { d, de: x.p, hacia: y.p }) : tramoEstimado(px, py);
           // Sin minutos solo se avisa si ni la cota «al menos» cabe en el hueco (otra ciudad, transporte público).
           const cota = !r || Number.isFinite(r.min) ? null : Number.isFinite(r.minimo) ? r.minimo : null;
           if (!r || (!Number.isFinite(r.min) && cota === null)) continue;
@@ -899,7 +954,7 @@ export function revisar(E, hoy = new Date()) {
           if (need < 5 || hueco >= need) continue;
           const clave = 'tc|' + x.ev.id + '|' + y.ev.id; if (vistos.has(clave)) continue; vistos.add(clave);
           add('traslado_corto', 'ambar', d, cota !== null
-            ? tr(`${x.txt} ends at ${hh(x.fin)} and ${y.txt} starts at ${hh(y.a)}: ${hueco} min between them, and getting there takes at least ${need} min (${r.modo === 'otra_ciudad' ? 'another city: it depends on the transfer' : 'public transport, time not calculated'}).`, `${x.txt} termina a las ${hh(x.fin)} y ${y.txt} empieza a las ${hh(y.a)}: hay ${hueco} min y ir de uno a otro toma al menos ${need} min (${r.modo === 'otra_ciudad' ? 'otra ciudad: depende del traslado' : 'transporte público, tiempo sin calcular'}).`)
+            ? tr(`${x.txt} ends at ${hh(x.fin)} and ${y.txt} starts at ${hh(y.a)}: ${hueco} min between them, and getting there takes at least ${need} min (${r.medio ? 'the way your plan says' : r.modo === 'otra_ciudad' ? 'another city: it depends on the transfer' : 'public transport, time not calculated'}).`, `${x.txt} termina a las ${hh(x.fin)} y ${y.txt} empieza a las ${hh(y.a)}: hay ${hueco} min y ir de uno a otro toma al menos ${need} min (${r.medio ? 'como dice el plan' : r.modo === 'otra_ciudad' ? 'otra ciudad: depende del traslado' : 'transporte público, tiempo sin calcular'}).`)
             : tr(`${x.txt} ends at ${hh(x.fin)} and ${y.txt} starts at ${hh(y.a)}: ${hueco} min between them, and getting there takes about ${need} min (${esRuta ? 'route' : 'estimate, straight line'}${modoEn ? ', ' + modoEn : ''}).`, `${x.txt} termina a las ${hh(x.fin)} y ${y.txt} empieza a las ${hh(y.a)}: hay ${hueco} min y ir de uno a otro toma unos ${need} min (${esRuta ? 'ruta' : 'estimación en línea recta'}${modoEs ? ', ' + modoEs : ''}).`), y.ev, 'ajustar').responsable = q === 'osv' || q === 'lau' ? (x.quien === 'ambos' && y.quien === 'ambos' ? null : q) : null;
         }
       }
@@ -1344,6 +1399,13 @@ export function fotoViaje(E, H, ctx = {}) {
   const cf = ctx.cuenta || contarFalta(H, E.tareas); // ctx.cuenta: el número exacto que muestra To do
   D.tareas = { cobertura: tiene('tareas') ? 'completo' : 'sin cargar', abiertas: cf.tareas };
   D.pendientes = { cobertura: ['noches', 'traslados', 'entradas', 'comidas', 'tareas'].every(k => D[k].cobertura === 'completo') ? 'completo' : 'parcial', total: cf.total, itinerario: cf.itinerario, tareas: cf.tareas };
+  // [v57] Avisos de horario y traslado que la app muestra en Día y Pendientes: el asistente los lee, no los recalcula. Sin nombres (viajan como osv y lau).
+  const sinNombres = t => ['osv', 'lau'].reduce((s, r) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${nombre(r).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'giu'), r), String(t ?? ''));
+  const avisos = [...hs.filter(h => G_HORARIO.has(h.regla) && h.d != null).map(h => ({ d: h.d, regla: h.regla, txt: h.txt })),
+    ...DIAS.flatMap(d => llegadasTrasAterrizaje({ d, plan: E.plan || [] }).map(x => ({ d, regla: 'llegada_tras_aterrizaje', txt: textoLlegadaTrasAterrizaje(x) })))]
+    .sort((a, b) => a.d - b.d);
+  const avisosVan = avisos.slice(0, 40).map(a => ({ ...a, txt: recorta(sinNombres(a.txt), 400) })); // v57: si se recortan, la cobertura es parcial
+  f.avisos = { cobertura: !hayViaje || !tiene('plan', 'traslados') ? 'sin cargar' : tiene('lugares') && avisos.length <= 40 ? 'completo' : 'parcial', total: avisos.length, margen_aterrizaje: { ...MARGEN_ATERRIZAJE }, lista: avisosVan };
   // Dinero: solo lo registrado; lo que no se ha registrado es desconocido, no cero.
   if (tiene('pagos')) {
     const s = saldo(E.pagos, ctx.tc || null), pg = vivos(E.pagos);
@@ -1955,6 +2017,14 @@ export function marcaDia(hallazgos, d, hoy = new Date()) {
     marca = 'ambar';
   }
   return marca;
+}
+// [v57] Markdown mínimo de las respuestas del asistente (negritas, cursivas, listas con guion, saltos de línea). PRIMERO se escapa todo el HTML: las únicas
+// etiquetas que salen son las que pone esta función (<strong>, <em>, <br>), así que puede ir a innerHTML.
+export function mdAsistente(texto) {
+  const e = String(texto ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return e.split(/\r?\n/).map(l => l.replace(/^(\s*)[-*]\s+/, '$1• ')
+    .replace(/\*\*(?=\S)(.*?\S)\*\*/g, '<strong>$1</strong>')
+    .replace(/(?<![\p{L}\p{N}*])\*(?=[^\s*])([^*]*?[^\s*])\*(?![\p{L}\p{N}*])/gu, '<em>$1</em>')).join('<br>');
 }
 const rank = s => ({ rojo: 0, ambar: 1, info: 2 }[s]);
 const hh = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;

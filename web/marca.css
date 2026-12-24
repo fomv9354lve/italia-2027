@@ -104,6 +104,9 @@ header .edicion{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-it
 body .marca h1{font-size:13px;font-weight:700;letter-spacing:.09em;line-height:1.35;text-transform:uppercase;overflow-wrap:anywhere}
 body .marca span#sub{font-size:12px;letter-spacing:.09em;line-height:1.35}
 body .marca span#sub:not(:empty)::before{content:"·";margin-right:8px;color:var(--suave)}
+/* La demo pública se dice siempre: viaje de ejemplo, no el de nadie. */
+/* En el hueco sobre el logo y fuera del flujo: no empuja nada de la pantalla. */
+header .demo-aviso{position:absolute;margin-top:-13px;font-size:11px;line-height:13px;color:var(--suave)}
 /* Cabecera tras la ola 1 (unión, 9-dic): el saludo y el acceso al asistente son dos fichas hermanas de 44 px, sin píldora que las envuelva.
    En pantallas angostas manda el asistente (conserva su letrero) y el saludo se queda en el nombre; el texto «Hola,» sigue ahí para lectores de pantalla. */
 header .fila>.quien{border:0;padding:0;gap:6px;min-height:0}

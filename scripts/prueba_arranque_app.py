@@ -22,12 +22,13 @@ TABLAS = {
     'votos': [], 'votos_enviados': [], 'pagos': [], 'perfil': [], 'hoteles': [], 'traslados': [], 'acuerdos': [], 'presupuesto': [], 'posiciones': [{'rol': 'lau', 'lat': 41.9, 'lng': 12.5, 'etiqueta': 'Secreta', 't': '2099-01-01T00:00:00Z'}], 'tareas': [], 'sugerencias': [], 'entorno': [],
 }
 class Servidor:
-    def __init__(s, email='osv@x.com'): s.modo = 'ok'; s.email = email; s.pedidos = []; s.miembro = True; s.sin_tablas = set(); s.datos = copy.deepcopy(TABLAS); s.refresh_malo = False; s.creds = []
+    def __init__(s, email='osv@x.com'): s.modo = 'ok'; s.email = email; s.pedidos = []; s.miembro = True; s.sin_tablas = set(); s.datos = copy.deepcopy(TABLAS); s.refresh_malo = False; s.creds = []; s.retenidos = []
     def manejar(s, route):
         rq = route.request; cors = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*'}
         if rq.method == 'OPTIONS': return route.fulfill(status=204, headers=cors)
         s.pedidos.append((rq.method, rq.url, rq.post_data))
         if s.modo == 'caida': return route.abort('connectionfailed')
+        if s.modo == 'colgado': s.retenidos.append(route); return  # red muy lenta: la petición queda sin contestar hasta soltar()
         m = re.search(r'/rest/v1/([a-z_]+)', rq.url)
         if '/auth/v1/token' in rq.url: return route.fulfill(status=400, headers=cors, content_type='application/json', body=json.dumps({'error': 'invalid_grant', 'error_description': 'Invalid Refresh Token'}))
         if '/rpc/vincular_miembro' in rq.url: return route.fulfill(status=200, headers=cors, content_type='application/json', body='null')  # la app liga la cuenta con su fila de miembros; ya no escribe user_id
@@ -52,6 +53,11 @@ class Servidor:
                 if i is None: s.datos[t].append(f)
                 else: s.datos[t][i].update(f)
         return route.fulfill(status=201 if rq.method == 'POST' else 204, headers=cors, body='')
+def soltar(srv):
+    srv.modo = 'ok'; xs, srv.retenidos = srv.retenidos, []
+    for rt in xs:
+        try: srv.manejar(rt)
+        except Exception: pass  # la app ya la había cortado
 def contexto(b, srv, sesion_email='osv@x.com', vencida=False):
     c = b.new_context(timezone_id='America/Toronto', viewport={'width': 420, 'height': 900}, service_workers='block')
     init = "localStorage['it27-bienvenida-osv']='1'; localStorage['it27-bienvenida-lau']='1'; localStorage['it27-idioma']='en';"
@@ -152,6 +158,35 @@ with sync_playwright() as p:
     pg.close()
     srv6 = Servidor(); srv6.sin_tablas.add('votos_enviados'); c6 = contexto(b, srv6); pg, errs = abrir(c6); tab(pg, 'comer')
     ok('si el servidor aún no tiene votos_enviados, queda la regla vieja: sin botón «Send my vote», con ♥ ✕, y nada se rompe', pg.locator('[data-acc=enviar]').count() == 0 and pg.locator('button.voto').count() > 0 and not errs, (pg.locator('[data-acc=enviar]').count(), pg.locator('button.voto').count(), errs)); pg.close(); c6.close()
+    print('Red muy lenta: la copia se pinta ya, el servidor refresca después y a los 8 s se avisa')
+    srvl = Servidor(); cl = contexto(b, srvl); pg, _ = abrir(cl, 1800); pg.close()  # una vez con señal para dejar la copia
+    srvl.modo = 'colgado'; srvl.datos['plan'][0]['txt'] = 'Cosa nueva del servidor'
+    pg, errs = abrir(cl, 100)
+    pg.wait_for_selector('#dia .hj-nombre', timeout=4000); tab(pg, 'dia')
+    ok('con copia se pinta el plan sin que el servidor haya contestado nada', pg.locator('#app').is_visible() and 'Cosa en caché' in pg.inner_text('#dia') and len(srvl.retenidos) > 0, pg.inner_text('body')[:300])
+    ok('antes del límite no se muestra ningún aviso', not pg.is_visible('#offline') and not pg.locator('#r9-carga').count(), pg.inner_text('body')[:300])
+    pg.wait_for_timeout(8500)
+    ok('pasado el límite se queda con la copia y lo dice en el aviso de siempre', pg.is_visible('#offline') and 'what was saved' in pg.inner_text('#offline') and 'Cosa en caché' in pg.inner_text('#dia'), pg.inner_text('body')[:300])
+    soltar(srvl); pg.wait_for_timeout(2500)
+    ok('cuando el servidor contesta se refresca y el aviso se quita', 'Cosa nueva del servidor' in pg.inner_text('#dia') and not pg.is_visible('#offline') and not errs, (pg.inner_text('body')[:300], errs)); pg.close()
+
+    print('Escribir mientras la carga sigue pendiente no se pierde')
+    srvl.modo = 'colgado'; pg, errs = abrir(cl, 1500); tab(pg, 'gastos'); n0 = pg.locator('#t-gastos .pago').count()
+    pg.click('#n-pago'); pg.fill('#dlg-f [name=monto]', '12'); pg.fill('#dlg-f [name=comercio]', 'Trattoria lenta'); pg.click('#dlg-f button[value=si]'); pg.wait_for_timeout(600)
+    soltar(srvl); pg.wait_for_timeout(3500)
+    ok('el pago escrito durante la carga sigue a la vista y llegó al servidor', 'Trattoria lenta' in pg.inner_text('#t-gastos') and pg.locator('#t-gastos .pago').count() == n0 + 1 and any(x.get('comercio') == 'Trattoria lenta' for x in srvl.datos['pagos']), (pg.inner_text('#t-gastos')[:300], srvl.datos['pagos'], errs)); pg.close()
+
+    print('El servidor nunca contesta: se corta, queda la copia y «Retry» vuelve a leer')
+    srvl.modo = 'colgado'; srvl.retenidos = []; pg, errs = abrir(cl, 32500); tab(pg, 'dia')
+    ok('tras el corte sigue la copia con su aviso, sin errores', 'Cosa nueva del servidor' in pg.inner_text('#dia') and pg.is_visible('#offline') and not errs, (pg.inner_text('body')[:300], errs))
+    srvl.modo = 'ok'; srvl.datos['plan'][0]['txt'] = 'Cosa tras reintentar'; pg.click('#offline .r9-reintentar-barra'); pg.wait_for_timeout(3000)
+    ok('al reintentar se lee del servidor y el aviso se quita', 'Cosa tras reintentar' in pg.inner_text('#dia') and not pg.is_visible('#offline'), pg.inner_text('body')[:300]); pg.close(); cl.close()
+
+    print('Sin copia y con red muy lenta: no queda en blanco')
+    srvn = Servidor(); srvn.modo = 'colgado'; cn = contexto(b, srvn); pg, errs = abrir(cn, 9000)
+    ok('a los 8 s dice que el servidor tarda', pg.locator('#entrar').is_visible() and 'taking a long time' in pg.inner_text('#m-entrar'), pg.inner_text('body')[:300])
+    soltar(srvn); pg.wait_for_timeout(2500)
+    ok('cuando contesta, entra a la app', pg.locator('#app').is_visible() and pg.locator('#entrar').is_hidden(), (pg.inner_text('body')[:300], errs)); pg.close(); cn.close()
     c5.close(); c.close(); b.close()
 print(f'\n{hechas - len(fallas)} de {hechas} pruebas pasaron')
 sys.exit(1 if fallas else 0)

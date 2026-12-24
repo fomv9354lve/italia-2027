@@ -83,7 +83,7 @@ idioma('es');
   chk('B3', 'merienda a las 17:00: ni almuerzo ni cena (es aperitivo)', s({ h: '17:00', txt: 'Gelato' }) === 'aperitivo', s({ h: '17:00' }));
   chk('B3', 'dos comidas el mismo día: cada una en su servicio', s({ h: '13:15' }) === 'comida' && s({ h: '21:00' }) === 'cena', '');
   chk('B3', 'sin hora, la palabra del texto manda; sin nada, no se afirma ningún servicio', s({ txt: 'Cena en casa' }) === 'cena' && s({ txt: 'Visita' }) === null, '');
-  chk('B3', 'Eat usa esa misma regla para emparejar el plan con el servicio (actividadEsComida)', /const sv = servicioDeComida\(p\);\n  if \(sv && VENTANA_COMIDA\[s\.momento\] && sv !== s\.momento\) return false;/.test(APP), '');
+  chk('B3', 'Eat usa esa misma regla para emparejar el plan con el servicio (actividadEsComida)', /const sv = servicioDeComida\(p\);\n  if \(sv && VENTANA_COMIDA\[s\.momento\] && sv !== s\.momento\) return false;/.test(readFileSync(new URL('../web/reglas.js', import.meta.url), 'utf8')) && /fijaLaComida\(p, s, cands, porId\(\)\)/.test(APP), '');
 }
 
 // ---------- A7 / C5 · el mismo sitio cargado dos veces ----------

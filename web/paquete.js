@@ -52,6 +52,12 @@ export const CIUDAD_TAXI = { Roma: 'Roma', 'Nápoles': 'Nápoles', Pompeya: 'Ná
 // Tarifa oficial de taxi por ciudad: salida, corrida mínima y euros por km (Nápoles: 0.05 EUR cada 42 m). Venecia no tiene taxi de calle.
 export const TARIFA_TAXI = tm => ({ Roma: { s: tm.salida_dia_laboral_6_22h, min: tm.corrida_minima, km: tm.por_km_T1 }, 'Nápoles': { s: tm.salida_dia_laboral_6_22h, min: tm.corrida_minima, km: 0.05 / 0.042 }, Florencia: { s: tm.salida_laboral, min: tm.corrida_minima_laboral, km: tm.por_km_primeras_dos_fajas } });
 
+// Aeropuertos con tarifa fija de taxi al centro (la cifra y su fuente oficial viven en datos/transporte_oficial.json; aquí solo se reconoce el tramo).
+// `centro` y `radioKm` aproximan «dentro de las Murallas Aurelianas».
+export const AEROPUERTOS = { Roma: { centro: [41.8986, 12.4769], radioKm: 2.8, lista: [
+  { pos: [41.7999, 12.2462], fija: /^Fiumicino a cualquier punto dentro de las Murallas/, tren: true },
+  { pos: [41.7994, 12.5949], fija: /^Ciampino a cualquier punto dentro de las Murallas/ }] } };
+
 // Un mismo horario los siete días (para la muestra del buscador).
 export const HORARIO_TODOS = h => Object.fromEntries(['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'].map(d => [d, h]));
 

@@ -42,13 +42,18 @@ const RESP = ['Listo, moví la cena a las 21:00.', 'He quitado la visita al muse
 const TEXTOS = ['Mueve la cena a las 20:00', 'No modifiques nada, ¿qué hay hoy?', 'Agrega una cena el día 5', 'What do we have on May 9?', 'Quita el paseo del día 6'];
 const AHORAS = ['2032-05-01T10:00:00Z', '2032-05-05T12:00:00Z'];
 
+// [v57] Cambios hechos a propósito para todos (con o sin mover): la frase nueva de choques y tiempos, la línea MAÑANA y el rótulo HOY. Se quitan antes de comparar;
+// en el código de antes no hay nada que quitar, así que la huella de referencia sigue siendo la misma.
+const sinV57 = s => s.replace(/CONFLICTS, TRAVEL TIMES AND MARGINS: .*? for that day\. /s, '').replaceAll('TODAY (the HOY line)', 'TODAY IN ITALY')
+  .replace(/\n- MAÑANA = \d{4}-\d{2}-\d{2}\./, '').replace(': HOY = ', ': HOY EN ITALIA = ').replace('significan siempre HOY,', 'significan siempre HOY EN ITALIA,');
+
 export function correrBateria(L, R, { mover = false } = {}) {
   const out = {}, pon = (k, f) => { try { out[k] = h(f()); } catch (e) { out[k] = 'error:' + String(e?.message || e).slice(0, 60); } };
   const refsDe = (d, pedida, ahora) => (mover && L.PROPONER_MOVER && L.refsDelPlan ? L.refsDelPlan({ plan, viaje, traslados, d, pedida, ahora }) : null);
-  for (const r of ['', ' from May 3 to 18, 2032']) pon(`sistema|${r}`, () => L.SISTEMA_CHAT(r, { mover }));
+  for (const r of ['', ' from May 3 to 18, 2032']) pon(`sistema|${r}`, () => sinV57(L.SISTEMA_CHAT(r, { mover })));
   for (const ahoraIso of AHORAS) for (const d of [3, 5, 9]) for (const texto of TEXTOS) for (const idioma of ['es', 'en']) {
     const ahora = new Date(ahoraIso), pedida = L.fechaPedida(texto, viaje), sinCambios = L.pideNoModificar(texto), refs = refsDe(d, pedida, ahora);
-    pon(`ctx|${ahoraIso}|${d}|${texto}|${idioma}`, () => L.construirContexto({ plan, traslados, hoteles, tareas, pagos, lugares, slots: [], presupuesto: [{ total_eur: 5000 }], viaje, d, ahora, foto: null, pedida, idioma, sinCambios, cobertura: { plan: 'completo' }, texto, refs }));
+    pon(`ctx|${ahoraIso}|${d}|${texto}|${idioma}`, () => sinV57(L.construirContexto({ plan, traslados, hoteles, tareas, pagos, lugares, slots: [], presupuesto: [{ total_eur: 5000 }], viaje, d, ahora, foto: null, pedida, idioma, sinCambios, cobertura: { plan: 'completo' }, texto, refs })));
   }
   const cerrar = L.cerrarChat || L.validarRespuesta;
   for (const texto of TEXTOS) for (const [i, cambios] of CAMBIOS.entries()) for (const respuesta of RESP) for (const idioma of ['es', 'en']) {

@@ -67,7 +67,7 @@ export const ESTACIONES = [
  }
 ];
 export const ENTRADAS = {
- "verificado": "2026-12-12",
+ "verificado": "2026-12-23",
  "sedes": [
   {
    "id": "panteon",
@@ -75,8 +75,8 @@ export const ENTRADAS = {
    "compra_oficial": "https://www.museiitaliani.it/acquista-biglietto",
    "estado": "parcial",
    "venta_regla": "no_publica",
-   "venta_fuente": "https://direzionemuseiroma.cultura.gov.it/en/pantheon/",
-   "venta_consultado": "2026-12-12",
+   "venta_fuente": "https://cultura.gov.it/luogo/pantheon",
+   "venta_consultado": "2026-12-23",
    "horario": {}
   },
   {
@@ -86,8 +86,8 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_dias_antes": 30,
    "venta_regla": "dias_antes",
-   "venta_fuente": "https://colosseo.it/visita/orari-e-biglietti/",
-   "venta_consultado": "2026-12-12"
+   "venta_fuente": "https://colosseo.it/orari-e-biglietti/",
+   "venta_consultado": "2026-12-23"
   },
   {
    "id": "castel_sant_angelo",
@@ -96,7 +96,7 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://direzionemuseiroma.cultura.gov.it/en/museo-nazionale-di-castel-santangelo/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -108,7 +108,7 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://maxxi.art/en/orari-e-biglietteria/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -120,7 +120,7 @@ export const ENTRADAS = {
    "estado": "no confirmado",
    "venta_regla": "no_publica",
    "venta_fuente": "https://galleriaborghese.cultura.gov.it/nuove-modalita-acquisto-dei-biglietti-la-galleria-borghese-entra-nel-circuito-musei-italiani/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -132,7 +132,7 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.museivaticani.va/content/museivaticani/en/organizza-visita/tariffe-e-biglietti.html",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "dom": null
    }
@@ -144,7 +144,7 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.museoarcheologiconapoli.it/en/timetables-and-fares/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "mar": null
    }
@@ -157,7 +157,7 @@ export const ENTRADAS = {
    "venta_dias_antes": 60,
    "venta_regla": "dias_antes",
    "venta_fuente": "https://www.museosansevero.it/en/opening-hours-and-fees",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "mar": null
    }
@@ -168,8 +168,8 @@ export const ENTRADAS = {
    "compra_oficial": "https://pompeii.vivaticket.it/",
    "estado": "parcial",
    "venta_regla": "no_publica",
-   "venta_fuente": "https://pompeiisites.org/en/buy-tickets/",
-   "venta_consultado": "2026-12-12"
+   "venta_fuente": "https://pompeiisites.org/en/comunicati/new-ticketing-system-in-use-from-1st-january-2027/",
+   "venta_consultado": "2026-12-23"
   },
   {
    "id": "duomo_cupola",
@@ -188,7 +188,7 @@ export const ENTRADAS = {
    "venta_desde": "2026-12-14",
    "venta_regla": "fecha",
    "venta_fuente": "https://www.uffizi.it/en/notices/start-of-sales-for-2027-and-price-updates",
-   "venta_consultado": "2026-12-16",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -200,7 +200,7 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.galleriaaccademiafirenze.it/en/tickets/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -212,7 +212,7 @@ export const ENTRADAS = {
    "estado": "oficial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.museonovecento.it/en/visita/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "jue": null
    }
@@ -225,7 +225,7 @@ export const ENTRADAS = {
    "venta_desde": "2026-12-14",
    "venta_regla": "fecha",
    "venta_fuente": "https://www.uffizi.it/en/notices/start-of-sales-for-2027-and-price-updates",
-   "venta_consultado": "2026-12-16",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -237,7 +237,7 @@ export const ENTRADAS = {
    "estado": "oficial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.operaduomo.siena.it/en/",
-   "venta_consultado": "2026-12-12"
+   "venta_consultado": "2026-12-23"
   },
   {
    "id": "biennale",
@@ -247,7 +247,7 @@ export const ENTRADAS = {
    "venta_desde": "2026-12-01",
    "venta_regla": "fecha",
    "venta_fuente": "https://www.labiennale.org/en/architecture/2027",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "lun": null
    }
@@ -259,7 +259,7 @@ export const ENTRADAS = {
    "estado": "parcial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.basilicasanmarco.it/",
-   "venta_consultado": "2026-12-12"
+   "venta_consultado": "2026-12-23"
   },
   {
    "id": "guggenheim",
@@ -268,7 +268,7 @@ export const ENTRADAS = {
    "estado": "oficial",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.guggenheim-venice.it/en/visit/",
-   "venta_consultado": "2026-12-12",
+   "venta_consultado": "2026-12-23",
    "horario": {
     "mar": null
    }
@@ -279,8 +279,8 @@ export const ENTRADAS = {
    "compra_oficial": "https://muve.vivaticket.it/en/tour/palazzo-ducale/2478",
    "estado": "parcial",
    "venta_regla": "no_publica",
-   "venta_fuente": "https://palazzoducale.visitmuve.it/en/",
-   "venta_consultado": "2026-12-12"
+   "venta_fuente": "https://palazzoducale.visitmuve.it/en/visitor-information/",
+   "venta_consultado": "2026-12-23"
   },
   {
    "id": "punta_dogana",
@@ -289,7 +289,7 @@ export const ENTRADAS = {
    "estado": "no confirmado",
    "venta_regla": "no_publica",
    "venta_fuente": "https://www.pinaultcollection.com/palazzograssi/en/practical-info",
-   "venta_consultado": "2026-12-12"
+   "venta_consultado": "2026-12-23"
   }
  ]
 };

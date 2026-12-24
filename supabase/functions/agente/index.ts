@@ -1,7 +1,7 @@
 // El asistente de Insieme. Rutas (POST):
 //   /agente/ticket   {imagen: base64 jpeg}         → {monto, moneda, comercio, fecha}       (solo sesión de la app)
 //   /agente/correo   {id, texto}                    → guarda hotel, traslado o reserva          (solo credencial con alcance «agente», en cabecera; script de Gmail)
-//   /agente/chat     {texto, dia, idioma, historial?, foto?, sin_cambios?, capacidades?}     → {respuesta, cambios[], correcciones[]}; la app muestra las propuestas para aplicar (solo sesión)
+//   /agente/chat     {texto, dia, idioma, historial?, foto?, sin_cambios?, capacidades?, fecha_local?, zona?} → {respuesta, cambios[], correcciones[]}; la app muestra las propuestas para aplicar (solo sesión)
 //                    [r4b] capacidades: ['mover_quitar_v1'] = la app sabe mostrar y aplicar propuestas de mover o quitar; solo entonces (y con PROPONER_MOVER) se piden al modelo.
 // La sesión identifica al miembro por miembros.user_id = auth.uid() (no por correo). Un ?t= en la URL se rechaza en /correo y se ignora en chat y ticket.
 // Secretos: el modelo, OPCIONAL, lo elige ../_shared/modelo.js (MODELO_PROVEEDOR + su llave). Sin modelo: chat y ticket → {disponible:false, motivo:'sin_llave'};
@@ -14,7 +14,7 @@ import { cabecerasCors, origenesDeEntorno } from '../_shared/cors.js';
 import { crearModelo, registroEnBitacora } from '../_shared/modelo.js';
 import { leerViaje } from '../_shared/viaje.js';
 import { PAQUETE as V } from '../_shared/paquete.js';
-import { COLUMNAS_CHAT, respuestaCorreo, construirContexto, SISTEMA_CHAT, normalizarTicket, historialDeChat, fechaPedida, idiomaDe, reintentarPorIdioma, choquesDeDia, pideNoModificar, diaValido, historialComoDato, PROPONER_MOVER, CAPACIDAD_MOVER, refsDelPlan, cerrarChat, contenidoChat, rangoViaje } from './logica.js';
+import { COLUMNAS_CHAT, respuestaCorreo, construirContexto, SISTEMA_CHAT, normalizarTicket, historialDeChat, fechaPedida, hoyDe, idiomaDe, reintentarPorIdioma, choquesDeDia, pideNoModificar, diaValido, historialComoDato, PROPONER_MOVER, CAPACIDAD_MOVER, refsDelPlan, cerrarChat, contenidoChat, rangoViaje } from './logica.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 // MODO SIN LLAVES (9-dic-2026): sin proveedor o sin su llave, modelo = null y lo que lo necesita responde sin modelo.
@@ -165,9 +165,10 @@ async function manejar(req: Request): Promise<Response> {
       const foto = b.foto && JSON.stringify(b.foto).length < 30000 ? b.foto : null;
       const rango = rangoViaje(viaje);
       const ahora = new Date();
+      const hoy = hoyDe({ ahora, viaje, fechaLocal: b.fecha_local, zona: b.zona }); // [v57] «hoy» y «mañana» son los del teléfono de quien pregunta
       // [r4b] Referencias cortas [A#] para mover o quitar: las pone el servidor y él mismo las traduce (el modelo nunca da un id). Sin viaje no hay hora de Italia que comparar: no hay refs.
       const refs = mover && viaje ? refsDelPlan({ plan, viaje, traslados, d, pedida, ahora }) : null;
-      const contextoCon = (rf: any) => construirContexto({ plan, traslados, hoteles, tareas, pagos, lugares, slots, viaje, d, ahora, foto, pedida, idioma, sinCambios, cobertura: cob, presupuesto, texto, refs: rf });
+      const contextoCon = (rf: any) => construirContexto({ plan, traslados, hoteles, tareas, pagos, lugares, slots, viaje, d, ahora, foto, pedida, idioma, sinCambios, cobertura: cob, presupuesto, texto, refs: rf, hoy });
       let contexto = contextoCon(refs), refsUsadas = refs;
       const hilo = historialDeChat(b.historial), previos = historialComoDato(hilo); // ASI-07: el cliente no puede poner palabras en boca del modelo
       const fechaDia = viaje ? `${viaje.inicio.slice(0, 8)}${String(d).padStart(2, '0')}` : `day ${d}`; // día seleccionado, con año
@@ -193,7 +194,7 @@ async function manejar(req: Request): Promise<Response> {
         catch (e) { console.error('agente_reintento_fallo', JSON.stringify({ nombre: (e as any)?.name, estado: (e as any)?.status })); }
       }
       // [r4b] cerrarChat = validarRespuesta (sin refs, idéntico a antes); con refs además traduce y valida mover/quitar contra las filas leídas y dice lo descartado.
-      const v = cerrarChat(r, { foto, texto, idioma, pedida, ahora, sinCambios, choquesDia: choquesDeDia(plan, pedida?.d ?? d), fuentes: [contexto, texto, ...previos.map((m: any) => m.content)], refs: refsUsadas, viaje, hilo });
+      const v = cerrarChat(r, { foto, texto, idioma, pedida, ahora, hoy, dia: d, sinCambios, choquesDia: choquesDeDia(plan, pedida?.d ?? d), fuentes: [contexto, texto, ...previos.map((m: any) => m.content)], refs: refsUsadas, viaje, hilo });
       return json(v.correcciones.length ? { respuesta: v.respuesta, cambios: v.cambios, correcciones: v.correcciones } : { respuesta: v.respuesta, cambios: v.cambios }); // `correcciones` solo viaja cuando la validación cambió algo
     }
     return json({ error: 'route' }, 404);

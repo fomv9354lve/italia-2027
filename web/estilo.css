@@ -449,7 +449,7 @@ details.avanzado summary{justify-content:space-between;border-bottom:2px solid #
 #portada .pt-fondo.lluvia{background:#fff}
 #portada .pt-lluvia{background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(255,95,162,.9) 16px 19px)}
 .sinsenal{background:var(--amarillo);color:#111;font-weight:700;padding:4px 8px;font-size:12px}
-#mapa:empty::before,#mapa .maplibregl-canvas-container:empty{content:"Mapa sin conexión"}
+#mapa:empty::before,#mapa .maplibregl-canvas-container:empty{content:var(--mapa-sin,"Mapa sin conexión")}
 main section{padding-bottom:90px}
 .pago .monto,.pago b.monto,.pago .x>b:first-child{color:#111;font-size:18px}
 

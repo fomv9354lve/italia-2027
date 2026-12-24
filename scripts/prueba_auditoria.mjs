@@ -30,7 +30,7 @@ ok('sin TC el pago queda aparte y se cuenta', () => {
 });
 
 console.log('A4 fechas de calendario');
-ok('2027-03-15 es 15 de marzo (en Toronto)', () => { setIdioma('es'); assert.equal(fechaTxt('2027-03-15'), '15 de marzo'); setIdioma('en'); assert.equal(fechaTxt('2027-03-15'), 'March 15'); });
+ok('2027-03-15 es 15 de marzo (en Toronto)', () => { setIdioma('es'); assert.match(fechaTxt('2027-03-15'), /^15 de marzo( de 2027)?$/); setIdioma('en'); assert.match(fechaTxt('2027-03-15'), /^March 15(, 2027)?$/); }); // v57: el año se añade si no es el del viaje ni el actual; aquí lo que se prueba es que no se corra el día
 ok('fechaCal no corre el día en ningún día del año', () => { for (const f of ['2027-01-01', '2029-09-03', '2027-12-31']) { const c = fechaCal(f); assert.equal(`${c.y}-${String(c.m + 1).padStart(2, '0')}-${String(c.d).padStart(2, '0')}`, f); } });
 ok('un instante con hora sí usa la hora local', () => assert.equal(fechaCal('2026-12-07T02:00:00Z').d, 6));
 
